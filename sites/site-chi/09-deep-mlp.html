@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 09 章 — 用 MLP 做基础深度学习 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>第 09 章 — 用 MLP 做基础深度学习</h1>
+          </header>
+          <div class="doc-body"><h1 id="mlp">第 09 章 — 用 MLP 做基础深度学习</h1>
+<blockquote class="blockquote">
+<p>配套代码：<code>code/ch09_deep_mlp/main.py</code><br />
+从仓库根目录运行：<code>python -m code.ch09_deep_mlp.main</code></p>
+</blockquote>
+<p>第 07 章与第 08 章在表格回归上使用浅层网络。本章把<strong>深层多层感知机</strong>作为分类器来研究。深度意味着若干隐藏层排成一列叠起来。每一层混合上一层的特征，非线性则让这叠网络能够画出弯曲的决策边界。初始化、激活选择、BatchNorm 与 Dropout，会改变这条边界出现的难易，以及模型在评估时的行为。</p>
+<p>配套实验使用合成的灯笼—光晕数据集。类别 0 坐落在中央圆盘中。类别 1 构成周围的环带。线性分类器只能画出一条直线切割，并停在随机猜测附近。深层 ReLU MLP 可以包裹核心。生成器是本书原创的。训练循环就是你已经熟悉的那个循环。</p>
+<h2 id="section">学习目标</h2>
+<p>学完本章后，你应当能够：</p>
+<ul>
+<li>解释线性分类器为何会在径向结构的二分类问题上失败。</li>
+<li>构建带可选 BatchNorm 与 Dropout 的三隐藏层 MLP。</li>
+<li>在相同结构与相同 epoch 预算上比较 ReLU、Tanh、Sigmoid 与 GELU。</li>
+<li>用 Xavier、Kaiming、过小或过大方案初始化线性层，并测量第一层隐藏标准差。</li>
+<li>把激活消失与激活爆炸描述为实际的训练失败。</li>
+<li>用 BatchNorm 训练，并解释为什么 <code>train()</code> 与 <code>eval()</code> 此时会改变前向传播。</li>
+<li>用 Dropout 训练，并在掩码开启与掩码关闭时测量准确率。</li>
+<li>阅读决策面图与验证准确率汇总。</li>
+</ul>
+<h2 id="section-1">如何运行实验</h2>
+<p>从仓库根目录，在安装 <code>requirements.txt</code> 之后：</p>
+<pre><code class="language-bash">python -m code.ch09_deep_mlp.main
+</code></pre>
+<p>脚本用 <code>11</code> 设种子，训练一串分类器，打印准确率汇总，并把图写到 <code>code/ch09_deep_mlp/outputs/</code> 下。</p>
+<pre class="mermaid">flowchart LR
+  data[灯笼与光晕] --> lin[线性基线]
+  data --> deep[深层 ReLU MLP]
+  deep --> act[激活扫描]
+  act --> init[初始化探测与压力测试]
+  init --> bn[BatchNorm]
+  bn --> drop[Dropout]
+  drop --> plots[决策面与曲线]
+</pre>
+<h2 id="section-2">动机：有些边界不是直线</h2>
+<p>线性分类器画出一个超平面。在二维中，这个超平面是一条直线。许多有用模式并不是线性可分的：</p>
+<ul>
+<li>被受压环带包围的健康核心</li>
+<li>传感器读数平面中作为岛屿的安全运行区域</li>
+<li>由到中心距离定义的类别</li>
+</ul>
+<pre><code class="language-text">halo halo halo halo halo
+halo                 halo
+halo     CORE CORE     halo
+halo     CORE CORE     halo
+halo                 halo
+halo halo halo halo halo
+</code></pre>
+<p>没有任何一条直线切割，能把每个核心点放在一侧、把每个光晕点放在另一侧。深度加上非线性，可以从两个坐标构建径向分数。</p>
+<pre class="mermaid">flowchart TD
+  xy[两个坐标] --> lin[线性分类器]
+  xy --> mlp[深层 MLP]
+  lin --> line[直线边界]
+  mlp --> curve[弯曲边界]
+  line --> chance[准确率接近 0.50]
+  curve --> high[准确率接近 1.00]
+</pre>
+<p>实验的线性基线就是证据。若线性模型已经解决了任务，深层堆叠就是可选的。在这个数据集上，它没有解决。</p>
+<h2 id="section-3">核心概念</h2>
+<h3 id="section-4">灯笼—光晕表</h3>
+<p><code>make_lantern_halo</code> 画出 520 个点。一半是半径接近 <code>0.62</code> 的核心点。一半是半径接近 <code>1.72</code> 的光晕点。角度均匀。温和的坐标噪声让边界不是完美圆。标签与点一起打乱。</p>
+<pre><code class="language-text">train X=(364, 2) y=(364,)
+val   X=(156, 2) y=(156,)
+class balance train: 0.50 core / 0.50 halo
+</code></pre>
+<p>两个特征已经处在相近尺度上，因此本实验不做标准化。有趣的几何是径向的。</p>
+<pre><code class="language-text">        x1
+       |
+  halo |  halo
+       |    core
+-------+-------- x0
+       |    core
+  halo |  halo
+       |
+</code></pre>
+<p><code>lantern_halo_data.png</code> 显示两团云。在阅读任何准确率数字之前先看这张图。这张图就是需要深度的原因。</p>
+<h3 id="section-5">线性基线</h3>
+<pre><code class="language-python">class LinearClassifier(nn.Module):
+def __init__(self, in_features=2, n_classes=2):
+    super().__init__()
+    self.linear = nn.Linear(in_features, n_classes)
+
+def forward(self, x):
+    return self.linear(x)
+</code></pre>
+<p>模型发出两个 logits。<code>CrossEntropyLoss</code> 训练它们。预测是 <code>argmax</code>。一次设种子的运行打印：</p>
+<pre><code class="language-text">--- Linear classifier baseline ---
+epoch 001  train=0.8466  val=0.7502  acc=0.506
+epoch 015  train=0.6906  val=0.6994  acc=0.506
+epoch 028  train=0.6902  val=0.6985  acc=0.506
+final val accuracy=0.506
+</code></pre>
+<p>准确率卡在一半附近。损失在模型学会类别均衡与一条弱线性趋势时略有移动，然后停滞。<code>linear_surface.png</code> 显示一条穿过圆形问题的直线切割。</p>
+<pre><code class="language-text">线性切割，示意
+
+halo | halo | halo
+halo | CORE | halo     这条线无法包裹核心
+halo | CORE | halo
+</code></pre>
+<h3 id="deepmlp">深度与 DeepMLP 堆叠</h3>
+<p><code>DeepMLP</code> 叠三层宽度 20 的隐藏层，然后接一个线性分类头。可选 BatchNorm 位于每个隐藏线性映射之后。可选 Dropout 位于每个激活之后。</p>
+<pre><code class="language-text">x (B, 2)
+-&gt; Linear 2 -&gt; 20
+-&gt; optional BatchNorm1d
+-&gt; activation
+-&gt; optional Dropout
+-&gt; Linear 20 -&gt; 20
+-&gt; optional BatchNorm1d
+-&gt; activation
+-&gt; optional Dropout
+-&gt; Linear 20 -&gt; 20
+-&gt; optional BatchNorm1d
+-&gt; activation
+-&gt; optional Dropout
+-&gt; Linear 20 -&gt; 2
+-&gt; logits (B, 2)
+</code></pre>
+<pre class="mermaid">flowchart LR
+  x[2 个输入] --> h1[隐藏 20]
+  h1 --> h2[隐藏 20]
+  h2 --> h3[隐藏 20]
+  h3 --> logits[2 个 logits]
+</pre>
+<p>每个隐藏层是仿射映射加上非线性。没有非线性，三次线性映射会塌缩成一次线性映射。深度会增加参数，却不会增加新的函数族。激活才是让堆叠在有用意义上变深的东西。</p>
+<p>一次设种子、使用 Kaiming 初始化的深层 ReLU 运行打印：</p>
+<pre><code class="language-text">--- Deep MLP + ReLU + Kaiming init ---
+epoch 001  train=0.7196  val=0.5397  acc=0.756
+epoch 015  train=0.0434  val=0.0458  acc=0.981
+epoch 030  train=0.0392  val=0.0228  acc=0.994
+epoch 045  train=0.0429  val=0.0613  acc=0.974
+epoch 060  train=0.0361  val=0.0366  acc=0.994
+final val accuracy=0.994
+</code></pre>
+<p>到第 15 轮，弯曲边界已经就位。<code>deep_relu_surface.png</code> 显示原点周围被分给核心的区域，以及外侧被分给光晕的区域。</p>
+<h3 id="section-6">激活</h3>
+<p>实验的 <code>activation_layer</code> 表持有四种选择：</p>
+<table class="table">
+<thead>
+<tr>
+<th>名称</th>
+<th>草图</th>
+<th>实用说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ReLU</td>
+<td><code>max(z, 0)</code></td>
+<td>便宜、稀疏，许多 MLP 的默认选择</td>
+</tr>
+<tr>
+<td>Tanh</td>
+<td>光滑，范围 <code>(-1, 1)</code></td>
+<td>以零为中心，可能饱和</td>
+</tr>
+<tr>
+<td>Sigmoid</td>
+<td>光滑，范围 <code>(0, 1)</code></td>
+<td>会饱和，历史上在深层堆叠中更难</td>
+</tr>
+<tr>
+<td>GELU</td>
+<td>光滑、类似 ReLU</td>
+<td>在后续 Transformer 章节中常见</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">ReLU          Tanh           Sigmoid
+    |    /        |    ___       |    ___
+    |   /         |   /          |   /
+    |  /          |  /           |  /
+----+------    ---+------     --+------
+    |             |_/            |
+</code></pre>
+<p>一次设种子的 28 轮扫描打印：</p>
+<pre><code class="language-text">activation relu     0.974
+activation tanh     1.000
+activation sigmoid  0.776
+activation gelu     0.968
+</code></pre>
+<p>ReLU 使用 Kaiming 初始化。其余使用 Xavier。Sigmoid 在这个预算上落后：饱和单元传递很小的梯度，深层堆叠学得很慢。Tanh 在这次设种子的抽取上达到完美验证准确率。排名可能随种子与 epoch 预算移动。持久的教训是：把激活当作超参数，并让初始化与激活家族匹配。</p>
+<pre class="mermaid">flowchart TD
+  z[激活前] --> relu[ReLU]
+  z --> tanh[Tanh]
+  z --> sig[Sigmoid]
+  z --> gelu[GELU]
+  relu --> h[隐藏特征]
+  tanh --> h
+  sig --> h
+  gelu --> h
+</pre>
+<h3 id="section-7">初始化</h3>
+<p>起步过小的权重会让隐藏激活停在零附近。起步过大的权重会把 Tanh 或 Sigmoid 推进饱和，并可能让 ReLU 激活前值爆炸。实验的 <code>init_weights</code> 重写每一个 <code>nn.Linear</code>，并把偏置置零：</p>
+<table class="table">
+<thead>
+<tr>
+<th>方案</th>
+<th>规则</th>
+<th>实验中的预期用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xavier</code></td>
+<td>Xavier 均匀</td>
+<td>Tanh、Sigmoid、GELU</td>
+</tr>
+<tr>
+<td><code>kaiming</code></td>
+<td>Kaiming 均匀，ReLU</td>
+<td>ReLU 堆叠</td>
+</tr>
+<tr>
+<td><code>tiny</code></td>
+<td>正态 <code>std=0.002</code></td>
+<td>压力测试，过小</td>
+</tr>
+<tr>
+<td><code>large</code></td>
+<td>正态 <code>std=1.5</code></td>
+<td>压力测试，过大</td>
+</tr>
+</tbody>
+</table>
+<p>Xavier 旨在让饱和或类似线性的单元，其激活方差跨层保持稳定。Kaiming 为 ReLU 调整尺度，因为 ReLU 会把对称输入的一半置零。</p>
+<p>未训练探测在 64 个训练点上测量第一层隐藏激活的标准差：</p>
+<pre><code class="language-text">tiny     hidden std=0.0017
+xavier   hidden std=0.2549
+kaiming  hidden std=0.9071
+large    hidden std=1.2607
+</code></pre>
+<p>过小初始化产生几乎平坦的隐藏层。网络仍有学习路径，而最初几轮信号很少。过大初始化产生很宽的散布。在这个小型 ReLU 问题上，后续压力测试仍然恢复了：</p>
+<pre><code class="language-text">tiny init           0.974
+large init          0.987
+</code></pre>
+<p>这些恢复发生在容易的二维任务上、经过 28 轮 Adam 之后。更深或更窄的问题会更严厉地惩罚糟糕初始化。应当保留的习惯是探测：在信任一次长跑之前，先打印一个隐藏统计量。</p>
+<pre><code class="language-text">hidden std near 0     -&gt; 信号塌缩
+hidden std near 1     -&gt; 本实验上可用的散布
+hidden std huge       -&gt; 饱和或爆炸的风险
+</code></pre>
+<pre class="mermaid">flowchart TD
+  init[初始化 Linear 权重] --> probe[前向一个探测批次]
+  probe --> std[测量隐藏标准差]
+  std --> ok{散布可用?}
+  ok -->|是| train[训练]
+  ok -->|否| change[更换方案或尺度]
+</pre>
+<p>一次设种子的过大初始化日志以巨大损失起步：</p>
+<pre><code class="language-text">--- Init stress test: large ---
+epoch 001  train=44.3924  val=18.0377  acc=0.513
+epoch 015  train=0.3410  val=0.2125  acc=0.968
+epoch 028  train=0.1422  val=0.1619  acc=0.987
+</code></pre>
+<p>第 1 轮准确率接近随机猜测，损失巨大。后续轮次恢复了。以狂野损失起步的训练日志，是检查初始化的理由。</p>
+<h3 id="batchnorm">BatchNorm</h3>
+<p><code>nn.BatchNorm1d(width)</code> 在批次上归一化每个隐藏通道，然后施加可学习的缩放与平移。训练期间它使用批次统计量，并更新滑动均值与方差。评估期间它使用那些滑动统计量。</p>
+<pre><code class="language-text">train:  用当前批次归一化，更新滑动统计量
+eval:   用已存储的滑动统计量归一化
+</code></pre>
+<p>这就是一旦 BatchNorm 进入堆叠，<code>model.train()</code> 与 <code>model.eval()</code> 就成为必需的原因。实验把 BatchNorm 插入每个隐藏线性映射之后、激活之前。</p>
+<p>一次设种子的 BatchNorm 运行打印：</p>
+<pre><code class="language-text">--- Deep MLP + BatchNorm ---
+epoch 001  train=0.3494  val=0.5171  acc=0.744
+epoch 015  train=0.1532  val=0.0558  acc=0.987
+epoch 028  train=0.1018  val=0.0647  acc=0.974
+final val accuracy=0.974
+</code></pre>
+<p>在这个小而尺度良好的二维问题上，BatchNorm 是可选的。深层 ReLU 模型已经达到高准确率。当层更深、批次更大，或激活漂移时，BatchNorm 更清楚地证明自己的价值。实验仍包含它，好让你在可工作的堆叠中看见该模块，并让 <code>eval()</code> 成为真实要求。</p>
+<pre class="mermaid">flowchart LR
+  lin[Linear] --> bn[BatchNorm1d]
+  bn --> act[激活]
+  act --> next[下一层]
+</pre>
+<p>BatchNorm 对批次的依赖意味着大小为 1 的批次是糟糕的训练批次。实验使用批次大小 32。</p>
+<h3 id="dropout">Dropout</h3>
+<p><code>nn.Dropout(p)</code> 在训练期间把随机子集的激活置零，并缩放幸存值，使期望值保持相近。评估期间它变成恒等映射。</p>
+<pre><code class="language-text">train:  随机掩码，保留概率 1-p
+eval:   激活原样通过
+</code></pre>
+<p>实验使用 <code>dropout_p=0.35</code>。一次设种子的运行打印：</p>
+<pre><code class="language-text">--- Deep MLP + Dropout p=0.35 ---
+  epoch 001  train=0.9063  val=0.5652  acc=0.571
+  epoch 015  train=0.1965  val=0.0877  acc=0.981
+  epoch 028  train=0.1056  val=0.0360  acc=1.000
+  final val accuracy=1.000
+Dropout train acc with masks on=0.970  eval mode=0.970
+</code></pre>
+<p>这次运行中，掩码开启的训练准确率与 eval 模式训练准确率都打印 <code>0.970</code>。Dropout 仍然改变前向传播；这两个数字在其他种子上可能不同。这次测量存在，是为了让你记得在引用分数之前先设置模式。</p>
+<pre class="mermaid">flowchart TD
+  h[隐藏激活] --> mode{model.train?}
+  mode -->|是| mask[施加随机 dropout 掩码]
+  mode -->|否| ident[恒等]
+  mask --> next[下一层]
+  ident --> next
+</pre>
+<p>Dropout 是一种正则化器。第 10 章在微小、嘈杂的训练集上研究过拟合，那种噪声注入在那里更重要。这里灯笼表足够大、足够干净，Dropout 主要用来讲授 train/eval 区别。</p>
+<h3 id="section-8">决策面</h3>
+<p><code>plot_decision_surface</code> 在验证范围上构建 220×220 网格，在每个网格点预测类别，并在验证散点下方绘制填充等值区域。线性决策面是半平面。深层 ReLU 决策面包裹核心。</p>
+<pre><code class="language-text">深层决策面，示意
+
+111111111111
+111000000111
+110000000011
+111000000111
+111111111111
+</code></pre>
+<p>把决策面与准确率一起读。高准确率配上追逐噪声的锯齿决策面，是第 10 章的警告。在本实验中，深层决策面应当看起来像一个圆盘。</p>
+<h2 id="section-9">完整示例：走读实验</h2>
+<p>把 <code>code/ch09_deep_mlp/main.py</code> 打开在本节旁边。</p>
+<h3 id="section-10">步骤 1 — 数据与基线</h3>
+<p><code>main</code> 设种子，构建灯笼表，按 70 / 30 划分，打印形状与类别均衡，并写出散点图。训练 loader 打乱大小为 32 的批次。线性基线训练 <code>COMPARE_EPOCHS = 28</code>。</p>
+<h3 id="relu">步骤 2 — 深层 ReLU 参照</h3>
+<p>参照深层模型使用 ReLU、无 BatchNorm、无 Dropout、Kaiming 初始化，以及 <code>EPOCHS = 60</code>。这是清楚显示弯曲边界的长跑。</p>
+<h3 id="section-11">步骤 3 — 激活扫描</h3>
+<p>四个全新模型训练 28 轮。ReLU 得到 Kaiming。其余得到 Xavier。每次运行打印自己的日志，并存储验证准确率。</p>
+<h3 id="section-12">步骤 4 — 初始化探测与压力测试</h3>
+<p>四种方案在不训练的情况下被探测。然后过小与过大方案训练 28 轮。把探测标准差与第一轮损失比较。</p>
+<h3 id="batchnorm-dropout">步骤 5 — BatchNorm 与 Dropout</h3>
+<p>每个变体从全新的 Kaiming 初始化训练 28 轮。汇总之后，Dropout 模型在训练集上以 train 模式与 eval 模式分别打分。</p>
+<h3 id="section-13">步骤 6 — 汇总与图</h3>
+<p>一次设种子的汇总打印：</p>
+<pre><code class="language-text">linear baseline     0.506
+deep ReLU           0.994
+activation relu     0.974
+activation tanh     1.000
+activation sigmoid  0.776
+activation gelu     0.968
+tiny init           0.974
+large init          0.987
+BatchNorm           0.974
+Dropout             1.000
+</code></pre>
+<table class="table">
+<thead>
+<tr>
+<th>文件</th>
+<th>它显示什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lantern_halo_data.png</code></td>
+<td>两个类别</td>
+</tr>
+<tr>
+<td><code>linear_loss.png</code></td>
+<td>线性基线验证交叉熵</td>
+</tr>
+<tr>
+<td><code>deep_relu_loss.png</code></td>
+<td>深层 ReLU 验证交叉熵</td>
+</tr>
+<tr>
+<td><code>batchnorm_loss.png</code></td>
+<td>BatchNorm 验证交叉熵</td>
+</tr>
+<tr>
+<td><code>dropout_loss.png</code></td>
+<td>Dropout 验证交叉熵</td>
+</tr>
+<tr>
+<td><code>linear_surface.png</code></td>
+<td>直线决策面</td>
+</tr>
+<tr>
+<td><code>deep_relu_surface.png</code></td>
+<td>弯曲的深层 ReLU 决策面</td>
+</tr>
+<tr>
+<td><code>batchnorm_surface.png</code></td>
+<td>BatchNorm 决策面</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-14">形状日志</h3>
+<pre><code class="language-text">batch x            (32, 2)
+after first Linear (32, 20)
+after activation   (32, 20)
+logits             (32, 2)
+labels             (32,) int64
+</code></pre>
+<p><code>CrossEntropyLoss</code> 需要那些整数标签。两个 logits 保持未归一化。</p>
+<h2 id="section-15">深层堆叠如何构建径向分数</h2>
+<p>光晕任务几乎是半径的函数。一个有用的隐藏单元可以在 <code>|x0|</code> 很大时点火，另一个在 <code>|x1|</code> 很大时点火，更晚的层可以把这些响应组合成“远离原点”。ReLU 让这些片段容易勾画：权重接近 <code>(1, 0)</code> 且偏置为负的单元，在右半平面点火；另一个在左半平面点火；更晚的单元把它们混合。</p>
+<pre><code class="language-text">第 1 层: 半平面检测器
+第 2 层: 角与带
+第 3 层: 类似环带的分数
+头部:    核心对光晕的 logits
+</code></pre>
+<pre class="mermaid">flowchart LR
+  xy[x0, x1] --> half[半平面 ReLU]
+  half --> combo[组合]
+  combo --> ring[径向分数]
+  ring --> cls[两个 logits]
+</pre>
+<p>你不需要手工设计那些单元。当结构能够表示它们、并且初始化让梯度流动时，训练会发现它们。线性基线无法表示它们，这就是它的决策面保持直线切割的原因。</p>
+<p>两层心智图像对本章已经足够。你不会从已训练权重中提取干净的半径公式。决策面图是实用的检查工具。</p>
+<h2 id="section-16">训练模式、评估模式与被引用的准确率</h2>
+<p>第 05 章已经切换过模式。本章是这次切换改变数字的地方。</p>
+<pre><code class="language-text">accuracy()            调用 model.eval()，然后 argmax
+accuracy_train_mode() 让 Dropout 掩码保持激活
+</code></pre>
+<p><code>train_classifier</code> 内部的验证日志在计算验证损失之前调用 <code>model.eval()</code>，然后 <code>accuracy</code> 也设置 eval 模式。汇总之后，实验故意在训练行上，分别在掩码开启与掩码关闭时给 Dropout 模型打分。每当存在随机正则化器时，就抄下这一对数字。</p>
+<p>BatchNorm 增加第二个理由。在 train 模式下，验证批次会用自己的均值与方差归一化，因此分数会依赖批次组成。在 eval 模式下，使用训练期间收集的滑动平均。实验的 <code>evaluate</code> 风格辅助函数必须保持 <code>model.eval()</code>。</p>
+<pre class="mermaid">flowchart TD
+  score[需要一个被引用的准确率] --> eval[model.eval]
+  eval --> nograd[no_grad]
+  nograd --> fwd[前向]
+  fwd --> argmax[对 logits 做 argmax]
+</pre>
+<h2 id="section-17">损失曲线给准确率补充了什么</h2>
+<p>准确率是阈值化指标。交叉熵观察置信度。深层 ReLU 日志显示第 15 轮验证准确率 <code>0.981</code>、第 30 轮 <code>0.994</code>，而验证损失仍在移动。模型可以保持相同的 argmax 标签，同时变得更自信或更不自信。两者都要画。第 10 章会为此用验证<strong>损失</strong>做早停。</p>
+<pre><code class="language-text">准确率高，损失仍在下降   -&gt; 标签稳定，置信度在改进
+准确率高，损失在上升     -&gt; 标签相同，置信度变差或出现新错误
+准确率卡在 0.50          -&gt; 看决策面；模型可能是线性的
+</code></pre>
+<h2 id="section-18">常见错误</h2>
+<p><strong>堆叠线性层却不加激活。</strong><br />
+复合仍然是线性的。光晕任务会停在随机猜测附近。</p>
+<p><strong>在一轮之后就评判线性基线。</strong><br />
+给它与比较运行相同的预算。在本实验中，即使经过 28 轮，它仍停在 0.50 附近。</p>
+<p><strong>在深层堆叠中使用 Sigmoid，并保持 ReLU 的学习率习惯。</strong><br />
+饱和的 sigmoid 会减慢学习。观察第一轮损失与隐藏标准差。</p>
+<p><strong>改了激活之后仍留下默认初始化。</strong><br />
+让 Kaiming 与 ReLU 匹配，让 Xavier 与类似 Tanh 的单元匹配，或者至少测量隐藏标准差。</p>
+<p><strong>在 train 模式下评估 BatchNorm 或 Dropout。</strong><br />
+验证准确率于是依赖批次统计量或随机掩码。调用 <code>model.eval()</code>。</p>
+<p><strong>训练下一轮时没有 <code>model.train()</code>。</strong><br />
+评估之后要切回去，否则 Dropout 与 BatchNorm 会停在 eval 行为中。</p>
+<p><strong>BatchNorm 配微小批次。</strong><br />
+来自一两行的通道统计量是嘈杂的。保持合理的批次大小。</p>
+<p><strong>把恢复了的过大初始化运行读成“初始化无关紧要”的证明。</strong><br />
+第 1 轮损失是 <code>44</code>。更难的任务可能无法恢复。</p>
+<p><strong>比较来自不同 epoch 预算的激活分数。</strong><br />
+实验的深层 ReLU 参照使用 60 轮。扫描使用 28 轮。对照各自的预算阅读每一块。</p>
+<p><strong>忘记线性基线图。</strong><br />
+准确率 0.506 是数字。直线决策面是解释这个数字的画面。</p>
+<p>一份简短审计：</p>
+<pre><code class="language-text">1. 画出两个类别
+2. 训练线性基线
+3. 确认深层模型使用了激活
+4. 初始化后打印第一层隐藏标准差
+5. 更新时使用 model.train()
+6. 打分时使用 model.eval()
+7. 绘制决策面
+</code></pre>
+<h2 id="section-19">练习</h2>
+<ol>
+<li><p><strong>半径特征。</strong> 增加第三个输入 <code>sqrt(x0^2 + x1^2)</code>，并重新训练线性基线。准确率是否离开 0.50？这对特征工程对深度说明了什么？</p>
+</li>
+<li><p><strong>无激活。</strong> 把 <code>DeepMLP</code> 中的每个激活换成 <code>nn.Identity()</code>。记录验证准确率。</p>
+</li>
+<li><p><strong>宽度 4。</strong> 设置 <code>HIDDEN_WIDTH = 4</code>，并重新训练深层 ReLU 模型 60 轮。决策面是否仍包裹核心？</p>
+</li>
+<li><p><strong>Sigmoid 预算。</strong> 把 Sigmoid 模型训练 60 轮。准确率是否追上 ReLU 扫描？</p>
+</li>
+<li><p><strong>训练后的初始化探测。</strong> 在已训练的深层 ReLU 模型上测量第一层隐藏标准差。散布相对未训练的 Kaiming 探测如何变化？</p>
+</li>
+<li><p><strong>Dropout p。</strong> 分别用 <code>dropout_p=0.0</code>、<code>0.35</code> 与 <code>0.7</code> 训练。记录第 28 轮的验证准确率。</p>
+</li>
+<li><p><strong>Eval 模式错误。</strong> 在 <code>model.train()</code> 仍激活时，多次给 BatchNorm 模型打分。准确率是否抖动？</p>
+</li>
+<li><p><strong>决策网格。</strong> 把网格从 220 改成 40 并重新绘制。出现了什么视觉伪影？</p>
+</li>
+<li><p><strong>学习率。</strong> 分别用 <code>LEARNING_RATE = 0.001</code> 与 <code>0.05</code> 训练深层 ReLU 模型。记录第 28 轮准确率。</p>
+</li>
+<li><p><strong>参数量。</strong> 统计宽度 20、无 BatchNorm、无 Dropout 的 <code>DeepMLP</code> 参数。用一段短脚本确认。</p>
+</li>
+<li><p><strong>类别对调。</strong> 把核心重新标为 1、光晕重新标为 0。深层模型是否仍达到高准确率？</p>
+</li>
+<li><p><strong>决策面日志。</strong> 对线性、深层 ReLU 与 BatchNorm 决策面，各写一句话描述你看见的边界。</p>
+</li>
+</ol>
+<h2 id="section-20">小结</h2>
+<p>深层 MLP 把仿射映射与非线性叠在一起。没有非线性，深度会塌缩成线性模型。灯笼—光晕实验把这一点变得具体：线性基线停在验证准确率 <code>0.506</code>，深层 ReLU 模型以圆盘状决策面达到 <code>0.994</code>。</p>
+<p>激活与初始化控制信号如何穿过堆叠。设种子的扫描在 28 轮预算上更偏向 Tanh 与 ReLU，而不是 Sigmoid。过小初始化把第一层隐藏标准差塌缩到 <code>0.0017</code>。过大初始化以巨大损失起步，并在这个容易任务上稍后恢复。BatchNorm 与 Dropout 会在 <code>train()</code> 与 <code>eval()</code> 之间改变前向传播。只在 eval 模式下引用分数。</p>
+<p>第 10 章保留深层分类器，并询问当容量很高、训练集又小又嘈杂时会发生什么。</p>
+<h2 id="section-21">第 10 章预告：正则化与模型选择</h2>
+<p>第 10 章在微小的双月集合上训练宽 MLP。训练准确率可以达到 1.0，而验证损失上升。你将观察那条过拟合曲线，恢复早停检查点，加入权重衰减，比较微型 MLP，并搜索学习率与衰减值的小网格。验证做选择。测试只报告一次。</p>
+<pre class="mermaid">flowchart LR
+  deep[第 09 章深层 MLP] --> over[高容量，小数据]
+  over --> stop[早停]
+  over --> decay[权重衰减]
+  stop --> search[超参数搜索]
+  decay --> search
+</pre>
+<p>保持 <code>model.eval()</code> 与验证曲线。第 10 章的早停规则，就是第 05 章的检查点规则，应用到一个能够记忆的模型上。</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#09-mlp">第 09 章 — 用 MLP 做基础深度学习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">学习目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">如何运行实验</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">动机：有些边界不是直线</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">核心概念</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">灯笼—光晕表</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">线性基线</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#deepmlp">深度与 DeepMLP 堆叠</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">激活</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">初始化</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#batchnorm">BatchNorm</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#dropout">Dropout</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">决策面</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">完整示例：走读实验</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#1">步骤 1 — 数据与基线</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#2-relu">步骤 2 — 深层 ReLU 参照</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#3">步骤 3 — 激活扫描</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#4">步骤 4 — 初始化探测与压力测试</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#5-batchnorm-dropout">步骤 5 — BatchNorm 与 Dropout</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#6">步骤 6 — 汇总与图</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">形状日志</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">深层堆叠如何构建径向分数</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">训练模式、评估模式与被引用的准确率</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">损失曲线给准确率补充了什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">练习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#10">第 10 章预告：正则化与模型选择</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

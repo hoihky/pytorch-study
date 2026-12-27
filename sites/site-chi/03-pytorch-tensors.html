@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 03 章 — PyTorch 张量 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>第 03 章 — PyTorch 张量</h1>
+          </header>
+          <div class="doc-body"><h1 id="pytorch">第 03 章 — PyTorch 张量</h1>
+<blockquote class="blockquote">
+<p>配套代码：<code>code/ch03_tensors/main.py</code><br />
+在仓库根目录运行：<code>python -m code.ch03_tensors.main</code></p>
+</blockquote>
+<p>第 01 章建立了数学词汇：向量、矩阵、导数和链式法则。第 02 章把这套词汇放进了 NumPy 数组。本章把同样的想法移到 <strong>PyTorch 张量</strong>上——后续章节将训练、组批，并把它们送进神经网络的那些对象。</p>
+<p>张量看起来像 NumPy 数组，这是有意为之。对学习真正重要的差别在于：张量可以存放在 GPU 上，记住自己是如何被计算出来的，并在一次反向传播之后报告梯度。这三项能力，支撑着本书每一个训练循环。</p>
+<h2 id="section">学习目标</h2>
+<p>学完本章后，你应当能够：</p>
+<ul>
+<li>从 Python 列表、区间、随机抽样和 NumPy 数组创建张量</li>
+<li>读取并更改 <code>shape</code>、<code>dtype</code> 和 <code>device</code></li>
+<li>用你在 NumPy 中养成的同样习惯，对张量做索引、切片和掩码</li>
+<li>预测一次广播运算的结果，并与 NumPy 核对</li>
+<li>在 NumPy 数组与 CPU 张量之间转换，并且避免意外的共享写入</li>
+<li>用 <code>requires_grad=True</code> 标记参数，并对标量损失调用 <code>.backward()</code></li>
+<li>为一段短表达式画出计算图，并标注叶张量</li>
+<li>解释为什么梯度会累加，以及为什么一次训练步骤要清空 <code>.grad</code></li>
+<li>识别会破坏反向传播的原地写入</li>
+<li>用<strong>手工 SGD</strong> 拟合线性模型：张量运算、自动求导，以及手写更新；不使用 <code>nn.Module</code>，也不使用 <code>torch.optim</code></li>
+</ul>
+<h2 id="section-1">动机：为什么需要张量</h2>
+<p>NumPy 的线性拟合已经能工作。第 02 章可以用向量化算术估计斜率和截距。训练仍然多要一项工作，而且这项工作会随着模型加深而变得昂贵：在预测和损失之后，每个参数都需要一个梯度。</p>
+<p>训练循环有四项工作：</p>
+<ol>
+<li>用当前参数计算预测</li>
+<li>衡量这个预测错了多少</li>
+<li>询问每个参数对误差贡献了多少</li>
+<li>沿着减小误差的方向，把参数轻轻推动一点</li>
+</ol>
+<p>你可以像第 01 章对一条直线所做的那样，手工推导每一个梯度。PyTorch 则记录前向计算，并沿着这份记录往回走。这套记录系统叫做<strong>自动求导</strong>（autograd）。</p>
+<pre class="mermaid">flowchart LR
+  data[输入张量] --> fwd[前向计算]
+  params[带 requires_grad 的参数] --> fwd
+  fwd --> loss[标量损失]
+  loss --> bwd[loss.backward]
+  bwd --> grads[参数的 .grad 缓冲区]
+  grads --> step[手工 SGD 更新]
+  step --> params
+</pre>
+<p>本章其余部分都紧贴这个循环：先讲张量机制，再讲自动求导，最后是一个完全用张量写成的加热器校准拟合。</p>
+<h2 id="section-2">张量是什么</h2>
+<p><strong>张量</strong>是存放在选定设备上、具有固定元素类型的多维数值数组。秩是轴的数量：</p>
+<table class="table">
+<thead>
+<tr>
+<th>秩</th>
+<th>日常名称</th>
+<th>示例形状</th>
+<th>教学用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>标量</td>
+<td><code>()</code></td>
+<td>单个损失值</td>
+</tr>
+<tr>
+<td>1</td>
+<td>向量</td>
+<td><code>(90,)</code></td>
+<td>90 个加热器电压</td>
+</tr>
+<tr>
+<td>2</td>
+<td>矩阵</td>
+<td><code>(32, 4)</code></td>
+<td>一批 32 行、4 个特征</td>
+</tr>
+<tr>
+<td>3</td>
+<td>三维张量</td>
+<td><code>(8, 16, 16)</code></td>
+<td>8 张小型灰度图像</td>
+</tr>
+<tr>
+<td>4</td>
+<td>四维张量</td>
+<td><code>(8, 3, 16, 16)</code></td>
+<td>8 张 RGB 图像</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">标量            向量                   矩阵
+  3.5           [1.0, 2.0, 3.0]        [[1, 2, 3],
+                                        [4, 5, 6]]
+shape ()        shape (3,)             shape (2, 3)
+</code></pre>
+<p>每个张量还携带元数据。NumPy 用户已经熟悉 shape 和 dtype。PyTorch 再加上设备和自动求导字段：</p>
+<pre><code class="language-text">tensor
+├── data buffer          数值本身
+├── shape / stride       如何遍历这些数值
+├── dtype                float32、float64、int64、bool、...
+├── device               cpu、cuda:0、...
+├── requires_grad        自动求导是否应当跟踪这个值
+└── grad_fn / is_leaf    这个值是如何产生的（如果有的话）
+</code></pre>
+<pre class="mermaid">flowchart TB
+  T[torch.Tensor] --> S[shape / dtype / device]
+  T --> G[requires_grad]
+  T --> L[is_leaf 与 grad_fn]
+  S --> ops[索引、reshape、矩阵乘法]
+  G --> graph[计算图]
+  L --> graph
+</pre>
+<p>每当后面的章节抛出形状或设备错误时，就打印这些字段。大多数训练错误是元数据错误。</p>
+<h2 id="section-3">创建张量</h2>
+<p>实验从六个构造函数开始。每一个回答一个不同的问题：“我已经有数字了”、“我需要一块空白”、“我需要一张规则网格”，或者“我需要噪声”。</p>
+<pre><code class="language-python">from_list = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+zeros = torch.zeros(2, 3)
+ones = torch.ones(2, 3)
+sequence = torch.arange(0, 6, dtype=torch.float32).reshape(2, 3)
+grid = torch.linspace(-1.0, 1.0, steps=5)
+noise = torch.randn(2, 3)
+</code></pre>
+<p><code>torch.tensor(...)</code> 会复制你传入的 Python 值，并推断 dtype。嵌套的浮点列表默认变成 <code>float32</code>，这也是本书几乎每一个可训练数值所使用的 dtype。<code>torch.zeros</code> 和 <code>torch.ones</code> 为累加器、掩码和占位批次分配填好的缓冲区。</p>
+<p><code>torch.arange</code> 构建一个半开区间。实验把它转换成 <code>float32</code>，并 reshape 成一张 <code>(2, 3)</code> 的表：</p>
+<pre><code class="language-text">arange(0, 6)  -&gt;  [0, 1, 2, 3, 4, 5]
+reshape(2, 3) -&gt;  [[0, 1, 2],
+                   [3, 4, 5]]
+</code></pre>
+<p><code>torch.linspace(-1.0, 1.0, steps=5)</code> 包含两个端点：<code>-1.0, -0.5, 0.0, 0.5, 1.0</code>。后面的加热器数据集用同一个构造函数，在 <code>-2</code> 到 <code>2</code> 之间放置 90 个电压。<code>torch.randn(2, 3)</code> 从标准正态分布中抽样。配合 <code>main()</code> 开头的 <code>set_seed(42)</code>，这些抽样可以复现。</p>
+<pre class="mermaid">flowchart TD
+  need{你已经有什么？}
+  need -->|Python 数值| tensor["torch.tensor"]
+  need -->|要填充的形状| fill["zeros / ones"]
+  need -->|数值区间| range["arange / linspace"]
+  need -->|随机值| rand["randn"]
+  need -->|NumPy 数组| numpy["from_numpy 或 torch.tensor"]
+  tensor --> meta[检查 shape、dtype、device]
+  fill --> meta
+  range --> meta
+  rand --> meta
+  numpy --> meta
+</pre>
+<p>每次创建之后，打印 <code>tuple(t.shape)</code> 和 <code>t.dtype</code>。形状错误会一直藏到后面某次乘法失败。dtype 错误会一直藏到损失变成整数，或者梯度拒绝出现。</p>
+<p><code>reshape</code>、<code>view</code>、<code>unsqueeze</code> 和 <code>squeeze</code> 重新排列轴，并保持同样的测量值。</p>
+<pre><code class="language-text">voltage shape (90,)  --unsqueeze(1)--&gt;  列形状 (90, 1)
+</code></pre>
+<p>后面的章节会需要这一列，以便偏置或权重矩阵能够干净地广播。除非你明确需要视图，否则优先使用 <code>reshape</code>：<code>reshape</code> 在需要时可以复制，而 <code>view</code> 要求 stride 兼容。</p>
+<h2 id="dtype">设备与 Dtype</h2>
+<p>两个张量可以存放相同的数字，却仍然拒绝相加，因为它们位于不同设备上，或者使用了不兼容的 dtype。</p>
+<h3 id="section-4">设备：缓冲区存放在哪里</h3>
+<p>共享辅助函数 <code>code.common.device.get_device()</code> 在 CUDA 可用时返回 CUDA，否则返回 CPU。实验打印所选设备，然后用 <code>.to(device)</code> 移动训练电压和读数。在没有 GPU 的笔记本电脑上，这次移动会让张量留在 CPU 上，同一份源码仍可在 CUDA 机器上运行。</p>
+<pre class="mermaid">flowchart LR
+  create[在 CPU 上创建张量] --> check{CUDA 可用？}
+  check -->|是| gpu[tensor.to cuda]
+  check -->|否| cpu[张量留在 cpu]
+  gpu --> compute[所有操作数必须共享同一设备]
+  cpu --> compute
+</pre>
+<pre><code class="language-text">CPU 内存                           GPU 内存
++------------------+               +------------------+
+| voltage, reading |  --.to()--&gt;   | voltage, reading |
+| weight, bias     |               | weight, bias     |
++------------------+               +------------------+
+ 绘图 / NumPy                        训练核函数
+</code></pre>
+<p>能避免最常见设备错误的规则：</p>
+<ul>
+<li>在你打算使用的设备上创建张量，或立刻用 <code>.to(device)</code> 移动它</li>
+<li>移动一次运算的每一个操作数：输入、目标和参数</li>
+<li>在转换成 NumPy 或调用 Matplotlib 之前，把结果移回 CPU</li>
+<li>只保留一个 <code>device</code> 变量并四处传递</li>
+</ul>
+<p>实验用下面的方式把训练张量转换回来以便绘图：</p>
+<pre><code class="language-python">voltage_cpu = voltage.detach().cpu().numpy()
+</code></pre>
+<p><code>detach()</code> 丢掉自动求导历史，使这次转换变成一块普通的数值缓冲区。在仅 CPU 的运行中，<code>cpu()</code> 无害；在 GPU 运行中则是必需的。</p>
+<h3 id="dtype-1">Dtype：每个槽位存放哪一类数字</h3>
+<p>PyTorch 的默认浮点 dtype 是 <code>float32</code>。这一选择占用 <code>float64</code> 一半的内存，并且在 GPU 上运行很快。科学计算中的 NumPy 代码常常默认使用 <code>float64</code>。当你把数组转换成张量时，明确写出你想要的 dtype。</p>
+<table class="table">
+<thead>
+<tr>
+<th>dtype</th>
+<th>本书中的典型角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>torch.float32</code></td>
+<td>特征、参数、激活、损失</td>
+</tr>
+<tr>
+<td><code>torch.float64</code></td>
+<td>少见的高精度检查</td>
+</tr>
+<tr>
+<td><code>torch.int64</code></td>
+<td>类别索引、gather 索引</td>
+</tr>
+<tr>
+<td><code>torch.bool</code></td>
+<td>诸如 <code>table &gt; 6</code> 的掩码</td>
+</tr>
+</tbody>
+</table>
+<p>实验创建一个 <code>float32</code> 向量，把一份副本转换成 <code>float64</code>，并构建一个 <code>int64</code> 掩码张量。整数张量很适合做标签。可训练权重保持为浮点，因为自动求导跟踪的是浮点值。</p>
+<pre><code class="language-text">[1.25, -0.5, 3.0]   dtype=float32   可以要求梯度
+[1.25, -0.5, 3.0]   dtype=float64   可以要求梯度，占用更多内存
+[1, 0, 1]           dtype=int64     索引 / 掩码
+</code></pre>
+<p>在同一个表达式里混用 dtype，常常会提升结果。训练路径选定 <code>float32</code>，并一直留在那里，这样保存的检查点与画出的预测才会在宽度上一致。</p>
+<h2 id="section-5">索引与切片</h2>
+<p>如果你会给 NumPy 数组切片，你就会给张量切片。实验用 <code>torch.arange(12).reshape(3, 4)</code> 构建一张 <code>(3, 4)</code> 的表：</p>
+<pre><code class="language-text">        列0   列1   列2   列3
+行0      0     1     2     3
+行1      4     5     6     7
+行2      8     9    10    11
+</code></pre>
+<pre><code class="language-python">table[1]          # row 1            -&gt; [4, 5, 6, 7]
+table[:, 2]       # column 2         -&gt; [2, 6, 10]
+table[:2, :2]     # top-left block   -&gt; [[0, 1], [4, 5]]
+table[table &gt; 6]  # boolean mask     -&gt; [7, 8, 9, 10, 11]
+</code></pre>
+<pre class="mermaid">flowchart TD
+  table["table shape (3, 4)"]
+  table --> row["table[1] -> (4,)"]
+  table --> col["table[:, 2] -> (3,)"]
+  table --> block["table[:2, :2] -> (2, 2)"]
+  table --> mask["table[table > 6] -> 一维选取"]
+</pre>
+<p>有两个索引事实稍后会很重要：</p>
+<ol>
+<li>像 <code>table[:, 2]</code> 这样的基本切片通常是<strong>视图</strong>。写入切片，就是写入原来的表。</li>
+<li>布尔掩码或整数索引列表通常返回<strong>副本</strong>。被选中的值会被收集到一块新缓冲区里。</li>
+</ol>
+<pre><code class="language-text">视图（共享存储）                   副本（相互独立）
+table[:, 2]                        table[table &gt; 6]
+     |                                  |
+     +--&gt; 修改会影响 table              +--&gt; 修改只留在局部
+</code></pre>
+<p>当一个训练错误看起来像“我改了一个批次，数据集也跟着变了”时，怀疑视图。当你需要一个独立张量时，调用 <code>.clone()</code>。负索引和 <code>...</code> 的用法与 NumPy 相同。<code>table[-1]</code> 是最后一行。对一批四维图像，<code>images[:, 0, ...]</code> 保留每一个样本、第一个通道，以及其余全部空间轴。</p>
+<h2 id="numpy">广播与 NumPy 对照</h2>
+<p>广播让较小的张量在不必写出显式循环的情况下，沿着较大的张量拉伸。PyTorch 遵循你在第 02 章练习过的同一条规则。</p>
+<p>从<strong>右侧</strong>比较形状。两条轴兼容，是指它们相等，或者其中一条为 <code>1</code>。左侧缺失的轴按 <code>1</code> 计。</p>
+<pre><code class="language-text">列的形状：        3  1
+行的形状：        1  4
+----------------------
+结果形状：        3  4
+</code></pre>
+<p>实验恰好构建这一对并相加：</p>
+<pre><code class="language-python">column = torch.tensor([[10.0], [20.0], [30.0]])  # (3, 1)
+row = torch.tensor([[1.0, 2.0, 3.0, 4.0]])       # (1, 4)
+torch_sum = column + row                         # (3, 4)
+</code></pre>
+<pre><code class="language-text">列              行被拉伸                   结果
+[[10],          [[1, 2, 3, 4],             [[11, 12, 13, 14],
+ [20],     +     [1, 2, 3, 4],      =       [21, 22, 23, 24],
+ [30]]           [1, 2, 3, 4]]              [31, 32, 33, 34]]
+</code></pre>
+<p>在 NumPy 中做同样的加法，会得到同一张矩阵。实验用 <code>np.allclose</code> 检查这一点。一旦广播变得熟悉，张量算术就会像带了额外元数据的数组算术。</p>
+<pre class="mermaid">flowchart LR
+  a["column (3, 1)"] --> rule[从右侧对齐各轴]
+  b["row (1, 4)"] --> rule
+  rule --> ok{每条轴相等或为 1？}
+  ok -->|是| out["result (3, 4)"]
+  ok -->|否| err[形状错误]
+</pre>
+<p>线性模型会不断使用广播。在实验中，<code>weight * voltage + bias</code> 把一个标量权重乘到形状为 <code>(90,)</code> 的电压向量上，再加上一个标量偏置。两个标量都会沿着 90 个样本拉伸。</p>
+<p>当两条轴都大于 1 且不相等时，广播会失败。<code>(90,)</code> 加上 <code>(89,)</code> 是错误。<code>(90, 1)</code> 加上 <code>(90,)</code> 会变成 <code>(90, 90)</code>，这在语法上合法，却几乎从来不是回归模型想要的。当残差突然变成方阵时，先打印两边的形状，再去责怪优化器。</p>
+<h2 id="numpy-1">与 NumPy 互操作</h2>
+<p>早期章节经常在两套库之间搬运数据。转换规则很短，也很容易用错。</p>
+<table class="table">
+<thead>
+<tr>
+<th>方向</th>
+<th>调用</th>
+<th>内存</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NumPy → 张量，共享</td>
+<td><code>torch.from_numpy(array)</code></td>
+<td>共享缓冲区</td>
+</tr>
+<tr>
+<td>NumPy → 张量，复制</td>
+<td><code>torch.tensor(array)</code></td>
+<td>独立副本</td>
+</tr>
+<tr>
+<td>张量 → NumPy，共享</td>
+<td><code>tensor.numpy()</code></td>
+<td>共享缓冲区，仅 CPU</td>
+</tr>
+<tr>
+<td>张量 → NumPy，复制</td>
+<td><code>tensor.detach().clone().numpy()</code></td>
+<td>独立副本</td>
+</tr>
+</tbody>
+</table>
+<p>实验演示共享路径：</p>
+<pre><code class="language-python">array = np.array([0.5, 1.5, 2.5], dtype=np.float32)
+shared = torch.from_numpy(array)
+copied = torch.tensor(array)
+array[0] = 9.0
+# shared becomes [9.0, 1.5, 2.5]
+# copied stays  [0.5, 1.5, 2.5]
+</code></pre>
+<pre><code class="language-text">NumPy 数组 ----from_numpy----&gt; 共享张量
+     ^                               |
+     +--------- .numpy() ------------+
+              同一块存储
+
+torch.tensor(array)  --&gt;  独立存储
+.clone().numpy()     --&gt;  独立存储
+</code></pre>
+<pre class="mermaid">flowchart TD
+  np[NumPy 数组] -->|from_numpy| shared[共享的 CPU 张量]
+  np -->|torch.tensor| copied[复制得到的张量]
+  shared -->|任一侧写入| both[两个视图都改变]
+  copied -->|任一侧写入| one[只有该对象改变]
+  gpu[CUDA 张量] --> cpu["先 .cpu()"] --> np2[再 .numpy]
+</pre>
+<p><code>from_numpy</code> 和 <code>.numpy()</code> 要求 CPU 张量。<code>.numpy()</code> 还要求张量已经 detach，或者不需要梯度。共享内存方便，也容易误用：如果某个绘图辅助函数改动了数组，张量也会跟着变。实验的最后一次转换使用 <code>shared.detach().clone().numpy()</code>，以冻结一份独立快照。</p>
+<p>Dtype 也会随转换一起过来。NumPy 的 <code>float64</code> 数组在 <code>from_numpy</code> 下会变成 <code>float64</code> 张量。当训练路径期望默认宽度时，用 <code>.to(torch.float32)</code> 转换。</p>
+<h2 id="requires_grad-backward">自动求导：<code>requires_grad</code> 与 <code>backward</code></h2>
+<p>自动求导是一台磁带录音机。当某个张量带有 <code>requires_grad=True</code> 时，每一个碰到它的算术运算都会向计算图追加一个节点。前向传播产出一个结果，<strong>并且</strong>产出一份对该结果求导的配方。</p>
+<p>实验的标量演示小到可以手算核对：</p>
+<pre><code class="language-text">x = 2.0                  常量
+w = 1.5                  叶节点，requires_grad
+b = -0.5                 叶节点，requires_grad
+hidden = w * x + b       = 2.5
+y      = hidden ** 2     = 6.25
+</code></pre>
+<p>使用第 01 章的链式法则，手算导数：</p>
+<pre><code class="language-text">dy/d(hidden) = 2 * hidden = 5.0
+d(hidden)/dw = x          = 2.0
+d(hidden)/db = 1
+dy/dw = 10.0
+dy/db =  5.0
+</code></pre>
+<pre><code class="language-python">x = torch.tensor(2.0)
+w = torch.tensor(1.5, requires_grad=True)
+b = torch.tensor(-0.5, requires_grad=True)
+hidden = w * x + b
+y = hidden ** 2
+y.backward()
+</code></pre>
+<p>在 <code>y.backward()</code> 之后，实验打印 <code>w.grad=10.0000</code> 和 <code>b.grad=5.0000</code>。自动求导与手算一致。</p>
+<pre class="mermaid">flowchart BT
+  w["w = 1.5  叶节点"] --> mul["Mul  w * x"]
+  x["x = 2.0  常量"] --> mul
+  mul --> add["Add  + b"]
+  b["b = -0.5  叶节点"] --> add
+  add --> hidden["hidden = 2.5"]
+  hidden --> pow["Pow  hidden ** 2"]
+  pow --> y["y = 6.25"]
+  y -.->|反向| pow
+  pow -.->|d=5.0| hidden
+  hidden -.-> add
+  add -.->|w.grad = 10| w
+  add -.->|b.grad = 5| b
+</pre>
+<p>前向传播时从图的底部往上读，反向传播时从图的顶部往下读。每个节点知道一个局部导数。自动求导沿着每一条回到叶节点的路径，把这些局部导数相乘。</p>
+<p>在通常的训练模式中，<code>.backward()</code> 是为<strong>标量</strong>输出定义的。像均方误差这样的损失已经是标量，因此 <code>loss.backward()</code> 是标准调用。反向传播之后，叶参数把梯度保存在 <code>.grad</code> 中。演示中的 <code>x</code> 永远不会收到梯度，因为它创建时没有 <code>requires_grad</code>。输入和标签通常保持这种状态。参数则选择加入。</p>
+<h2 id="section-6">更详细的计算图</h2>
+<p>计算图是一份有向记录：“这个值是由那些值通过这个运算产生的。”</p>
+<pre><code class="language-text">        [w]          [x]          [b]
+         |            |            |
+         +---- Mul ---+            |
+                |                  |
+                +------- Add ------+
+                          |
+                       [hidden]
+                          |
+                         Pow
+                          |
+                         [y]
+
+前向：    叶节点 --&gt; hidden --&gt; y
+反向：    y --&gt; hidden --&gt; w.grad 与 b.grad
+</code></pre>
+<p>每个方框是一个张量。每个具名运算是活在输出张量上的 <code>grad_fn</code>。实验打印 <code>hidden.grad_fn = AddBackward0</code> 和 <code>y.grad_fn = PowBackward0</code>。带有 <code>grad_fn</code> 的张量是由图产生的。用户创建的参数通常 <code>grad_fn is None</code>。</p>
+<p>图是动态构建的。一个 Python <code>if</code> 或依赖数据的循环，可以让图从一步到下一步发生变化。默认情况下，<code>backward()</code> 结束后会释放保存的缓冲区。随后对同一个 <code>y</code> 再做一次 <code>backward()</code> 会失败，除非第一次调用使用了 <code>retain_graph=True</code>。训练循环每一步都重新做一次前向传播，从而构建一张新图。</p>
+<p>同样的想法可以扩展到加热器模型。电压、权重和偏置进入一次乘法和一次加法。预测与读数相遇，形成残差、平方和均值。反向传播从那个标量均值出发，回到两个参数叶节点。</p>
+<pre class="mermaid">flowchart BT
+  voltage[voltage] --> mul[Mul]
+  weight[weight 叶节点] --> mul
+  mul --> add[Add]
+  bias[bias 叶节点] --> add
+  add --> pred[pred]
+  pred --> sub[残差]
+  reading[reading] --> sub
+  sub --> sq[平方]
+  sq --> mean[均值 MSE]
+  mean -.->|反向| weight
+  mean -.->|反向| bias
+</pre>
+<h2 id="section-7">梯度累加</h2>
+<p><code>.grad</code> 是一块缓冲区，而 <code>backward()</code> 会<strong>加</strong>进这块缓冲区。它保留先前的内容，并把新的导数加在上面。</p>
+<pre><code class="language-python">w = torch.tensor(2.0, requires_grad=True)
+first = w ** 2          # derivative 2*w = 4
+first.backward()        # w.grad = 4
+second = 3.0 * w        # derivative 3
+second.backward()       # w.grad = 4 + 3 = 7
+w.grad.zero_()
+third = w ** 2
+third.backward()        # w.grad = 4 again
+</code></pre>
+<pre class="mermaid">flowchart TD
+  start["w.grad 为空"] --> b1[first.backward]
+  b1 --> g4["w.grad = 4"]
+  g4 --> b2[second.backward，未清零]
+  b2 --> g7["w.grad = 7"]
+  g7 --> z["w.grad.zero_()"]
+  z --> b3[third.backward]
+  b3 --> g4b["w.grad = 4"]
+</pre>
+<pre><code class="language-text">不清空的步骤                   清空后的步骤
+----------------------         -------------------
+backward -&gt; grad = 4           backward -&gt; grad = 4
+backward -&gt; grad = 7           zero     -&gt; grad = 0
+backward -&gt; grad = 10          backward -&gt; grad = 4
+</code></pre>
+<p>累加是一项特性。有些训练方案会把一个大批次拆成更小的微批次，并在一次参数更新之前把它们的梯度加起来。对本章的普通循环来说，残留梯度会扭曲下一步。如果你跳过清空，第 2 步会使用第 1 步与第 2 步之和，即使学习率保持不变，更新也会越来越大。</p>
+<p>因此实验的手工 SGD 在每一步结束时执行 <code>weight.grad.zero_()</code> 和 <code>bias.grad.zero_()</code>。把 <code>.grad</code> 设为 <code>None</code> 也是一种有效的重置。只要你在参数更新已经读过梯度之后，每一步都使用其中一种习惯，两者都能工作。</p>
+<h2 id="section-8">叶张量与非叶张量</h2>
+<p><strong>叶</strong>张量是图的起点。你用 <code>requires_grad=True</code> 创建的参数是叶节点。<strong>非叶</strong>张量是由其他张量上的运算产生的。</p>
+<pre><code class="language-text">w       is_leaf=True     由用户创建，requires_grad
+b       is_leaf=True
+hidden  is_leaf=False    由 Mul 和 Add 产生
+y       is_leaf=False    由 Pow 产生
+</code></pre>
+<pre class="mermaid">flowchart TB
+  subgraph leaves[叶张量]
+    w[w]
+    b[b]
+  end
+  subgraph internals[非叶张量]
+    hidden[hidden]
+    y[y]
+  end
+  w --> hidden
+  b --> hidden
+  hidden --> y
+  y -->|反向填充| wgrad[w.grad]
+  y -->|反向填充| bgrad[b.grad]
+</pre>
+<p>自动求导把 <code>.grad</code> 留在叶节点上，因为那些才是优化器要更新的值。非叶梯度在反向传播之后会被丢弃，除非你对该中间张量调用 <code>.retain_grad()</code>。因此实验会检查 <code>hidden</code> 上的 <code>is_leaf</code> 和 <code>grad_fn</code>。在 <code>loss.backward()</code> 之后，检查 <code>weight.grad</code>。损失本身是一个非叶标量；反向行走已经消耗了它对自身的局部梯度 1。</p>
+<p>叶节点还有第二条限制：对需要梯度的叶节点做许多原地写入是被禁止的，因为自动求导需要原来的叶值。</p>
+<h2 id="section-9">原地写入的陷阱</h2>
+<p><strong>原地</strong>运算写入一块已有的缓冲区。以下划线结尾的名字是通常的信号：<code>add_</code>、<code>mul_</code>、<code>zero_</code>、<code>copy_</code>。语法 <code>hidden += 1.0</code> 也是原地的。</p>
+<p>原地写入节省内存。它们也会覆盖反向传播可能仍然需要的数字。PyTorch 在每个张量上跟踪一个版本计数器。如果反向传播发现某个保存的值被覆盖了，它会抛出 <code>RuntimeError</code>。</p>
+<pre><code class="language-python">w = torch.tensor(1.5, requires_grad=True)
+hidden = w * 2.0
+y = hidden ** 2
+hidden.add_(1.0)   # overwrites the buffer y.backward() needs
+y.backward()
+</code></pre>
+<p>这次运行会捕获错误，并打印一条消息：梯度计算所需的某个变量被原地修改了。安全的改写使用一个新张量：</p>
+<pre><code class="language-python">hidden2 = w2 * 2.0
+safe = (hidden2 + 1.0) ** 2
+safe.backward()    # prints w2.grad=16.0000
+</code></pre>
+<pre><code class="language-text">hidden2 = 3.0, shifted = 4.0, safe = 16.0
+d(safe)/dw2 = (2 * 4.0) * 1 * 2 = 16
+</code></pre>
+<pre class="mermaid">flowchart TD
+  fwd[前向构建计算图] --> choice{下一次写入}
+  choice -->|非原地：hidden + 1| fresh[新张量，旧缓冲区保留]
+  choice -->|原地：hidden.add_ 1| overwrite[保存的缓冲区被改写]
+  fresh --> ok[反向成功]
+  overwrite --> fail[反向抛出 RuntimeError]
+</pre>
+<pre><code class="language-text">不安全                                 安全
+------                                 ----
+hidden = w * 2                         hidden = w * 2
+y = hidden ** 2                        y = (hidden + 1) ** 2
+hidden.add_(1)                         y.backward()
+y.backward()  -&gt; 错误
+</code></pre>
+<p>有些原地写入在反向传播从未需要那块被覆盖的缓冲区时会保持安静。公式稍后一改，同一次写入就可能变得非法。在模型代码中，优先使用非原地算术。</p>
+<p>本章确实会用到一种原地模式，而且它是安全的，因为它发生在 <code>torch.no_grad()</code> 内部，并且是在反向传播已经结束之后：</p>
+<pre><code class="language-python">with torch.no_grad():
+weight -= learning_rate * weight.grad
+bias -= learning_rate * bias.grad
+weight.grad.zero_()
+bias.grad.zero_()
+</code></pre>
+<p>参数更新必须改变叶值。<code>no_grad</code> 告诉自动求导跳过对这次写入的记录，这样下一次前向传播就会从更新后的叶节点开始一张干净的图。<code>weight.grad.zero_()</code> 也是原地的。它是清空梯度缓冲区的标准方式，并且是预期行为。</p>
+<h2 id="sgd">手工 SGD：一个张量线性模型</h2>
+<p>本章项目校准一个玩具实验台。加热器电压 <code>x</code> 产生传感器读数 <code>y</code>。合成生成器使用一条隐藏的真实直线加上噪声：</p>
+<pre><code class="language-text">y ≈ 1.75 * x - 0.60 + noise
+x 取从 -2 到 2 的 90 个等间距值
+noise_std = 0.28
+prediction = weight * voltage + bias
+loss       = mean( (prediction - reading)^2 )
+</code></pre>
+<pre class="mermaid">flowchart LR
+  v[voltage] --> pred[weight * voltage + bias]
+  w[weight 叶节点] --> pred
+  b[bias 叶节点] --> pred
+  pred --> loss[相对 reading 的 MSE]
+  r[reading] --> loss
+  loss --> bw[backward]
+  bw --> sgd[手工 SGD 并清零梯度]
+  sgd --> w
+  sgd --> b
+</pre>
+<p>实验使用张量运算、自动求导和手写更新。本章不引入 <code>nn.Linear</code> 和 <code>torch.optim.SGD</code>，这样循环中的每一个张量都保持可见。</p>
+<pre><code class="language-python">pred = weight * voltage + bias
+loss = mse_loss(pred, reading)
+loss.backward()
+with torch.no_grad():
+    weight -= learning_rate * weight.grad
+    bias -= learning_rate * bias.grad
+    weight.grad.zero_()
+    bias.grad.zero_()
+</code></pre>
+<pre><code class="language-text">一步 SGD
+------------
+1. 前向：     pred, loss
+2. 反向：     填入 weight.grad 和 bias.grad
+3. 更新：     param := param - lr * param.grad
+4. 清空：     param.grad := 0
+5. 用新的参数值重复
+</code></pre>
+<p>学习率是 <code>0.08</code>，循环运行 <code>160</code> 步。这些名字放在 <code>train_linear_manual_sgd</code> 的顶部，这样你可以只改一个数字再重新运行。</p>
+<p>一次有代表性的 CPU 运行、种子为 42 时，会报告：</p>
+<pre><code class="language-text">voltage shape=(90,), reading shape=(90,)
+start weight=0.0000, bias=0.0000
+step   0  loss=4.5811  w=0.3817  b=-0.0936  pred_shape=(90,)
+step   1  loss=2.8580  w=0.6801  b=-0.1723  pred_shape=(90,)
+step   9  loss=0.1294  w=1.6003  b=-0.4829  pred_shape=(90,)
+step  39  loss=0.0648  w=1.7496  b=-0.5848  pred_shape=(90,)
+step 159  loss=0.0648  w=1.7497  b=-0.5853  pred_shape=(90,)
+estimated w=1.7497, b=-0.5853 (true ~ 1.75, -0.60)
+final MSE=0.0648
+</code></pre>
+<p>斜率落到真实值 <code>1.75</code> 上。截距落在 <code>-0.60</code> 附近；残留噪声让它略微偏高。MSE 在前十步迅速下降，然后停在噪声底附近。</p>
+<pre><code class="language-text">损失
+4.6 |*
+2.9 |  *
+0.13|     **
+0.06|       **************
+    +---------------------- 步数
+     0  1  9          159
+</code></pre>
+<p>三张图写到 <code>code/ch03_tensors/outputs/</code>：<code>sgd_loss.png</code>、<code>linear_fit.png</code> 和 <code>sgd_path.png</code>。路径图使用 <code>plot_contour_path</code>，它把坐标轴标为 <code>w0</code> 和 <code>w1</code>。在本实验中，这两条轴就是斜率和截距。</p>
+<h2 id="section-10">实验代码走读</h2>
+<p>打开 <code>code/ch03_tensors/main.py</code>，与本节对照阅读。该文件是一个可运行脚本，包含若干小型演示函数，以及按教学顺序调用它们的 <code>main()</code>。</p>
+<pre><code class="language-python">ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from code.common.device import get_device
+from code.common.seed import set_seed
+from code.common.viz import plot_contour_path, plot_curve, plot_scatter_with_line
+</code></pre>
+<p>这与 <code>code/ch01_math_warmup/main.py</code> 是同一套导入模式。仓库根目录被加入 <code>sys.path</code>，这样 <code>python -m code.ch03_tensors.main</code> 就能找到共享辅助函数。<code>set_seed</code> 固定 Python、NumPy 和 PyTorch 的随机数生成器。<code>get_device</code> 选择 CPU 或 CUDA。</p>
+<p><code>demo_creation</code> 打印由列表建成的矩阵的形状和 dtype，然后展示 zeros、ones、reshape 后的区间、linspace 网格和一次随机抽样。确认 <code>torch.tensor</code> 产出了 <code>float32</code> 和形状 <code>(2, 3)</code>。<code>demo_device_and_dtype</code> 创建一个 CPU 上的 <code>float32</code> 向量，把它移到所选设备，把一份副本转换成 <code>float64</code>，并构建一个 <code>int64</code> 掩码。在仅 CPU 的机器上，<code>.to(device)</code> 之后打印出的设备仍是 <code>cpu</code>。</p>
+<p><code>demo_indexing</code> 打印 <code>(3, 4)</code> 的表、一行、一列、一个 <code>2 x 2</code> 块，以及大于 6 的值。<code>demo_broadcasting</code> 把形状为 <code>(3, 1)</code> 的列加到形状为 <code>(1, 4)</code> 的行上，打印 <code>(3, 4)</code> 的结果，并断言与 NumPy 一致。形状为 <code>(4,)</code> 的行仍然可以广播；形状为 <code>(3,)</code> 的行会违反右对齐规则。<code>demo_numpy_interop</code> 写入一个 NumPy 数组，并显示 <code>from_numpy</code> 能看到这次写入，而 <code>torch.tensor</code> 保留原来的副本。最后的 clone 就是你会为报告保留的快照。</p>
+<p><code>demo_autograd</code> 构建 <code>y = (w * x + b) ** 2</code>，调用 <code>y.backward()</code>，并打印叶标志、梯度和 <code>grad_fn</code> 名称。确认 <code>w.grad=10</code> 和 <code>b.grad=5</code>。<code>demo_grad_accumulation</code> 在不清空的情况下调用两次 backward，打印 <code>7</code>，然后把缓冲区清零，并显示一次新的 <code>4</code>。<code>demo_inplace_pitfall</code> 把非法的 <code>hidden.add_(1.0)</code> 包在 <code>try/except</code> 里，这样实验其余部分可以继续；安全路径打印梯度 <code>16</code>。</p>
+<p><code>make_heater_readings</code> 构建合成实验台数据。<code>mse_loss</code> 返回一个仍属于计算图的标量张量。<code>train_linear_manual_sgd</code> 拥有参数叶节点和 160 步循环。训练之后，<code>main()</code> detach 拟合得到的参数，用 NumPy 构建一条稠密的 <code>x_line</code>，评估拟合直线，并保存三张图。</p>
+<pre class="mermaid">sequenceDiagram
+  participant Main
+  participant Model
+  participant Autograd
+  Main->>Model: train_linear_manual_sgd
+  loop 160 步
+    Model->>Model: pred 与 MSE
+    Model->>Autograd: loss.backward
+    Autograd-->>Model: weight.grad, bias.grad
+    Model->>Model: no_grad 下的 SGD 更新并清零梯度
+  end
+  Model-->>Main: 拟合得到的 weight、bias、history
+</pre>
+<table class="table">
+<thead>
+<tr>
+<th>名称</th>
+<th>实验取值</th>
+<th>你应当观察到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>learning_rate</code></td>
+<td><code>0.08</code></td>
+<td>更大的值拟合更快，直到开始振荡</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td><code>160</code></td>
+<td>步数更少时，可能在到达噪声底之前就停住</td>
+</tr>
+<tr>
+<td><code>noise_std</code></td>
+<td><code>0.28</code></td>
+<td>噪声更大时，最终 MSE 升高</td>
+</tr>
+<tr>
+<td><code>true_w</code>, <code>true_b</code></td>
+<td><code>1.75</code>, <code>-0.60</code></td>
+<td>估计值应当跟随新的真值</td>
+</tr>
+<tr>
+<td>seed</td>
+<td><code>42</code></td>
+<td>新种子改变噪声抽样；真实直线保持不变</td>
+</tr>
+</tbody>
+</table>
+<p>改一个名字，预测打印结果，然后运行。</p>
+<h2 id="section-11">常见错误与调试提示</h2>
+<p><strong>忘记给参数设置 <code>requires_grad</code>。</strong> 前向传播仍然会跑。随后 <code>loss.backward()</code> 会失败，或者 <code>.grad</code> 保持为 <code>None</code>。在循环之前打印 <code>weight.requires_grad</code>。</p>
+<p><strong>对同一张图调用两次 <code>.backward()</code>。</strong> 第二次调用会失败，因为默认的反向传播会释放保存的缓冲区。每一步都重新做一次前向传播。</p>
+<p><strong>跳过 <code>grad.zero_()</code>。</strong> 更新会使用不断增长的旧梯度之和。在一步开始时打印 <code>weight.grad</code>；它应当是新填入的。</p>
+<p><strong>在 <code>torch.no_grad()</code> 之外更新参数。</strong> 这次更新会被记录，后面的反向传播会变得混乱或非法。把更新和 <code>zero_()</code> 调用都放在 <code>no_grad</code> 里面。</p>
+<p><strong>对属于计算图的张量做原地修改。</strong> <code>relu_</code>、<code>+=</code> 和切片写入是常见的肇事者。前向传播中优先使用非原地形式。</p>
+<p><strong>设备不匹配。</strong> CUDA 上的 <code>voltage</code> 和 CPU 上的 <code>weight</code> 无法相乘。用同一个 <code>device</code> 变量移动整组对象。训练之后，在交给 NumPy 之前先 <code>.cpu()</code>。</p>
+<p><strong>Dtype 不匹配或整数参数。</strong> 在边界处把特征和参数转换成 <code>float32</code>。<code>int64</code> 权重不能要求梯度。</p>
+<p><strong>共享的 NumPy 内存。</strong> <code>torch.from_numpy</code> 是一个视图。当两个对象必须各自独立存在时，先复制。</p>
+<p><strong>广播能跑通，结果却仍然是错的。</strong> <code>(90, 1) - (90,)</code> 会变成 <code>(90, 90)</code>。打印 <code>pred.shape</code> 和 <code>reading.shape</code>，并要求它们匹配。</p>
+<p><strong>在损失形成之前使用 <code>.item()</code>。</strong> <code>.item()</code> 返回一个 Python 浮点数，并切断计算图。把它用于日志。</p>
+<p><strong>绘制 CUDA 张量。</strong> Matplotlib 需要 CPU 上的 NumPy 数组。使用 <code>detach().cpu().numpy()</code>。</p>
+<p><strong>指望非叶节点的 <code>.grad</code> 被填入。</strong> 读取叶节点梯度。只有当你有意检查某个中间值时，才调用 <code>.retain_grad()</code>。</p>
+<pre><code class="language-text">1. 为每一个操作数打印 shape、dtype、device
+2. 为每一个参数打印 requires_grad 和 is_leaf
+3. 在 backward 之后打印 loss.item() 以及两个 .grad 值
+4. 确认一步结束时梯度已被清空
+5. 如果 backward 失败，在前向传播中寻找原地写入
+</code></pre>
+<h2 id="section-12">练习</h2>
+<ol>
+<li><strong>手算核对。</strong> 令 <code>w = 0.5</code>、<code>x = 4.0</code>、<code>b = 1.0</code>，以及 <code>y = (w * x + b) ** 2</code>。在纸上计算 <code>hidden</code>、<code>y</code>、<code>dy/dw</code> 和 <code>dy/db</code>。然后编辑 <code>demo_autograd</code> 使用这些值，并确认打印出的梯度。</li>
+<li><strong>有意累加。</strong> 修改 <code>demo_grad_accumulation</code>，使第二次 backward 之前先执行 <code>w.grad.zero_()</code>。在运行之前，预测三个打印出的梯度。</li>
+<li><strong>广播审查。</strong> 在 <code>demo_broadcasting</code> 中，把行替换为形状为 <code>(4,)</code> 的张量。结果形状会改变吗？然后尝试形状为 <code>(3,)</code> 的行，并用右对齐规则解释错误。</li>
+<li><strong>共享内存与复制内存。</strong> 在 <code>demo_numpy_interop</code> 之后，向 <code>copied</code> 增加一次写入，并打印 <code>array</code>、<code>shared</code> 和 <code>copied</code>。哪些对象会一起变动？</li>
+<li><strong>打断 SGD 循环。</strong> 注释掉 <code>train_linear_manual_sgd</code> 中两行 <code>grad.zero_()</code>。运行实验并描述损失曲线。之后把这些行恢复回来。</li>
+<li><strong>学习率扫描。</strong> 用学习率 <code>0.01</code>、<code>0.08</code> 和 <code>0.5</code> 运行拟合。记录第 0 步损失、第 39 步损失，以及最终的 <code>(w, b)</code>。</li>
+<li><strong>列形状。</strong> 把前向传播改写成 <code>voltage.unsqueeze(1) * weight + bias</code>，使预测的形状为 <code>(90, 1)</code>。调整读数张量使之匹配。</li>
+<li><strong>设备打印。</strong> 在 <code>voltage</code> 和 <code>reading</code> 已被移动之后，于训练循环内打印 <code>weight.device</code>。该设备是否与 <code>get_device()</code> 一致？</li>
+<li><strong>安全改写。</strong> 把失败的原地演示替换为：在 <code>y = hidden ** 2</code> 之前执行 <code>hidden = hidden + 1.0</code>。反向传播会成功吗？打印出的梯度如何变化？</li>
+<li><strong>从张量走向流水线。</strong> 把 90 个读数拆成前 70 个用于训练、后 20 个用于留出检查。训练之后，在关闭 backward 的情况下，计算留出电压上的 MSE。第 04 章会把这种拆分形式化。</li>
+</ol>
+<h2 id="section-13">小结</h2>
+<p>PyTorch 张量是带有 dtype、device 以及可选自动求导历史的数组。创建、索引和广播遵循第 02 章的 NumPy 习惯，同时对共享内存和设备放置要格外小心。<code>requires_grad=True</code> 标记计算图的叶节点。标量损失可以调用 <code>.backward()</code>，它会沿图行走，并<strong>加</strong>进每个叶节点的 <code>.grad</code> 缓冲区，因此训练每一步都要清空这些缓冲区。原地写入可能覆盖反向传播仍然需要的缓冲区；SGD 更新本身在 <code>torch.no_grad()</code> 下运行。</p>
+<p>本章实验把循环闭合起来：加热器电压与读数、两参数线性模型、均方误差、自动求导，以及手写的 SGD 步骤。拟合得到的斜率恢复了 <code>1.75</code>，损失曲线降到噪声底。后续章节会保留这个循环，并用 <code>Dataset</code>、<code>nn.Module</code> 和 <code>torch.optim</code> 替换手写部分。</p>
+<h2 id="section-14">第 04 章预告：数据准备</h2>
+<p>即使张量循环是正确的，如果数据准备得很差，模型仍可能学到错误的东西。第 04 章转向这个问题。你将把样本拆成训练、验证和测试部分；只用在训练划分上计算出的统计量来缩放特征；并观察当未来信息溜进这些统计量时，泄漏如何出现。你还会遇到简单的 <code>Dataset</code> 变换，它们把原始行变成本章已经知道如何训练的张量。</p>
+<p>阅读时请记住加热器拟合。本实验中的电压已经是数值并且完整。真实表格到来时，会带着缺失项、混杂单位，以及一种诱人的冲动：在拆分之前用整个文件做归一化。第 04 章就是那套纪律，它让张量在第 05 章把它们包进完整训练流水线之前，先保持诚实。</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#03-pytorch">第 03 章 — PyTorch 张量</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">学习目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">动机：为什么需要张量</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">张量是什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">创建张量</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#dtype">设备与 Dtype</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">设备：缓冲区存放在哪里</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#dtype">Dtype：每个槽位存放哪一类数字</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">索引与切片</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#numpy">广播与 NumPy 对照</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#numpy">与 NumPy 互操作</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">自动求导： 与 </a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">更详细的计算图</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">梯度累加</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">叶张量与非叶张量</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">原地写入的陷阱</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#sgd">手工 SGD：一个张量线性模型</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">实验代码走读</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">常见错误与调试提示</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">练习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#04">第 04 章预告：数据准备</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

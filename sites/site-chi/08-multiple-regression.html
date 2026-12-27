@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 08 章 — 多输出回归网络 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>第 08 章 — 多输出回归网络</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">第 08 章 — 多输出回归网络</h1>
+<blockquote class="blockquote">
+<p>配套代码：<code>code/ch08_multiple_regression/main.py</code><br />
+在仓库根目录运行：<code>python -m code.ch08_multiple_regression.main</code></p>
+</blockquote>
+<p>第 07 章把一行特征映射到一个连续数字。许多表格一次询问若干数字。一次渡轮渡航有时长、燃料账单和甲板温度。那些目标共享原因：乘客负荷、风力、潮汐和一天中的时刻。本章保持表格回归，并加宽输出。架构问题变成：这些目标应当共享一个隐藏主干，还是从分开的模型里长出来。</p>
+<p>配套实验构建一份合成港湾渡轮日志。四个输入产生三个连续输出。三个小型网络相互竞争。原始单位下的逐目标 MAE 决定哪一种设计配得上它的参数。</p>
+<h2 id="section-1">学习目标</h2>
+<p>学完本章后，你应当能够：</p>
+<ul>
+<li>把一张多输出表表示为特征 <code>(N, F)</code> 和目标 <code>(N, K)</code>。</li>
+<li>解释为什么相关目标可以共享一种表示，以及何时不应当共享。</li>
+<li>构建独立线性组、带一个多输出头的共享主干，以及带分开头的共享主干。</li>
+<li>计算每一种设计的参数量，并让批次形状穿过前向传播时保持匹配。</li>
+<li>用训练统计量标准化每一个输入列和每一个目标列。</li>
+<li>在缩放后的目标矩阵上用 MSE 训练，并在逆变换之后报告逐目标 MAE 和 RMSE。</li>
+<li>阅读逐目标误差的分组柱状图，以及三面板的预测对真实值图。</li>
+<li>根据验证误差选择一种多输出设计。</li>
+</ul>
+<h2 id="section-2">如何运行实验</h2>
+<p>在仓库根目录、安装好 <code>requirements.txt</code> 之后：</p>
+<pre><code class="language-bash">python -m code.ch08_multiple_regression.main
+</code></pre>
+<p>脚本用 <code>7</code> 设定种子，训练三种架构，打印逐目标指标，并在 <code>code/ch08_multiple_regression/outputs/</code> 下写出图像。</p>
+<pre class="mermaid">flowchart LR
+  ferry[渡轮日志] --> split[训练 / 验证划分]
+  split --> scale[在训练集上缩放 X 和 Y]
+  scale --> ind[独立线性组]
+  scale --> shared[共享多输出头]
+  scale --> heads[共享主干，分开的头]
+  ind --> mae[原始单位下的逐目标 MAE]
+  shared --> mae
+  heads --> mae
+</pre>
+<h2 id="section-3">动机：一行，若干答案</h2>
+<p>单输出模型回答一个问题。运营工作常常需要一束答案：</p>
+<ul>
+<li>这次渡航会花多少分钟？</li>
+<li>它会烧掉多少升燃料？</li>
+<li>甲板会升高多少度？</li>
+</ul>
+<p>训练三本互不相关的笔记本可以工作。它也会把数据管道变成三倍，并丢掉风力与拥堵会把时长和燃料推向相关方向这一事实。多输出网络看见一行输入，并发出一个向量。</p>
+<pre><code class="language-text">passengers  wind_knots  tide_m  hour  |  crossing_min  fuel_liters  deck_rise_c
+120         14.0     0.4  8.5   |         27.1         19.4          1.2
+ 45          3.0    -0.6 13.0   |         20.4         12.1          1.5
+160         22.0     1.1 17.5   |         31.8         24.6          1.8
+</code></pre>
+<pre class="mermaid">flowchart TD
+  x[四个渡轮输入] --> model[多输出网络]
+  model --> t1[渡航分钟]
+  model --> t2[燃料升数]
+  model --> t3[甲板升温 C]
+</pre>
+<p>教学要点是设计选择。独立模型无法共享。共享主干可以复用隐藏特征。该主干之后的分开头仍然可以专门化。实验训练全部三种，并让验证 MAE 说话。</p>
+<h2 id="section-4">核心概念</h2>
+<h3 id="section-5">多输入、多输出的形状</h3>
+<p>实验抽取 420 行渡轮数据。经过 75 / 25 划分之后：</p>
+<pre><code class="language-text">train X=(315, 4) Y=(315, 3)
+val   X=(105, 4) Y=(105, 3)
+</code></pre>
+<p><code>F = 4</code> 个输入：乘客数、以节计的风速、以米计的潮汐、一天中的时刻。<br />
+<code>K = 3</code> 个目标：渡航分钟、燃料升数、甲板升温。</p>
+<p>因此，大小为 32 的一批携带：</p>
+<pre><code class="language-text">xb  (32, 4)
+yb  (32, 3)
+pred (32, 3)
+</code></pre>
+<p><code>nn.MSELoss()</code> 对 <code>(32, 3)</code> 残差的每一个条目求平方误差平均。每一个目标列都贡献给同一个标量。这很方便，也略有危险：一个原始尺度巨大的目标会主导平均。实验标准化每一个目标列，好让三个输出以可比较的立足点进入损失。</p>
+<pre class="mermaid">flowchart LR
+  X["X (N, 4)"] --> net[网络]
+  net --> Yhat["Y_hat (N, 3)"]
+  Y["Y (N, 3)"] --> loss[对全部条目求 MSE]
+  Yhat --> loss
+</pre>
+<p>一次带种子运行打印出的训练均值：</p>
+<pre><code class="language-text">input means:  passengers 99.621, wind_knots 13.505, tide_m 0.14, hour 13.319
+target means: crossing_min 28.916, fuel_liters 20.126, deck_rise_c 1.318
+</code></pre>
+<p>甲板升温生活在 1.3 附近。渡航时间生活在 29 附近。没有目标缩放时，MSE 会主要听从分钟和升。</p>
+<h3 id="section-6">为什么目标可以共享一个主干</h3>
+<p>看生成器，你可以在训练之后再读它。渡航时间随乘客、风力、潮汐绝对值和早晚高峰附近的拥堵隆起而增长。燃料随乘客、风力、正潮汐、拥堵，以及风力–乘客交互而增长。甲板升温随乘客和下午时刻而增长，并随风力而下降。</p>
+<pre><code class="language-text">共享原因
+乘客     --&gt; 时长、燃料、甲板
+风力     --&gt; 时长、燃料、甲板（甲板变凉）
+拥堵     --&gt; 时长、燃料
+潮汐     --&gt; 时长、燃料、甲板
+</code></pre>
+<p>一个学到“这是一次有风的高峰渡航”的隐藏单元，对不止一个输出有用。共享那个单元，就是支持主干的论据。反对共享的论据是干扰：如果主干太窄或目标冲突，一种帮助燃料的表示可能伤害甲板温度。共享主干之后的分开头是一种折中。完全独立的模型是另一个极端。</p>
+<pre class="mermaid">flowchart TD
+  q{目标是否共享原因？}
+  q -->|是| share[尝试共享主干]
+  q -->|否，或它们冲突| sep[保留分开的模型]
+  share --> heads{需要针对目标的读出吗？}
+  heads -->|轻度| one[一个多输出线性头]
+  heads -->|是| many[每个目标一个小头]
+</pre>
+<h3 id="section-7">设计 1：独立线性组</h3>
+<p><code>IndependentLinearBank</code> 为每个目标构建一个 <code>nn.Linear(4, 1)</code>，并把三列拼接起来：</p>
+<pre><code class="language-python">pieces = [head(x) for head in self.heads]
+return torch.cat(pieces, dim=1)
+</code></pre>
+<pre><code class="language-text">x (B, 4)
+-&gt; head_0 -&gt; (B, 1)
+-&gt; head_1 -&gt; (B, 1)
+-&gt; head_2 -&gt; (B, 1)
+-&gt; concat -&gt; (B, 3)
+</code></pre>
+<pre class="mermaid">flowchart LR
+  x[4 个输入] --> h0[线性头 0]
+  x --> h1[线性头 1]
+  x --> h2[线性头 2]
+  h0 --> cat[拼接]
+  h1 --> cat
+  h2 --> cat
+  cat --> y[3 个输出]
+</pre>
+<p>没有任何参数被共享。每个目标得到自己的斜率和偏置。参数量：</p>
+<pre><code class="language-text">3 * (4*1 + 1) = 15
+</code></pre>
+<p>实验打印 <code>params=15</code>。这个组是第 07 章线性回归器的三份副本，因为加载器一次产出全部三个目标，所以一起训练。因为每个头都是线性的，这个组仍然无法表示拥堵隆起或风力–乘客交互，只能把它们当作平均斜率。</p>
+<h3 id="section-8">设计 2：共享主干与一个多输出头</h3>
+<p><code>SharedMultiOutput</code> 构建宽度为 24 的两层 ReLU 主干，然后接一个 <code>nn.Linear(24, 3)</code>：</p>
+<pre><code class="language-text">x (B, 4)
+-&gt; Linear 4 -&gt; 24, ReLU
+-&gt; Linear 24 -&gt; 24, ReLU
+-&gt; Linear 24 -&gt; 3
+-&gt; (B, 3)
+</code></pre>
+<pre class="mermaid">flowchart LR
+  x[4 个输入] --> t1[Linear 24 + ReLU]
+  t1 --> t2[Linear 24 + ReLU]
+  t2 --> head[Linear 3]
+  head --> y[3 个输出]
+</pre>
+<p>最后一层的权重矩阵在数学布局中形状为 <code>(3, 24)</code>，PyTorch 对 <code>nn.Linear(24, 3)</code> 也按 <code>(3, 24)</code> 存储。每个输出都是对<strong>同一组</strong> 24 个隐藏特征的不同线性读出。</p>
+<p>宽度为 24 时的参数量：</p>
+<pre><code class="language-text">Linear 4 -&gt; 24:   4*24 + 24 = 120
+Linear 24 -&gt; 24: 24*24 + 24 = 600
+Linear 24 -&gt; 3:  24*3  +  3 =  75
+合计                          795
+</code></pre>
+<p>实验打印 <code>params=795</code>。那些参数大多生活在主干里。三个输出共享那笔投入。</p>
+<h3 id="section-9">设计 3：共享主干与分开的头</h3>
+<p><code>SharedTrunkSeparateHeads</code> 保持同一主干，并把单个 3 宽的头换成三个 <code>nn.Linear(24, 1)</code> 头：</p>
+<pre><code class="language-python">hidden = self.trunk(x)
+pieces = [head(hidden) for head in self.heads]
+return torch.cat(pieces, dim=1)
+</code></pre>
+<pre class="mermaid">flowchart LR
+  x[4 个输入] --> trunk[共享 ReLU 主干]
+  trunk --> h0[渡航头]
+  trunk --> h1[燃料头]
+  trunk --> h2[甲板头]
+  h0 --> cat[拼接]
+  h1 --> cat
+  h2 --> cat
+</pre>
+<p>参数量：</p>
+<pre><code class="language-text">主干： 120 + 600 = 720
+三个头： 3 * (24*1 + 1) = 75
+合计： 795
+</code></pre>
+<p>实验再次打印 <code>params=795</code>。设计 2 和设计 3 具有<strong>相同</strong>的参数量。设计 2 把读出装进一次矩阵乘法。设计 3 使用三个更小的模块。在线性读出、并且头里没有额外隐藏层的情况下，两种设计张成同一族函数：每个输出仍然是共享隐藏向量的线性映射。训练动力学仍然可以不同，因为初始化和穿过 <code>ModuleList</code> 的梯度路径，并不等同于一层融合层。实验的工作，就是在这张表上测量那种差别。</p>
+<p>如果头本身包含非线性层，这两族就会分开。本章让头保持线性，好让比较保持干净。</p>
+<h3 id="section-10">缩放输入与目标</h3>
+<p><code>FeatureScaler</code> 就是第 07 章的标准化器，同时复用于 <code>X</code> 和 <code>Y</code>。在训练行上拟合。变换训练和验证。预测之后，<code>y_scaler.inverse_transform</code> 恢复分钟、升和度。</p>
+<pre><code class="language-text">Y_scaled = (Y - mean_train) / std_train     按列
+Y_raw    = Y_scaled * std_train + mean_train
+</code></pre>
+<pre class="mermaid">flowchart TD
+  tr[训练行] --> xs[拟合 X 标准化器]
+  tr --> ys[拟合 Y 标准化器]
+  xs --> xtr[缩放训练与验证 X]
+  ys --> ytr[缩放训练与验证 Y]
+  ytr --> train[在缩放后的 Y 上训练]
+  train --> pred[预测缩放后的 Y]
+  pred --> inv[逆 Y 标准化器]
+  inv --> report[每个目标的 MAE 与 RMSE]
+</pre>
+<p>在缩放目标上的 <code>nn.MSELoss</code>，把甲板升温上一个标准差的失误，当作与渡航时间上一个标准差的失误可比较。逆变换之后，MAE 回到原始单位，因此 0.14 升的误差和 0.83 分钟的误差可以作为物理量来读。不要在没有注意到单位不同的情况下，去平均那些原始单位 MAE。实验仍然打印 <code>mean MAE</code> 作为粗略摘要，而逐目标行才是诚实的报告。</p>
+<h3 id="section-11">训练与逐目标指标</h3>
+<p><code>train_multioutput</code> 使用学习率 <code>0.015</code> 的 Adam，训练 90 个 epoch，批量大小 32，在缩放目标上使用 MSE。它记录第 1 个 epoch、每第 30 个 epoch，以及最后一个 epoch。验证损失在缩放目标上计算。人类指标在逆变换之后计算：</p>
+<pre><code class="language-python">mae  = mean(|pred_raw - y_raw|, axis=0)     # shape (3,)
+rmse = sqrt(mean((pred_raw - y_raw)^2, axis=0))
+</code></pre>
+<p>沿轴 0 归约，为每个目标保留一个数字。沿轴 1 归约会把分钟和升混在一起。</p>
+<pre><code class="language-text">axis=0: 每个目标一个 MAE     正确
+axis=1: 每一行渡轮一个 MAE   另一个问题
+</code></pre>
+<h3 id="section-12">阅读实验的带种子比较</h3>
+<p>一次带种子的 CPU 运行打印了：</p>
+<pre><code class="language-text">Independent linear bank  params=15
+  crossing_min    MAE=0.9468  RMSE=1.1894
+  fuel_liters     MAE=0.4468  RMSE=0.5607
+  deck_rise_c     MAE=0.1402  RMSE=0.1786
+  mean MAE=0.5113
+
+Shared trunk + one multi-output head  params=795
+  crossing_min    MAE=0.8319  RMSE=1.0292
+  fuel_liters     MAE=0.4724  RMSE=0.6311
+  deck_rise_c     MAE=0.1339  RMSE=0.1703
+  mean MAE=0.4794
+
+Shared trunk + separate heads  params=795
+  crossing_min    MAE=0.7307  RMSE=0.9574
+  fuel_liters     MAE=0.5138  RMSE=0.6441
+  deck_rise_c     MAE=0.1285  RMSE=0.1604
+  mean MAE=0.4577
+</code></pre>
+<pre><code class="language-text">平均验证 MAE
+独立线性     : 0.5113
+共享多输出   : 0.4794
+共享 + 头    : 0.4577
+</code></pre>
+<p>按目标逐个读这张表。</p>
+<ul>
+<li>随着模型获得非线性主干，渡航时间改善：MAE 从 <code>0.95</code> 到 <code>0.83</code> 再到 <code>0.73</code> 分钟。</li>
+<li>甲板升温也随共享模型略有改善。</li>
+<li>燃料升数已经被线性组拟合得很好（<code>0.45</code>）。在这次运行上，共享模型没有赢得那一列。</li>
+</ul>
+<p>平均 MAE 偏向共享设计，因为渡航时间——最难的线性目标——改善得足够多，足以抵消燃料上的一次小回退。一个只关心燃料的部署，仍然可能保留线性组。多输出评估是一个向量，报告也应当保持为向量。</p>
+<pre><code class="language-text">逐目标 MAE，卡通柱
+
+渡航      | ████████ 独立
+          | ███████  共享头
+          | ██████   分开的头
+
+燃料      | ████     独立   （这次运行最佳）
+          | █████    共享
+          | █████    头
+
+甲板      | ██       三者接近
+</code></pre>
+<h2 id="section-13">完整示例：走一遍实验</h2>
+<p>打开 <code>code/ch08_multiple_regression/main.py</code>，放在本节旁边。</p>
+<h3 id="section-14">步骤 1 — 种子、设备、输出</h3>
+<p><code>main</code> 调用 <code>set_seed(7)</code>，选择设备，并创建 <code>outputs/</code>。种子有意与第 07 章不同：每个实验都可以独立复现。</p>
+<h3 id="section-15">步骤 2 — 渡轮表</h3>
+<p><code>make_ferry_batch</code> 在 <code>[20, 180]</code> 中抽取乘客，在 <code>[0, 28]</code> 中抽取风力，在 <code>[-1.2, 1.6]</code> 中抽取潮汐，在 <code>[6, 21]</code> 中抽取时刻。高峰和晚间拥堵是被截断的斜坡。渡航、燃料和甲板升温各自把那些驱动因素与高斯噪声混合。训练之后，阅读生成器，并标出哪些目标共享拥堵，以及哪一个目标随风力变凉。</p>
+<h3 id="section-16">步骤 3 — 拆分、缩放、一个共享加载器</h3>
+<p>三个模型复用<strong>同一个</strong>缩放后 <code>(X, Y)</code> 对的训练加载器。这让数据顺序和组批保持一致。每一次 <code>run_model</code> 调用都构造一个全新架构和一个全新的 Adam 优化器。</p>
+<h3 id="section-17">步骤 4 — 计数、训练、逆变换、打分</h3>
+<p><code>run_model</code> 打印参数量，训练，在缩放后的验证输入上预测，做逆变换，并打印逐目标 MAE 和 RMSE。它返回缩放后的验证损失历史、原始预测，以及供后续绘图使用的 MAE 向量。</p>
+<h3 id="section-18">步骤 5 — 一份训练日志</h3>
+<p>一次带种子的共享头运行打印了：</p>
+<pre><code class="language-text">--- Shared trunk + one multi-output head  params=795 ---
+epoch 001  train=0.6638  val=0.1988
+epoch 030  train=0.0370  val=0.0444
+epoch 060  train=0.0361  val=0.0520
+epoch 090  train=0.0284  val=0.0437
+</code></pre>
+<p>那些损失是缩放后的 MSE 值。后面的 MAE 行是原始单位。独立组的缩放验证 MSE 稳定在 <code>0.052</code> 附近。共享模型到达 <code>0.04</code> 中段。缩放损失和原始单位 MAE 通常一起移动；它们回答略有不同的问题，因为 MAE 是逐目标的，并且处在物理单位里。</p>
+<h3 id="section-19">步骤 6 — 图像</h3>
+<table class="table">
+<thead>
+<tr>
+<th>文件</th>
+<th>展示内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>independent_loss.png</code></td>
+<td>独立组的缩放验证 MSE</td>
+</tr>
+<tr>
+<td><code>shared_head_loss.png</code></td>
+<td>共享多输出的缩放验证 MSE</td>
+</tr>
+<tr>
+<td><code>separate_heads_loss.png</code></td>
+<td>分开头的缩放验证 MSE</td>
+</tr>
+<tr>
+<td><code>per_target_mae.png</code></td>
+<td>原始单位 MAE 的分组柱</td>
+</tr>
+<tr>
+<td><code>shared_pred_vs_true.png</code></td>
+<td>共享头的三个散点面板</td>
+</tr>
+<tr>
+<td><code>heads_pred_vs_true.png</code></td>
+<td>分开头的三个散点面板</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">预测对真实值面板
+
+预测
+  |        *
+  |     * *
+  |   **
+  | **
+  +---------- 真实
+</code></pre>
+<p>在 <code>per_target_mae.png</code> 上，在同一个目标内部比较柱子。渡航时间的柱比甲板升温的柱更高，因为单位和噪声不同。同一目标上更短的柱，才是要紧的改善。</p>
+<h3 id="section-20">形状日记</h3>
+<pre><code class="language-text">raw X                 (315, 4)
+scaled X              (315, 4)
+raw Y                 (315, 3)
+scaled Y              (315, 3)
+batch xb              (32, 4)
+trunk hidden          (32, 24)
+prediction            (32, 3)
+per-target MAE        (3,)
+</code></pre>
+<p>如果一个头返回 <code>(32,)</code> 而拼接使用 <code>dim=1</code>，cat 会失败或发明错误的布局。实验把每个头的输出都保持为 <code>(B, 1)</code>。</p>
+<h2 id="section-21">独立模型与共享主干</h2>
+<pre class="mermaid">flowchart TD
+  start[多输出表] --> scale[在训练集上缩放 X 和 Y]
+  scale --> base[训练独立线性组]
+  base --> need{每个目标上的验证 MAE 都可接受吗？}
+  need -->|是| keep[保留这个组]
+  need -->|否| trunk[训练共享主干]
+  trunk --> cmp[比较逐目标 MAE]
+  cmp --> pick[保留满足每个目标预算的设计]
+</pre>
+<p>在一张新表上使用这个顺序：</p>
+<ol>
+<li>用训练统计量缩放输入和目标。</li>
+<li>把独立线性组作为基线来训练。</li>
+<li>如果任何目标仍显示留下的弯曲或交互误差，训练共享主干。</li>
+<li>比较逐目标 MAE。均值上的胜利可以掩盖你关心的那个目标上的失败。</li>
+<li>当差距很小时，保留更简单的设计。</li>
+</ol>
+<p>共享主干节省重复的特征学习。它们也把目标耦合在一起：一个对燃料不利的批次，仍然会更新甲板升温所使用的主干。当你改变宽度或学习率时，观察每一个目标的曲线。</p>
+<h2 id="section-22">为什么渡航时间是困难目标</h2>
+<p>生成器让渡航时间依赖于 <code>abs(tide)</code>，以及一个在早晨升起、又在傍晚再次升起的拥堵隆起。线性组可以学到平均潮汐斜率和平均时刻斜率。它无法在零处折叠潮汐轴，也无法在两个分开的高峰窗口抬高预测。那些留下的误差落进渡航时间 MAE。</p>
+<p>燃料共享其中一些驱动因素，并且还包含一个风力–乘客交互。在带种子的运行上，线性组仍然给出了最佳燃料 MAE。当交互相对于线性的风力和乘客项比较温和，并且共享模型把容量花在更难的渡航曲面上时，这种情况可以发生。甲板升温更平滑：乘客、下午时刻、风力降温，以及正潮汐。三个模型都落在大约 <code>0.13</code> 到 <code>0.14</code> 度的 MAE 附近。</p>
+<pre><code class="language-text">目标难度，带种子实验
+
+crossing_min   线性留下的弯曲与高峰隆起
+fuel_liters    大体线性，交互温和
+deck_rise_c    大体线性，噪声较小
+</code></pre>
+<pre class="mermaid">flowchart TD
+  hour[一天中的时刻] --> rush[早晚拥堵]
+  tide[潮汐] --> fold[绝对值或正部潮汐]
+  rush --> cross[渡航时间]
+  fold --> cross
+  rush --> fuel[燃料]
+  wind[风力] --> fuel
+  wind --> deck[甲板升温]
+</pre>
+<p>当你阅读一份多输出报告时，问一问哪一个目标仍有结构化的留下误差。一次只来自容易目标的均值改善，是交付更大主干的软弱理由。</p>
+<h2 id="section-23">一种损失，三个梯度</h2>
+<p>对 <code>(B, 3)</code> 预测的 <code>nn.MSELoss()</code> 返回一个标量。反向传播随后把梯度送进每一个头，并且对共享模型，还送进主干。因此主干收到的是各目标信号的加和。</p>
+<pre><code class="language-text">loss = 对批次和 3 个目标的平方残差求平均
+
+d(loss)/d(trunk) = 来自渡航的贡献
+                 + 来自燃料的贡献
+                 + 来自甲板的贡献
+</code></pre>
+<p>如果某一个目标的缩放残差系统性地更大，那个目标就会对主干喊得更响。标准化正是让这三声喊叫处在同一范围里的手段。标准化之后，如果模型很快拟合了另外两个目标、却在第三个上留下很大残差，一个顽固目标仍然可以主导。如果你扩展实验，就在训练期间观察逐目标验证 MAE。当前脚本只在结束时打印那些数字；每 30 个 epoch 增加一次逐目标日志，是一道有用的练习。</p>
+<pre class="mermaid">flowchart BT
+  cross[渡航残差] --> loss[共享 MSE]
+  fuel[燃料残差] --> loss
+  deck[甲板残差] --> loss
+  loss --> trunk[主干梯度]
+  loss --> heads[头部梯度]
+</pre>
+<p>独立头避开那种耦合。每个线性头只听见自己的残差。代价是对四个输入的重复读取，以及没有共享的非线性特征。</p>
+<h2 id="mae">验证损失与原始单位 MAE</h2>
+<p>训练曲线绘制缩放后的验证 MSE。摘要打印原始单位 MAE。两者都有用。缩放 MSE 是优化器实际减小的量。原始单位 MAE 是渡轮运营者能够解释的量。</p>
+<p>一个模型可以改善缩放 MSE，却仍在某一个原始单位目标上失败，如果逆变换拉伸了那一列。在把报告给人看之前，始终做逆变换。把缩放曲线留给调试优化器。</p>
+<pre><code class="language-text">训练期间：   观察缩放验证 MSE，判断优化是否健康
+训练之后：   先逆变换，再引用分钟、升、度
+</code></pre>
+<h2 id="section-24">常见错误</h2>
+<p><strong>把目标留在原始尺度上。</strong><br />
+渡航分钟随后会主导 MSE。标准化每一个目标列，或者有意地给损失加权。</p>
+<p><strong>用验证统计量做逆变换。</strong><br />
+在训练集上拟合目标标准化器。评估时复用它。</p>
+<p><strong>只报告平均 MAE。</strong><br />
+燃料可能变差，而均值改善。打印那个向量。</p>
+<p><strong>沿错误的轴归约 MAE。</strong><br />
+<code>axis=0</code> 给出每个目标一个分数。</p>
+<p><strong>在 <code>dim=0</code> 上拼接头部输出。</strong><br />
+那会堆叠行。多输出列需要 <code>dim=1</code>。</p>
+<p><strong>假定相等的参数量意味着相同的训练。</strong><br />
+设计 2 和设计 3 都有 795 个参数，仍然可以落到不同的验证 MAE 上。</p>
+<p><strong>跳过线性组。</strong><br />
+如果三条直线已经满足预算，一个 795 参数的主干就是可选的。</p>
+<p><strong>把一个模型的缩放验证 MSE 与另一个模型的原始单位 MAE 比较。</strong><br />
+把比较保持在同一指标族内部。</p>
+<p><strong>忘记甲板升温、燃料和分钟具有不同单位。</strong><br />
+那些 MAE 的平均是一个粗略指数。逐目标行承载物理含义。</p>
+<p><strong>在三个不同划分上训练三个模型。</strong><br />
+实验复用一个划分和一个加载器，好让架构成为变化的变量。</p>
+<p>一份简短审查：</p>
+<pre><code class="language-text">1. X 是 (N, 4)，Y 是 (N, 3)
+2. 标准化器只在训练集上拟合
+3. 预测形状为 (N, 3)
+4. 在 MAE 之前做逆变换
+5. MAE 沿行归约，每个目标一个值
+6. 线性组作为基线训练
+7. 每一个目标都被报告
+</code></pre>
+<h2 id="section-25">练习</h2>
+<ol>
+<li><p><strong>参数量。</strong> 把 <code>TRUNK_WIDTH</code> 从 24 改成 12。手算新的共享模型参数量，并对照打印确认。</p>
+</li>
+<li><p><strong>燃料列。</strong> 从带种子摘要看，哪一种架构赢得了燃料 MAE？哪一种赢得了渡航 MAE？写两句渡轮运营者可以用的话。</p>
+</li>
+<li><p><strong>不做目标缩放。</strong> 用缩放后的 X 和原始 Y 训练。记录缩放或原始的验证 MSE，以及任何必要逆变换之后的逐目标 MAE。哪一个目标主导未缩放损失？</p>
+</li>
+<li><p><strong>线性共享头。</strong> 把 <code>SharedMultiOutput</code> 中的主干换成单个 <code>nn.Linear(4, 3)</code>。它与 <code>IndependentLinearBank</code> 有何不同？</p>
+</li>
+<li><p><strong>非线性头。</strong> 在每个分开的头内部加入宽度为 8 的 ReLU 隐藏层。参数量是否仍与融合头匹配？燃料 MAE 会移动吗？</p>
+</li>
+<li><p><strong>拥堵残差。</strong> 把线性组的渡航时间残差对时刻作图。你是否看见早晚附近的隆起？</p>
+</li>
+<li><p><strong>宽度与干扰。</strong> 分别用宽度 4 和宽度 48 训练共享头。窄主干是否对某一个目标的伤害大于其他目标？</p>
+</li>
+<li><p><strong>均值对向量。</strong> 发明一个平均 MAE 改善、而燃料 MAE 变差的情形。用实验的三个 MAE 向量作为起点。</p>
+</li>
+<li><p><strong>批次形状。</strong> 在 <code>train_multioutput</code> 内部，为每一种架构的第一个批次打印 <code>pred.shape</code>。</p>
+</li>
+<li><p><strong>时刻特征。</strong> 去掉 <code>hour</code> 列，重新训练三个模型，并记录渡航 MAE。哪一种设计损失更多？</p>
+</li>
+<li><p><strong>RMSE 检查。</strong> 确认每一行打印出的目标都满足 <code>RMSE &gt;= MAE</code>。解释为什么这个不等式成立。</p>
+</li>
+<li><p><strong>设计备忘。</strong> 为这张渡轮表写半页建议：你会交付哪一个模型，你会监控哪一个指标，以及哪一个目标仍有最大的留下误差。</p>
+</li>
+</ol>
+<h2 id="section-26">小结</h2>
+<p>多元回归把一行特征映射到若干连续目标。表变成形状为 <code>(N, F)</code> 的 <code>X</code> 和形状为 <code>(N, K)</code> 的 <code>Y</code>。独立线性头是基线：参数少，没有共享，没有弯曲。共享主干学习一次隐藏特征，并从那种表示读出每一个目标。同一主干之后的分开线性头，与一层融合多输出层保持相同的参数量，而训练仍可能落到不同的验证分数上。</p>
+<p>用训练统计量缩放每一个输入和每一个目标。在缩放目标上用 MSE 训练。做逆变换。用原始单位报告每个目标的 MAE 和 RMSE。渡轮实验的带种子均值，对独立组、融合头和分开头分别是 <code>0.5113</code>、<code>0.4794</code> 和 <code>0.4577</code>。渡航时间驱动了那个排名的大部分。燃料在线性组上保持有竞争力。诚实的报告让全部三个目标保持可见。</p>
+<p>第 09 章离开多输出回归，研究更深的分类器：深度、激活、初始化、BatchNorm 和 Dropout。</p>
+<h2 id="mlp">第 09 章预告：深层 MLP</h2>
+<p>第 09 章在一个灯笼与光环数据集上构建三隐藏层分类器，任何直线都无法把它分开。你将比较激活函数，通过测量隐藏层标准差来探查初始化，并观察 BatchNorm 和 Dropout 如何改变训练。决策曲面图将展示一条线性基线画不出来的弯曲边界。</p>
+<pre class="mermaid">flowchart LR
+  mlp[第 07 章与第 08 章的 MLP] --> deep[更深的隐藏堆叠]
+  deep --> act[激活与初始化选择]
+  act --> bn[BatchNorm 与 Dropout]
+  bn --> surf[决策曲面]
+</pre>
+<p>保持线性基线的习惯。第 09 章的线性分类器在光环任务上接近随机猜测，这就是深度正在做真实工作的证据。</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#08">第 08 章 — 多输出回归网络</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">学习目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">如何运行实验</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">动机：一行，若干答案</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">核心概念</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">多输入、多输出的形状</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么目标可以共享一个主干</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#1">设计 1：独立线性组</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#2">设计 2：共享主干与一个多输出头</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#3">设计 3：共享主干与分开的头</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">缩放输入与目标</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">训练与逐目标指标</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">阅读实验的带种子比较</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">完整示例：走一遍实验</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#1">步骤 1 — 种子、设备、输出</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#2">步骤 2 — 渡轮表</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#3">步骤 3 — 拆分、缩放、一个共享加载器</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#4">步骤 4 — 计数、训练、逆变换、打分</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#5">步骤 5 — 一份训练日志</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#6">步骤 6 — 图像</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">形状日记</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">独立模型与共享主干</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">为什么渡航时间是困难目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">一种损失，三个梯度</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#mae">验证损失与原始单位 MAE</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">练习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#09-mlp">第 09 章预告：深层 MLP</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

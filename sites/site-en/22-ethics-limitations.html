@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 22 — Ethics and Limitations · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 22 — Ethics and Limitations</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-22-ethics-and-limitations">Chapter 22 — Ethics and Limitations</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch22_ethics_limitations/main.py</code><br />
+Run from the repository root: <code>python -m code.ch22_ethics_limitations.main</code></p>
+</blockquote>
+<p>A model can post a high overall accuracy and still be unfit for a decision. The training table may under-represent a group. The reported confidence may sit well above the actual hit rate. A feature may copy the label and vanish at deployment. A wide network may memorize a tiny table that a linear baseline already solves. These are measurement problems. This chapter treats them as runnable audits.</p>
+<p>The lab prints four audits and a limitation card. Audit 1 trains a classifier on a table with a majority group and a minority group, then reports slice accuracy and the effect of dropping a spurious site-code feature. Audit 2 compares mean predicted confidence with test accuracy and bins reliability. Audit 3 adds a leaked label column, celebrates nothing, and then removes the leak at inference. Audit 4 fits a linear model and a wide MLP on 28 training rows and compares held-out accuracy. The numbers are the lesson. Slogans are not a substitute for a slice table.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After this chapter you should be able to:</p>
+<ul>
+<li>Explain why overall accuracy can hide a weaker slice</li>
+<li>Build a two-group table whose label depends on sensors rather than group identity</li>
+<li>Train a classifier and report overall, majority, and minority accuracy</li>
+<li>Measure the effect of dropping a spurious site-code feature</li>
+<li>Compare mean predicted confidence with empirical accuracy</li>
+<li>Read reliability bins of mean confidence, empirical accuracy, and count</li>
+<li>Describe temperature softening as a change to reported confidence that leaves argmax unchanged</li>
+<li>Construct a leaked-label feature and show the deployment failure when that column is missing</li>
+<li>Fit a linear baseline and a wide MLP on a tiny mostly linear task</li>
+<li>Apply a five-line limitation card before treating a score as a shipping decision</li>
+</ul>
+<h2 id="motivation-the-score-is-not-the-whole-decision">Motivation: The Score Is Not the Whole Decision</h2>
+<p>Chapter 11 introduced metrics and error analysis. Chapter 21 reported fusion metrics and moisture slices. Those habits continue here, with sharper failure modes. A crate inspector, a risk score, or a catalog ranker can affect people, inventory, or safety. The model’s job is to support a decision. The auditor’s job is to ask where the support fails.</p>
+<pre class="mermaid">flowchart TD
+  score[overall accuracy] --> slices[slice metrics]
+  score --> calib[confidence vs hit rate]
+  score --> leak[missing-feature test]
+  score --> base[classical baseline]
+  slices --> card[limitation card]
+  calib --> card
+  leak --> card
+  base --> card
+</pre>
+<p>The lab uses synthetic tables so every audit is reproducible. The same measurements apply to real tables. If a slice is weak, a confidence is inflated, a feature cannot exist at decision time, or a linear baseline wins, the overall score is not enough.</p>
+<h2 id="audit-1-dataset-bias-and-slice-metrics">Audit 1: Dataset Bias and Slice Metrics</h2>
+<p><code>make_biased_groups</code> draws two groups:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Group</th>
+<th>Count</th>
+<th>Feature shift</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>420</td>
+<td>0.00</td>
+<td>majority</td>
+</tr>
+<tr>
+<td>B</td>
+<td>70</td>
+<td>1.15</td>
+<td>minority, shifted sensors</td>
+</tr>
+</tbody>
+</table>
+<p>Each row has four features: two sensors, a <strong>site code</strong> equal to the group id, and a noise column. The label depends on the sensors:</p>
+<pre><code class="language-text">score = 0.9 * sensor_1 - 0.7 * sensor_2 + noise
+y = 1 if score &gt; 0.15 else 0
+</code></pre>
+<p>Group identity does not enter the true labeling rule. The site code still correlates with group membership, and group B’s sensors are shifted. A model can use the site code as a shortcut, or it can simply see fewer minority examples and fit the majority region more carefully.</p>
+<pre><code class="language-text">features:  [sensor_1, sensor_2, site_code, noise]
+label:     from sensors, not from group id
+</code></pre>
+<pre class="mermaid">flowchart LR
+  sensors[two sensors] --> y[true label]
+  group[group A or B] --> site[site code feature]
+  group --> shift[shifted sensor distribution]
+  site --> model[classifier]
+  sensors --> model
+  noise[noise column] --> model
+  model --> slices[accuracy by group]
+</pre>
+<p>The lab splits 70 percent for training and the rest for testing, trains a wide MLP, and reports:</p>
+<pre><code class="language-text">=== Audit 1: dataset bias and slice metrics ===
+train group counts: A=296  B=47
+test  group counts: A=124  B=23
+overall positive rate train=0.531
+overall test accuracy: 0.891
+slice accuracy group A (majority): 0.903
+slice accuracy group B (minority): 0.826
+slice gap (A - B): 0.077
+group B accuracy after dropping site code: 0.870
+Read the slice table before celebrating overall accuracy.
+</code></pre>
+<p>Overall test accuracy is 0.891. That number looks strong. Group A accuracy is 0.903. Group B accuracy is 0.826. The gap is 0.077. The minority test slice has only 23 rows, so the gap is a noisy estimate, and it is still the number that overall accuracy hid.</p>
+<pre><code class="language-text">accuracy
+0.90 | A *
+0.89 | overall *
+0.83 | B *
+     +----------
+</code></pre>
+<p>The second training run drops the site-code column and keeps sensors plus noise. Group B accuracy rises from 0.826 to 0.870 on this draw. Removing a spurious group marker can help the minority slice. The audit does not claim that dropping site code always helps. It claims that you should measure the slice before and after.</p>
+<pre><code class="language-text">--- slice table ---
+group A n=124  acc=0.903
+group B n=23   acc=0.826
+group B without site code  acc=0.870
+</code></pre>
+<p><code>bias_loss.png</code> stores the first MLP’s training loss. Loss falling is compatible with a slice gap. Training success and slice fairness are different measurements.</p>
+<h3 id="what-bias-means-in-this-lab">What “bias” means in this lab</h3>
+<p>The lab’s bias is a data and evaluation issue:</p>
+<ol>
+<li>Groups are unequal in count</li>
+<li>Feature distributions differ by group</li>
+<li>A site-code feature marks the group</li>
+<li>Overall accuracy is dominated by the majority</li>
+</ol>
+<p>The true label rule is the same for both groups. A model can still serve one group worse. Reporting only overall accuracy conceals that.</p>
+<h3 id="slice-design">Slice design</h3>
+<p>A useful slice is defined before looking at the test errors, uses a field available at decision time, and reports <code>n</code>. Group membership is the slice key here. In Chapter 21 the slice key was moisture. The measurement pattern is the same.</p>
+<h2 id="audit-2-overconfidence">Audit 2: Overconfidence</h2>
+<p>A classifier’s softmax probability is a reported confidence. Calibration asks whether that confidence matches reality. If the model says 0.90 on many rows, about 90 percent of those rows should be correct.</p>
+<p><code>audit_overconfidence</code> builds a noisy binary task. A teacher logit depends on two features. Then 12 percent of labels are flipped. The flips create irreducible noise: even a good model cannot be correct every time.</p>
+<p>A wide MLP trains for 40 epochs. On the test slice the lab prints:</p>
+<pre><code class="language-text">=== Audit 2: overconfidence ===
+test accuracy=0.733  mean predicted confidence=0.865
+If mean confidence sits well above accuracy, the model is overconfident.
+Reliability bins: mean_conf | empirical_acc | count
+  0.564 | 0.600 | 20
+  0.762 | 0.700 | 20
+  0.966 | 0.775 | 80
+mean confidence after a simple temperature soften (T=1.8): 0.803
+Softening does not change argmax accuracy; it only changes reported confidence.
+</code></pre>
+<p>Mean confidence is 0.865. Test accuracy is 0.733. The gap is 0.132. The model is overconfident on this draw.</p>
+<pre><code class="language-text">confidence vs accuracy
+0.87 | mean confidence *
+0.73 | test accuracy   *
+     +----------------
+</code></pre>
+<h3 id="reliability-bins">Reliability bins</h3>
+<p><code>expected_calibration_bins</code> groups test rows by predicted confidence. For each bin it reports mean confidence, empirical accuracy, and count.</p>
+<pre><code class="language-text">bin mean_conf   empirical_acc   count
+low    0.564         0.600        20
+mid    0.762         0.700        20
+high   0.966         0.775        80
+</code></pre>
+<p>The high-confidence bin is the warning. Eighty test rows received mean confidence 0.966, and only 77.5 percent of them were correct. A well-calibrated bin would have empirical accuracy near its mean confidence.</p>
+<pre><code class="language-text">reliability sketch
+empirical
+1.00 |                 ideal diagonal
+0.78 |                    *
+0.70 |              *
+0.60 |         *
+     +---------------------- mean conf
+      0.56  0.76  0.97
+</code></pre>
+<p>Empty bins are skipped in the printout. Always read <code>count</code>. A bin of three rows cannot support a calibration claim.</p>
+<h3 id="temperature-softening">Temperature softening</h3>
+<p>The lab applies a simple soften:</p>
+<pre><code class="language-python">tempered = torch.softmax(torch.log(probs.clamp_min(1e-8)) / 1.8, dim=1)
+</code></pre>
+<p>Dividing log-probabilities by <code>T = 1.8</code> pulls probabilities toward a less extreme distribution. Mean confidence falls from 0.865 to 0.803. Argmax predictions stay the same, so accuracy stays 0.733. Softening changes the reported confidence. It does not repair a wrong decision.</p>
+<p>Production calibration often fits <code>T</code> on a held-out validation slice. The lab uses a fixed <code>T</code> as a sketch. The measurement to remember is the gap between confidence and accuracy, plus the reliability bins.</p>
+<pre class="mermaid">flowchart TD
+  logits[model logits] --> sm[softmax]
+  sm --> conf[max probability]
+  sm --> pred[argmax]
+  pred --> acc[empirical accuracy]
+  conf --> gap[compare with accuracy]
+  conf --> bins[reliability bins]
+  sm --> temp[temperature soften]
+  temp --> conf2[lower mean confidence]
+</pre>
+<p><code>overconf_loss.png</code> stores the training curve. A low training loss can coexist with overconfidence, especially after label noise and a flexible MLP.</p>
+<h3 id="why-overconfidence-matters">Why overconfidence matters</h3>
+<p>A downstream rule might say “auto-accept if confidence &gt; 0.95.” On this draw, the high bin’s 0.966 mean confidence did not deliver 0.966 accuracy. An auto-accept rule built on uncalibrated scores would over-trust the model. Reporting confidence without a reliability check is incomplete.</p>
+<h2 id="audit-3-leakage">Audit 3: Leakage</h2>
+<p>Leakage is a feature that would not be available at decision time, or that copies the answer. Chapter 04 warned about scaling leaks. This audit uses a blunt leak: a column equal to the label.</p>
+<pre><code class="language-python">leak = y.float().unsqueeze(1)
+honest = x
+leaked = torch.cat([x, leak], dim=1)
+</code></pre>
+<p>Two linear models train for 25 epochs, one on three honest features and one on four features that include the leak.</p>
+<pre><code class="language-text">=== Audit 3: leakage reminder ===
+honest features test accuracy: 0.917
+leaked-label feature test accuracy: 1.000
+leaked model when the leak column is missing at inference: 0.775
+A near-perfect leaked score is a warning, not a victory.
+</code></pre>
+<p>The honest model reaches 0.917. The leaked model reaches 1.000. The perfect score is the leak: the model can read <code>y</code> from the extra column.</p>
+<p>Deployment then removes the leak. The lab fills the missing column with zeros and scores the leaked model again. Accuracy falls to 0.775, <strong>below</strong> the honest model. The leaked model spent capacity on a column that disappeared. The honest model learned the sensors.</p>
+<pre><code class="language-text">honest test acc          0.917
+leaked test acc          1.000   &lt;- warning
+leaked, leak missing     0.775   &lt;- deployment reality
+</code></pre>
+<pre class="mermaid">flowchart TD
+  y[label] --> leak[illegal feature]
+  x[honest sensors] --> honest[honest model]
+  x --> leaked[leaked model]
+  leak --> leaked
+  leaked --> perfect[test acc 1.000]
+  leaked --> missing[leak column zeroed]
+  missing --> drop[acc 0.775]
+</pre>
+<h3 id="how-leaks-appear-in-real-tables">How leaks appear in real tables</h3>
+<p>Common leaks include:</p>
+<ul>
+<li>a status field written after the decision</li>
+<li>a target-derived aggregate computed on the full dataset</li>
+<li>a future timestamp</li>
+<li>an identifier that is unique to labeled rows</li>
+<li>a preprocessing statistic fit on train plus test</li>
+</ul>
+<p>The audit’s missing-column test is a general tool. If a feature cannot exist at decision time, simulate its absence and re-score. A collapse in accuracy is the diagnosis.</p>
+<p>A near-perfect score on a messy real problem is also a leak hunt. Perfect accuracy is possible on clean toy tasks. It is rare on noisy operational labels. Ask which column made perfection easy.</p>
+<h2 id="audit-4-when-a-classical-baseline-beats-a-deep-net">Audit 4: When a Classical Baseline Beats a Deep Net</h2>
+<p>Deep networks are flexible. Flexibility is useful when the data are plentiful and the pattern is complex. On a tiny, mostly linear table, flexibility can memorize noise.</p>
+<p><code>make_small_linear_task</code> draws 80 rows with 16 features. Only the first three features have nonzero true weights. The rest are unused noise features. Labels include modest noise.</p>
+<p>The audit uses a local seed, 19, so it stays independent of earlier demos. Only 28 rows are used for training. 52 rows remain for testing.</p>
+<pre><code class="language-text">=== Audit 4: when a classical baseline beats a deep net ===
+tiny data: train=28 test=52 features=16
+linear train acc=1.000  test acc=0.769
+wide MLP train acc=1.000  test acc=0.615
+Result: the linear baseline wins on held-out accuracy.
+On tiny, mostly linear problems, extra capacity often memorizes noise.
+Always fit a simple baseline before declaring a neural net necessary.
+</code></pre>
+<p>Both models reach training accuracy 1.000. The linear model’s test accuracy is 0.769. The wide MLP’s test accuracy is 0.615. The MLP memorized the 28 training rows and generalized worse.</p>
+<pre><code class="language-text">                 train acc    test acc
+linear            1.000        0.769
+wide MLP          1.000        0.615
+</code></pre>
+<pre class="mermaid">flowchart LR
+  tiny[28 training rows] --> lin[linear baseline]
+  tiny --> mlp[wide MLP]
+  lin --> te[held-out accuracy]
+  mlp --> te
+  te --> pick[keep the baseline as reference]
+</pre>
+<p><code>linear_small_n.png</code> and <code>mlp_small_n.png</code> store the two training curves. Training loss can look excellent for both. Held-out accuracy is the comparison that matters.</p>
+<h3 id="capacity-sample-size-and-problem-shape">Capacity, sample size, and problem shape</h3>
+<table class="table">
+<thead>
+<tr>
+<th>Situation</th>
+<th>Likely useful model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tiny n, mostly linear</td>
+<td>linear or other classical baseline</td>
+</tr>
+<tr>
+<td>large n, images</td>
+<td>CNN or transfer</td>
+</tr>
+<tr>
+<td>sequences with memory</td>
+<td>RNN, LSTM, GRU, or Transformer</td>
+</tr>
+<tr>
+<td>mixed modalities</td>
+<td>fusion, after a baseline</td>
+</tr>
+</tbody>
+</table>
+<p>The audit does not say neural nets are unnecessary. It says a neural net has to beat a simple baseline on the same split. Chapter 21 already followed that rule with a tabular linear baseline.</p>
+<p>If the MLP wins on another seed, the lab still prints that the baseline remains the reference. One draw is not a license to skip the baseline next time.</p>
+<h2 id="worked-walkthrough-of-the-lab-code">Worked Walkthrough of the Lab Code</h2>
+<p>Open <code>code/ch22_ethics_limitations/main.py</code> beside this section. <code>main()</code> seeds with 21, stays on CPU, and runs the four audits in order. Each audit prints numbers. <code>print_audit_card</code> closes the run.</p>
+<h3 id="shared-helpers">Shared helpers</h3>
+<p><code>train_classifier</code> is a short Adam loop with cross-entropy. <code>predict</code> switches to eval mode and returns argmax predictions plus softmax probabilities. <code>LinearSoftmax</code> and <code>WideMLP</code> are the two model families. The audits reuse them so the measurement code stays visible.</p>
+<h3 id="stage-order">Stage order</h3>
+<ol>
+<li>Bias and slice metrics</li>
+<li>Overconfidence and reliability bins</li>
+<li>Leakage and missing-column inference</li>
+<li>Linear versus wide MLP on tiny n</li>
+<li>Limitation card</li>
+</ol>
+<pre><code class="language-text">=== Limitation card ===
+1. Report slice metrics, not only overall accuracy.
+2. Compare predicted confidence with empirical hit rate.
+3. Hunt for features that cannot exist at decision time.
+4. Fit a linear or rule baseline on the same split.
+5. If the model fails a slice or a missing-feature test, do not ship the overall score.
+</code></pre>
+<pre class="mermaid">sequenceDiagram
+  participant Main
+  participant Bias
+  participant Conf
+  participant Leak
+  participant Base
+  Main->>Bias: slice A vs B, drop site code
+  Main->>Conf: accuracy, mean confidence, bins
+  Main->>Leak: honest, leaked, missing leak
+  Main->>Base: linear vs wide MLP
+  Main->>Main: print limitation card
+</pre>
+<h3 id="figures-written-by-the-lab">Figures written by the lab</h3>
+<ul>
+<li><code>bias_loss.png</code></li>
+<li><code>overconf_loss.png</code></li>
+<li><code>linear_small_n.png</code></li>
+<li><code>mlp_small_n.png</code></li>
+</ul>
+<p>The leakage audit prints numbers and writes no figure. The missing-column accuracy is the figure of merit.</p>
+<h2 id="recomputing-the-slice-average">Recomputing the Slice Average</h2>
+<p>The representative bias audit printed:</p>
+<pre><code class="language-text">group A n=124  acc=0.903
+group B n=23   acc=0.826
+overall        acc=0.891
+</code></pre>
+<p>The overall accuracy is the weighted average:</p>
+<pre><code class="language-text">(124 * 0.903 + 23 * 0.826) / 147
+= (111.972 + 18.998) / 147
+= 130.970 / 147
+≈ 0.891
+</code></pre>
+<p>That arithmetic is the reason overall accuracy can look healthy while a slice lags. Group A supplies 124 of 147 test rows. A weaker minority slice moves the overall number only a little.</p>
+<pre><code class="language-text">majority weight 124/147 ≈ 0.844
+minority weight  23/147 ≈ 0.156
+</code></pre>
+<p>Always publish the counts with the slice accuracies. A gap without <code>n</code> cannot be interpreted.</p>
+<h2 id="a-tiny-calibration-calculation">A Tiny Calibration Calculation</h2>
+<p>Suppose ten test rows have predicted confidence 0.90, and seven of them are correct. Empirical accuracy in that bin is 0.70. The bin is overconfident by 0.20.</p>
+<pre><code class="language-text">gap = mean_confidence - empirical_accuracy
+</code></pre>
+<p>The lab’s high bin had mean confidence 0.966 and empirical accuracy 0.775, a gap of about 0.191. Expected calibration error averages such gaps, weighted by bin counts. The lab does not print a single ECE number; the bins themselves are the teaching object. You can compute ECE from the printed rows:</p>
+<pre><code class="language-text">ECE ≈ (20/120)*|0.564-0.600| + (20/120)*|0.762-0.700| + (80/120)*|0.966-0.775|
+≈ (20/120)*0.036 + (20/120)*0.062 + (80/120)*0.191
+≈ 0.006 + 0.010 + 0.127
+≈ 0.143
+</code></pre>
+<p>The high bin dominates because it holds 80 of 120 test rows. Calibration work that ignores the heavy bin will miss the operational risk.</p>
+<pre class="mermaid">flowchart LR
+  bins[reliability bins] --> gap[per-bin confidence gap]
+  gap --> w[weight by count]
+  w --> ece[weighted average gap]
+</pre>
+<h2 id="leak-tests-beyond-the-label-column">Leak Tests Beyond the Label Column</h2>
+<p>The lab’s leak is obvious on purpose. Real leak hunts use the same missing-feature pattern on subtler columns:</p>
+<ol>
+<li>Train with the suspect column</li>
+<li>Train without it</li>
+<li>Score the with-column model after zeroing or dropping that column</li>
+<li>Compare with a time-respecting split if the column is a timestamp</li>
+</ol>
+<pre><code class="language-text">if accuracy collapses when a column is removed at inference,
+the model depended on a feature that may not exist at decision time
+</code></pre>
+<p>A column that is available at decision time and still improves honest accuracy is a real feature. A column that is a rewritten label is a leak. The missing-column test does not replace domain knowledge; it makes the dependence measurable.</p>
+<h2 id="baseline-discipline-on-tiny-tables">Baseline Discipline on Tiny Tables</h2>
+<p>Audit 4’s training accuracy of 1.000 for both models is the trap. Memorizing 28 rows is easy for a wide MLP with 16 inputs. Held-out accuracy separated the models: 0.769 versus 0.615.</p>
+<pre><code class="language-text">train acc answers: can the model fit these rows?
+test acc answers:  does the fit travel?
+</code></pre>
+<p>When <code>n</code> is tiny, prefer the model that travels. Extra hidden units are not free. They spend degrees of freedom on noise features. The lab’s unused 13 noise columns make that temptation concrete.</p>
+<h2 id="from-audits-to-a-shipping-decision">From Audits to a Shipping Decision</h2>
+<p>A shipping decision needs more than a single metric. A practical review packet includes:</p>
+<pre><code class="language-text">1. overall test metrics on a locked split
+2. slice table with counts
+3. reliability bins or a confidence-accuracy gap
+4. a missing-feature or time-travel leak check
+5. a simple baseline on the same split
+6. a statement of who is affected by false positives and false negatives
+</code></pre>
+<p>The lab covers the first five with synthetic numbers. The sixth is a product question. In the capstone, a false keep of a bad crate and a false rework of a good crate have different costs. The confusion matrix made those two errors countable. Ethics starts from countable errors.</p>
+<h3 id="human-review">Human review</h3>
+<p>When confidence is low, or when a slice is weak, a human review queue can catch errors. That queue is useful only if the confidence scores are calibrated enough to rank cases. Audit 2 is the check that makes a review threshold meaningful.</p>
+<h3 id="documentation">Documentation</h3>
+<p>Record the training data window, the slice keys, the baseline score, and the known missing-feature risks. Chapter 20 stored validation accuracy in a checkpoint. A limitation note belongs beside that number.</p>
+<h2 id="limitations-of-deep-learning-stated-as-checks">Limitations of Deep Learning, Stated as Checks</h2>
+<p>Deep learning is a powerful function approximator. It is not a guarantee of:</p>
+<ul>
+<li>good performance on under-sampled groups</li>
+<li>calibrated probabilities</li>
+<li>robustness to missing or shifted features</li>
+<li>superiority over a linear model on every table</li>
+<li>causal understanding of the label</li>
+<li>safe behavior outside the training distribution</li>
+</ul>
+<p>Each item on that list has a corresponding check in this lab or in earlier chapters. The checks are finite. Passing them does not prove the model is wise. Failing them is enough to stop a ship decision.</p>
+<pre><code class="language-text">training distribution  --&gt;  model  --&gt;  scores
+      ^                               |
+      |                               v
+shift, slices, missing features, calibration
+</code></pre>
+<h2 id="hyperparameters-and-audit-settings-worth-changing">Hyperparameters and Audit Settings Worth Changing</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Lab value</th>
+<th>What you should observe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>group B count</td>
+<td>70</td>
+<td>fewer minority rows widen uncertainty</td>
+</tr>
+<tr>
+<td>site-code drop</td>
+<td>sensors + noise</td>
+<td>minority accuracy may change</td>
+</tr>
+<tr>
+<td>label flip rate</td>
+<td>0.12</td>
+<td>more flips lower accuracy and can worsen calibration</td>
+</tr>
+<tr>
+<td>temperature</td>
+<td>1.8</td>
+<td>larger T lowers mean confidence</td>
+</tr>
+<tr>
+<td>leak fill value</td>
+<td>0.0</td>
+<td>the missing-column score</td>
+</tr>
+<tr>
+<td>tiny train size</td>
+<td>28</td>
+<td>smaller n favors the linear baseline</td>
+</tr>
+<tr>
+<td>seed</td>
+<td>21, audit 4 uses 19</td>
+<td>numbers move; the audit questions stay</td>
+</tr>
+</tbody>
+</table>
+<p>Change one setting, predict the printed comparison, then run.</p>
+<h2 id="common-mistakes-and-debugging-tips">Common Mistakes and Debugging Tips</h2>
+<p><strong>Celebrating overall accuracy while a slice lags.</strong><br />
+Print the slice table first.</p>
+<p><strong>Ignoring slice counts.</strong><br />
+A minority test slice of 23 rows is small. Say so.</p>
+<p><strong>Treating softmax outputs as calibrated probabilities.</strong><br />
+Compare mean confidence with accuracy and read the bins.</p>
+<p><strong>Assuming temperature scaling improves accuracy.</strong><br />
+It changes confidence. Argmax stays the same.</p>
+<p><strong>Keeping a feature that copies the label because test accuracy looks perfect.</strong><br />
+Run the missing-column test.</p>
+<p><strong>Filling a missing leak with zeros and calling the model robust.</strong><br />
+The lab’s drop from 1.000 to 0.775 is a failure, not a robustness badge.</p>
+<p><strong>Skipping the linear baseline because the MLP trains to 1.000 train accuracy.</strong><br />
+Held-out accuracy is the comparison. The MLP’s train accuracy of 1.000 was memorization.</p>
+<p><strong>Fitting the baseline on a different split.</strong><br />
+Use the same rows.</p>
+<p><strong>Changing the generator and the model in one edit.</strong><br />
+Keep audits interpretable.</p>
+<p><strong>Using test labels to choose slices after seeing errors.</strong><br />
+Define slice keys in advance.</p>
+<p><strong>Reporting calibration on the training set.</strong><br />
+Use held-out rows.</p>
+<p><strong>Shipping because four audits “mostly passed.”</strong><br />
+The limitation card’s last line is the stop rule: a failed slice or missing-feature test blocks the overall score.</p>
+<p>A short debugging checklist:</p>
+<pre><code class="language-text">1. print group counts and the slice accuracy table
+2. print mean confidence, test accuracy, and reliability bins
+3. compare honest, leaked, and missing-leak accuracies
+4. compare linear and MLP test accuracy on the tiny table
+5. write the limitation card with the actual numbers beside each line
+6. if any stop condition fails, do not ship the overall score
+</code></pre>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Slice arithmetic.</strong> From the printed group A and group B accuracies and counts, recompute overall accuracy as a weighted average. Match 0.891 within rounding.</p>
+</li>
+<li><p><strong>Gap threshold.</strong> Suppose a review rule says “do not ship if the slice gap exceeds 0.05.” Does the representative audit pass?</p>
+</li>
+<li><p><strong>Site-code ablation.</strong> Re-run audit 1 and record group B accuracy with and without the site code. Did dropping the site code help on your run?</p>
+</li>
+<li><p><strong>Reliability plot.</strong> Draw the three printed bins with mean confidence on the x-axis and empirical accuracy on the y-axis. Sketch the ideal diagonal.</p>
+</li>
+<li><p><strong>Temperature sweep.</strong> Apply <code>T = 1.0</code>, <code>1.8</code>, and <code>3.0</code> to the overconfidence probabilities. Record mean confidence. Does argmax accuracy change?</p>
+</li>
+<li><p><strong>Flip rate.</strong> Raise the label flip rate from 0.12 to 0.30. What happens to accuracy and to the confidence gap?</p>
+</li>
+<li><p><strong>Softer leak.</strong> Replace the leaked column with <code>y + 0.05 * noise</code>. Does test accuracy still look suspiciously high? Does the missing-column test still drop?</p>
+</li>
+<li><p><strong>Honest missing feature.</strong> Zero one honest sensor at inference and re-score the honest model. Compare the drop with the leaked missing-column drop.</p>
+</li>
+<li><p><strong>Tiny-n sweep.</strong> Repeat audit 4 with 28, 80, and 200 training rows, keeping a held-out set. At which size does the MLP catch the linear baseline?</p>
+</li>
+<li><p><strong>Limitation card with numbers.</strong> Fill the five card lines with the representative lab numbers. Mark each line pass or fail using your own shipping thresholds, and state those thresholds.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Ethics and limitations, in this lab, are audits with printed numbers. Overall accuracy of 0.891 hid a minority-slice accuracy of 0.826. Mean confidence of 0.865 sat above test accuracy of 0.733, and the high-confidence bin was right only 77.5 percent of the time. A leaked label column produced test accuracy 1.000 and then fell to 0.775 when the leak was missing. On 28 training rows, a linear baseline beat a wide MLP, 0.769 to 0.615, even though both memorized the training set.</p>
+<p>The limitation card turns those measurements into a stop rule. Report slices. Compare confidence with hit rate. Hunt for features that cannot exist at decision time. Fit a simple baseline. If a slice or a missing-feature test fails, do not ship the overall score.</p>
+<p>This chapter closes the teaching sequence. The models, metrics, and checkpoints from earlier chapters remain useful. They become responsible only when the evaluation asks where they fail.</p>
+<h2 id="preview-after-the-book">Preview: After the Book</h2>
+<p>The 22 chapters built a path from math and arrays to tensors, pipelines, convolutional and recurrent models, embeddings, attention, Transformers, debugging, deployment, a capstone, and these audits. The next work is yours: pick a small real table or a synthetic task of your own, write a baseline, train a model, save a checkpoint, and run the limitation card.</p>
+<p>Keep the study method from the preface. Read the concept, run the lab, change one factor, predict the printout, and verify. When a number looks too good, run the leak audit. When a number looks good on average, print the slices. When a network looks necessary, fit the linear baseline first.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-22-ethics-and-limitations">Chapter 22 — Ethics and Limitations</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-the-score-is-not-the-whole-decision">Motivation: The Score Is Not the Whole Decision</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#audit-1-dataset-bias-and-slice-metrics">Audit 1: Dataset Bias and Slice Metrics</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#what-bias-means-in-this-lab">What “bias” means in this lab</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#slice-design">Slice design</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#audit-2-overconfidence">Audit 2: Overconfidence</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#reliability-bins">Reliability bins</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#temperature-softening">Temperature softening</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#why-overconfidence-matters">Why overconfidence matters</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#audit-3-leakage">Audit 3: Leakage</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#how-leaks-appear-in-real-tables">How leaks appear in real tables</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#audit-4-when-a-classical-baseline-beats-a-deep-net">Audit 4: When a Classical Baseline Beats a Deep Net</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#capacity-sample-size-and-problem-shape">Capacity, sample size, and problem shape</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-walkthrough-of-the-lab-code">Worked Walkthrough of the Lab Code</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#shared-helpers">Shared helpers</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-order">Stage order</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#figures-written-by-the-lab">Figures written by the lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#recomputing-the-slice-average">Recomputing the Slice Average</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#a-tiny-calibration-calculation">A Tiny Calibration Calculation</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#leak-tests-beyond-the-label-column">Leak Tests Beyond the Label Column</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#baseline-discipline-on-tiny-tables">Baseline Discipline on Tiny Tables</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#from-audits-to-a-shipping-decision">From Audits to a Shipping Decision</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#human-review">Human review</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#documentation">Documentation</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#limitations-of-deep-learning-stated-as-checks">Limitations of Deep Learning, Stated as Checks</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#hyperparameters-and-audit-settings-worth-changing">Hyperparameters and Audit Settings Worth Changing</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes-and-debugging-tips">Common Mistakes and Debugging Tips</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-after-the-book">Preview: After the Book</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

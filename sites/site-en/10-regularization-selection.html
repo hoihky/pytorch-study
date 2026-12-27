@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 10 — Regularization and Model Selection · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 10 — Regularization and Model Selection</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-10-regularization-and-model-selection">Chapter 10 — Regularization and Model Selection</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch10_regularization_selection/main.py</code><br />
+Run from the repository root: <code>python -m code.ch10_regularization_selection.main</code></p>
+</blockquote>
+<p>Chapter 09 showed that a deep MLP can draw a curved boundary. Capacity is useful when the pattern is real. Capacity is dangerous when the training set is small and noisy: the same model can memorize accidents of the sample. This chapter studies that failure, then studies the repairs. Early stopping restores the epoch with the best validation loss. Weight decay penalizes large weights. A smaller architecture lowers capacity. A tiny hyperparameter search chooses among those knobs with validation scores. The test set reports the frozen choice once.</p>
+<p>The companion lab trains on a tiny two-moons table. Two interleaving half-circles, 80 training points, additive noise. A wide MLP can drive training accuracy to 1.0. Validation loss tells you when that memorization has gone too far.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter you should be able to:</p>
+<ul>
+<li>Recognize overfitting from a widening gap between training and validation curves.</li>
+<li>Explain generalization gap as training accuracy minus validation accuracy.</li>
+<li>Implement early stopping with patience and <code>min_delta</code>, and restore the best validation checkpoint.</li>
+<li>Add weight decay through the optimizer and describe its effect on the train-validation gap.</li>
+<li>Compare a high-capacity MLP with a tiny MLP on the same noisy split.</li>
+<li>Run a grid search over learning rate and weight decay, selecting by validation loss.</li>
+<li>Keep the test set closed until the search winner is frozen.</li>
+<li>Read paired train/validation plots and a search heatmap.</li>
+</ul>
+<h2 id="how-to-run-the-lab">How to Run the Lab</h2>
+<p>From the repository root, after installing <code>requirements.txt</code>:</p>
+<pre><code class="language-bash">python -m code.ch10_regularization_selection.main
+</code></pre>
+<p>The script seeds the run, trains several wide and tiny models, searches a 3-by-3 grid, and writes figures under <code>code/ch10_regularization_selection/outputs/</code>.</p>
+<pre class="mermaid">flowchart LR
+  moons[Tiny two-moons train set] --> over[Wide MLP, no regularization]
+  over --> stop[Early stopping]
+  over --> decay[Weight decay]
+  moons --> tiny[Tiny MLP baseline]
+  stop --> search[lr by decay grid]
+  decay --> search
+  tiny --> search
+  search --> test[Held-out test once]
+</pre>
+<h2 id="motivation-a-perfect-training-score-can-be-a-warning">Motivation: A Perfect Training Score Can Be a Warning</h2>
+<p>On a large, clean table, high training accuracy is often good news. On 80 noisy points, a wide network can store the training labels in its weights. Training loss falls toward zero. Training accuracy reaches 1.0. New points from the same moons process still carry noise the model never needed to ignore. Validation loss rises.</p>
+<pre><code class="language-text">healthy fit                     overfitting
+
+train loss falling              train loss -&gt; 0
+val loss falling                val loss falls, then rises
+train acc close to val acc      train acc 1.0, val acc lower
+</code></pre>
+<pre class="mermaid">flowchart TD
+  cap[High capacity] --> mem[Memorize training noise]
+  small[Small noisy train set] --> mem
+  mem --> gap[Train-val gap opens]
+  gap --> repair{Repair}
+  repair --> es[Early stopping]
+  repair --> wd[Weight decay]
+  repair --> tiny[Smaller model]
+</pre>
+<p>Regularization is any deliberate pressure that prefers a simpler fit. Model selection is the protocol that chooses among pressures using validation data. This chapter keeps those two ideas distinct. You may try several regularizers. You may not try them on the test set.</p>
+<h2 id="core-concepts">Core Concepts</h2>
+<h3 id="two-moons-three-splits-train-only-scaling">Two moons, three splits, train-only scaling</h3>
+<p><code>make_two_moons</code> draws two noisy half-circles. Class 0 follows <code>(cos theta, sin theta)</code>. Class 1 follows <code>(1 - cos theta, 0.45 - sin theta)</code>. Gaussian noise with standard deviation <code>0.22</code> jitters every point. The lab draws <strong>independent</strong> train, validation, and test sets from the same generator:</p>
+<pre><code class="language-text">n_train = 80
+n_val   = 120
+n_test  = 200
+</code></pre>
+<p>The training set is small on purpose. The validation set is larger so the selection signal is less jumpy. The test set is larger still so the final report is stable.</p>
+<p><code>standardize_fit</code> uses training rows only. Validation and test receive the same mean and std. <code>train_moons.png</code> shows the 80 raw training points. Look at that scatter before training. The moons are visible, and the noise is visible too. A model that traces every jitter is overfitting.</p>
+<pre><code class="language-text">class 0: upper moon
+class 1: lower moon, shifted
+noise:   each point nudged off the ideal curve
+</code></pre>
+<pre class="mermaid">flowchart LR
+  gen[Two-moons generator] --> tr[80 train]
+  gen --> va[120 val]
+  gen --> te[200 test]
+  tr --> stats[Train mean and std]
+  stats --> scale[Scale all three sets]
+</pre>
+<h3 id="two-architectures">Two architectures</h3>
+<p><code>TinyMLP</code> is one hidden layer of width 8:</p>
+<pre><code class="language-text">2 -&gt; 8 -&gt; ReLU -&gt; 2 logits
+</code></pre>
+<p><code>WideMLP</code> is three hidden layers of width 128:</p>
+<pre><code class="language-text">2 -&gt; 128 -&gt; ReLU -&gt; 128 -&gt; ReLU -&gt; 128 -&gt; ReLU -&gt; 2 logits
+</code></pre>
+<p>The wide model has far more parameters than training points. That is the overfitting instrument. The tiny model is the capacity baseline: enough to follow the moons, less able to chase every noisy point.</p>
+<pre class="mermaid">flowchart TD
+  x[2 features] --> tiny[TinyMLP width 8]
+  x --> wide[WideMLP width 128 x 3]
+  tiny --> logits[2 logits]
+  wide --> logits
+</pre>
+<p>Both models train with Adam, learning rate <code>1e-2</code> unless a search cell says otherwise, batch size 16, and <code>CrossEntropyLoss</code>. <code>fit_model</code> records train and validation loss and accuracy every epoch. Optional early stopping watches validation loss.</p>
+<h3 id="overfitting-read-from-the-curves">Overfitting, read from the curves</h3>
+<p>A seeded unregularized wide run printed:</p>
+<pre><code class="language-text">final train acc=1.000  val acc=0.942  test acc=0.960
+train loss 0.442 -&gt; 0.0000  val loss min=0.116 at epoch 13, final val loss=0.519
+generalization gap (train-val acc)=0.058
+</code></pre>
+<p>Training accuracy reached 1.0. Training loss reached <code>0.0000</code>. Validation loss bottomed at epoch 13 with value <code>0.116</code> and finished at <code>0.519</code>. The model kept training for 220 epochs after the validation minimum. Those extra epochs improved the training fit and hurt the validation loss.</p>
+<pre><code class="language-text">val loss
+| *
+|  *
+|    *                 *
+|      *             *
+|        **       **
+|          *******
++---------------------- epoch
+         epoch 13
+</code></pre>
+<pre class="mermaid">flowchart LR
+  e1[Early epochs] --> fit[Learn the moons]
+  fit --> best[Val loss minimum]
+  best --> mem[Memorize noise]
+  mem --> rise[Val loss rises]
+</pre>
+<p><code>overfit_loss.png</code> and <code>overfit_acc.png</code> plot train and validation curves together. Read them as a pair. Accuracy can stay fairly high while loss reveals overconfidence on mistakes. The lab’s generalization gap uses accuracy. The checkpoint rule uses loss. Both belong in the notebook.</p>
+<p>The unregularized test accuracy was <code>0.960</code>. Test accuracy alone can hide the validation-loss story. A model can still classify many test points correctly after it has become overconfident. Loss and calibration suffer first. Chapter 11 will add more metrics. This chapter already refuses to trust training accuracy.</p>
+<h3 id="early-stopping">Early stopping</h3>
+<p>Early stopping watches validation loss. If the loss fails to improve by at least <code>min_delta</code> for <code>patience</code> consecutive epochs, training stops. The lab uses <code>patience=18</code> and <code>min_delta=1e-4</code>. After the loop, <code>fit_model</code> reloads the best state dict, so the returned model is the checkpoint.</p>
+<pre><code class="language-text">improved = val_loss &lt; best_val - min_delta
+if improved: save state, stale = 0
+else:        stale += 1
+if stale &gt;= patience: stop
+reload best state
+</code></pre>
+<pre class="mermaid">flowchart TD
+  ep[Epoch] --> va[Val loss]
+  va --> better{Improved by min_delta?}
+  better -->|yes| save[Save best state, stale=0]
+  better -->|no| stale[stale += 1]
+  stale --> wait{stale >= patience?}
+  wait -->|no| ep
+  wait -->|yes| restore[Reload best state]
+  save --> ep
+</pre>
+<p>A seeded early-stopping run printed:</p>
+<pre><code class="language-text">stopped at epoch 31  best epoch 13
+restored val loss=0.116  val acc=0.958  test acc=0.960
+unregularized final val loss was 0.519; early stopping keeps the epoch-13 checkpoint
+</code></pre>
+<p>The best epoch matched the unregularized run’s validation minimum, which is the expected result when both runs share the seed and the same first 13 epochs. Early stopping then waited 18 stale epochs and halted at epoch 31. Restored validation loss returned to <code>0.116</code>. The unregularized final validation loss stayed at <code>0.519</code>.</p>
+<p>Patience is a waiting time. Too small, and you stop during a temporary plateau. Too large, and you waste epochs after the useful minimum. <code>min_delta</code> ignores tiny flickers that are smaller than the noise of the validation estimate.</p>
+<p><code>copy.deepcopy(model.state_dict())</code> stores tensors that will not change when later epochs update the live weights. A shallow copy would alias storage and silently follow the live model.</p>
+<h3 id="weight-decay">Weight decay</h3>
+<p>Weight decay adds a penalty that pulls weights toward zero. In Adam, the lab passes <code>weight_decay=1e-2</code>. Smaller weights usually mean a smoother function. The training fit becomes a little worse. The validation fit often becomes more stable.</p>
+<p>A seeded decay run printed:</p>
+<pre><code class="language-text">weight_decay=1e-2  train acc=0.975  val acc=0.950  test acc=0.955
+generalization gap=0.025
+</code></pre>
+<p>Training accuracy no longer sat at 1.0. The generalization gap shrank from <code>0.058</code> to <code>0.025</code>. Test accuracy was <code>0.955</code>, close to the other runs. Decay changed the fit even when the final test accuracy barely moved. Read the gap and the loss curves.</p>
+<pre><code class="language-text">no decay:   train acc 1.000, gap 0.058
+decay 1e-2: train acc 0.975, gap 0.025
+</code></pre>
+<pre class="mermaid">flowchart LR
+  loss[Cross-entropy] --> total[Training objective]
+  decay[Weight decay penalty] --> total
+  total --> step[Adam step]
+</pre>
+<p>Decay is a hyperparameter. Too little, and the wide model still memorizes. Too much, and the model underfits the moons. The search grid includes <code>0</code>, <code>1e-3</code>, and <code>1e-2</code> for that reason.</p>
+<h3 id="capacity-as-regularization">Capacity as regularization</h3>
+<p>A seeded tiny-MLP run printed:</p>
+<pre><code class="language-text">tiny MLP  train acc=0.975  val acc=0.958  test acc=0.960
+</code></pre>
+<p>The tiny model never reached perfect training accuracy. Validation and test accuracy matched the better wide-model protocols. On this table, reducing capacity was enough. That will not always be true. Some patterns need width. The habit is to train the small model first and treat extra capacity as a choice that must earn its keep on validation data.</p>
+<pre class="mermaid">flowchart TD
+  tiny[Tiny MLP] --> v1[Val score]
+  wide[Wide MLP] --> v2[Val score]
+  v1 --> pick{Which val score wins?}
+  v2 --> pick
+  pick --> test[Score that choice on test]
+</pre>
+<h3 id="hyperparameter-search">Hyperparameter search</h3>
+<p>The lab searches learning rates <code>{3e-3, 1e-2, 3e-2}</code> and weight decays <code>{0, 1e-3, 1e-2}</code>. Each of the nine cells reseeds, builds a fresh <code>WideMLP</code>, trains up to 120 epochs with patience 16, then records validation accuracy, validation loss, and test accuracy. Selection uses <strong>validation loss</strong>. Test accuracy is printed for teaching, and the winner is the cell with the lowest validation loss.</p>
+<p>A seeded search printed:</p>
+<pre><code class="language-text">lr=0.003  wd=0      val_loss=0.097  val_acc=0.958  test_acc=0.965  stopped=37
+lr=0.003  wd=0.001  val_loss=0.102  val_acc=0.950  test_acc=0.960  stopped=37
+lr=0.003  wd=0.01   val_loss=0.109  val_acc=0.950  test_acc=0.950  stopped=110
+lr=0.01   wd=0      val_loss=0.116  val_acc=0.958  test_acc=0.960  stopped=29
+lr=0.01   wd=0.001  val_loss=0.101  val_acc=0.958  test_acc=0.960  stopped=30
+lr=0.01   wd=0.01   val_loss=0.107  val_acc=0.958  test_acc=0.960  stopped=120
+lr=0.03   wd=0      val_loss=0.120  val_acc=0.958  test_acc=0.950  stopped=33
+lr=0.03   wd=0.001  val_loss=0.086  val_acc=0.958  test_acc=0.955  stopped=25
+lr=0.03   wd=0.01   val_loss=0.106  val_acc=0.958  test_acc=0.965  stopped=112
+
+Selected by validation loss: lr=0.03  weight_decay=0.001  val_loss=0.086  val_acc=0.958  held-out test_acc=0.955
+</code></pre>
+<pre><code class="language-text">heatmap of val accuracy, cartoon
+
+wd:     0      1e-3    1e-2
+3e-3   0.96    0.95    0.95
+1e-2   0.96    0.96    0.96
+3e-2   0.96    0.96    0.96
+</code></pre>
+<p>Validation accuracy was almost flat across the grid. Validation loss still distinguished the cells. The winner’s test accuracy, <code>0.955</code>, was not the highest test number in the printout. That is the point of the protocol. You select with validation. You report test. You do not go back and pick the cell with the best test accuracy.</p>
+<pre class="mermaid">flowchart TD
+  grid[Nine candidates] --> val[Score each on validation]
+  val --> win[Keep lowest val loss]
+  win --> once[Evaluate that one model on test]
+</pre>
+<p><code>search_heatmap.png</code> writes validation accuracy. Overlay the printed validation losses in your notes, because the lab selected by loss.</p>
+<p>Reseeding every cell matters. Without <code>set_seed(42)</code> inside the loop, later cells would inherit a different random stream and the comparison would mix architecture luck with hyperparameter effects.</p>
+<h3 id="the-lab-summary">The lab summary</h3>
+<pre><code class="language-text">overfit wide MLP test acc     : 0.960
+early-stopped wide MLP test   : 0.960
+weight-decay wide MLP test    : 0.955
+tiny MLP test                 : 0.960
+search winner test            : 0.955
+</code></pre>
+<p>On this seeded draw the test accuracies clustered. The training curves did not. Overfitting was visible in validation loss even when test accuracy stayed near 0.96. A later, noisier table can move test accuracy as well. The protocol stays the same.</p>
+<h2 id="worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</h2>
+<p>Open <code>code/ch10_regularization_selection/main.py</code> beside this section.</p>
+<h3 id="step-1-three-independent-draws">Step 1 — three independent draws</h3>
+<p><code>main</code> builds train, val, and test with one <code>Generator</code>. Scaling uses training statistics. Three loaders follow: train shuffled, val and test unshuffled.</p>
+<h3 id="step-2-overfit-demo">Step 2 — overfit demo</h3>
+<p>A fresh wide model trains 220 epochs with no decay and no patience. The lab prints final accuracies, the validation-loss minimum, the final validation loss, and the generalization gap. Two paired plots are written.</p>
+<h3 id="step-3-early-stopping">Step 3 — early stopping</h3>
+<p>The same wide architecture reseeds and trains with patience 18. After restore, the lab scores validation and test. Compare restored validation loss with the unregularized final validation loss.</p>
+<h3 id="step-4-weight-decay">Step 4 — weight decay</h3>
+<p>A fresh wide model trains 220 epochs with <code>weight_decay=1e-2</code>. Compare train accuracy and the gap with the overfit demo.</p>
+<h3 id="step-5-tiny-baseline">Step 5 — tiny baseline</h3>
+<p><code>TinyMLP</code> trains 220 epochs with no decay. This is the capacity control.</p>
+<h3 id="step-6-grid-search">Step 6 — grid search</h3>
+<p>Nine cells run. The heatmap uses validation accuracy. The printed winner uses validation loss. Test accuracy of the winner is the held-out report.</p>
+<h3 id="step-7-figures">Step 7 — figures</h3>
+<table class="table">
+<thead>
+<tr>
+<th>File</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>train_moons.png</code></td>
+<td>the 80 noisy training points</td>
+</tr>
+<tr>
+<td><code>overfit_loss.png</code></td>
+<td>wide model train vs val loss</td>
+</tr>
+<tr>
+<td><code>overfit_acc.png</code></td>
+<td>wide model train vs val accuracy</td>
+</tr>
+<tr>
+<td><code>early_stop_loss.png</code></td>
+<td>early-stopped train vs val loss</td>
+</tr>
+<tr>
+<td><code>early_stop_val_loss.png</code></td>
+<td>early-stopped val loss alone</td>
+</tr>
+<tr>
+<td><code>weight_decay_loss.png</code></td>
+<td>decay run train vs val loss</td>
+</tr>
+<tr>
+<td><code>tiny_mlp_loss.png</code></td>
+<td>tiny model train vs val loss</td>
+</tr>
+<tr>
+<td><code>search_heatmap.png</code></td>
+<td>validation accuracy over the grid</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shape-journal">Shape journal</h3>
+<pre><code class="language-text">x_train_s     (80, 2)
+batch xb      (16, 2)
+logits        (16, 2)
+labels        (16,) int64
+</code></pre>
+<p><code>fit_model</code> returns histories plus <code>best_epoch</code> and <code>stopped_epoch</code>. After restore, evaluation uses the best weights.</p>
+<h2 id="a-selection-protocol-you-can-reuse">A Selection Protocol You Can Reuse</h2>
+<pre><code class="language-text">1. Split train / val / test. Fit scalers on train.
+2. Train a small baseline.
+3. Train the candidate with a validation curve.
+4. If val loss rises, add early stopping, decay, or less capacity.
+5. Search a small grid with validation scores only.
+6. Freeze the winner.
+7. Evaluate test once.
+8. Report the validation rule and the test score together.
+</code></pre>
+<pre class="mermaid">flowchart TD
+  split[Honest splits] --> base[Small baseline]
+  base --> cand[Candidate model]
+  cand --> curve[Watch val curve]
+  curve --> grid[Small search]
+  grid --> freeze[Freeze winner]
+  freeze --> test[Test once]
+</pre>
+<p>Trying twenty ideas and quoting the best test score is a different protocol. That protocol leaks the test set into model selection. This lab prints test scores for every search cell so you can see the temptation. The selected line still follows validation loss.</p>
+<h2 id="why-validation-loss-moves-before-test-accuracy">Why Validation Loss Moves Before Test Accuracy</h2>
+<p>The overfit run finished with test accuracy <code>0.960</code> even though validation loss had climbed from <code>0.116</code> to <code>0.519</code>. That pairing is common. Accuracy only cares about argmax. Loss cares about the probability assigned to the true class. After the validation minimum, the wide model can keep the same labels on many points and still become overconfident. A later, slightly different test draw, or a deployment threshold that uses probabilities, will feel that change even if this particular test accuracy stayed high.</p>
+<pre><code class="language-text">epoch 13:   val loss 0.116, labels mostly right, confidence moderate
+epoch 220:  val loss 0.519, labels still often right, confidence brittle
+</code></pre>
+<pre class="mermaid">flowchart LR
+  mem[Memorize train noise] --> conf[Sharper train probabilities]
+  conf --> loss[Val loss rises]
+  loss --> acc[Val accuracy may lag]
+</pre>
+<p>Quote both curves. Early stopping in this lab watches loss because loss is the more sensitive instrument.</p>
+<h2 id="what-patience-is-waiting-for">What Patience Is Waiting For</h2>
+<p>Validation loss on 120 moons points is noisy. A single epoch can tick up even while the model is still improving. Patience counts consecutive failures to beat the best loss by <code>min_delta</code>. The lab’s patience of 18 means the run must see 18 stale epochs before it stops. On the seeded early-stopping run, the best epoch was 13 and the stop epoch was 31. That gap is <code>18</code> stale epochs after the last improvement, which matches the patience setting.</p>
+<pre><code class="language-text">epoch 13: improve, stale=0
+epoch 14..31: no improvement, stale grows to 18
+stop, restore epoch 13
+</code></pre>
+<p>If you set patience to 2, a brief plateau can halt a still-useful run. If you set patience to 80, you spend many epochs after the minimum. Plot the validation curve once, then choose patience from the length of typical plateaus.</p>
+<h2 id="capacity-decay-and-stopping-as-three-pressures">Capacity, Decay, and Stopping as Three Pressures</h2>
+<p>The three repairs in this lab push toward simpler fits in different ways:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Pressure</th>
+<th>What it limits</th>
+<th>Lab instrument</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early stopping</td>
+<td>how long the wide model trains</td>
+<td>patience 18, restore best</td>
+</tr>
+<tr>
+<td>Weight decay</td>
+<td>how large the weights grow</td>
+<td><code>weight_decay=1e-2</code></td>
+</tr>
+<tr>
+<td>Tiny architecture</td>
+<td>how many functions the model can represent</td>
+<td>width 8, one hidden layer</td>
+</tr>
+</tbody>
+</table>
+<p>They can be combined. The search grid already combines learning rate, decay, and early stopping. A production protocol often keeps early stopping on, then searches decay and learning rate. This lab separates the pressures first so each curve is readable, then combines them in the grid.</p>
+<pre class="mermaid">flowchart TD
+  wide[Wide MLP] --> stop[Stop at val minimum]
+  wide --> decay[Penalize large weights]
+  tiny[Tiny MLP] --> simple[Fewer parameters]
+  stop --> val[Validation comparison]
+  decay --> val
+  simple --> val
+</pre>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<p><strong>Selecting by training accuracy.</strong><br />
+The overfit wide model reached 1.0 and was the worst validation-loss story in the lab.</p>
+<p><strong>Selecting by test accuracy.</strong><br />
+The search printout includes test scores. Using them to pick the winner leaks the test set.</p>
+<p><strong>Early stopping without restoring the best state.</strong><br />
+The last epoch after patience is later than the best epoch. Reload the checkpoint.</p>
+<p><strong>Patience of 1 on a noisy validation curve.</strong><br />
+A single unlucky epoch then stops a still-improving run. The lab waits 18 epochs.</p>
+<p><strong>Weight decay so large that the moons disappear.</strong><br />
+Underfitting shows up as poor train and val accuracy together.</p>
+<p><strong>Searching on the test set “just to look.”</strong><br />
+Looking, then changing the grid, is still selection.</p>
+<p><strong>Forgetting to reseed each search cell.</strong><br />
+Initialization luck then masquerades as a hyperparameter effect.</p>
+<p><strong>Standardizing with validation rows included.</strong><br />
+Chapter 04’s leakage rule still applies.</p>
+<p><strong>Comparing a 220-epoch unregularized run with a 120-epoch search cell as if the budgets matched.</strong><br />
+Read each block against its own budget. The search uses early stopping and 120 epochs.</p>
+<p><strong>Trusting a flat accuracy heatmap and skipping loss.</strong><br />
+The lab’s validation accuracies clustered. Validation loss still picked a winner.</p>
+<p><strong>Evaluating Dropout or BatchNorm in train mode.</strong><br />
+This lab’s MLPs have neither. The habit from Chapter 09 still belongs in <code>evaluate</code>.</p>
+<p>A short audit:</p>
+<pre><code class="language-text">1. train set small enough that overfitting is possible
+2. val curves plotted with train curves
+3. early stopping restores best state
+4. search selects on validation
+5. test scored after freeze
+6. seed reset per candidate
+7. scaler fit on train
+</code></pre>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Gap arithmetic.</strong> From the overfit printout, confirm that <code>1.000 - 0.942 = 0.058</code>. Compute the decay run’s gap from its printed accuracies.</p>
+</li>
+<li><p><strong>Patience sweep.</strong> Run early stopping with patience 4 and patience 40. Record <code>stopped_epoch</code>, <code>best_epoch</code>, and restored val loss.</p>
+</li>
+<li><p><strong>min_delta.</strong> Set <code>min_delta=0.01</code> and describe how the best epoch changes.</p>
+</li>
+<li><p><strong>Decay sweep.</strong> Train the wide model with decay <code>0</code>, <code>1e-4</code>, <code>1e-2</code>, and <code>1e-1</code>. Record train acc, val acc, and gap.</p>
+</li>
+<li><p><strong>More training noise.</strong> Raise <code>noise_std</code> to <code>0.35</code>. Does the tiny MLP still match the wide early-stopped test accuracy?</p>
+</li>
+<li><p><strong>Larger train set.</strong> Set <code>n_train=400</code>. Does the unregularized wide model still drive train loss to <code>0.0000</code>?</p>
+</li>
+<li><p><strong>Select by val accuracy.</strong> Using the printed grid, which cell would win if you selected by validation accuracy, breaking ties by val loss? Does it match the lab’s winner?</p>
+</li>
+<li><p><strong>Test-set temptation.</strong> Which search cell had the highest printed test accuracy? Why is that cell the wrong automatic choice?</p>
+</li>
+<li><p><strong>Tiny versus wide plot.</strong> Overlay <code>tiny_mlp_loss.png</code> and <code>overfit_loss.png</code> in your notes. Where do the validation curves diverge?</p>
+</li>
+<li><p><strong>No restore bug.</strong> Comment out <code>model.load_state_dict(best_state)</code> and re-run early stopping. What happens to restored val loss?</p>
+</li>
+<li><p><strong>Learning rate only.</strong> Search the three learning rates with decay fixed at <code>0</code>. Record the validation-loss winner.</p>
+</li>
+<li><p><strong>Protocol memo.</strong> Write the eight-line selection protocol into your notes and tick each line against <code>main.py</code>.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Overfitting appears when a high-capacity model memorizes a small noisy training set. Training loss falls toward zero. Validation loss reaches a minimum and then rises. The lab’s unregularized wide MLP hit train accuracy <code>1.000</code> and finished with validation loss <code>0.519</code> after a minimum of <code>0.116</code> at epoch 13.</p>
+<p>Early stopping restored that epoch-13 checkpoint and recovered validation loss <code>0.116</code>. Weight decay kept training accuracy at <code>0.975</code> and shrank the generalization gap. A tiny MLP matched strong test accuracy with less capacity. A 3-by-3 search selected <code>lr=0.03</code> and <code>weight_decay=0.001</code> by validation loss, then reported test accuracy <code>0.955</code>. Test scores printed beside the grid were teaching output. They were not the selection rule.</p>
+<p>Chapter 11 keeps trained classifiers and regressors and asks how to measure them: confusion matrices, precision, recall, F1, learning curves, and slice errors.</p>
+<h2 id="preview-of-chapter-11-metrics-and-error-analysis">Preview of Chapter 11: Metrics and Error Analysis</h2>
+<p>Chapter 11 trains a three-class MLP and a regressor, then refuses to stop at one accuracy or one MSE. You will build a confusion matrix, compute per-class precision, recall, and F1, draw a learning curve as the training set grows, and slice errors by radius or by <code>|x0|</code>. A single headline number can hide a weak class or a noisy region.</p>
+<pre class="mermaid">flowchart LR
+  model[Trained model] --> cm[Confusion matrix]
+  model --> curve[Learning curve]
+  model --> slice[Slice errors]
+  cm --> report[Per-class report]
+  curve --> report
+  slice --> report
+</pre>
+<p>Keep the validation protocol from this chapter. Chapter 11’s metrics are how you inspect the frozen model after selection is finished.</p>
+<h2 id="appendix-regularization-drill">Appendix — Regularization Drill</h2>
+<p>Re-run the Chapter 10 lab twice with the same seed after changing only one knob:</p>
+<ol>
+<li>Disable early stopping and train to the maximum epoch count.</li>
+<li>Enable early stopping with the lab’s default patience.</li>
+</ol>
+<p>Write down validation loss at the chosen checkpoint in both runs. The point is not to chase a leaderboard number; it is to feel how “more training” can quietly undo a good validation minimum.</p>
+<pre><code class="language-text">run | early_stopping | best_val_epoch | best_val_loss | final_train_loss
+----|----------------|----------------|---------------|-----------------
+A   | off            |                |               |
+B   | on             |                |               |
+</code></pre>
+<h3 id="weight-decay-intuition-sketch">Weight-decay intuition sketch</h3>
+<pre><code class="language-text">loss_total = loss_data + lambda * ||w||^2
+</code></pre>
+<p>Larger <code>lambda</code> pulls parameters toward zero. Too small, and the network memorizes noise. Too large, and the model underfits even simple structure. Sweep <code>lambda</code> on a log grid when you are unsure.</p>
+<h3 id="model-selection-hygiene">Model-selection hygiene</h3>
+<ul>
+<li>Choose hyperparameters on validation only.</li>
+<li>Touch the test set once at the end.</li>
+<li>Prefer the simplest model that matches validation quality within a small margin.</li>
+</ul>
+<h3 id="closing-checklist">Closing checklist</h3>
+<ol>
+<li>I can sketch an overfit learning-curve pair.</li>
+<li>I can explain why early stopping needs a validation split.</li>
+<li>I ran <code>python -m code.ch10_regularization_selection.main</code>.</li>
+<li>I can name one risk of tuning on the test set.</li>
+</ol>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-10-regularization-and-model-selection">Chapter 10 — Regularization and Model Selection</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-to-run-the-lab">How to Run the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-a-perfect-training-score-can-be-a-warning">Motivation: A Perfect Training Score Can Be a Warning</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#core-concepts">Core Concepts</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#two-moons-three-splits-train-only-scaling">Two moons, three splits, train-only scaling</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#two-architectures">Two architectures</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#overfitting-read-from-the-curves">Overfitting, read from the curves</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#early-stopping">Early stopping</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#weight-decay">Weight decay</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#capacity-as-regularization">Capacity as regularization</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#hyperparameter-search">Hyperparameter search</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#the-lab-summary">The lab summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-1-three-independent-draws">Step 1 — three independent draws</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-2-overfit-demo">Step 2 — overfit demo</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-3-early-stopping">Step 3 — early stopping</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-4-weight-decay">Step 4 — weight decay</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-5-tiny-baseline">Step 5 — tiny baseline</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-6-grid-search">Step 6 — grid search</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-7-figures">Step 7 — figures</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#shape-journal">Shape journal</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#a-selection-protocol-you-can-reuse">A Selection Protocol You Can Reuse</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#why-validation-loss-moves-before-test-accuracy">Why Validation Loss Moves Before Test Accuracy</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#what-patience-is-waiting-for">What Patience Is Waiting For</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#capacity-decay-and-stopping-as-three-pressures">Capacity, Decay, and Stopping as Three Pressures</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes">Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-11-metrics-and-error-analysis">Preview of Chapter 11: Metrics and Error Analysis</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#appendix-regularization-drill">Appendix — Regularization Drill</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#weight-decay-intuition-sketch">Weight-decay intuition sketch</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#model-selection-hygiene">Model-selection hygiene</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#closing-checklist">Closing checklist</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

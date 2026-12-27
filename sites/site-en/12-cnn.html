@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 12 — Convolutional Neural Networks · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 12 — Convolutional Neural Networks</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-12-convolutional-neural-networks">Chapter 12 — Convolutional Neural Networks</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch12_cnn/main.py</code><br />
+Run from the repository root: <code>python -m code.ch12_cnn.main</code></p>
+</blockquote>
+<p>Earlier chapters classified points and tables. Images add a spatial layout: nearby pixels belong together, and a bar that slides two pixels to the right is still a bar. A convolutional neural network keeps that layout. Small filters slide across the image, share weights at every location, and build feature maps. Pooling then shrinks those maps. This chapter builds a tiny CNN from scratch on 16-by-16 grayscale shapes and compares it with a linear baseline that flattens the pixels.</p>
+<p>The companion lab draws four classes: horizontal bars, vertical bars, crosses, and squares. The images are synthetic and small enough to print as ASCII. The ideas scale to larger photographs. Chapter 13 will reuse a pretrained backbone. This chapter is the from-scratch foundation.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter you should be able to:</p>
+<ul>
+<li>Represent a batch of grayscale images as a tensor of shape <code>(N, 1, H, W)</code>.</li>
+<li>Compute convolution output size from input size, kernel, stride, and padding.</li>
+<li>Explain weight sharing, local receptive fields, and why flattening discards layout.</li>
+<li>Trace <code>TinyCNN</code> from a 16-by-16 input to a 4-by-4 map with 16 channels, then to 4 logits.</li>
+<li>Describe max pooling as a downsample that keeps strong local responses.</li>
+<li>Train a linear pixel baseline and a CNN with the same loaders and loss.</li>
+<li>Read ASCII previews, first-layer filters, per-class accuracy, and one misclassified image.</li>
+<li>Count CNN parameters and relate the flatten size <code>16*4*4</code> to the head.</li>
+</ul>
+<h2 id="how-to-run-the-lab">How to Run the Lab</h2>
+<p>From the repository root, after installing <code>requirements.txt</code>:</p>
+<pre><code class="language-bash">python -m code.ch12_cnn.main
+</code></pre>
+<p>The script seeds the run, prints shape arithmetic and ASCII samples, trains two models, and writes figures under <code>code/ch12_cnn/outputs/</code>.</p>
+<pre class="mermaid">flowchart LR
+  shapes[Synthetic 16x16 shapes] --> ascii[ASCII preview]
+  ascii --> base[Linear flattened baseline]
+  ascii --> cnn[TinyCNN]
+  base --> acc[Test accuracy]
+  cnn --> acc
+  cnn --> filt[First-layer filters]
+</pre>
+<h2 id="motivation-pixels-have-neighbors">Motivation: Pixels Have Neighbors</h2>
+<p>A 16-by-16 grayscale image holds 256 numbers. A linear classifier can flatten those numbers and learn 256 weights per class. That model can work on tiny, centered, noise-light shapes. It treats pixel <code>(3, 4)</code> and pixel <code>(3, 5)</code> as unrelated coordinates. It also treats a bar at row 4 and the same bar at row 10 as completely different patterns, unless the training set happens to cover every shift.</p>
+<pre><code class="language-text">a horizontal bar, two positions
+
+row 4:   ................
+         ################
+         ................
+
+row 10:  ................
+         ................
+         ################
+</code></pre>
+<p>A convolution filter that detects “bright horizontal stroke” can fire at either row. The same 3-by-3 weights are reused across the image. That reuse is <strong>weight sharing</strong>. The local window is the <strong>receptive field</strong>. Together they give the model a spatial inductive bias: nearby pixels interact, and a pattern can appear in more than one place.</p>
+<pre class="mermaid">flowchart TD
+  img[Image with spatial layout] --> flat[Flatten to 256]
+  img --> conv[Slide local filters]
+  flat --> lin[Linear classifier]
+  conv --> maps[Feature maps]
+  maps --> head[Classifier head]
+</pre>
+<p>The lab’s linear baseline is stronger than chance because the shapes are simple. The CNN’s job is to use layout. On a seeded run the baseline reached test accuracy <code>0.900</code> and the CNN reached <code>0.975</code>. The gap is the teaching result. The ASCII mistakes show what remains hard.</p>
+<h2 id="core-concepts">Core Concepts</h2>
+<h3 id="image-tensors-and-the-four-classes">Image tensors and the four classes</h3>
+<p>PyTorch convolution expects <strong>NCHW</strong> layout: batch, channels, height, width. A grayscale batch is <code>(N, 1, 16, 16)</code>. Color images would use 3 channels. The lab’s <code>make_shape_dataset</code> stacks images and inserts the channel axis with <code>[:, None, :, :]</code>.</p>
+<pre><code class="language-text">train (320, 1, 16, 16)
+val   (80, 1, 16, 16)
+test  (120, 1, 16, 16)
+</code></pre>
+<p>Each class contributes 80 training images, 20 validation images, and 30 test images. Labels are integers <code>0..3</code> with names <code>hbar</code>, <code>vbar</code>, <code>cross</code>, and <code>square</code>.</p>
+<p>The drawers place strokes at random positions and thicknesses, then add Gaussian noise and clip to <code>[0, 1]</code>. Squares are filled outlines with a dim interior. Crosses are the pixelwise maximum of a horizontal and a vertical bar.</p>
+<pre><code class="language-text">hbar     a bright horizontal stroke
+vbar     a bright vertical stroke
+cross    both strokes
+square   a hollow-looking box with a dim fill
+</code></pre>
+<p><code>ascii_image</code> maps intensities onto <code>&quot; .:-=+*#%@&quot;</code>. A seeded horizontal bar printed as a bright band across one row. A vertical bar printed as a bright column. Those previews are the first debugging tool: if the ASCII picture is noise, the drawer or the clip is wrong.</p>
+<pre><code class="language-text">class 0 hbar, sketch
+
+  .      :
+@%@%@%#@%@%%%@
+..
+</code></pre>
+<p><code>sample_shapes.png</code> shows a 4-by-4 grid, one row per class. Look at that grid before training. Position varies. Thickness varies. Noise speckles the background. A useful model must ignore those accidents and keep the shape.</p>
+<pre class="mermaid">flowchart LR
+  rng[Seeded RNG] --> draw[Draw one shape]
+  draw --> noise[Add noise and clip]
+  noise --> nchw["Stack as (N, 1, 16, 16)"]
+</pre>
+<h3 id="convolution-as-a-sliding-weighted-sum">Convolution as a sliding weighted sum</h3>
+<p>A 2-D convolution with a 3-by-3 kernel looks at a local window, multiplies by learned weights, adds a bias, and writes one output pixel. The window then slides. <code>nn.Conv2d(1, 8, kernel_size=3, padding=1)</code> means: 1 input channel, 8 output channels, 3-by-3 kernels, padding 1.</p>
+<pre><code class="language-text">input window          kernel              output pixel
+a b c                 w00 w01 w02
+d e f        times    w10 w11 w12     -&gt;  sum + bias
+g h i                 w20 w21 w22
+</code></pre>
+<p>Each of the 8 output channels has its own kernel. After the first layer, the tensor is <code>(N, 8, H_out, W_out)</code>.</p>
+<p>Padding adds a border so the window can sit on edge pixels. With padding 1, kernel 3, and stride 1, a 16-by-16 map stays 16-by-16. Stride is the step size. Stride 1 visits every location. Stride 2 skips every other location and shrinks the map.</p>
+<pre><code class="language-text">output size = floor( (size + 2*padding - kernel) / stride ) + 1
+</code></pre>
+<p>The lab’s <code>conv_output_size</code> implements that formula. A seeded run printed:</p>
+<pre><code class="language-text">conv 3x3 pad=1 stride=1 on 16x16 -&gt; 16x16
+max-pool 2x2 -&gt; 8x8
+second conv -&gt; 8x8
+second pool -&gt; 4x4  then flatten 16*4*4=256
+</code></pre>
+<pre><code class="language-text">16x16
+  | conv pad 1
+16x16 x 8 channels
+  | max-pool 2
+8x8 x 8
+  | conv pad 1
+8x8 x 16 channels
+  | max-pool 2
+4x4 x 16
+  | flatten
+256
+</code></pre>
+<pre class="mermaid">flowchart TD
+  in["(N, 1, 16, 16)"] --> c1["Conv 1 to 8, 3x3 pad 1"]
+  c1 --> r1[ReLU]
+  r1 --> p1[MaxPool 2]
+  p1 --> c2["Conv 8 to 16, 3x3 pad 1"]
+  c2 --> r2[ReLU]
+  r2 --> p2[MaxPool 2]
+  p2 --> flat["Flatten 256"]
+  flat --> fc[Linear 256 to 32 + ReLU]
+  fc --> out[Linear 32 to 4]
+</pre>
+<p>Work one size by hand:</p>
+<pre><code class="language-text">(16 + 2*1 - 3) / 1 + 1 = 16
+(16 + 0 - 2) / 2 + 1 = 8     pool kernel 2, stride 2, pad 0
+(8 + 2*1 - 3) / 1 + 1 = 8
+(8 - 2) / 2 + 1 = 4
+</code></pre>
+<p>If you change padding and forget to recompute the flatten size, <code>nn.Linear(16*4*4, 32)</code> will receive the wrong length and fail. Print shapes after each block when you edit the architecture.</p>
+<h3 id="relu-and-max-pooling">ReLU and max pooling</h3>
+<p>ReLU follows each convolution, the same nonlinearity Chapter 09 used. Max pooling with kernel 2 and stride 2 takes each 2-by-2 block and keeps the maximum:</p>
+<pre><code class="language-text">1 3     -&gt;  3
+2 0
+</code></pre>
+<p>Pooling shrinks the map, reduces later computation, and keeps the strongest local response. A horizontal-bar detector that fired somewhere in a 2-by-2 neighborhood still lights up after pooling.</p>
+<pre><code class="language-text">feature map 8x8          pooled 4x4
+each 2x2 block -&gt; max
+</code></pre>
+<pre class="mermaid">flowchart LR
+  fmap[Feature map] --> relu[ReLU]
+  relu --> pool[Max pool 2x2]
+  pool --> small[Smaller map]
+</pre>
+<p>Pooling also adds a little translation tolerance. A stroke that shifts by one pixel may land in the same pooled cell. That is helpful on this lab, where bars appear at random rows and columns.</p>
+<h3 id="tinycnn-and-the-linear-baseline">TinyCNN and the linear baseline</h3>
+<pre><code class="language-python">class TinyCNN(nn.Module):
+def __init__(self, n_classes=4):
+    super().__init__()
+    self.features = nn.Sequential(
+        nn.Conv2d(1, 8, kernel_size=3, padding=1),
+        nn.ReLU(),
+        nn.MaxPool2d(2),
+        nn.Conv2d(8, 16, kernel_size=3, padding=1),
+        nn.ReLU(),
+        nn.MaxPool2d(2),
+    )
+    self.head = nn.Sequential(
+        nn.Flatten(),
+        nn.Linear(16 * 4 * 4, 32),
+        nn.ReLU(),
+        nn.Linear(32, n_classes),
+    )
+
+def forward(self, x):
+    return self.head(self.features(x))
+</code></pre>
+<p>The convolutional trunk builds spatial features. The head flattens the 4-by-4-by-16 volume and classifies. Flattening <strong>after</strong> convolution is different from flattening the raw image: the 256 numbers are pooled feature responses.</p>
+<p><code>LinearBaseline</code> flattens the raw <code>(N, 1, 16, 16)</code> batch to <code>(N, 256)</code> and applies one linear map to 4 logits. It has no hidden layer and no spatial sharing.</p>
+<pre><code class="language-text">LinearBaseline:  256*4 + 4 = 1028 parameters
+TinyCNN:         lab prints 9604 parameters
+</code></pre>
+<p>The CNN has more parameters and a stronger bias. Parameter count alone does not decide the winner. Layout does.</p>
+<pre class="mermaid">flowchart TD
+  img["(N, 1, 16, 16)"] --> base[Flatten pixels]
+  img --> cnn[Conv trunk]
+  base --> bhead[Linear 256 to 4]
+  cnn --> chead[Flatten features, MLP head]
+  bhead --> logits[4 logits]
+  chead --> logits
+</pre>
+<h3 id="training-loop">Training loop</h3>
+<p>Both models use the same <code>train_model</code> helper: Adam, cross-entropy, train and validation accuracy each epoch. The baseline trains 12 epochs at learning rate <code>5e-2</code>. The CNN trains 14 epochs at <code>1e-3</code>. Those rates match the two architectures on this toy. A rate that suits a linear pixel model can be too large for the CNN.</p>
+<p>A seeded baseline log began and ended as:</p>
+<pre><code class="language-text">epoch 01  train_loss=1.325  train_acc=0.425  val_loss=1.339  val_acc=0.512
+epoch 12  train_loss=0.084  train_acc=1.000  val_loss=0.324  val_acc=0.887
+linear baseline test acc=0.900
+</code></pre>
+<p>The baseline memorized the training pixels and still reached 0.900 on test. Simple shapes leak class information even into a flattened vector: a horizontal bar lights a whole row, and a linear map can notice row sums.</p>
+<p>A seeded CNN log:</p>
+<pre><code class="language-text">TinyCNN parameters=9604
+epoch 01  train_loss=1.384  train_acc=0.250  val_loss=1.372  val_acc=0.250
+epoch 07  train_loss=0.903  train_acc=0.775  val_loss=0.839  val_acc=0.787
+epoch 14  train_loss=0.189  train_acc=0.969  val_loss=0.158  val_acc=1.000
+TinyCNN test acc=0.975
+</code></pre>
+<p>Epoch 1 sat at chance, <code>0.250</code> on four classes. By epoch 14 validation accuracy reached <code>1.000</code> and test accuracy <code>0.975</code>. The CNN started slower and finished higher.</p>
+<pre><code class="language-text">val acc
+|                    * CNN
+|                 *
+|              *
+|           *     * baseline
+|        *
+|  *
++---------------- epoch
+</code></pre>
+<pre class="mermaid">flowchart LR
+  batch["xb (B, 1, 16, 16)"] --> model[CNN or baseline]
+  model --> logits["(B, 4)"]
+  labels["yb (B,)"] --> loss[CrossEntropyLoss]
+  logits --> loss
+  loss --> step[Adam step]
+</pre>
+<h3 id="filters-per-class-accuracy-and-mistakes">Filters, per-class accuracy, and mistakes</h3>
+<p><code>save_first_filters</code> draws the eight first-layer 3-by-3 kernels. After training, some kernels often look like oriented edge or stroke detectors. They will not be perfect textbook filters. They are learned templates. <code>first_filters.png</code> is the picture to inspect.</p>
+<p>Per-class test accuracy on the seeded run:</p>
+<pre><code class="language-text">hbar      acc=1.000  n=30
+vbar      acc=1.000  n=30
+cross     acc=0.967  n=30
+square    acc=0.933  n=30
+misclassified test images: 3 / 120
+example miss: true=square  pred=vbar
+</code></pre>
+<p>Bars were clean. Squares were the weakest class. The printed miss showed a noisy square that the model called a vertical bar. ASCII inspection is the right next step: look at the image, not only the label pair.</p>
+<pre><code class="language-text">true=square  pred=vbar, sketch of a noisy crop
+
+@%@%@..
+*::-@
+@:-:@
+@   %
+@%@%@.
+</code></pre>
+<p>Chapter 11’s per-class habit continues here. Overall <code>0.975</code> hid a square accuracy of <code>0.933</code>.</p>
+<h2 id="worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</h2>
+<p>Open <code>code/ch12_cnn/main.py</code> beside this section.</p>
+<h3 id="step-1-shape-arithmetic">Step 1 — shape arithmetic</h3>
+<p><code>main</code> prints the four size changes before any training. Confirm them with the formula. If you later change <code>IMG_SIZE</code>, recompute every line.</p>
+<h3 id="step-2-datasets-and-ascii">Step 2 — datasets and ASCII</h3>
+<p>Three calls to <code>make_shape_dataset</code> build train, val, and test with the same noise level <code>0.12</code>. The lab prints one ASCII sample per class from the training set and writes <code>sample_shapes.png</code>.</p>
+<h3 id="step-3-loaders">Step 3 — loaders</h3>
+<p>Batch size 32 for training, 64 for validation and test. Training shuffles. Evaluation does not.</p>
+<h3 id="step-4-linear-baseline">Step 4 — linear baseline</h3>
+<p>A fresh <code>LinearBaseline</code> trains 12 epochs. Test accuracy prints. This is the “pixels as a bag of numbers” control.</p>
+<h3 id="step-5-tinycnn">Step 5 — TinyCNN</h3>
+<p>The seed is reset so CNN initialization is reproducible. Parameter count prints. Fourteen epochs of logs follow. Test accuracy prints. Training loss and validation accuracy curves are written. First-layer filters are saved.</p>
+<h3 id="step-6-per-class-report-and-one-miss">Step 6 — per-class report and one miss</h3>
+<p>Test predictions are compared class by class. If any mistakes remain, the first miss is printed as ASCII.</p>
+<h3 id="figures-written-by-the-lab">Figures written by the lab</h3>
+<table class="table">
+<thead>
+<tr>
+<th>File</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sample_shapes.png</code></td>
+<td>4-by-4 grid of training shapes</td>
+</tr>
+<tr>
+<td><code>cnn_train_loss.png</code></td>
+<td>TinyCNN training cross-entropy</td>
+</tr>
+<tr>
+<td><code>cnn_val_acc.png</code></td>
+<td>TinyCNN validation accuracy</td>
+</tr>
+<tr>
+<td><code>first_filters.png</code></td>
+<td>eight learned 3-by-3 kernels</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shape-journal-for-one-cnn-batch">Shape journal for one CNN batch</h3>
+<pre><code class="language-text">input                 (32, 1, 16, 16)
+after first conv      (32, 8, 16, 16)
+after first pool      (32, 8, 8, 8)
+after second conv     (32, 16, 8, 8)
+after second pool     (32, 16, 4, 4)
+after flatten         (32, 256)
+logits                (32, 4)
+labels                (32,) int64
+</code></pre>
+<p>Print those shapes if the head throws a size error.</p>
+<h2 id="why-convolution-fits-images">Why Convolution Fits Images</h2>
+<p>Three properties do the work:</p>
+<ol>
+<li><strong>Local connectivity.</strong> Each output pixel depends on a small window.</li>
+<li><strong>Weight sharing.</strong> The same kernel is used at every location.</li>
+<li><strong>Hierarchical maps.</strong> Later layers see combinations of earlier responses, over a larger effective window after pooling.</li>
+</ol>
+<pre><code class="language-text">layer 1: strokes and edges
+layer 2: corners, crossings, box sides
+head:    which shape is present
+</code></pre>
+<pre class="mermaid">flowchart LR
+  pix[Pixels] --> stroke[Stroke detectors]
+  stroke --> parts[Corners and crossings]
+  parts --> shape[Shape class]
+</pre>
+<p>A linear baseline can notice that some rows are bright. It cannot reuse a local stroke detector across positions except by spending separate weights on every location. On larger images that cost explodes. On this 16-by-16 toy the cost is small, and the CNN still wins on test accuracy.</p>
+<h2 id="receptive-field-grows-with-depth">Receptive Field Grows With Depth</h2>
+<p>A first-layer 3-by-3 kernel sees a 3-by-3 patch of pixels. After pooling, a second-layer 3-by-3 kernel sees a 3-by-3 patch of pooled features, which corresponds to a larger patch of the original image. By the time the head reads the 4-by-4 map, each location summarizes a wide neighborhood.</p>
+<pre><code class="language-text">layer 1: 3x3 pixels
+pool:    each cell covers 2x2
+layer 2: 3x3 pooled cells, roughly a 6x6 to 8x8 pixel neighborhood
+pool:    4x4 map, each cell a coarse region
+</code></pre>
+<pre class="mermaid">flowchart LR
+  p[Pixels] --> k1[3x3 local]
+  k1 --> pool1[Pool]
+  pool1 --> k2[3x3 on features]
+  k2 --> pool2[Coarse 4x4]
+</pre>
+<p>That growth is why two small kernels can still recognize a square that spans several pixels. The head does not look at raw pixels. It looks at pooled evidence that a box-like pattern was present somewhere in a region.</p>
+<p>If you stacked many more pools on a 16-by-16 image, the map would collapse to 1-by-1 and spatial layout would vanish. TinyCNN stops at 4-by-4 so the head still sees a coarse spatial grid.</p>
+<h2 id="weight-sharing-versus-a-fully-connected-image-layer">Weight Sharing Versus a Fully Connected Image Layer</h2>
+<p>A fully connected layer from 256 pixels to 8 hidden units would use <code>256*8 + 8 = 2056</code> parameters and would learn a separate weight for every pixel. The first CNN layer uses 8 kernels of size 3-by-3 plus biases:</p>
+<pre><code class="language-text">8 * (1*3*3) + 8 = 80 parameters
+</code></pre>
+<p>Those 80 parameters are reused at every spatial location. The saving is modest on 16-by-16 images and enormous on 224-by-224 photographs. Sharing also encodes the assumption that a useful stroke detector in the upper left is useful in the lower right.</p>
+<pre><code class="language-text">fully connected first layer:  one weight per pixel per hidden unit
+convolutional first layer:    one small kernel per output channel, shared
+</code></pre>
+<p>The linear baseline in the lab is even simpler: it maps 256 pixels directly to 4 class scores. It can still succeed when class identity is visible in global pixel sums. The CNN’s advantage is reusable local structure.</p>
+<h2 id="reading-a-training-log-for-underfitting-versus-slow-start">Reading a Training Log for Underfitting Versus Slow Start</h2>
+<p>The CNN’s first epoch sat at accuracy <code>0.250</code>, which is chance for four classes. That is a slow start. By epoch 7 validation accuracy was <code>0.787</code>, and by epoch 14 it was <code>1.000</code>. A slow start that later climbs is healthy. A curve that stays near <code>0.250</code> after 14 epochs would be underfitting or a broken input pipeline.</p>
+<pre><code class="language-text">chance:     0.25
+slow start: 0.25 then climb
+stuck:      0.25 throughout
+</code></pre>
+<p>The baseline started higher at epoch 1 (<code>val_acc=0.512</code>) because a linear map on these shapes can pick up coarse cues quickly. Final test accuracy still favored the CNN. Early accuracy and final held-out accuracy answer different questions.</p>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<p><strong>Feeding <code>(N, 16, 16)</code> into <code>Conv2d</code>.</strong><br />
+The channel axis is required. Use <code>(N, 1, 16, 16)</code>.</p>
+<p><strong>Wrong flatten size after a padding or pool change.</strong><br />
+Recompute <code>16*4*4</code> whenever spatial sizes change.</p>
+<p><strong>Forgetting ReLU between convolutions.</strong><br />
+Stacked linear convolutions collapse toward a linear map.</p>
+<p><strong>Using the baseline learning rate on the CNN.</strong><br />
+The lab uses <code>5e-2</code> for the baseline and <code>1e-3</code> for the CNN.</p>
+<p><strong>Judging only overall test accuracy.</strong><br />
+Squares scored <code>0.933</code> while bars scored <code>1.000</code>.</p>
+<p><strong>Skipping the ASCII preview.</strong><br />
+A drawer bug is obvious in ASCII and invisible in a loss curve.</p>
+<p><strong>NCHW versus NHWC confusion.</strong><br />
+PyTorch <code>Conv2d</code> wants channels before height and width.</p>
+<p><strong>Evaluating in train mode.</strong><br />
+This CNN has no BatchNorm or Dropout. <code>evaluate</code> still calls <code>model.eval()</code>.</p>
+<p><strong>Comparing train accuracy of the baseline with test accuracy of the CNN.</strong><br />
+The baseline reached train accuracy <code>1.000</code> and test accuracy <code>0.900</code>. Compare test with test.</p>
+<p><strong>Changing <code>IMG_SIZE</code> without changing the drawers’ margins.</strong><br />
+The drawers assume a 16-pixel canvas with room for strokes.</p>
+<p><strong>Expecting first-layer filters to look like clean textbook edges after 14 epochs.</strong><br />
+Look for orientation and contrast. Perfection is optional.</p>
+<p>A short audit:</p>
+<pre><code class="language-text">1. batch shape (N, 1, 16, 16)
+2. conv output sizes match the head
+3. linear baseline trained as control
+4. CNN learning rate modest
+5. per-class test accuracy printed
+6. one mistake inspected as ASCII
+7. first-layer filters saved
+</code></pre>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Size formula.</strong> Compute the output size of a 3-by-3 convolution with padding 0 and stride 1 on a 16-by-16 map. What flatten size would TinyCNN need if both convolutions used padding 0 and pooling stayed the same?</p>
+</li>
+<li><p><strong>Parameter count.</strong> Count TinyCNN parameters by hand: two conv layers and two linear layers, including biases. Confirm <code>9604</code>.</p>
+</li>
+<li><p><strong>No pooling.</strong> Replace both pools with identity and fix the flatten size. Does training still run? What happens to the head input length?</p>
+</li>
+<li><p><strong>Baseline epochs.</strong> Train the linear baseline for 30 epochs. Does test accuracy pass <code>0.900</code>?</p>
+</li>
+<li><p><strong>CNN learning rate.</strong> Train TinyCNN at <code>1e-2</code> and at <code>1e-4</code>. Record epoch-14 validation accuracy.</p>
+</li>
+<li><p><strong>Noise.</strong> Raise <code>noise_std</code> to <code>0.25</code>. Which class loses the most test accuracy?</p>
+</li>
+<li><p><strong>More channels.</strong> Change the trunk to 16 then 32 channels and fix the flatten size. Does test accuracy move?</p>
+</li>
+<li><p><strong>ASCII miss.</strong> If your run has mistakes, copy the printed ASCII miss into your notes and guess why the model erred.</p>
+</li>
+<li><p><strong>Filter sketch.</strong> After training, sketch one first-layer kernel from <code>first_filters.png</code> and describe its orientation.</p>
+</li>
+<li><p><strong>Chance level.</strong> Explain why epoch-1 CNN accuracy printed <code>0.250</code>.</p>
+</li>
+<li><p><strong>Flatten baseline hidden layer.</strong> Add a hidden layer of width 32 to the baseline. Does it close the gap to the CNN?</p>
+</li>
+<li><p><strong>Shape journal.</strong> For a validation batch of 64, write every tensor shape through TinyCNN.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>A CNN keeps image layout. Convolution slides shared local filters. Padding and stride set the output size. Pooling downsamples and keeps strong responses. TinyCNN maps <code>(N, 1, 16, 16)</code> through two conv-pool blocks to a 4-by-4 map with 16 channels, flattens 256 features, and emits 4 logits.</p>
+<p>The lab’s shape arithmetic ended at <code>4x4</code> and flatten size <code>256</code>. The linear baseline reached test accuracy <code>0.900</code>. TinyCNN reached <code>0.975</code>, with square as the weakest class and 3 misses out of 120. ASCII previews, first-layer filters, and one printed mistake made the remaining errors inspectable.</p>
+<p>Chapter 13 keeps convolutional features and asks what happens when the backbone was already trained on a larger image collection.</p>
+<h2 id="preview-of-chapter-13-transfer-learning">Preview of Chapter 13: Transfer Learning</h2>
+<p>Chapter 13 loads a pretrained convolutional backbone, freezes or fine-tunes its weights, and trains a new classifier head on a small target set. You will compare training from scratch with reuse of earlier visual features. The NCHW batches, logits, and held-out accuracy from this chapter stay in place. The new question is which layers are allowed to change.</p>
+<pre class="mermaid">flowchart LR
+  cnn[Chapter 12 from-scratch CNN] --> pre[Pretrained backbone]
+  pre --> freeze[Freeze features]
+  pre --> tune[Fine-tune]
+  freeze --> head[New class head]
+  tune --> head
+</pre>
+<p>Keep the habit of a from-scratch baseline. Transfer learning is worth shipping when it beats that baseline on the same held-out split.</p>
+<h2 id="quick-reference">Quick Reference</h2>
+<pre><code class="language-text">NCHW batch:           (N, 1, 16, 16)
+conv output size:     floor((size + 2*pad - kernel) / stride) + 1
+TinyCNN spatial path: 16 -&gt; 16 -&gt; 8 -&gt; 8 -&gt; 4
+flatten:              16 * 4 * 4 = 256
+lab:                  python -m code.ch12_cnn.main
+</code></pre>
+<pre class="mermaid">flowchart TD
+  img[16x16 shapes] --> base[Linear baseline]
+  img --> cnn[TinyCNN]
+  base --> test[Held-out accuracy]
+  cnn --> test
+  cnn --> inspect[Filters, per-class scores, ASCII misses]
+</pre>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-12-convolutional-neural-networks">Chapter 12 — Convolutional Neural Networks</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-to-run-the-lab">How to Run the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-pixels-have-neighbors">Motivation: Pixels Have Neighbors</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#core-concepts">Core Concepts</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#image-tensors-and-the-four-classes">Image tensors and the four classes</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#convolution-as-a-sliding-weighted-sum">Convolution as a sliding weighted sum</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#relu-and-max-pooling">ReLU and max pooling</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#tinycnn-and-the-linear-baseline">TinyCNN and the linear baseline</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#training-loop">Training loop</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#filters-per-class-accuracy-and-mistakes">Filters, per-class accuracy, and mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-1-shape-arithmetic">Step 1 — shape arithmetic</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-2-datasets-and-ascii">Step 2 — datasets and ASCII</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-3-loaders">Step 3 — loaders</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-4-linear-baseline">Step 4 — linear baseline</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-5-tinycnn">Step 5 — TinyCNN</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-6-per-class-report-and-one-miss">Step 6 — per-class report and one miss</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#figures-written-by-the-lab">Figures written by the lab</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#shape-journal-for-one-cnn-batch">Shape journal for one CNN batch</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#why-convolution-fits-images">Why Convolution Fits Images</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#receptive-field-grows-with-depth">Receptive Field Grows With Depth</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#weight-sharing-versus-a-fully-connected-image-layer">Weight Sharing Versus a Fully Connected Image Layer</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#reading-a-training-log-for-underfitting-versus-slow-start">Reading a Training Log for Underfitting Versus Slow Start</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes">Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-13-transfer-learning">Preview of Chapter 13: Transfer Learning</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#quick-reference">Quick Reference</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

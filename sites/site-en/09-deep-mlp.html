@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 09 — Basic Deep Learning with MLPs · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 09 — Basic Deep Learning with MLPs</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-09-basic-deep-learning-with-mlps">Chapter 09 — Basic Deep Learning with MLPs</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch09_deep_mlp/main.py</code><br />
+Run from the repository root: <code>python -m code.ch09_deep_mlp.main</code></p>
+</blockquote>
+<p>Chapters 07 and 08 used shallow networks on tabular regression. This chapter studies the <strong>deep multilayer perceptron</strong> as a classifier. Depth means several hidden layers stacked in a row. Each layer mixes the previous features, and a nonlinearity lets the stack draw a curved decision boundary. Initialization, activation choice, BatchNorm, and Dropout change how easily that boundary appears and how the model behaves at evaluation time.</p>
+<p>The companion lab uses a synthetic lantern-and-halo dataset. Class 0 sits in a central disk. Class 1 forms a surrounding ring. A linear classifier can only draw a straight cut and stalls near chance. A deep ReLU MLP can wrap the core. The generator is original to this book. The training loop is the loop you already know.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter you should be able to:</p>
+<ul>
+<li>Explain why a linear classifier fails on a radially structured two-class problem.</li>
+<li>Build a three-hidden-layer MLP with optional BatchNorm and Dropout.</li>
+<li>Compare ReLU, Tanh, Sigmoid, and GELU on the same architecture and epoch budget.</li>
+<li>Initialize linear layers with Xavier, Kaiming, tiny, or large schemes and measure first-hidden standard deviation.</li>
+<li>Describe vanishing and exploding activations as practical training failures.</li>
+<li>Train with BatchNorm and explain why <code>train()</code> versus <code>eval()</code> now changes the forward pass.</li>
+<li>Train with Dropout and measure accuracy with masks on versus masks off.</li>
+<li>Read a decision-surface plot and a validation-accuracy summary.</li>
+</ul>
+<h2 id="how-to-run-the-lab">How to Run the Lab</h2>
+<p>From the repository root, after installing <code>requirements.txt</code>:</p>
+<pre><code class="language-bash">python -m code.ch09_deep_mlp.main
+</code></pre>
+<p>The script seeds with <code>11</code>, trains a sequence of classifiers, prints an accuracy summary, and writes figures under <code>code/ch09_deep_mlp/outputs/</code>.</p>
+<pre class="mermaid">flowchart LR
+  data[Lantern and halo] --> lin[Linear baseline]
+  data --> deep[Deep ReLU MLP]
+  deep --> act[Activation sweep]
+  act --> init[Init probe and stress tests]
+  init --> bn[BatchNorm]
+  bn --> drop[Dropout]
+  drop --> plots[Surfaces and curves]
+</pre>
+<h2 id="motivation-some-boundaries-are-not-lines">Motivation: Some Boundaries Are Not Lines</h2>
+<p>A linear classifier draws a hyperplane. In two dimensions that hyperplane is a straight line. Many useful patterns are not linearly separable:</p>
+<ul>
+<li>a healthy core surrounded by a stressed ring</li>
+<li>a safe operating region that is an island in a plane of sensor readings</li>
+<li>a class defined by distance from a center</li>
+</ul>
+<pre><code class="language-text">halo halo halo halo halo
+halo                 halo
+halo     CORE CORE     halo
+halo     CORE CORE     halo
+halo                 halo
+halo halo halo halo halo
+</code></pre>
+<p>No single straight cut puts every core point on one side and every halo point on the other. Depth plus nonlinearity can build a radial score from the two coordinates.</p>
+<pre class="mermaid">flowchart TD
+  xy[Two coordinates] --> lin[Linear classifier]
+  xy --> mlp[Deep MLP]
+  lin --> line[Straight boundary]
+  mlp --> curve[Curved boundary]
+  line --> chance[Accuracy near 0.50]
+  curve --> high[Accuracy near 1.00]
+</pre>
+<p>The lab’s linear baseline is the evidence. If the linear model already solved the task, the deep stack would be optional. On this dataset it does not.</p>
+<h2 id="core-concepts">Core Concepts</h2>
+<h3 id="the-lantern-and-halo-table">The lantern-and-halo table</h3>
+<p><code>make_lantern_halo</code> draws 520 points. Half are core points with radius near <code>0.62</code>. Half are halo points with radius near <code>1.72</code>. Angles are uniform. Mild coordinate noise keeps the boundary from being a perfect circle. Labels are shuffled with the points.</p>
+<pre><code class="language-text">train X=(364, 2) y=(364,)
+val   X=(156, 2) y=(156,)
+class balance train: 0.50 core / 0.50 halo
+</code></pre>
+<p>The two features already live on similar scales, so this lab does not standardize. The interesting geometry is radial.</p>
+<pre><code class="language-text">        x1
+       |
+  halo |  halo
+       |    core
+-------+-------- x0
+       |    core
+  halo |  halo
+       |
+</code></pre>
+<p><code>lantern_halo_data.png</code> shows the two clouds. Look at that figure before reading any accuracy number. The picture is the reason depth is required.</p>
+<h3 id="linear-baseline">Linear baseline</h3>
+<pre><code class="language-python">class LinearClassifier(nn.Module):
+def __init__(self, in_features=2, n_classes=2):
+    super().__init__()
+    self.linear = nn.Linear(in_features, n_classes)
+
+def forward(self, x):
+    return self.linear(x)
+</code></pre>
+<p>The model emits two logits. <code>CrossEntropyLoss</code> trains them. Prediction is <code>argmax</code>. A seeded run printed:</p>
+<pre><code class="language-text">--- Linear classifier baseline ---
+epoch 001  train=0.8466  val=0.7502  acc=0.506
+epoch 015  train=0.6906  val=0.6994  acc=0.506
+epoch 028  train=0.6902  val=0.6985  acc=0.506
+final val accuracy=0.506
+</code></pre>
+<p>Accuracy stuck near one half. The loss moved a little as the model learned class balance and a weak linear trend, then stalled. <code>linear_surface.png</code> shows a straight cut through a circular problem.</p>
+<pre><code class="language-text">linear cut, cartoon
+
+halo | halo | halo
+halo | CORE | halo     the line cannot wrap the core
+halo | CORE | halo
+</code></pre>
+<h3 id="depth-and-the-deepmlp-stack">Depth and the DeepMLP stack</h3>
+<p><code>DeepMLP</code> stacks three hidden layers of width 20, then a linear classifier head. Optional BatchNorm sits after each hidden linear map. Optional Dropout sits after each activation.</p>
+<pre><code class="language-text">x (B, 2)
+-&gt; Linear 2 -&gt; 20
+-&gt; optional BatchNorm1d
+-&gt; activation
+-&gt; optional Dropout
+-&gt; Linear 20 -&gt; 20
+-&gt; optional BatchNorm1d
+-&gt; activation
+-&gt; optional Dropout
+-&gt; Linear 20 -&gt; 20
+-&gt; optional BatchNorm1d
+-&gt; activation
+-&gt; optional Dropout
+-&gt; Linear 20 -&gt; 2
+-&gt; logits (B, 2)
+</code></pre>
+<pre class="mermaid">flowchart LR
+  x[2 inputs] --> h1[Hidden 20]
+  h1 --> h2[Hidden 20]
+  h2 --> h3[Hidden 20]
+  h3 --> logits[2 logits]
+</pre>
+<p>Each hidden layer is an affine map plus a nonlinearity. Without the nonlinearity, three linear maps collapse into one linear map. Depth would add parameters and no new family of functions. The activation is what makes the stack deep in the useful sense.</p>
+<p>A seeded deep ReLU run with Kaiming initialization printed:</p>
+<pre><code class="language-text">--- Deep MLP + ReLU + Kaiming init ---
+epoch 001  train=0.7196  val=0.5397  acc=0.756
+epoch 015  train=0.0434  val=0.0458  acc=0.981
+epoch 030  train=0.0392  val=0.0228  acc=0.994
+epoch 045  train=0.0429  val=0.0613  acc=0.974
+epoch 060  train=0.0361  val=0.0366  acc=0.994
+final val accuracy=0.994
+</code></pre>
+<p>By epoch 15 the curved boundary was already in place. <code>deep_relu_surface.png</code> shows a region around the origin assigned to the core and an outer region assigned to the halo.</p>
+<h3 id="activations">Activations</h3>
+<p>The lab’s <code>activation_layer</code> table holds four choices:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Name</th>
+<th>Sketch</th>
+<th>Practical note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ReLU</td>
+<td><code>max(z, 0)</code></td>
+<td>cheap, sparse, default for many MLPs</td>
+</tr>
+<tr>
+<td>Tanh</td>
+<td>smooth, range <code>(-1, 1)</code></td>
+<td>zero-centered, can saturate</td>
+</tr>
+<tr>
+<td>Sigmoid</td>
+<td>smooth, range <code>(0, 1)</code></td>
+<td>saturates, historically harder in deep stacks</td>
+</tr>
+<tr>
+<td>GELU</td>
+<td>smooth ReLU-like</td>
+<td>common in later Transformer chapters</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">ReLU          Tanh           Sigmoid
+    |    /        |    ___       |    ___
+    |   /         |   /          |   /
+    |  /          |  /           |  /
+----+------    ---+------     --+------
+    |             |_/            |
+</code></pre>
+<p>A seeded 28-epoch sweep printed:</p>
+<pre><code class="language-text">activation relu     0.974
+activation tanh     1.000
+activation sigmoid  0.776
+activation gelu     0.968
+</code></pre>
+<p>ReLU used Kaiming initialization. The others used Xavier. Sigmoid lagged on this budget: saturated units pass small gradients, and the deep stack learned slowly. Tanh reached a perfect validation accuracy on this seeded draw. Rankings can move with seed and epoch budget. The durable lesson is to treat activation as a hyperparameter and to keep initialization matched to the activation family.</p>
+<pre class="mermaid">flowchart TD
+  z[Pre-activation] --> relu[ReLU]
+  z --> tanh[Tanh]
+  z --> sig[Sigmoid]
+  z --> gelu[GELU]
+  relu --> h[Hidden features]
+  tanh --> h
+  sig --> h
+  gelu --> h
+</pre>
+<h3 id="initialization">Initialization</h3>
+<p>Weights that start too small keep hidden activations near zero. Weights that start too large push Tanh or Sigmoid into saturation and can explode ReLU pre-activations. The lab’s <code>init_weights</code> rewrites every <code>nn.Linear</code> and zeros the bias:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Scheme</th>
+<th>Rule</th>
+<th>Intended use in the lab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xavier</code></td>
+<td>Xavier uniform</td>
+<td>Tanh, Sigmoid, GELU</td>
+</tr>
+<tr>
+<td><code>kaiming</code></td>
+<td>Kaiming uniform, ReLU</td>
+<td>ReLU stacks</td>
+</tr>
+<tr>
+<td><code>tiny</code></td>
+<td>Normal <code>std=0.002</code></td>
+<td>stress test, too small</td>
+</tr>
+<tr>
+<td><code>large</code></td>
+<td>Normal <code>std=1.5</code></td>
+<td>stress test, too large</td>
+</tr>
+</tbody>
+</table>
+<p>Xavier aims to keep activation variance stable across layers for saturating or linear-like units. Kaiming adjusts the scale for ReLU, which zeros half of a symmetric input.</p>
+<p>The untrained probe measures the standard deviation of the first hidden activation on 64 training points:</p>
+<pre><code class="language-text">tiny     hidden std=0.0017
+xavier   hidden std=0.2549
+kaiming  hidden std=0.9071
+large    hidden std=1.2607
+</code></pre>
+<p>Tiny initialization produced a nearly flat hidden layer. The network still has a path to learn, and the first epochs have little signal. Large initialization produced a wide spread. On this small ReLU problem the later stress tests still recovered:</p>
+<pre><code class="language-text">tiny init           0.974
+large init          0.987
+</code></pre>
+<p>Those recoveries happened after 28 epochs of Adam on an easy 2-D task. Deeper or narrower problems punish bad initialization more harshly. The probe is the habit to keep: print a hidden statistic before you trust a long run.</p>
+<pre><code class="language-text">hidden std near 0     -&gt; signal collapsed
+hidden std near 1     -&gt; usable spread on this lab
+hidden std huge       -&gt; risk of saturation or explosion
+</code></pre>
+<pre class="mermaid">flowchart TD
+  init[Initialize Linear weights] --> probe[Forward a probe batch]
+  probe --> std[Measure hidden std]
+  std --> ok{Spread usable?}
+  ok -->|yes| train[Train]
+  ok -->|no| change[Change scheme or scale]
+</pre>
+<p>A seeded large-init log started with a huge loss:</p>
+<pre><code class="language-text">--- Init stress test: large ---
+epoch 001  train=44.3924  val=18.0377  acc=0.513
+epoch 015  train=0.3410  val=0.2125  acc=0.968
+epoch 028  train=0.1422  val=0.1619  acc=0.987
+</code></pre>
+<p>Epoch 1 accuracy was near chance and the loss was enormous. Later epochs recovered. A training log that starts with a wild loss is a reason to inspect initialization.</p>
+<h3 id="batchnorm">BatchNorm</h3>
+<p><code>nn.BatchNorm1d(width)</code> normalizes each hidden channel across the batch, then applies a learned scale and shift. During training it uses batch statistics and updates running mean and variance. During evaluation it uses those running statistics.</p>
+<pre><code class="language-text">train:  normalize with the current batch, update running stats
+eval:   normalize with the stored running stats
+</code></pre>
+<p>That is why <code>model.train()</code> and <code>model.eval()</code> are mandatory once BatchNorm is in the stack. The lab inserts BatchNorm after each hidden linear map and before the activation.</p>
+<p>A seeded BatchNorm run printed:</p>
+<pre><code class="language-text">--- Deep MLP + BatchNorm ---
+epoch 001  train=0.3494  val=0.5171  acc=0.744
+epoch 015  train=0.1532  val=0.0558  acc=0.987
+epoch 028  train=0.1018  val=0.0647  acc=0.974
+final val accuracy=0.974
+</code></pre>
+<p>On this small, well-scaled 2-D problem, BatchNorm was optional. The deep ReLU model already reached high accuracy. BatchNorm earns its keep more clearly when layers are deeper, batches are larger, or activations drift. The lab still includes it so you can see the module in a working stack and so <code>eval()</code> becomes a real requirement.</p>
+<pre class="mermaid">flowchart LR
+  lin[Linear] --> bn[BatchNorm1d]
+  bn --> act[Activation]
+  act --> next[Next layer]
+</pre>
+<p>BatchNorm’s batch dependence means a batch of size 1 is a poor training batch. The lab uses batch size 32.</p>
+<h3 id="dropout">Dropout</h3>
+<p><code>nn.Dropout(p)</code> zeros a random subset of activations during training and scales the survivors so the expected value stays similar. During evaluation it becomes the identity.</p>
+<pre><code class="language-text">train:  random mask, keep probability 1-p
+eval:   pass activations through unchanged
+</code></pre>
+<p>The lab uses <code>dropout_p=0.35</code>. A seeded run printed:</p>
+<pre><code class="language-text">--- Deep MLP + Dropout p=0.35 ---
+  epoch 001  train=0.9063  val=0.5652  acc=0.571
+  epoch 015  train=0.1965  val=0.0877  acc=0.981
+  epoch 028  train=0.1056  val=0.0360  acc=1.000
+  final val accuracy=1.000
+Dropout train acc with masks on=0.970  eval mode=0.970
+</code></pre>
+<p>On this run, train accuracy with masks on and eval-mode train accuracy both printed <code>0.970</code>. Dropout still changes the forward pass; the two numbers can differ on other seeds. The measurement exists so you remember to set the mode before you quote a score.</p>
+<pre class="mermaid">flowchart TD
+  h[Hidden activations] --> mode{model.train?}
+  mode -->|yes| mask[Apply random dropout mask]
+  mode -->|no| ident[Identity]
+  mask --> next[Next layer]
+  ident --> next
+</pre>
+<p>Dropout is a regularizer. Chapter 10 studies overfitting on a tiny noisy training set, where that kind of noise injection matters more. Here the lantern table is large enough and clean enough that Dropout mainly teaches the train/eval distinction.</p>
+<h3 id="decision-surfaces">Decision surfaces</h3>
+<p><code>plot_decision_surface</code> builds a 220-by-220 grid over the validation range, predicts a class at every grid point, and draws filled contours under the validation scatter. The linear surface is a half-plane. The deep ReLU surface wraps the core.</p>
+<pre><code class="language-text">deep surface, cartoon
+
+111111111111
+111000000111
+110000000011
+111000000111
+111111111111
+</code></pre>
+<p>Read the surface together with accuracy. A high accuracy with a jagged surface that chases noise is a Chapter 10 warning. On this lab the deep surface should look like a disk.</p>
+<h2 id="worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</h2>
+<p>Open <code>code/ch09_deep_mlp/main.py</code> beside this section.</p>
+<h3 id="step-1-data-and-baseline">Step 1 — data and baseline</h3>
+<p><code>main</code> seeds, builds the lantern table, splits 70 / 30, prints shapes and class balance, and writes the scatter plot. The training loader shuffles batches of 32. The linear baseline trains for <code>COMPARE_EPOCHS = 28</code>.</p>
+<h3 id="step-2-deep-relu-reference">Step 2 — deep ReLU reference</h3>
+<p>The reference deep model uses ReLU, no BatchNorm, no Dropout, Kaiming init, and <code>EPOCHS = 60</code>. This is the long run that shows the curved boundary clearly.</p>
+<h3 id="step-3-activation-sweep">Step 3 — activation sweep</h3>
+<p>Four fresh models train for 28 epochs. ReLU gets Kaiming. The others get Xavier. Each run prints its own log and stores validation accuracy.</p>
+<h3 id="step-4-initialization-probe-and-stress-tests">Step 4 — initialization probe and stress tests</h3>
+<p>Four schemes are probed without training. Then tiny and large schemes train for 28 epochs. Compare the probe stds with the first-epoch losses.</p>
+<h3 id="step-5-batchnorm-and-dropout">Step 5 — BatchNorm and Dropout</h3>
+<p>Each variant trains for 28 epochs from a fresh Kaiming initialization. After the summary, the Dropout model is scored on the training set in train mode and in eval mode.</p>
+<h3 id="step-6-summary-and-figures">Step 6 — summary and figures</h3>
+<p>A seeded summary printed:</p>
+<pre><code class="language-text">linear baseline     0.506
+deep ReLU           0.994
+activation relu     0.974
+activation tanh     1.000
+activation sigmoid  0.776
+activation gelu     0.968
+tiny init           0.974
+large init          0.987
+BatchNorm           0.974
+Dropout             1.000
+</code></pre>
+<table class="table">
+<thead>
+<tr>
+<th>File</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lantern_halo_data.png</code></td>
+<td>the two classes</td>
+</tr>
+<tr>
+<td><code>linear_loss.png</code></td>
+<td>linear baseline val cross-entropy</td>
+</tr>
+<tr>
+<td><code>deep_relu_loss.png</code></td>
+<td>deep ReLU val cross-entropy</td>
+</tr>
+<tr>
+<td><code>batchnorm_loss.png</code></td>
+<td>BatchNorm val cross-entropy</td>
+</tr>
+<tr>
+<td><code>dropout_loss.png</code></td>
+<td>Dropout val cross-entropy</td>
+</tr>
+<tr>
+<td><code>linear_surface.png</code></td>
+<td>straight decision surface</td>
+</tr>
+<tr>
+<td><code>deep_relu_surface.png</code></td>
+<td>curved deep ReLU surface</td>
+</tr>
+<tr>
+<td><code>batchnorm_surface.png</code></td>
+<td>BatchNorm decision surface</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shape-journal">Shape journal</h3>
+<pre><code class="language-text">batch x            (32, 2)
+after first Linear (32, 20)
+after activation   (32, 20)
+logits             (32, 2)
+labels             (32,) int64
+</code></pre>
+<p><code>CrossEntropyLoss</code> wants those integer labels. The two logits stay unnormalized.</p>
+<h2 id="how-a-deep-stack-builds-a-radial-score">How a Deep Stack Builds a Radial Score</h2>
+<p>The halo task is almost a function of radius. A useful hidden unit can fire when <code>|x0|</code> is large, another when <code>|x1|</code> is large, and a later layer can combine those responses into “far from the origin.” ReLU makes those pieces easy to sketch: a unit with weights near <code>(1, 0)</code> and a negative bias fires on the right half-plane; another fires on the left; later units mix them.</p>
+<pre><code class="language-text">layer 1: half-plane detectors
+layer 2: corners and bands
+layer 3: a ring-like score
+head:    core versus halo logits
+</code></pre>
+<pre class="mermaid">flowchart LR
+  xy[x0, x1] --> half[Half-plane ReLUs]
+  half --> combo[Combinations]
+  combo --> ring[Radial score]
+  ring --> cls[Two logits]
+</pre>
+<p>You do not need to hand-design those units. Training discovers them when the architecture can represent them and the initialization lets gradients flow. The linear baseline cannot represent them, which is why its surface stays a straight cut.</p>
+<p>A two-layer mental picture is enough for this chapter. You will not extract a clean radius formula from the trained weights. The decision-surface plot is the practical inspection tool.</p>
+<h2 id="train-mode-eval-mode-and-quoted-accuracy">Train Mode, Eval Mode, and Quoted Accuracy</h2>
+<p>Chapter 05 already switched modes. This chapter is where the switch changes the numbers.</p>
+<pre><code class="language-text">accuracy()            calls model.eval(), then argmax
+accuracy_train_mode() leaves Dropout masks active
+</code></pre>
+<p>Validation logs inside <code>train_classifier</code> call <code>model.eval()</code> before computing validation loss, then <code>accuracy</code> also sets eval mode. After the summary, the lab deliberately scores the Dropout model on training rows with masks on and with masks off. Copy that pair whenever a stochastic regularizer is present.</p>
+<p>BatchNorm adds a second reason. In train mode, a validation batch would be normalized with its own mean and variance, so the score would depend on batch composition. In eval mode, the running averages collected during training are used. The lab’s <code>evaluate</code>-style helpers must keep <code>model.eval()</code>.</p>
+<pre class="mermaid">flowchart TD
+  score[Need a quoted accuracy] --> eval[model.eval]
+  eval --> nograd[no_grad]
+  nograd --> fwd[forward]
+  fwd --> argmax[argmax logits]
+</pre>
+<h2 id="what-the-loss-curves-add-to-accuracy">What the Loss Curves Add to Accuracy</h2>
+<p>Accuracy is a thresholded metric. Cross-entropy watches confidence. The deep ReLU log showed validation accuracy <code>0.981</code> at epoch 15 and <code>0.994</code> at epoch 30, while validation loss continued to move. A model can keep the same argmax labels and still become more or less confident. Plot both. Chapter 10 will use validation <strong>loss</strong> for early stopping for that reason.</p>
+<pre><code class="language-text">acc high, loss still falling   -&gt; labels stable, confidence improving
+acc high, loss rising          -&gt; same labels, worse confidence or new mistakes
+acc stuck at 0.50              -&gt; look at the surface; the model may be linear
+</code></pre>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<p><strong>Stacking linear layers with no activation.</strong><br />
+The composition is still linear. The halo task will stall near chance.</p>
+<p><strong>Judging the linear baseline after one epoch.</strong><br />
+Give it the same budget as the comparison runs. On this lab it stays near 0.50 even after 28 epochs.</p>
+<p><strong>Using Sigmoid in a deep stack and keeping a ReLU learning-rate habit.</strong><br />
+Saturated sigmoids slow learning. Watch the first-epoch loss and the hidden std.</p>
+<p><strong>Leaving default init after you changed activation.</strong><br />
+Match Kaiming with ReLU and Xavier with Tanh-like units, or at least measure hidden std.</p>
+<p><strong>Evaluating BatchNorm or Dropout in train mode.</strong><br />
+Validation accuracy then depends on batch statistics or random masks. Call <code>model.eval()</code>.</p>
+<p><strong>Training the next epoch without <code>model.train()</code>.</strong><br />
+After evaluation, switch back or Dropout and BatchNorm stay frozen in eval behavior.</p>
+<p><strong>Tiny batches with BatchNorm.</strong><br />
+Channel statistics from one or two rows are noisy. Keep a reasonable batch size.</p>
+<p><strong>Reading a recovered large-init run as proof that init does not matter.</strong><br />
+Epoch 1 loss was <code>44</code>. A harder task may not recover.</p>
+<p><strong>Comparing activation scores from different epoch budgets.</strong><br />
+The lab’s deep ReLU reference uses 60 epochs. The sweep uses 28. Read each block against its own budget.</p>
+<p><strong>Forgetting the linear baseline plot.</strong><br />
+Accuracy 0.506 is the number. The straight surface is the picture that explains the number.</p>
+<p>A short audit:</p>
+<pre><code class="language-text">1. plot the two classes
+2. train the linear baseline
+3. confirm the deep model uses activations
+4. print first-hidden std after init
+5. model.train() while updating
+6. model.eval() while scoring
+7. plot the decision surface
+</code></pre>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Radius feature.</strong> Add a third input <code>sqrt(x0^2 + x1^2)</code> and retrain the linear baseline. Does accuracy leave 0.50? What does that say about feature engineering versus depth?</p>
+</li>
+<li><p><strong>No activation.</strong> Replace every activation in <code>DeepMLP</code> with <code>nn.Identity()</code>. Record validation accuracy.</p>
+</li>
+<li><p><strong>Width 4.</strong> Set <code>HIDDEN_WIDTH = 4</code> and retrain the deep ReLU model for 60 epochs. Does the surface still wrap the core?</p>
+</li>
+<li><p><strong>Sigmoid budget.</strong> Train the Sigmoid model for 60 epochs. Does accuracy catch the ReLU sweep?</p>
+</li>
+<li><p><strong>Init probe after training.</strong> Measure first-hidden std on the trained deep ReLU model. How did the spread change from the untrained Kaiming probe?</p>
+</li>
+<li><p><strong>Dropout p.</strong> Train with <code>dropout_p=0.0</code>, <code>0.35</code>, and <code>0.7</code>. Record validation accuracy at 28 epochs.</p>
+</li>
+<li><p><strong>Eval-mode bug.</strong> Score the BatchNorm model with <code>model.train()</code> still active, several times. Do the accuracies wobble?</p>
+</li>
+<li><p><strong>Decision grid.</strong> Change the mesh from 220 to 40 and replot. What visual artifact appears?</p>
+</li>
+<li><p><strong>Learning rate.</strong> Train the deep ReLU model with <code>LEARNING_RATE = 0.001</code> and <code>0.05</code>. Record epoch-28 accuracy.</p>
+</li>
+<li><p><strong>Parameter count.</strong> Count parameters of <code>DeepMLP</code> with width 20, no BatchNorm, no Dropout. Confirm with a short script.</p>
+</li>
+<li><p><strong>Class swap.</strong> Relabel core as 1 and halo as 0. Does the deep model still reach high accuracy?</p>
+</li>
+<li><p><strong>Surface journal.</strong> For the linear, deep ReLU, and BatchNorm surfaces, write one sentence describing the boundary you see.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>A deep MLP stacks affine maps and nonlinearities. Without the nonlinearities, depth collapses to a linear model. The lantern-and-halo lab made that concrete: the linear baseline sat at validation accuracy <code>0.506</code>, and the deep ReLU model reached <code>0.994</code> with a disk-shaped decision surface.</p>
+<p>Activations and initialization control how signals travel through the stack. The seeded sweep favored Tanh and ReLU over Sigmoid on a 28-epoch budget. Tiny initialization collapsed first-hidden std to <code>0.0017</code>. Large initialization started with a huge loss and later recovered on this easy task. BatchNorm and Dropout change the forward pass between <code>train()</code> and <code>eval()</code>. Quote scores only in eval mode.</p>
+<p>Chapter 10 keeps deep classifiers and asks what happens when capacity is high and the training set is small and noisy.</p>
+<h2 id="preview-of-chapter-10-regularization-and-model-selection">Preview of Chapter 10: Regularization and Model Selection</h2>
+<p>Chapter 10 trains a wide MLP on a tiny two-moons set. Training accuracy can reach 1.0 while validation loss rises. You will watch that overfitting curve, restore an early-stopping checkpoint, add weight decay, compare a tiny MLP, and search a small grid of learning rates and decay values. Validation chooses. Test reports once.</p>
+<pre class="mermaid">flowchart LR
+  deep[Chapter 09 deep MLP] --> over[High capacity, small data]
+  over --> stop[Early stopping]
+  over --> decay[Weight decay]
+  stop --> search[Hyperparameter search]
+  decay --> search
+</pre>
+<p>Keep <code>model.eval()</code> and the validation curve. Chapter 10’s early-stopping rule is the Chapter 05 checkpoint rule, applied to a model that can memorize.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-09-basic-deep-learning-with-mlps">Chapter 09 — Basic Deep Learning with MLPs</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-to-run-the-lab">How to Run the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-some-boundaries-are-not-lines">Motivation: Some Boundaries Are Not Lines</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#core-concepts">Core Concepts</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#the-lantern-and-halo-table">The lantern-and-halo table</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#linear-baseline">Linear baseline</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#depth-and-the-deepmlp-stack">Depth and the DeepMLP stack</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#activations">Activations</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#initialization">Initialization</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#batchnorm">BatchNorm</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#dropout">Dropout</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#decision-surfaces">Decision surfaces</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-1-data-and-baseline">Step 1 — data and baseline</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-2-deep-relu-reference">Step 2 — deep ReLU reference</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-3-activation-sweep">Step 3 — activation sweep</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-4-initialization-probe-and-stress-tests">Step 4 — initialization probe and stress tests</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-5-batchnorm-and-dropout">Step 5 — BatchNorm and Dropout</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-6-summary-and-figures">Step 6 — summary and figures</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#shape-journal">Shape journal</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-a-deep-stack-builds-a-radial-score">How a Deep Stack Builds a Radial Score</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#train-mode-eval-mode-and-quoted-accuracy">Train Mode, Eval Mode, and Quoted Accuracy</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#what-the-loss-curves-add-to-accuracy">What the Loss Curves Add to Accuracy</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes">Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-10-regularization-and-model-selection">Preview of Chapter 10: Regularization and Model Selection</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

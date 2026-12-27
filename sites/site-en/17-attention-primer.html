@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 17 — Attention Primer · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 17 — Attention Primer</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-17-attention-primer">Chapter 17 — Attention Primer</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch17_attention_primer/main.py</code><br />
+Run from the repository root: <code>python -m code.ch17_attention_primer.main</code></p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After this chapter you should be able to:</p>
+<ul>
+<li>Explain soft attention as a weighted average with learned or computed weights</li>
+<li>Compute alignment scores, scale them, and turn them into a distribution with softmax</li>
+<li>Distinguish queries, keys, and values in a retrieval picture</li>
+<li>Implement single-head scaled dot-product attention with matrix multiplies</li>
+<li>Train a tiny QKV retriever that copies the value from the matching memory slot</li>
+<li>Read attention weights and alignment accuracy from the lab</li>
+<li>See how this lookup becomes the core of a Transformer block in Chapter 18</li>
+</ul>
+<h2 id="how-to-study-this-chapter">How to Study This Chapter</h2>
+<pre class="mermaid">flowchart LR
+  bottleneck[RNN memory bottleneck] --> soft[Soft attention weights]
+  soft --> scores[Alignment scores]
+  scores --> qkv[Query key value]
+  qkv --> run[Run the Chapter 17 lab]
+  run --> heat[Read the attention heatmap]
+  heat --> exercises[Complete the exercises]
+</pre>
+<p>Work the numeric demo in Section 4 with a calculator or a short Python snippet before you train anything. The lab’s first printout is that same arithmetic.</p>
+<hr />
+<h2 id="motivation-a-fixed-hidden-state-is-a-narrow-pipe">1. Motivation: A Fixed Hidden State Is a Narrow Pipe</h2>
+<p>An RNN or LSTM reads a sequence and compresses it into a hidden vector of width H. For a short memory task that compression can succeed. For a long source sentence, a captioning encoder, or a memory bank with many slots, one vector becomes a bottleneck.</p>
+<pre><code class="language-text">x_1, x_2, ..., x_T  --&gt;  RNN  --&gt;  h_T  --&gt;  decoder
+         ^
+         |
+all past must fit here
+</code></pre>
+<p>Attention offers a different interface. Keep a set of vectors, one per source position or memory slot. When the model needs information, it builds a <strong>query</strong>, compares that query with every <strong>key</strong>, and mixes the corresponding <strong>values</strong>.</p>
+<pre><code class="language-text">memory slots:   (k_1, v_1), (k_2, v_2), (k_3, v_3), (k_4, v_4)
+query:          q  matches  k_3
+weights:        small, small, large, small
+output:         mostly v_3
+</code></pre>
+<pre class="mermaid">flowchart TD
+  q[Query] --> cmp[Compare with every key]
+  k1[Key 1] --> cmp
+  k2[Key 2] --> cmp
+  k3[Key 3] --> cmp
+  cmp --> w[Softmax weights]
+  v1[Value 1] --> mix[Weighted sum]
+  v2[Value 2] --> mix
+  v3[Value 3] --> mix
+  w --> mix
+  mix --> ctx[Context vector]
+</pre>
+<p>The mix is <strong>soft</strong>. Every slot can contribute a little. Soft weights are differentiable, so gradient descent can train the comparison. Hard selection (pick the single best slot) is easier to describe and harder to train, because the argmax has zero gradient almost everywhere.</p>
+<p>This chapter stays with one query and one head. Chapter 18 stacks many queries, many heads, and position codes into a Transformer encoder.</p>
+<hr />
+<h2 id="soft-attention-in-one-equation">2. Soft Attention in One Equation</h2>
+<p>Given a query vector q and a list of source states s_1 ... s_S:</p>
+<pre><code class="language-text">score_j     = align(q, s_j)
+weight_j    = softmax(score)_j
+context     = sum_j weight_j * s_j
+</code></pre>
+<p>If the source states play both the key role and the value role, this is classical additive or dot-product attention over encoder outputs. The QKV form splits those roles:</p>
+<pre><code class="language-text">key_j   = K_proj(source_j)
+value_j = V_proj(source_j)
+query   = Q_proj(cue)
+</code></pre>
+<p>Then the same three lines run on the projected vectors.</p>
+<pre><code class="language-text">        keys                 values
+k1 k2 k3 k4          v1 v2 v3 v4
+ \ |  | /              \ |  | /
+  scores vs q           weighted by softmax
+       |                      |
+    softmax weights ----------+
+                              |
+                           context
+</code></pre>
+<p>Properties to remember:</p>
+<ul>
+<li>weights are nonnegative</li>
+<li>weights sum to 1</li>
+<li>the context has the same width as a value vector</li>
+<li>a sharp distribution copies one value; a flat distribution averages many values</li>
+</ul>
+<hr />
+<h2 id="alignment-scores">3. Alignment Scores</h2>
+<p>An alignment score answers: how well does this query match this key?</p>
+<h3 id="dot-product">3.1 Dot product</h3>
+<pre><code class="language-text">score(q, k) = q · k
+</code></pre>
+<p>If both vectors are length-normalized, the dot product equals cosine similarity from Chapter 16. Unnormalized dots also grow with vector length, which can saturate softmax.</p>
+<h3 id="scaled-dot-product">3.2 Scaled dot product</h3>
+<p>The Transformer convention divides by the square root of the key width D:</p>
+<pre><code class="language-text">score(q, k) = (q · k) / sqrt(D)
+</code></pre>
+<p>If coordinates of q and k are roughly independent with variance 1, the raw dot product has variance about D. Dividing by <code>sqrt(D)</code> brings the variance back toward 1, so softmax stays in a sensitive range.</p>
+<pre><code class="language-text">D=4,   sqrt(D)=2
+raw scores:     [0.92, 0.24, -0.47]
+scaled scores:  [0.46, 0.12, -0.235]
+</code></pre>
+<p>The lab’s numeric demo uses D=3, so it divides by <code>sqrt(3)</code>.</p>
+<h3 id="additive-alignment">3.3 Additive alignment</h3>
+<p>Older seq2seq models used a small MLP:</p>
+<pre><code class="language-text">score(q, k) = v^T tanh(W_q q + W_k k)
+</code></pre>
+<p>Additive scores can work well when q and k have different widths. Scaled dots dominate modern Transformer code because they map onto fast matrix multiplies. This chapter teaches scaled dots and mentions additive scores so older diagrams remain readable.</p>
+<pre class="mermaid">flowchart LR
+  q[Query] --> dot[Dot product]
+  k[Key] --> dot
+  dot --> scale[Divide by sqrt D]
+  scale --> soft[Softmax over keys]
+</pre>
+<hr />
+<h2 id="worked-numeric-demo">4. Worked Numeric Demo</h2>
+<p>The lab starts with a fixed query, three keys, and three 2-D values:</p>
+<pre><code class="language-text">query = [1.0, 0.2, -0.1]
+
+keys:
+  k1 = [ 0.9, 0.1, 0.0]
+  k2 = [ 0.1, 0.8, 0.2]
+  k3 = [-0.4, 0.0, 0.7]
+
+values:
+  v1 = [1.0, 0.0]
+  v2 = [0.0, 1.0]
+  v3 = [0.5, 0.5]
+</code></pre>
+<p>Raw dots with the query:</p>
+<pre><code class="language-text">q·k1 = 1.0*0.9 + 0.2*0.1 + (-0.1)*0.0 = 0.92
+q·k2 = 1.0*0.1 + 0.2*0.8 + (-0.1)*0.2 = 0.24
+q·k3 = 1.0*(-0.4) + 0.2*0.0 + (-0.1)*0.7 = -0.47
+</code></pre>
+<p>Scale by <code>sqrt(3) ≈ 1.732</code>:</p>
+<pre><code class="language-text">scaled ≈ [0.531, 0.139, -0.271]
+</code></pre>
+<p>Softmax (after the usual max-subtraction for stability):</p>
+<pre><code class="language-text">weights ≈ [0.471, 0.318, 0.211]
+sum     = 1.000
+</code></pre>
+<p>Context:</p>
+<pre><code class="language-text">context = 0.471*v1 + 0.318*v2 + 0.211*v3
+≈ [0.576, 0.424]
+</code></pre>
+<pre><code class="language-text">weight
+0.47 |  *
+0.32 |      *
+0.21 |          *
+     +----------------
+       k1   k2   k3
+</code></pre>
+<p>The query leans toward k1, so the context leans toward v1 = <code>[1, 0]</code>, with noticeable mass still on v2 and v3. Soft attention rarely produces a pure one-hot unless the matching score dominates.</p>
+<p>Recompute softmax yourself:</p>
+<pre><code class="language-text">exp(0.531) ≈ 1.701
+exp(0.139) ≈ 1.149
+exp(-0.271) ≈ 0.763
+sum ≈ 3.613
+weights ≈ [0.471, 0.318, 0.211]
+</code></pre>
+<p>The lab prints the same rounded figures. If your hand values drift in the third decimal, check whether you scaled before softmax.</p>
+<hr />
+<h2 id="softmax-as-a-differentiable-lookup">5. Softmax as a Differentiable Lookup</h2>
+<p>A hard dictionary lookup returns one value. Soft attention returns a blend. The blend is useful for two reasons:</p>
+<ol>
+<li>Gradients flow into the scores, so the model can learn what “match” means.</li>
+<li>Partial matches can contribute when the cue is noisy.</li>
+</ol>
+<pre class="mermaid">flowchart TD
+  scores[Alignment scores] --> stable[Subtract max]
+  stable --> exp[Exponentiate]
+  exp --> norm[Divide by sum]
+  norm --> w[Weights]
+  w --> mix[Mix values]
+</pre>
+<p>Temperature is an optional extra divisor on the scores. Higher temperature flattens the weights. Lower temperature sharpens them. The lab uses temperature 1 after the <code>sqrt(D)</code> scale.</p>
+<p>Masking is the other common softmax companion. Set forbidden positions to a large negative score before softmax, and their weights become ~0. Padding masks and causal masks in Chapter 18 are exactly this trick. The Chapter 17 memory bank has no padding, so every slot is visible.</p>
+<hr />
+<h2 id="queries-keys-and-values">6. Queries, Keys, and Values</h2>
+<p>The three names come from information retrieval:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Role</th>
+<th>Everyday analogue</th>
+<th>Tensor in the lab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Query</td>
+<td>the search phrase</td>
+<td>cue projected to attention width</td>
+</tr>
+<tr>
+<td>Key</td>
+<td>the index card on each record</td>
+<td>each memory key projected</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>the record body</td>
+<td>each memory value projected</td>
+</tr>
+</tbody>
+</table>
+<p>A library search does not compare the phrase with the book’s full text first. It compares the phrase with catalog keys, then returns the matching books. QKV attention is that pattern with vectors.</p>
+<pre><code class="language-text">cue  --Q_proj--&gt; q
+keys --K_proj--&gt; K
+vals --V_proj--&gt; V
+
+weights = softmax(q K^T / sqrt(D))
+context = weights V
+pred    = out_proj(context)
+</code></pre>
+<p>Why project at all? The raw cue and the raw keys may already live in a useful space, as they do in the numeric demo. Learned projections let the model choose a comparison space and a value space. In self-attention, the same token vectors produce Q, K, and V through three maps. Chapter 18 uses that self-attention form.</p>
+<pre class="mermaid">flowchart LR
+  cue[Cue] --> Q[Q projection]
+  keys[Keys] --> K[K projection]
+  vals[Values] --> V[V projection]
+  Q --> attn[Scaled dot attention]
+  K --> attn
+  V --> attn
+  attn --> out[Output projection]
+</pre>
+<p>The lab uses bias-free linear maps for Q, K, and V, attention width 8, key width 4, and value width 3.</p>
+<hr />
+<h2 id="single-head-retrieval-task">7. Single-Head Retrieval Task</h2>
+<p>Each training example builds four memory slots.</p>
+<ul>
+<li>Keys are random 4-D vectors, L2-normalized.</li>
+<li>Slot s stores a value pattern based on a one-hot of width 3, plus a 0.25 spill into the next coordinate.</li>
+<li>A target slot is chosen uniformly.</li>
+<li>The cue is a copy of that slot’s key.</li>
+<li>The target is that slot’s value.</li>
+</ul>
+<pre><code class="language-text">slot 0 key:  random unit vector    value: [1.00, 0.25, 0.00]
+slot 1 key:  random unit vector    value: [0.00, 1.00, 0.25]
+slot 2 key:  random unit vector    value: [0.25, 0.00, 1.00]
+slot 3 key:  random unit vector    value: [1.00, 0.25, 0.00]
+cue = key of the chosen slot
+target = value of the chosen slot
+</code></pre>
+<p>The model never receives the slot index. It must compare the cue with the keys, place attention on the matching slot, and reconstruct the value.</p>
+<pre class="mermaid">flowchart TD
+  gen[Sample four keys] --> pick[Pick target slot]
+  pick --> cue[Cue = matching key]
+  pick --> tgt[Target = matching value]
+  cue --> model[Single-head retriever]
+  keys[All keys] --> model
+  vals[All values] --> model
+  model --> mse[MSE vs target]
+  model --> acc[Argmax weight vs true slot]
+</pre>
+<p>Two metrics matter:</p>
+<ul>
+<li><strong>MSE</strong> between predicted and target values</li>
+<li><strong>alignment accuracy</strong>: whether <code>argmax(weights)</code> equals the true slot</li>
+</ul>
+<p>A representative CPU run:</p>
+<pre><code class="language-text">epoch 01  test_mse ≈ 0.111  align_acc ≈ 0.977
+epoch 05  test_mse ≈ 0.012  align_acc ≈ 1.000
+epoch 30  test_mse ≈ 0.004  align_acc ≈ 1.000
+</code></pre>
+<p>After training, printed weights look nearly one-hot on the true slot, and the predicted value matches the target pattern.</p>
+<pre><code class="language-text">ex0: true_slot=1  weights=[0.0, 1.0, 0.0, 0.0]
+ex1: true_slot=3  weights=[0.0, 0.0, 0.0, 1.0]
+</code></pre>
+<p>The figure <code>outputs/attention_heatmap.png</code> shows 12 test rows. A successful heatmap is a bright cell on the true slot of each row and dark cells elsewhere.</p>
+<pre><code class="language-text">example \ slot   0    1    2    3
+0                .    #    .    .
+1                .    .    .    #
+2                #    .    .    .
+</code></pre>
+<hr />
+<h2 id="matrix-form-of-single-head-attention">8. Matrix Form of Single-Head Attention</h2>
+<p>For one query row and S keys:</p>
+<pre><code class="language-text">Q: (1, D)
+K: (S, D)
+V: (S, D_v)
+
+scores  = Q K^T / sqrt(D)     # (1, S)
+weights = softmax(scores)     # (1, S)
+context = weights V           # (1, D_v)
+</code></pre>
+<p>The lab writes this with batch dimensions:</p>
+<pre><code class="language-python">def scaled_dot_product_attention(query, key, value):
+d = query.shape[-1]
+scores = torch.matmul(query, key.transpose(-2, -1)) / (d ** 0.5)
+weights = torch.softmax(scores, dim=-1)
+context = torch.matmul(weights, value)
+return context, weights
+</code></pre>
+<p>Shapes in the retriever:</p>
+<pre><code class="language-text">cue:     (B, key_dim)
+keys:    (B, S, key_dim)
+values:  (B, S, value_dim)
+q:       (B, 1, attn_dim)
+k:       (B, S, attn_dim)
+v:       (B, S, attn_dim)
+weights: (B, S)
+pred:    (B, value_dim)
+</code></pre>
+<p>Print these shapes once. Attention bugs are usually swapped axes in the <code>K^T</code> multiply.</p>
+<pre><code class="language-text">Q (B, 1, D)  x  K^T (B, D, S)  -&gt; scores (B, 1, S)
+weights (B, 1, S)  x  V (B, S, D) -&gt; context (B, 1, D)
+</code></pre>
+<hr />
+<h2 id="self-attention-versus-cross-attention">9. Self-Attention Versus Cross-Attention</h2>
+<p>This chapter’s retriever is a form of <strong>cross-attention</strong>: the query comes from the cue, and the keys/values come from the memory bank.</p>
+<p><strong>Self-attention</strong> builds Q, K, and V from the same sequence. Every position queries every position.</p>
+<pre><code class="language-text">cross-attention:
+  Q from decoder or cue
+  K, V from encoder or memory
+
+self-attention:
+  Q, K, V from one sequence
+</code></pre>
+<pre class="mermaid">flowchart TB
+  subgraph cross [Cross-attention retrieval]
+    cue2[Cue] --> q2[Q]
+    mem[Memory] --> kv[K and V]
+    q2 --> mix2[Context]
+    kv --> mix2
+  end
+  subgraph self [Self-attention]
+    seq[Sequence] --> qkv[Q K V from same tokens]
+    qkv --> mix3[Each position reads the sequence]
+  end
+</pre>
+<p>Encoder self-attention lets token 3 read token 7 in one hop. An RNN needs several recurrent steps to mix those positions. That one-hop mixing is a central reason Transformers replaced recurrent encoders in many NLP systems. Chapter 18 implements the encoder form.</p>
+<p>Causal self-attention adds a mask so position t cannot read positions greater than t. The Chapter 17 lab has no causal mask because retrieval is allowed to inspect every slot.</p>
+<hr />
+<h2 id="attention-as-soft-dictionary-lookup">10. Attention as Soft Dictionary Lookup</h2>
+<p>You can treat the memory bank as a differentiable dictionary:</p>
+<pre><code class="language-text">dictionary = { key_s : value_s  for s in slots }
+query      = cue
+result     = soft_lookup(dictionary, query)
+</code></pre>
+<p>Hard dictionaries need exact key equality. Soft lookup uses similarity, so a noisy cue can still retrieve if the projections learn to ignore the noise. In the lab the cue is an exact copy of one key, which makes the task clean. After you finish the exercises, add a little Gaussian noise to the cue and watch alignment accuracy.</p>
+<pre><code class="language-text">exact cue:   align_acc high, weights sharp
+noisy cue:   align_acc may drop, weights spread
+</code></pre>
+<p>That experiment connects attention back to cosine similarity: retrieval succeeds while the cue remains closer to the true key than to the distractor keys.</p>
+<hr />
+<h2 id="worked-lab-walkthrough">11. Worked Lab Walkthrough</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python -m code.ch17_attention_primer.main
+</code></pre>
+<h3 id="stage-a-numeric-soft-attention">Stage A — numeric soft attention</h3>
+<p>Match the printed raw scores, scaled scores, weights, and context against Section 4. Confirm the weights sum to 1.</p>
+<h3 id="stage-b-retrieval-tensors">Stage B — retrieval tensors</h3>
+<p>Read the example cue, the 4-by-4 key matrix, the target slot, and the target value. Check that the cue equals the key row of the target slot.</p>
+<h3 id="stage-c-training">Stage C — training</h3>
+<p>Watch MSE fall and alignment accuracy rise. Alignment often reaches 1.0 before MSE reaches its floor, because the argmax can be correct while the copied value is still slightly off.</p>
+<h3 id="stage-d-inspection">Stage D — inspection</h3>
+<p>Read three test examples. Weights should peak on the true slot. Predictions should sit near the target triples.</p>
+<h3 id="stage-e-figures">Stage E — figures</h3>
+<ul>
+<li><code>outputs/retrieval_loss.png</code></li>
+<li><code>outputs/attention_heatmap.png</code></li>
+</ul>
+<p>Shared helpers: <code>set_seed</code>, <code>get_device</code>, <code>plot_curve</code>. The repository root is on <code>sys.path</code>, matching Chapter 01.</p>
+<pre class="mermaid">flowchart TB
+  A[Numeric demo] --> B[Build retrieval batches]
+  B --> C[Train QKV retriever]
+  C --> D[Print weights and predictions]
+  D --> E[Save loss curve and heatmap]
+</pre>
+<hr />
+<h2 id="multi-head-attention-preview">12. Multi-Head Attention Preview</h2>
+<p>One head produces one set of weights. Multi-head attention runs several QKV projections in parallel, each with a smaller width, then concatenates the head outputs.</p>
+<pre><code class="language-text">head 1:  maybe match on identity
+head 2:  maybe match on a secondary cue
+concat + output projection -&gt; mixed vector
+</code></pre>
+<pre class="mermaid">flowchart LR
+  x[Input] --> h1[Head 1]
+  x --> h2[Head 2]
+  x --> h3[Head 3]
+  x --> h4[Head 4]
+  h1 --> cat[Concatenate]
+  h2 --> cat
+  h3 --> cat
+  h4 --> cat
+  cat --> proj[Output projection]
+</pre>
+<p>Heads can specialize. On the retrieval toy, one head is enough because a single cue identifies the slot. On language, one head may track syntax while another tracks coreference. Chapter 18 uses four heads on a width-32 encoder.</p>
+<p>The scaling rule inside each head uses the <strong>head</strong> dimension, not the full model width. If <code>d_model=32</code> and <code>n_heads=4</code>, each head has width 8, and the divisor is <code>sqrt(8)</code>.</p>
+<hr />
+<h2 id="what-attention-does-not-automatically-provide">13. What Attention Does Not Automatically Provide</h2>
+<p>Attention mixes content. It does not, by itself, encode order. If you shuffle the memory slots and shuffle the values with them, the same cue still retrieves the same value. Order-free lookup is a strength for dictionaries and a weakness for sequences whose meaning depends on position.</p>
+<p>Chapter 18 therefore adds positional encodings before the encoder stack. Without those codes, the A-before-B toy task stays near chance.</p>
+<p>Attention also does not create information that the values lack. If every value is zero, the context is zero no matter how sharp the weights are.</p>
+<p>Finally, attention weights are a useful diagnostic and an incomplete explanation. A high weight means the head mixed that slot strongly. It does not prove that the slot caused the final class decision after later layers.</p>
+<hr />
+<h2 id="common-mistakes">14. Common Mistakes</h2>
+<ol>
+<li><p><strong>Softmax over the wrong axis.</strong> Softmax must run over slots (keys), not over feature channels.</p>
+</li>
+<li><p><strong>Forgetting <code>sqrt(D)</code>.</strong> Unscaled dots can make softmax extremely peaked at initialization and slow the early gradient.</p>
+</li>
+<li><p><strong>Using <code>K</code> without a transpose in the score multiply.</strong> Check that scores have shape <code>(..., n_queries, n_keys)</code>.</p>
+</li>
+<li><p><strong>Mixing key width and value width.</strong> Scores compare Q with K. The mix uses V. Those widths can differ; the lab keeps them distinct on purpose.</p>
+</li>
+<li><p><strong>Reporting only MSE.</strong> A model can lower MSE by predicting the average value. Alignment accuracy checks that the right slot was found.</p>
+</li>
+<li><p><strong>Interpreting untrained weights.</strong> Random projections produce messy heatmaps. Train first.</p>
+</li>
+<li><p><strong>Leaking the slot index into the model.</strong> The cue must be the key vector, not the integer slot id.</p>
+</li>
+<li><p><strong>Assuming attention replaces the need for a loss.</strong> Weights are intermediate. The lab still trains with MSE on the reconstructed value.</p>
+</li>
+<li><p><strong>Applying a causal mask on a retrieval bank that should be fully visible.</strong> Masks encode constraints. Use them only when the constraint is real.</p>
+</li>
+<li><p><strong>Comparing queries and keys of different widths without a projection.</strong> Dot products need equal last dimensions.</p>
+</li>
+<li><p><strong>Dropping the output projection and expecting value-width outputs from attention-width contexts.</strong> The lab’s <code>out</code> layer maps attention width back to value width.</p>
+</li>
+<li><p><strong>Treating attention as a recurrent state.</strong> Each query reads the bank directly. There is no hidden carry unless you add one.</p>
+</li>
+</ol>
+<hr />
+<h2 id="mini-reference-card">15. Mini Reference Card</h2>
+<pre><code class="language-text">score:     (q · k) / sqrt(D)
+weights:   softmax(scores) over keys
+context:   sum_j weight_j * value_j
+QKV:       q = Q(cue), k = K(keys), v = V(values)
+lab slots: 4
+lab heads: 1
+metrics:   MSE and alignment accuracy
+success:   weights peak on the true slot
+next:      multi-head self-attention in Ch 18
+</code></pre>
+<p>ASCII of the lab retriever:</p>
+<pre><code class="language-text">cue ---- Q_proj ---- q --+
+                         |  scores / sqrt(D) -&gt; softmax -&gt; weights
+keys --- K_proj ---- K --+
+values - V_proj ---- V -------- weighted sum -&gt; context -&gt; out -&gt; pred
+</code></pre>
+<hr />
+<h2 id="exercises">16. Exercises</h2>
+<ol>
+<li><p>Recompute the Section 4 softmax weights from the scaled scores. Show the exponentials.</p>
+</li>
+<li><p>Repeat the numeric demo <strong>without</strong> dividing by <code>sqrt(D)</code>. How do the weights change?</p>
+</li>
+<li><p>Add Gaussian noise with standard deviation 0.05 to the retrieval cue. Report alignment accuracy.</p>
+</li>
+<li><p>Increase <code>N_SLOTS</code> from 4 to 8 and widen the value rule as needed. Does alignment stay high?</p>
+</li>
+<li><p>Remove the Q/K/V projections and attend with raw keys and values after padding values to width 4. What happens?</p>
+</li>
+<li><p>Replace scaled dots with an additive score MLP. Match alignment accuracy on the same seed.</p>
+</li>
+<li><p>Force uniform weights at evaluation time. What MSE do you observe, and why?</p>
+</li>
+<li><p>Plot a histogram of the maximum attention weight on the test set after epoch 1 and after the final epoch.</p>
+</li>
+<li><p>Implement a padding mask for a fifth dummy slot whose key is zeros. Confirm its weight stays near zero after training.</p>
+</li>
+<li><p>Write the batched shape of <code>scores</code> when <code>query</code> is <code>(B, T, D)</code> and <code>key</code> is <code>(B, S, D)</code>. This is the self-attention shape used in Chapter 18.</p>
+</li>
+<li><p>Explain why alignment accuracy can be 1.0 while MSE is still above zero.</p>
+</li>
+<li><p>The numeric demo’s context is about <code>[0.576, 0.424]</code>. Which value vector would you expect if the weights collapsed to a one-hot on k1?</p>
+</li>
+</ol>
+<hr />
+<h2 id="summary">17. Summary</h2>
+<p>Soft attention compares a query with a set of keys, turns the scores into weights, and returns a weighted sum of values. Scaled dot products keep softmax in a stable range. The Chapter 17 lab first prints a fully numeric three-key example, then trains a single-head QKV retriever on a four-slot memory bank. After training, attention mass concentrates on the matching slot and the predicted value copies the stored pattern.</p>
+<p>This lookup is the computational heart of the Transformer. Chapter 18 adds multiple heads, feed-forward blocks, residual paths, LayerNorm, and positional encodings, then trains a tiny encoder on a sequence task that order alone can solve.</p>
+<h2 id="bridge-to-chapter-18">Bridge to Chapter 18</h2>
+<pre class="mermaid">flowchart LR
+  primer[Ch17 single-head QKV] --> mha[Ch18 multi-head self-attention]
+  mha --> block[Residual FFN LayerNorm]
+  block --> pe[Positional encoding]
+  pe --> toy[A-before-B encoder task]
+</pre>
+<p>Keep the score-softmax-mix loop in mind. A Transformer layer runs that loop for every position, then applies a small MLP at each position.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-17-attention-primer">Chapter 17 — Attention Primer</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-to-study-this-chapter">How to Study This Chapter</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1-motivation-a-fixed-hidden-state-is-a-narrow-pipe">1. Motivation: A Fixed Hidden State Is a Narrow Pipe</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2-soft-attention-in-one-equation">2. Soft Attention in One Equation</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3-alignment-scores">3. Alignment Scores</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#31-dot-product">3.1 Dot product</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#32-scaled-dot-product">3.2 Scaled dot product</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#33-additive-alignment">3.3 Additive alignment</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4-worked-numeric-demo">4. Worked Numeric Demo</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#5-softmax-as-a-differentiable-lookup">5. Softmax as a Differentiable Lookup</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#6-queries-keys-and-values">6. Queries, Keys, and Values</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#7-single-head-retrieval-task">7. Single-Head Retrieval Task</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#8-matrix-form-of-single-head-attention">8. Matrix Form of Single-Head Attention</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#9-self-attention-versus-cross-attention">9. Self-Attention Versus Cross-Attention</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#10-attention-as-soft-dictionary-lookup">10. Attention as Soft Dictionary Lookup</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#11-worked-lab-walkthrough">11. Worked Lab Walkthrough</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-a-numeric-soft-attention">Stage A — numeric soft attention</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-b-retrieval-tensors">Stage B — retrieval tensors</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-c-training">Stage C — training</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-d-inspection">Stage D — inspection</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-e-figures">Stage E — figures</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#12-multi-head-attention-preview">12. Multi-Head Attention Preview</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#13-what-attention-does-not-automatically-provide">13. What Attention Does Not Automatically Provide</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#14-common-mistakes">14. Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#15-mini-reference-card">15. Mini Reference Card</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#16-exercises">16. Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#17-summary">17. Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#bridge-to-chapter-18">Bridge to Chapter 18</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

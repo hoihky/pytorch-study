@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 04 — Data Preparation and Feature Engineering · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 04 — Data Preparation and Feature Engineering</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-04-data-preparation-and-feature-engineering">Chapter 04 — Data Preparation and Feature Engineering</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch04_data_preparation/main.py</code><br />
+Run from the repository root: <code>python -m code.ch04_data_preparation.main</code></p>
+</blockquote>
+<p>Chapter 03 closed a training loop on heater voltages that were already numeric, complete, and shuffled by construction. Real tables rarely arrive that way. Columns live on different units. A few rows belong to a rare class. Later rows may come from a later season. A tempting extra column may already contain the answer. This chapter is the discipline that keeps those tensors honest before Chapter 05 wraps them in a full training pipeline.</p>
+<p>The companion lab builds a synthetic orchard table. Each row is one tree. Four measurements describe the tree. One continuous score describes harvest quality. One binary label marks whether the tree is ready to harvest. The numbers are invented for teaching. The habits transfer to any table you later collect yourself.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter you should be able to:</p>
+<ul>
+<li>Split a table into training, validation, and test portions and explain what each portion is allowed to influence.</li>
+<li>Shuffle indices once, then cut contiguous blocks, and contrast that procedure with a chronological split.</li>
+<li>Fit a per-feature standardizer on training rows only and apply those frozen statistics to validation and test rows.</li>
+<li>Recognize scaler leakage and target leakage, and show how each one changes a held-out score.</li>
+<li>Build a stratified split that keeps class rates similar across the three portions.</li>
+<li>Explain why accuracy can look strong on an imbalanced table while minority recall stays at zero.</li>
+<li>Oversample the minority class on the training split only, then re-evaluate on untouched validation and test rows.</li>
+<li>Wrap rows in a map-style <code>Dataset</code>, apply per-sample transforms, and draw minibatches with a <code>DataLoader</code>.</li>
+<li>Keep jitter and other stochastic transforms on training rows, and keep evaluation transforms deterministic.</li>
+</ul>
+<h2 id="how-to-run-the-lab">How to Run the Lab</h2>
+<p>From the repository root, after installing <code>requirements.txt</code>:</p>
+<pre><code class="language-bash">python -m code.ch04_data_preparation.main
+</code></pre>
+<p>The script seeds NumPy and PyTorch, prints four teaching demos, and writes figures under <code>code/ch04_data_preparation/outputs/</code>. Read the console next to this chapter. Every printed count, mean, and held-out score is there so you can check the story against the machine.</p>
+<pre class="mermaid">flowchart LR
+  seed[set_seed] --> table[Synthetic orchard table]
+  table --> split[Shuffle split and train-only scale]
+  split --> leak[Leakage demo]
+  leak --> imb[Imbalance and stratified split]
+  imb --> ds[Dataset, transforms, DataLoader]
+  ds --> plots[Write figures]
+</pre>
+<h2 id="motivation-why-preparation-comes-before-the-model">Motivation: Why Preparation Comes Before the Model</h2>
+<p>A correct tensor loop can still learn the wrong lesson. Suppose you standardize every column with the mean of the whole file, then split. The training rows now carry a faint imprint of the validation and test rows. The later score looks a little better than the model deserves. Suppose you append a column that is a noisy copy of the label. The model looks brilliant, and the brilliance disappears the moment that column is unavailable at prediction time.</p>
+<p>Preparation is the set of choices that decide which information the model is allowed to see:</p>
+<pre><code class="language-text">raw table
+   |
+   |  split first
+   v
+train / val / test
+   |
+   |  fit statistics on train only
+   v
+scaled features
+   |
+   |  wrap as Dataset + transforms
+   v
+minibatches for Chapter 05
+</code></pre>
+<p>The rest of this chapter stays close to that pipeline. First you learn what a prepared table must guarantee. Then you watch the lab enforce those guarantees on the orchard data.</p>
+<h2 id="core-concepts">Core Concepts</h2>
+<h3 id="a-table-is-a-matrix-of-examples-plus-targets">A table is a matrix of examples plus targets</h3>
+<p>The lab’s <code>make_orchard_table</code> returns three arrays:</p>
+<pre><code class="language-text">features : (480, 4)   soil_moisture, canopy_temp_c, leaf_count, irrigation_hours
+quality  : (480,)     continuous harvest-quality score
+ready    : (480,)     binary harvest-ready label
+</code></pre>
+<p>Each row is one example. Each column of <code>features</code> is one measurement. <code>quality</code> is a regression target. <code>ready</code> is a classification target. The same four measurements serve both tasks, which is common in practice: one sensor table, several questions.</p>
+<pre><code class="language-text">row i
+features[i] = [soil, temp, leaves, water]
+quality[i]  = a real number, roughly 13 to 34 in a seeded run
+ready[i]    = 0 or 1
+</code></pre>
+<p>The quality recipe mixes the four measurements with Gaussian noise. Soil moisture and irrigation raise the score. Temperature helps when it sits near 26 °C and hurts when it wanders away. Leaf count adds a smaller linear term. You do not need the recipe to split or scale. You do need to remember that the columns live on different numeric ranges, which the first demo prints:</p>
+<pre><code class="language-text">soil_moisture       min=   0.15  max=   0.85  mean=   0.48
+canopy_temp_c       min=  16.10  max=  37.93  mean=  26.65
+leaf_count          min=  20.79  max= 179.67  mean= 100.24
+irrigation_hours    min=   0.04  max=   7.48  mean=   3.87
+</code></pre>
+<p>A leaf count near 100 and a soil moisture near 0.5 cannot share a raw weighted sum without one column dominating the arithmetic. Scaling is the repair. Splitting comes first, because the scaling statistics must come from training rows only.</p>
+<pre class="mermaid">flowchart TD
+  table[Orchard table n=480] --> feats[4 feature columns]
+  table --> quality[continuous quality]
+  table --> ready[binary ready label]
+  feats --> scale[different units and ranges]
+  quality --> reg[later regression chapters]
+  ready --> cls[imbalance demo in this chapter]
+</pre>
+<h3 id="train-validation-and-test-have-different-jobs">Train, validation, and test have different jobs</h3>
+<p>A supervised project usually keeps three disjoint portions:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Portion</th>
+<th>Typical share in this lab</th>
+<th>Allowed to influence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train</td>
+<td>60%</td>
+<td>scaler statistics, model weights, oversampling</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>20%</td>
+<td>model choice, early stopping, threshold checks</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>20%</td>
+<td>the final reported score, after choices are frozen</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">480 rows
+train  288
+val     96
+test    96
+</code></pre>
+<p>Training rows teach the model. Validation rows answer “which version of the model should I keep?” Test rows answer “how well does the frozen choice do on data that never steered a decision?” If you peek at the test score, change a hyperparameter, and peek again, the test portion has quietly become a second validation set.</p>
+<pre class="mermaid">flowchart LR
+  all[All rows] --> tr[Train: fit]
+  all --> va[Val: choose]
+  all --> te[Test: report once]
+  tr --> scaler[Scaler mean and std]
+  tr --> weights[Model parameters]
+  va --> choice[Keep or revise]
+  te --> final[Held-out score]
+</pre>
+<p>The lab’s <code>split_indices</code> shuffles once, then cuts contiguous blocks:</p>
+<pre><code class="language-python">order = np.random.permutation(n)
+n_train = int(round(train_frac * n))
+n_val = int(round(val_frac * n))
+train_idx = order[:n_train]
+val_idx = order[n_train : n_train + n_val]
+test_idx = order[n_train + n_val :]
+</code></pre>
+<p>Shuffling matters when the file is sorted by time, location, or label. A prefix split on a sorted file can put every early-season tree in train and every late-season tree in test. That can be the right scientific split when you truly want to forecast the future. It is the wrong default when the rows are exchangeable.</p>
+<pre><code class="language-text">sorted file, prefix split (usually a mistake for i.i.d. rows)
+
+  [early early early | mid mid | late late]
+         train          val        test
+
+shuffled indices, then cut
+
+  permutation of 0..479
+  first 288 -&gt; train
+  next  96  -&gt; val
+  last  96  -&gt; test
+</code></pre>
+<h3 id="standardization-puts-columns-on-a-comparable-scale">Standardization puts columns on a comparable scale</h3>
+<p>Standardization, also called a z-score transform, replaces each feature with</p>
+<pre><code class="language-text">z = (x - mean) / std
+</code></pre>
+<p>After a correct fit on the training split, each training column has mean near 0 and standard deviation near 1. The lab prints that check:</p>
+<pre><code class="language-text">train mean after scaling ~ [-5.77e-16  1.54e-15 -1.54e-17  1.85e-16]
+train std  after scaling ~ [1. 1. 1. 1.]
+</code></pre>
+<p>The tiny means are floating-point dust around zero. The unit standard deviations are the point.</p>
+<pre><code class="language-text">raw leaf_count                 standardized leaf_count
+180 |        *                 2 |        *
+140 |     *                    1 |     *
+100 |  *  *                    0 |  *  *
+ 60 | *                       -1 | *
+ 20 |                         -2 |
+    +-------- row                +-------- row
+</code></pre>
+<p><code>fit_standardizer</code> computes the mean and standard deviation along axis 0, which is the sample axis. A near-zero standard deviation is replaced with <code>1.0</code> so a constant column does not explode:</p>
+<pre><code class="language-python">mean = x_train.mean(axis=0)
+std = x_train.std(axis=0)
+std = np.where(std &lt; 1e-8, 1.0, std)
+</code></pre>
+<p><code>apply_standardizer</code> then subtracts and divides. The same <code>mean</code> and <code>std</code> vectors are reused for validation and test. Validation means after scaling need not be exactly zero. In the seeded run they print as <code>[0.21, 0.01, 0.11, -0.08]</code>. That small offset is expected: validation rows were never used to estimate the statistics.</p>
+<pre class="mermaid">flowchart TD
+  split[Split first] --> fit[fit_standardizer on x_train]
+  fit --> stats[mean and std, shape (4,)]
+  stats --> tr[scale x_train]
+  stats --> va[scale x_val with train stats]
+  stats --> te[scale x_test with train stats]
+  tr --> model[any later model]
+  va --> model
+  te --> model
+</pre>
+<p>Two figures in the lab make the transform visible. <code>raw_leaf_count.png</code> plots the training leaf counts in shuffled order. <code>scaled_leaf_count.png</code> plots the same rows after the z-score. The shape of the series stays the same. The vertical axis changes from “leaves” to “standard deviations from the training mean.”</p>
+<h3 id="leakage-is-information-that-should-have-stayed-unseen">Leakage is information that should have stayed unseen</h3>
+<p>Leakage means the training process used information that would not be available, or should not have been used, at the moment you claim to evaluate.</p>
+<p>The lab demonstrates two kinds.</p>
+<p><strong>Scaler leakage.</strong> <code>run_leakage_demo</code> rebuilds the orchard with <code>seasonal_shift=True</code>. Later rows are warmer, wetter, and slightly higher in quality. The split is chronological: early rows train, later rows test. Training canopy temperature averages <code>30.47</code>. Test canopy temperature averages <code>35.68</code>. A train-only scaler and an all-row scaler therefore disagree:</p>
+<pre><code class="language-text">Train-only mean: [ 0.493 30.474 93.202  3.821]
+All-row   mean: [ 0.504 32.397 97.537  4.168]
+Mean absolute gap: 1.654
+</code></pre>
+<p>After scaling, the honest test canopy-temperature mean is <code>0.800</code>. The leaky test mean is <code>0.484</code>. The leaky scaler pulled the later-season temperatures toward a mean that already included those later rows. The model then sees test features that look more “ordinary” than they would have looked under the honest transform.</p>
+<pre><code class="language-text">chronological orchard with seasonal drift
+
+  time --&gt;
+  [ cooler train rows | warmer test rows ]
+
+honest scaler: mean and std from cooler rows only
+leaky scaler:  mean and std from cooler + warmer rows
+</code></pre>
+<pre class="mermaid">flowchart TD
+  chrono[Chronological split] --> honest[Fit scaler on train]
+  chrono --> leaky[Fit scaler on all rows]
+  honest --> htest[Scale test with train stats]
+  leaky --> ltest[Scale test with all-row stats]
+  htest --> hmse[Honest test MSE]
+  ltest --> lmse[Leaky test MSE]
+</pre>
+<p>On this particular ridge fit the two test MSE values print as <code>3.393369</code> and <code>3.393316</code>. The numeric gap is tiny. The protocol gap is not. The leaky score used later-season rows to choose the transform. A later chapter that selects a model by that score would be selecting with a contaminated ruler. Leakage is a property of the procedure. A small score difference on one toy table does not make the procedure honest.</p>
+<p><strong>Target leakage.</strong> The same demo appends a fifth column that is the quality label plus a little noise. Ridge regression then sees a feature that already contains the answer. Test MSE collapses to <code>0.0255</code>. That drop is not model skill. At prediction time on a real orchard you would not have tomorrow’s harvest score sitting in today’s feature table.</p>
+<pre><code class="language-text">honest features:   [soil, temp, leaves, water]
+cheating features: [soil, temp, leaves, water, quality + noise]
+
+If a column would be unknown when you need the prediction,
+it does not belong in the training matrix.
+</code></pre>
+<pre class="mermaid">flowchart LR
+  label[Quality label] --> noisy[Noisy copy]
+  noisy --> feat[Extra feature column]
+  feat --> model[Ridge fit]
+  model --> score[Tiny test MSE]
+  score --> warn[Looks like skill, is leakage]
+</pre>
+<p>A practical leakage audit asks, for every column and every statistic:</p>
+<ol>
+<li>Would this value exist at prediction time?</li>
+<li>Was this statistic computed without looking at validation or test rows?</li>
+<li>Did any transform, oversample, or feature selection see the held-out labels?</li>
+</ol>
+<p>If any answer is no, repair the pipeline before you trust the score.</p>
+<h3 id="class-imbalance-changes-what-accuracy-means">Class imbalance changes what accuracy means</h3>
+<p>The <code>ready</code> label is deliberately rare. A seeded table prints:</p>
+<pre><code class="language-text">Full-table class counts: {0: 422, 1: 58}
+</code></pre>
+<p>About 12 percent of trees are harvest-ready. A classifier that always predicts “not ready” then scores about 88 percent accuracy and finds none of the ready trees. The lab’s majority baseline on the stratified test split prints exactly that pattern:</p>
+<pre><code class="language-text">Majority baseline on test: accuracy=0.885  minority_recall=0.000
+</code></pre>
+<p>Accuracy answered “how often was the predicted label correct?” Recall for class 1 answered “of the trees that were truly ready, how many did we catch?” On an imbalanced table those two questions diverge.</p>
+<pre><code class="language-text">test labels:  0 0 0 0 0 0 0 0 1 1     (sketch)
+always-0:     0 0 0 0 0 0 0 0 0 0
+accuracy high, minority recall zero
+</code></pre>
+<pre class="mermaid">flowchart TD
+  labels[Imbalanced ready labels] --> maj[Always predict class 0]
+  maj --> acc[Accuracy near 0.88]
+  maj --> rec[Minority recall 0]
+  labels --> model[A real classifier]
+  model --> both[Report accuracy and minority recall]
+</pre>
+<p>A random shuffle split can also starve a rare class in one of the portions. If only a handful of class-1 rows exist, chance can put almost all of them in train and leave validation with too few positives to measure recall. Stratified splitting repairs that by splitting each class separately, then concatenating.</p>
+<p><code>stratified_split_indices</code> walks <code>np.unique(labels)</code>, shuffles the indices of that class, and cuts train / val / test blocks with the same fractions. A seeded run prints:</p>
+<pre><code class="language-text">Train counts: {0: 253, 1: 35}
+Val   counts: {0: 84, 1: 12}
+Test  counts: {0: 85, 1: 11}
+</code></pre>
+<p>Each portion keeps roughly the same 12 percent minority rate as the full table.</p>
+<pre><code class="language-text">class 0 rows: split 60 / 20 / 20
+class 1 rows: split 60 / 20 / 20
+then concatenate and shuffle within each portion
+</code></pre>
+<pre class="mermaid">flowchart LR
+  y[Labels] --> c0[Class 0 indices]
+  y --> c1[Class 1 indices]
+  c0 --> s0[Split class 0]
+  c1 --> s1[Split class 1]
+  s0 --> join[Concatenate per portion]
+  s1 --> join
+  join --> out[Train, val, test with similar rates]
+</pre>
+<h3 id="oversampling-changes-the-training-mix-then-evaluation-stays-honest">Oversampling changes the training mix, then evaluation stays honest</h3>
+<p>The imbalance demo trains a tiny logistic model twice. First it trains on the raw stratified training mix. Then it duplicates minority training rows until both classes have 253 examples, and trains again. Validation and test rows are never oversampled.</p>
+<pre><code class="language-text">raw train mix:     {0: 253, 1: 35}
+after oversample:  {0: 253, 1: 253}
+val and test:      unchanged
+</code></pre>
+<p>A seeded run prints:</p>
+<pre><code class="language-text">Logistic on raw train mix: accuracy=0.927  minority_recall=0.455  minority_precision=0.833
+Logistic after oversampling: accuracy=0.885  minority_recall=0.909  minority_precision=0.500
+Validation check after oversampling: accuracy=0.885  minority_recall=1.000
+</code></pre>
+<p>Read those lines as a trade. The raw-mix model is more accurate and more precise on class 1, and it misses more than half of the ready trees. The oversampled model catches most ready trees, and it raises more false alarms, so precision falls. Which trade you want depends on the cost of a missed harvest versus the cost of sending a crew too early. The data-preparation lesson is narrower: if you rebalance, rebalance the training split only, and keep reporting metrics on the original validation and test mixes.</p>
+<pre class="mermaid">flowchart TD
+  train[Stratified train rows] --> raw[Train logistic on raw mix]
+  train --> over[Oversample minority train rows]
+  over --> bal[Train logistic on balanced mix]
+  raw --> test[Score on untouched test mix]
+  bal --> test
+  test --> report[Accuracy, recall, precision]
+</pre>
+<p><code>oversample_minority</code> draws extra minority indices with replacement, concatenates them with the original training indices, and shuffles. Replacement means the same rare tree can appear more than once in an epoch. That is a simple baseline. Later work can use class weights inside the loss. Both tools change how often the rare class influences the update. Neither tool should rewrite the held-out labels.</p>
+<p>The figure <code>imbalance_running_rate.png</code> plots the running fraction of class 1 in table order. On a shuffled table the curve wanders near 0.12. On a file that stored all positives at the end, the curve would stay near zero and then climb. That plot is a quick check that the table order is not hiding the rare class.</p>
+<h3 id="dataset-transforms-and-dataloader">Dataset, transforms, and DataLoader</h3>
+<p>Chapter 05 will train from minibatches. This chapter builds the objects that produce those minibatches.</p>
+<p>A map-style <code>Dataset</code> answers two questions: how many examples exist, and what is example <code>i</code>? The lab’s <code>OrchardDataset</code> stores features and quality targets as <code>float32</code> tensors and optionally applies a transform to the feature row:</p>
+<pre><code class="language-python">def __getitem__(self, index: int) -&gt; tuple[torch.Tensor, torch.Tensor]:
+x = self.features[index]
+y = self.targets[index]
+if self.transform is not None:
+    x = self.transform(x)
+return x, y
+</code></pre>
+<p>A transform is any callable that maps one feature tensor to another feature tensor. The lab defines three:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Transform</th>
+<th>Role</th>
+<th>Where it is allowed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StandardizeTransform</code></td>
+<td>apply frozen train mean and std</td>
+<td>train, val, and test</td>
+</tr>
+<tr>
+<td><code>JitterTransform</code></td>
+<td>add small Gaussian noise</td>
+<td>training rows only</td>
+</tr>
+<tr>
+<td><code>ComposeTransforms</code></td>
+<td>run several transforms in order</td>
+<td>depends on the pieces</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">class StandardizeTransform:
+    def __call__(self, x: torch.Tensor) -&gt; torch.Tensor:
+        return (x - self.mean) / self.std
+
+class JitterTransform:
+    def __call__(self, x: torch.Tensor) -&gt; torch.Tensor:
+        return x + torch.randn_like(x) * self.std
+</code></pre>
+<p>Jitter is a tiny training-time augmentation. It asks the model to treat two nearby feature rows as similar. Validation and test rows stay clean, because evaluation should measure the model on the real prepared features.</p>
+<pre><code class="language-text">training row
+  raw features
+    -&gt; StandardizeTransform
+    -&gt; JitterTransform
+    -&gt; noisy standardized row
+
+validation row
+  raw features
+    -&gt; StandardizeTransform
+    -&gt; clean standardized row
+</code></pre>
+<pre class="mermaid">flowchart LR
+  raw[Raw feature row] --> std[Standardize with train stats]
+  std --> branch{Training?}
+  branch -->|yes| jit[Optional jitter]
+  branch -->|no| clean[Deterministic features]
+  jit --> batch[Collate into a batch]
+  clean --> batch
+</pre>
+<p>A <code>DataLoader</code> draws indices from the dataset, calls <code>__getitem__</code> for each index, and stacks the results into a batch. The lab uses batch size 32:</p>
+<pre><code class="language-text">Single train row shape=(4,)  target=29.063
+Same row after jitter: delta_norm=0.0195
+Train batch features=(32, 4)  targets=(32,)
+Train loader batches per epoch: 9
+Val   loader batches per epoch: 3
+</code></pre>
+<p>288 training rows with batch size 32 produce 9 batches: eight full batches of 32 and a last batch of 32 as well, because 288 divides evenly. 96 validation rows produce 3 batches. Training uses <code>shuffle=True</code> so each epoch sees a new order. Validation uses <code>shuffle=False</code> so evaluation is deterministic.</p>
+<pre><code class="language-text">Dataset length 288, batch size 32, shuffle True
+
+epoch:
+  batch 0: 32 rows
+  batch 1: 32 rows
+  ...
+  batch 8: 32 rows
+</code></pre>
+<pre class="mermaid">flowchart TD
+  ds[OrchardDataset] --> get["__getitem__(i) -> (x, y)"]
+  get --> loader[DataLoader]
+  loader --> bx["batch x: (B, 4)"]
+  loader --> by["batch y: (B,)"]
+  bx --> train[Chapter 05 training step]
+  by --> train
+</pre>
+<p><code>batch_feature_means.png</code> plots the mean feature value of each training batch after jitter. The curve wobbles because shuffle and noise change from batch to batch. <code>quality_vs_soil.png</code> plots training quality against standardized soil moisture, with the rows sorted by soil. The upward trend is the signal that later models will try to capture. Preparation did not invent that trend. It only put the rows into a form a training loop can consume.</p>
+<h2 id="worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</h2>
+<p>Open <code>code/ch04_data_preparation/main.py</code> beside this section.</p>
+<h3 id="step-1-seed-paths-and-the-orchard-table">Step 1 — seed, paths, and the orchard table</h3>
+<p><code>main</code> calls <code>set_seed(42)</code>, creates <code>outputs/</code>, and builds the default table:</p>
+<pre><code class="language-text">Synthetic orchard table: n=480  features=4
+Quality range: [13.01, 34.27]
+</code></pre>
+<p><code>FEATURE_NAMES</code> is the human-readable order of the four columns. Keep that order in mind whenever a printed mean vector appears.</p>
+<p>The <code>ROOT</code> insert matches earlier chapters:</p>
+<pre><code class="language-python">ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+</code></pre>
+<p>That lets <code>python -m code.ch04_data_preparation.main</code> import <code>code.common.seed</code> and <code>code.common.viz</code>.</p>
+<h3 id="step-2-shuffle-split-and-train-only-scaling">Step 2 — shuffle split and train-only scaling</h3>
+<p><code>run_split_and_scale_demo</code> cuts 288 / 96 / 96, prints raw training ranges, fits the standardizer on <code>x_train</code>, and scales all three portions with those statistics. <code>describe_split</code> then prints scaled feature means and the untouched quality means. Notice that quality itself is not standardized in this demo. The classification and Dataset demos also leave targets in their original units. Chapter 07 will standardize a regression target as well; the rule stays the same: fit on train, apply everywhere.</p>
+<p>The function returns the raw splits plus <code>mean</code> and <code>std</code>, because the Dataset demo later rebuilds transforms from those frozen statistics.</p>
+<h3 id="step-3-leakage-with-a-seasonal-chronological-table">Step 3 — leakage with a seasonal chronological table</h3>
+<p><code>run_leakage_demo</code> does not reuse the shuffled splits. It builds a new table with seasonal drift, splits by time, and compares honest versus leaky scaling. Then it fits ridge regression twice and prints the two test MSE values. Finally it adds the noisy label column and prints the collapsed cheat MSE.</p>
+<p>Ridge is a closed-form linear model with a small L2 penalty:</p>
+<pre><code class="language-text">xb = [x | 1]
+w  = solve(xb.T @ xb + l2 * I, xb.T @ y)
+</code></pre>
+<p>The lab uses ridge only as a measuring instrument. The lesson is the difference between protocols.</p>
+<h3 id="step-4-imbalance-stratification-and-oversampling">Step 4 — imbalance, stratification, and oversampling</h3>
+<p><code>run_imbalance_demo</code> prints full-table class counts, builds a stratified split, scales with training statistics, scores the majority baseline, trains logistic regression on the raw mix, oversamples, trains again, and checks validation recall. The logistic trainer is a short gradient-descent loop on a bias-augmented matrix. It exists so the chapter can show metric movement without waiting for Chapter 05’s <code>nn.Module</code> pipeline.</p>
+<pre><code class="language-text">logits = xb @ w
+probs  = sigmoid(logits)
+grad   = xb.T @ (probs - y) / n
+w      = w - lr * grad
+</code></pre>
+<p>Predictions threshold the logit at zero, which is the same as thresholding the probability at 0.5.</p>
+<h3 id="step-5-dataset-jitter-and-loaders">Step 5 — Dataset, jitter, and loaders</h3>
+<p><code>run_dataset_demo</code> builds three datasets from the raw shuffled splits:</p>
+<ul>
+<li>training rows with scaling only, used to print one clean example</li>
+<li>training rows with scaling then jitter, used by the shuffled training loader</li>
+<li>validation rows with scaling only, used by the unshuffled validation loader</li>
+</ul>
+<p>It prints one row shape, the jitter delta, the batch shapes, and the number of batches per epoch. Then it walks the training loader once to collect batch means for the plot, and it draws quality against standardized soil moisture.</p>
+<h3 id="step-6-reserve-the-test-rows">Step 6 — reserve the test rows</h3>
+<p>The lab ends by printing the held-out test size and the untouched test quality mean:</p>
+<pre><code class="language-text">Held-out test rows reserved for later chapters: 96
+Test quality mean (untouched labels): 23.061
+</code></pre>
+<p>Those 96 rows were scaled in demo 1, and they were never used to fit the scaler, never jittered, and never oversampled. That is the posture Chapter 05 will keep.</p>
+<h3 id="figures-written-by-the-lab">Figures written by the lab</h3>
+<table class="table">
+<thead>
+<tr>
+<th>File</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>raw_leaf_count.png</code></td>
+<td>training leaf counts before scaling</td>
+</tr>
+<tr>
+<td><code>scaled_leaf_count.png</code></td>
+<td>the same rows after train-only z-score</td>
+</tr>
+<tr>
+<td><code>imbalance_running_rate.png</code></td>
+<td>running fraction of class 1 in table order</td>
+</tr>
+<tr>
+<td><code>batch_feature_means.png</code></td>
+<td>mean feature value per jittered training batch</td>
+</tr>
+<tr>
+<td><code>quality_vs_soil.png</code></td>
+<td>training quality versus standardized soil moisture</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">quality
+|           *
+|        *    *
+|     *    *
+|   *   *
+| *  *
++---------------- soil moisture (standardized)
+</code></pre>
+<p>If the soil scatter is a shapeless cloud, the target and the features are misaligned. If the scaled leaf-count curve still lives near 100, the standardizer was not applied.</p>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<p><strong>Scaling before splitting.</strong><br />
+The mean and standard deviation then include validation and test rows. Split first. Fit on train. Transform every portion with those frozen numbers.</p>
+<p><strong>Fitting a new scaler on validation or test.</strong><br />
+Each portion would then live in its own coordinate system. The model trained on training z-scores would see validation z-scores computed from a different mean. Always reuse the training statistics.</p>
+<p><strong>Standardizing with axis 1.</strong><br />
+<code>x.mean(axis=1)</code> averages across features and returns one value per row. Column scaling needs <code>axis=0</code>.</p>
+<p><strong>Jittering validation or test rows.</strong><br />
+Evaluation becomes noisy and slightly easier or harder from run to run. Stochastic transforms belong on the training dataset.</p>
+<p><strong>Oversampling before the split.</strong><br />
+Duplicated minority rows can land in both train and test. The test score then measures memorization of copies. Split first. Oversample the training portion only.</p>
+<p><strong>Trusting accuracy on a rare positive class.</strong><br />
+The majority baseline already scores 0.885 on the lab’s test split. Report minority recall, and usually precision as well.</p>
+<p><strong>Using a random split when the scientific question is temporal.</strong><br />
+If you must forecast later weeks from earlier weeks, a chronological split is the honest test. Then keep every statistic train-only, because later rows really are a different distribution.</p>
+<p><strong>Leaving a target-derived column in the features.</strong><br />
+A near-perfect score is a warning. Ask whether the column would exist at prediction time.</p>
+<p><strong>Shuffling the test loader and then comparing runs.</strong><br />
+Test metrics should be deterministic given the model. Use <code>shuffle=False</code> for validation and test.</p>
+<p><strong>Forgetting that <code>DataLoader</code> stacks <code>__getitem__</code> results.</strong><br />
+A single row of shape <code>(4,)</code> becomes a batch of shape <code>(32, 4)</code>. A missing batch axis later looks like a model bug.</p>
+<p><strong>Writing through a slice that is still a view of the full table.</strong><br />
+<code>x_train = features[train_idx]</code> with integer index arrays returns a copy in ordinary NumPy indexing. Boolean or slice views can alias. Copy when a subset must become an independent table.</p>
+<p>A short audit:</p>
+<pre><code class="language-text">1. Are train, val, and test disjoint?
+2. Were scaler statistics fit on train only?
+3. Do val and test use those same statistics?
+4. Are stochastic transforms training-only?
+5. Was oversampling applied after the split, and only to train?
+6. Does the reported metric match the class balance of the held-out mix?
+7. Would every feature exist at prediction time?
+</code></pre>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Split arithmetic.</strong> Using <code>N_SAMPLES = 480</code>, <code>TRAIN_FRAC = 0.60</code>, and <code>VAL_FRAC = 0.20</code>, compute <code>n_train</code>, <code>n_val</code>, and <code>n_test</code> by hand with the lab’s <code>round</code> rule. Confirm against the printed split summary.</p>
+</li>
+<li><p><strong>Range journal.</strong> Run demo 1 and copy the four raw training ranges into a table. Mark which column has the largest numeric span, and explain why that column would dominate an unscaled linear model.</p>
+</li>
+<li><p><strong>Validation means.</strong> After train-only scaling, the lab prints validation feature means that are not exactly zero. Explain why that is expected, and say what you would suspect if the training means were far from zero.</p>
+</li>
+<li><p><strong>Chronological versus shuffle.</strong> In <code>run_leakage_demo</code>, replace <code>chronological_split</code> with <code>split_indices</code>. Re-run and compare the train and test canopy-temperature means. Does the scaler gap shrink? Why?</p>
+</li>
+<li><p><strong>Target-leak repair.</strong> Remove the noisy label column and confirm that test MSE returns to the honest ridge range. Write one sentence that a teammate could use as a feature-review rule.</p>
+</li>
+<li><p><strong>Majority baseline by hand.</strong> Using the printed test counts <code>{0: 85, 1: 11}</code>, compute the majority-class accuracy. Confirm it matches <code>0.885</code>.</p>
+</li>
+<li><p><strong>Stratified counts.</strong> Change <code>minority_rate</code> in <code>make_orchard_table</code> from <code>0.12</code> to <code>0.05</code>, re-run demo 3, and record the stratified train / val / test class counts. Did every portion still receive at least one positive row?</p>
+</li>
+<li><p><strong>Oversample validation by mistake.</strong> Duplicate minority validation rows before scoring, and watch recall. Explain why the new number is not a valid validation result.</p>
+</li>
+<li><p><strong>Jitter off.</strong> Build the training <code>DataLoader</code> from <code>identity_ds</code> instead of <code>jitter_ds</code>. Re-plot <code>batch_feature_means.png</code> and describe how the curve changes.</p>
+</li>
+<li><p><strong>Last-batch shape.</strong> Change <code>BATCH_SIZE</code> to 50. Predict the training batch count and the size of the last batch for 288 rows, then print <code>batch_x.shape</code> from the last batch of one epoch.</p>
+</li>
+<li><p><strong>Transform order.</strong> Compose jitter before standardization. Print <code>delta_norm</code> for the first training row. Why does the same <code>JITTER_STD</code> now produce a different-sized perturbation?</p>
+</li>
+<li><p><strong>Held-out posture.</strong> Write a five-line checklist you will paste above any future training script, covering split, scale, transform, and test usage.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Data preparation decides which information a model is allowed to learn from. Split first. Fit scaling statistics on training rows only. Apply those statistics everywhere. Keep stochastic transforms and oversampling on the training split. Treat validation as the portion that may steer choices, and treat test as the portion that reports a frozen choice once.</p>
+<p>The orchard lab made those rules concrete. Four columns arrived on different ranges and left demo 1 with training means near zero and standard deviations of one. A seasonal chronological table showed scaler leakage as a shift in the test temperature mean. A noisy label column collapsed test MSE and taught the difference between skill and cheating. An imbalanced <code>ready</code> label showed a majority baseline with high accuracy and zero minority recall, then showed stratified splits and training-only oversampling. Finally, <code>OrchardDataset</code>, two transforms, and <code>DataLoader</code> turned prepared rows into <code>(32, 4)</code> minibatches.</p>
+<p>You now have a table that is safe to train on. The next chapter wraps that table in a complete train / validation / test loop.</p>
+<h2 id="preview-of-chapter-05-machine-learning-training-and-test-pipeline">Preview of Chapter 05: Machine Learning Training and Test Pipeline</h2>
+<p>Chapter 05 keeps the split-and-scale discipline and adds the rest of a training system. You will meet <code>nn.Module</code>, <code>CrossEntropyLoss</code>, and an optimizer; write <code>train_one_epoch</code> and <code>evaluate</code>; log validation loss; save the checkpoint with the best validation score; and restore that checkpoint before touching the test loader.</p>
+<pre class="mermaid">flowchart LR
+  prep[Chapter 04 prepared tensors] --> loaders[Train, val, test loaders]
+  loaders --> loop[Epoch loop]
+  loop --> ckpt[Save best val checkpoint]
+  ckpt --> test[Restore and score test once]
+</pre>
+<p>Keep the orchard habits nearby. If a later pipeline fits a scaler on the concatenated table, or evaluates with jitter still active, the model may look better than it is. Chapter 05 assumes the tensors are already honest.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-04-data-preparation-and-feature-engineering">Chapter 04 — Data Preparation and Feature Engineering</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-to-run-the-lab">How to Run the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-why-preparation-comes-before-the-model">Motivation: Why Preparation Comes Before the Model</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#core-concepts">Core Concepts</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#a-table-is-a-matrix-of-examples-plus-targets">A table is a matrix of examples plus targets</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#train-validation-and-test-have-different-jobs">Train, validation, and test have different jobs</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#standardization-puts-columns-on-a-comparable-scale">Standardization puts columns on a comparable scale</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#leakage-is-information-that-should-have-stayed-unseen">Leakage is information that should have stayed unseen</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#class-imbalance-changes-what-accuracy-means">Class imbalance changes what accuracy means</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#oversampling-changes-the-training-mix-then-evaluation-stays-honest">Oversampling changes the training mix, then evaluation stays honest</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#dataset-transforms-and-dataloader">Dataset, transforms, and DataLoader</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-1-seed-paths-and-the-orchard-table">Step 1 — seed, paths, and the orchard table</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-2-shuffle-split-and-train-only-scaling">Step 2 — shuffle split and train-only scaling</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-3-leakage-with-a-seasonal-chronological-table">Step 3 — leakage with a seasonal chronological table</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-4-imbalance-stratification-and-oversampling">Step 4 — imbalance, stratification, and oversampling</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-5-dataset-jitter-and-loaders">Step 5 — Dataset, jitter, and loaders</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-6-reserve-the-test-rows">Step 6 — reserve the test rows</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#figures-written-by-the-lab">Figures written by the lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes">Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-05-machine-learning-training-and-test-pipeline">Preview of Chapter 05: Machine Learning Training and Test Pipeline</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

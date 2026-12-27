@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 20 章 — 保存、推理与部署 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>第 20 章 — 保存、推理与部署</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">第 20 章 — 保存、推理与部署</h1>
+<blockquote class="blockquote">
+<p>配套代码：<code>code/ch20_save_infer_deploy/main.py</code><br />
+在仓库根目录运行：<code>python -m code.ch20_save_infer_deploy.main</code></p>
+</blockquote>
+<p>训练产生一组生活在进程里的数字。除非你把它们写到磁盘，否则进程结束时这些数字就会消失。<strong>保存</strong>模型，意味着把训练好的参数，以及模型所期望的预处理统计量，写入一个检查点。<strong>推理</strong>意味着加载该检查点，把网络置于评估模式，并把新的特征行变成类别预测。本书意义上的小型<strong>部署</strong>，意味着一条可重复的命令：可以训练、可以推理，或两者都做，而不必重写模型。</p>
+<p>本章在合成的五特征记录上训练 <code>TinyScoreNet</code>，这是一个带 dropout 的三类 MLP。类别名为 <code>calm</code>、<code>watch</code> 和 <code>alert</code>。训练之后，实验保存检查点，演示训练模式与评估模式的 dropout 差距，重新加载检查点，并检查批次推理与单样本推理是否一致。命令行标志在 <code>all</code>、<code>train</code> 和 <code>infer</code> 模式之间切换，可选的 <code>--features</code> 标志给一行原始数据打分。</p>
+<h2 id="section-1">学习目标</h2>
+<p>学完本章后，你应当能够：</p>
+<ul>
+<li>解释为什么检查点必须存储的不只是原始权重</li>
+<li>训练一个小型分类器并记录验证准确率</li>
+<li>用 <code>torch.save</code> 保存 <code>state_dict</code>、特征均值、特征标准差和架构元数据</li>
+<li>用 <code>map_location</code> 和 <code>load_state_dict</code> 重新加载检查点</li>
+<li>用<strong>训练集</strong>均值和标准差标准化新输入</li>
+<li>为推理调用 <code>model.eval()</code> 和 <code>torch.no_grad()</code></li>
+<li>展示 dropout 使训练模式前向变成随机的</li>
+<li>运行批次推理和单样本推理，并比较它们的预测</li>
+<li>使用 CLI 模式 <code>all</code>、<code>train</code> 和 <code>infer</code>，以及可选的特征向量</li>
+<li>识别部署错误：缺失的缩放统计量、遗忘的评估模式，以及架构不匹配</li>
+</ul>
+<h2 id="section-2">动机：训练不是产品</h2>
+<p>打印出良好验证分数的训练脚本，只完成了一半工作。后来有人需要给一行新数据打分。那个后来的进程必须重建同一架构、加载同一权重、应用同一缩放，并把 logits 变成带名称的类别。如果其中任何一块缺失，重新加载的模型可以运行，却仍然是错的。</p>
+<pre class="mermaid">flowchart LR
+  train[在缩放后的特征上训练] --> ckpt[磁盘上的检查点]
+  ckpt --> load[重建模型并加载权重]
+  load --> eval[评估模式]
+  raw[新的原始特征] --> scale[应用保存的均值与标准差]
+  scale --> eval
+  eval --> pred[类别名与概率]
+</pre>
+<p>实验的默认命令走完整条路径：</p>
+<pre><code class="language-bash">python -m code.ch20_save_infer_deploy.main
+</code></pre>
+<p>这次调用使用 <code>--mode all</code>：训练、保存，然后推理。之后你可以训练一次、推理多次：</p>
+<pre><code class="language-bash">python -m code.ch20_save_infer_deploy.main --mode train
+python -m code.ch20_save_infer_deploy.main --mode infer
+python -m code.ch20_save_infer_deploy.main --mode infer --features 0.2,-1.1,0.0,0.4,0.3
+</code></pre>
+<h2 id="section-3">打分数据集与模型</h2>
+<p><code>make_synthetic_scores</code> 抽取 540 行、五个高斯特征。一个隐藏分数混合这些特征，其中包括一个乘积项：</p>
+<pre><code class="language-text">score = 0.9 x0 - 0.6 x1 + 0.4 x2 + 0.25 x3 x4
+class = calm   if score &lt;= -0.15
+        watch  if -0.15 &lt; score &lt;= 0.85
+        alert  if score &gt; 0.85
+</code></pre>
+<pre><code class="language-text">CLASS_NAMES = (&quot;calm&quot;, &quot;watch&quot;, &quot;alert&quot;)
+</code></pre>
+<p>乘积项意味着纯线性模型并不完整。MLP 仍能学到有用的决策面。</p>
+<p><code>TinyScoreNet</code> 是：</p>
+<pre><code class="language-text">Linear 5 -&gt; 20, ReLU, Dropout 0.25,
+Linear 20 -&gt; 20, ReLU, Dropout 0.25,
+Linear 20 -&gt; 3
+</code></pre>
+<p>Dropout 存在，是为了让训练模式与评估模式不同。训练期间，dropout 随机把隐藏单元清零，并缩放存活单元。评估期间，dropout 关闭，使用完整隐藏向量。部署后的打分器必须使用评估模式，否则两次完全相同的请求可能收到不同答案。</p>
+<pre class="mermaid">flowchart TB
+  x[5 个特征] --> l1[线性层 20]
+  l1 --> r1[ReLU]
+  r1 --> d1[Dropout 0.25]
+  d1 --> l2[线性层 20]
+  l2 --> r2[ReLU]
+  r2 --> d2[Dropout 0.25]
+  d2 --> l3[线性层 3]
+  l3 --> logits[calm / watch / alert 的 logits]
+</pre>
+<h2 id="section-4">标准化属于检查点</h2>
+<p>第 04 章讲过，缩放统计量必须来自训练划分。部署加上第二条要求：这些统计量必须随模型一起旅行。新进程不会记得 <code>mean</code> 和 <code>std</code>，除非检查点存储它们。</p>
+<p>实验计算：</p>
+<pre><code class="language-python">mean = x_train.mean(dim=0)
+std = x_train.std(dim=0)
+x_train_s = standardize(x_train, mean, std)
+x_val_s = standardize(x_val, mean, std)
+</code></pre>
+<pre><code class="language-python">def standardize(x, mean, std):
+return (x - mean) / std.clamp_min(1e-6)
+</code></pre>
+<p>夹紧防止常数特征除以零。验证行使用训练均值和标准差。推理行必须做同样的事。</p>
+<pre><code class="language-text">training process                     inference process
+----------------                     -----------------
+fit mean, std on train               load mean, std from checkpoint
+scale train and val                  scale the new raw row
+train on scaled tensors              score the scaled tensor
+save mean, std, weights              never refit mean, std on one row
+</code></pre>
+<p>在单行推理数据上重新拟合缩放器没有意义：一行的标准差是零。在新的无标签批次上重新拟合，会静默改变模型的输入空间。检查点存在，就是为了防止这两种错误。</p>
+<h2 id="section-5">检查点包含什么</h2>
+<p><code>save_checkpoint</code> 写出一个字典，而不是裸的 <code>state_dict</code>：</p>
+<pre><code class="language-python">payload = {
+    &quot;state_dict&quot;: model.state_dict(),
+    &quot;feature_mean&quot;: feature_mean.cpu(),
+    &quot;feature_std&quot;: feature_std.cpu(),
+    &quot;n_features&quot;: N_FEATURES,
+    &quot;n_classes&quot;: N_CLASSES,
+    &quot;class_names&quot;: CLASS_NAMES,
+    &quot;hidden&quot;: HIDDEN,
+    &quot;extra&quot;: extra,
+}
+torch.save(payload, path)
+</code></pre>
+<table class="table">
+<thead>
+<tr>
+<th>键</th>
+<th>为什么保存</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state_dict</code></td>
+<td>训练好的权重与偏置</td>
+</tr>
+<tr>
+<td><code>feature_mean</code>、<code>feature_std</code></td>
+<td>训练集缩放器</td>
+</tr>
+<tr>
+<td><code>n_features</code>、<code>hidden</code>、<code>n_classes</code></td>
+<td>重建同一架构</td>
+</tr>
+<tr>
+<td><code>class_names</code></td>
+<td>把预测索引映射到 <code>calm</code> / <code>watch</code> / <code>alert</code></td>
+</tr>
+<tr>
+<td><code>extra</code></td>
+<td>验证准确率、轮次、学习率</td>
+</tr>
+</tbody>
+</table>
+<p><code>state_dict</code> 是从参数名到张量的有序映射。保存整个模型对象是可能的，它会把文件绑到精确的类定义和导入路径。保存 <code>state_dict</code> 加上一小块元数据，是这里使用的更可移植的教学模式。</p>
+<p>均值和标准差在保存前移到 CPU，好让文件能在没有原来设备的机器上加载。</p>
+<pre class="mermaid">flowchart TD
+  model[训练好的 TinyScoreNet] --> sd[state_dict]
+  scaler[训练均值与标准差] --> payload[检查点字典]
+  meta[架构与类别名] --> payload
+  sd --> payload
+  extra[val_acc、轮次、lr] --> payload
+  payload --> disk[tiny_score_net.pt]
+</pre>
+<h2 id="section-6">加载与重建</h2>
+<p><code>load_checkpoint</code> 拒绝缺失文件，把载荷加载到请求的设备，从存储的宽度重建 <code>TinyScoreNet</code>，加载权重，并切换到评估模式：</p>
+<pre><code class="language-python">payload = torch.load(path, map_location=device, weights_only=False)
+model = TinyScoreNet(
+    in_features=int(payload[&quot;n_features&quot;]),
+    hidden=int(payload[&quot;hidden&quot;]),
+    n_classes=int(payload[&quot;n_classes&quot;]),
+)
+model.load_state_dict(payload[&quot;state_dict&quot;])
+model.to(device)
+model.eval()
+</code></pre>
+<p><code>map_location=device</code> 让在一台设备上保存的检查点能在另一台设备上加载。这里需要 <code>weights_only=False</code>，因为载荷是带有张量、字符串和 Python 数字的字典，而不是纯权重文件。</p>
+<p>架构元数据很重要。如果加载器构造了不同的隐藏宽度，<code>load_state_dict</code> 会在形状检查上失败。这次失败有用：它阻止静默不匹配。</p>
+<p>加载之后，实验打印：</p>
+<pre><code class="language-text">loaded checkpoint extra={'val_acc': 0.8055555820465088, 'epochs': 16, 'lr': 0.04}
+model.training=False (False means eval mode)
+</code></pre>
+<p><code>model.training</code> 是 dropout 和 batch-norm 会查阅的标志。<code>False</code> 意味着评估行为。</p>
+<h2 id="section-7">训练模式与评估模式</h2>
+<p><code>show_dropout_mode_gap</code> 在训练模式把同一探测批次跑两次，在评估模式再跑两次：</p>
+<pre><code class="language-python">model.train()
+train_logits_a = model(x_probe)
+train_logits_b = model(x_probe)
+model.eval()
+eval_logits_a = model(x_probe)
+eval_logits_b = model(x_probe)
+</code></pre>
+<p>一次有代表性的打印：</p>
+<pre><code class="language-text">--- Train mode vs eval mode on the same probe batch ---
+mean |logit diff| across two train-mode forwards: 0.419405
+mean |logit diff| across two eval-mode forwards:  0.000000
+Inference should call model.eval() so dropout stays off.
+</code></pre>
+<p>训练模式前向平均相差大约 0.42，因为 dropout 掩码在变。评估模式前向完全一致。忘记 <code>eval()</code> 的已部署服务，会变成一个穿着神经网络外衣的随机数发生器。</p>
+<pre><code class="language-text">same input, two forwards
+train mode:  logits_a  !=  logits_b
+eval mode:   logits_a  ==  logits_b
+</code></pre>
+<p><code>torch.no_grad()</code> 是另一个开关。它关闭自动求导，使推理不构建计算图。评估模式本身并不关闭自动求导。推理应当两者都用：<code>model.eval()</code> 和 <code>torch.no_grad()</code>。</p>
+<pre class="mermaid">flowchart TD
+  req[推理请求] --> ev[model.eval]
+  ev --> ng[torch.no_grad]
+  ng --> fwd[前向]
+  fwd --> sm[softmax]
+  sm --> name[类别名]
+</pre>
+<h2 id="section-8">批次推理与单样本推理</h2>
+<p><code>predict_batch</code> 给形状为 <code>(n, 5)</code> 的二维张量打分，并返回预测索引加上 softmax 概率。</p>
+<p><code>predict_single</code> 接受形状为 <code>(5,)</code> 或 <code>(1, 5)</code> 的一行。一维行会被 unsqueeze 成大小为 1 的批次，因为 <code>Linear</code> 期望有批次轴。</p>
+<pre><code class="language-python">if x_row.ndim == 1:
+x_row = x_row.unsqueeze(0)
+</code></pre>
+<p>实验随后把 64 行新数据作为一批打分，再把同样的行逐条打分，并测量一致性：</p>
+<pre><code class="language-text">--- Batch inference ---
+batch size=64 pred[:8]=[1, 1, 0, 0, 2, 1, 1, 0]
+batch accuracy on this fresh draw: 0.875
+
+--- Single-sample inference, one row at a time ---
+single vs batch prediction agreement: 1.000
+First three single-sample probability rows:
+  row 0: pred=watch probs={'calm': 0.192, 'watch': 0.426, 'alert': 0.383}
+  row 1: pred=watch probs={'calm': 0.244, 'watch': 0.403, 'alert': 0.353}
+  row 2: pred=calm probs={'calm': 0.806, 'watch': 0.146, 'alert': 0.047}
+</code></pre>
+<p>一致性为 1.000，意味着批次路径与单行路径实现的是同一个函数。这项检查抓住缺失的 unsqueeze、某一条路径上遗忘的 eval 调用，或被应用了两次的缩放器。</p>
+<p>第 0 行是一次接近的判断：<code>watch</code> 为 0.426，对 <code>alert</code> 为 0.383。第 2 行是自信的 <code>calm</code>，为 0.806。部署日志应当保留概率，而不只是获胜名称。第 22 章会回到置信度与校准。</p>
+<pre><code class="language-text">index 0 -&gt; calm
+index 1 -&gt; watch
+index 2 -&gt; alert
+</code></pre>
+<p>前八个批次预测混合了全部三个名称。模型并没有卡在一个类别上。</p>
+<h2 id="section-9">命令行模式</h2>
+<p><code>parse_args</code> 定义部署表面：</p>
+<table class="table">
+<thead>
+<tr>
+<th>标志</th>
+<th>默认</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--mode</code></td>
+<td><code>all</code></td>
+<td><code>all</code>、<code>train</code> 或 <code>infer</code></td>
+</tr>
+<tr>
+<td><code>--epochs</code></td>
+<td>16</td>
+<td>训练轮次</td>
+</tr>
+<tr>
+<td><code>--lr</code></td>
+<td>0.04</td>
+<td>SGD 学习率</td>
+</tr>
+<tr>
+<td><code>--batch-size</code></td>
+<td>32</td>
+<td>小批次大小</td>
+</tr>
+<tr>
+<td><code>--checkpoint</code></td>
+<td>实验的 <code>outputs/tiny_score_net.pt</code></td>
+<td>检查点路径</td>
+</tr>
+<tr>
+<td><code>--features</code></td>
+<td>空</td>
+<td>可选的五个逗号分隔数字</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">flowchart TD
+  cli[解析 CLI] --> mode{mode}
+  mode -->|all 或 train| tr[run_train]
+  tr --> save[写出检查点]
+  mode -->|all 或 infer| inf[run_infer]
+  save --> inf
+  inf --> batch[批次预测]
+  inf --> single[单行预测]
+  inf --> feat{给出了 --features？}
+  feat -->|是| one[给那个原始向量打分]
+</pre>
+<p>如果检查点缺失，<code>--mode infer</code> 会失败。这是正确的失败：没有已保存模型的推理是未定义的。</p>
+<p><code>--features</code> 期望恰好五个数字。数量不对时解析器会报错。原始向量在 <code>predict_single</code> 之前，用检查点的均值和标准差做标准化。</p>
+<p>实验的默认运行不传入 <code>--features</code>，因此有代表性的打印在三行概率之后结束。</p>
+<h2 id="section-10">实验代码逐步导读</h2>
+<p>把 <code>code/ch20_save_infer_deploy/main.py</code> 打开在本节旁边。<code>main()</code> 用 42 设定种子，选择 CPU，解析参数，并运行请求的阶段。</p>
+<h3 id="section-11">阶段：训练</h3>
+<p>一次有代表性的 CPU 运行报告：</p>
+<pre><code class="language-text">=== Chapter 20: Save, Infer, Deploy Lab ===
+device=cpu mode=all checkpoint=.../tiny_score_net.pt
+
+=== Stage: train ===
+train=(432, 5) val=(108, 5)
+  epoch 01  loss=1.0806  train_acc=0.435
+  epoch 02  loss=1.0657  train_acc=0.472
+  epoch 04  loss=1.0391  train_acc=0.461
+  epoch 08  loss=0.9488  train_acc=0.521
+  epoch 12  loss=0.8256  train_acc=0.681
+  epoch 16  loss=0.7039  train_acc=0.690
+validation accuracy after training: 0.806
+Saved checkpoint to .../tiny_score_net.pt
+</code></pre>
+<p>训练准确率嘈杂，因为 dropout 开着，并且批次很小。验证准确率在评估模式测量，并且是存进 <code>extra</code> 的那个数字。108 行验证上的 0.806，对这个合成任务是可用的教学分数。</p>
+<p><code>train_loss.png</code> 保存 16 个训练损失值。</p>
+<pre><code class="language-text">train loss
+1.08 | *
+0.95 |     *
+0.83 |         *
+0.70 |             *
+     +---------------- epoch
+      1  4  8  12  16
+</code></pre>
+<p>dropout 差距演示在保存之后立刻运行，使用 16 行验证数据。</p>
+<h3 id="section-12">阶段：推理</h3>
+<p>推理重新加载检查点，从载荷重建缩放器，抽取 64 行新的原始数据，对它们做标准化，并运行两条预测路径。有代表性的数字已在上面给出。新抽取上的 0.875 准确率是一次检查，并不能替代训练时存储的验证分数。一次新的随机抽取可以更高或更低。</p>
+<pre class="mermaid">sequenceDiagram
+  participant CLI
+  participant Train
+  participant Disk
+  participant Infer
+  CLI->>Train: mode all
+  Train->>Disk: 保存 state_dict、均值、标准差、元数据
+  Train->>Train: dropout 差距演示
+  CLI->>Infer: 加载检查点
+  Infer->>Infer: 批次与单样本打分
+  Infer-->>CLI: 一致性 1.000
+</pre>
+<h3 id="section-13">实验写出的图像与文件</h3>
+<ul>
+<li><code>code/ch20_save_infer_deploy/outputs/train_loss.png</code></li>
+<li><code>code/ch20_save_infer_deploy/outputs/tiny_score_net.pt</code></li>
+</ul>
+<h2 id="section-14">从实验脚本到微型服务</h2>
+<p>实验仍然是一份脚本。一个小型服务会保持同样的契约：</p>
+<ol>
+<li>启动时加载一次检查点</li>
+<li>让模型保持评估模式</li>
+<li>验证每个请求有五个有限特征</li>
+<li>应用保存的缩放器</li>
+<li>返回类别名和概率</li>
+<li>把检查点的 <code>extra</code> 元数据与服务版本一起记录</li>
+</ol>
+<pre><code class="language-text">request JSON  -&gt;  validate width  -&gt;  scale  -&gt;  eval forward  -&gt;  response JSON
+</code></pre>
+<p>实验的 <code>--features</code> 标志是那条请求路径的命令行草图。在任何 Web 框架出现之前，它足以练习这些契约。</p>
+<h3 id="section-15">版本管理</h3>
+<p>如果你改变隐藏宽度，重新训练并写出新的检查点。硬编码 <code>HIDDEN = 20</code> 的旧加载器，在文件存储不同宽度时会失败，前提是加载器读取元数据。在推理脚本里硬编码架构、同时又保存元数据，只有在两者保持同步时才可接受。实验从元数据重建。</p>
+<h3 id="section-16">推理时的设备放置</h3>
+<p>实验使用 CPU。GPU 部署会把模型和输入批次移到同一设备。检查点存储缩放器张量的 CPU 副本；它们可以按需移动。预测在打印前移回 CPU。</p>
+<h2 id="section-17">一个标准化计算示例</h2>
+<p>假设训练划分产生了：</p>
+<pre><code class="language-text">mean = [0.02, -0.11, 0.05, 0.00, 0.08]
+std  = [0.98, 1.04, 0.97, 1.01, 0.99]
+</code></pre>
+<p>一行原始推理数据 <code>[0.20, -1.10, 0.00, 0.40, 0.30]</code> 变成：</p>
+<pre><code class="language-text">z0 = (0.20 - 0.02) / 0.98 ≈  0.184
+z1 = (-1.10 + 0.11) / 1.04 ≈ -0.952
+z2 = (0.00 - 0.05) / 0.97 ≈ -0.052
+z3 = (0.40 - 0.00) / 1.01 ≈  0.396
+z4 = (0.30 - 0.08) / 0.99 ≈  0.222
+</code></pre>
+<p>模型从未看见原始行。它看见的是 <code>z</code>。如果后来的进程忘记缩放器，并把原始行喂进去，每一个坐标都处在错误的尺度上，logits 描述的是另一个输入空间。</p>
+<p>同一套算术必须使用<strong>保存下来的</strong>均值和标准差。用一行新数据重新计算均值和标准差，会除以零或接近零的标准差。用一批新的无标签数据重新计算，会悄悄改变契约。</p>
+<pre class="mermaid">flowchart LR
+  raw[原始 5 维向量] --> z["(x - train_mean) / train_std"]
+  z --> net[TinyScoreNet 评估]
+  net --> logits[3 个 logits]
+  logits --> probs[softmax]
+</pre>
+<p>在推理调试时打印一行缩放后的数据。如果缩放后的数值巨大，原始单位很可能已经变了，或者加载了错误的检查点。</p>
+<h2 id="section-18">上线前检查检查点</h2>
+<p>在 <code>torch.load</code> 之后、给流量打分之前，打印载荷键和若干张量形状：</p>
+<pre><code class="language-text">state_dict keys: net.0.weight, net.0.bias, net.3.weight, ...
+feature_mean shape: (5,)
+feature_std shape:  (5,)
+n_features=5 hidden=20 n_classes=3
+class_names=('calm', 'watch', 'alert')
+extra={'val_acc': 0.806, 'epochs': 16, 'lr': 0.04}
+</code></pre>
+<p>对本实验而言，缺失 <code>feature_mean</code> 就是损坏的检查点，即使 <code>state_dict</code> 能加载。与当前类定义不一致的 <code>hidden</code> 值，同样是损坏的配对。在加载时大声失败。</p>
+<p>这个字典载荷需要 <code>weights_only=False</code>。以后的加固步骤可以把张量存进权重文件、把元数据存进 JSON。教学检查点保持一个文件，这样缩放器就不会被意外地与权重分开。</p>
+<h2 id="section-19">本实验中的“部署”意味着什么</h2>
+<p>本章的部署是一条命令行契约，而不是云服务。这条契约仍然具备服务会需要的同样部件：</p>
+<table class="table">
+<thead>
+<tr>
+<th>契约部件</th>
+<th>实验机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>带版本的产物</td>
+<td><code>tiny_score_net.pt</code></td>
+</tr>
+<tr>
+<td>架构重建</td>
+<td>元数据中的宽度</td>
+</tr>
+<tr>
+<td>输入模式</td>
+<td>五个有限浮点数</td>
+</tr>
+<tr>
+<td>预处理</td>
+<td>保存的均值与标准差</td>
+</tr>
+<tr>
+<td>确定性打分</td>
+<td><code>eval()</code> 和 <code>no_grad()</code></td>
+</tr>
+<tr>
+<td>人类可读输出</td>
+<td>类别名加上概率</td>
+</tr>
+<tr>
+<td>训练 / 推理拆分</td>
+<td><code>--mode train</code> 和 <code>--mode infer</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">train once  -&gt;  artifact on disk  -&gt;  infer many times
+</code></pre>
+<p>如果在新机器上运行 <code>--mode infer</code>，复制检查点，而不是训练脚本内存中的模型。检查点才是训练的产物。</p>
+<h3 id="section-20">前向传播之前的输入校验</h3>
+<p>实验的 <code>--features</code> 解析器检查宽度。服务还应当拒绝非有限值：</p>
+<pre><code class="language-text">reject if length != 5
+reject if any value is NaN or Inf
+then scale, then score
+</code></pre>
+<p>NaN 特征会变成 NaN logit。调试章节里的有限性习惯，在推理时同样适用。</p>
+<h2 id="softmaxargmax">Softmax、Argmax 与带名称的类别</h2>
+<p>模型发出 logits。Softmax 把 logits 变成和为 1 的概率。Argmax 挑选获胜索引。<code>CLASS_NAMES</code> 把该索引映射到一个词。</p>
+<pre><code class="language-python">probs = torch.softmax(logits, dim=1)
+pred = probs.argmax(dim=1)
+</code></pre>
+<p>只报告名称会藏住接近的判断。只报告索引会藏住含义。实验两者都打印，概率四舍五入到三位小数。</p>
+<p>永远不要把 softmax 应用两次。训练期间 <code>CrossEntropyLoss</code> 已经期望原始 logits。推理只在报告时应用一次 softmax。</p>
+<h2 id="section-21">值得改动的超参数与标志</h2>
+<table class="table">
+<thead>
+<tr>
+<th>名称</th>
+<th>实验取值</th>
+<th>你应当观察到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--epochs</code></td>
+<td>16</td>
+<td>更少的轮次可能降低验证准确率</td>
+</tr>
+<tr>
+<td><code>--lr</code></td>
+<td>0.04</td>
+<td>大得多的 SGD 速率可能停滞或爆炸</td>
+</tr>
+<tr>
+<td><code>--batch-size</code></td>
+<td>32</td>
+<td>主要改变训练噪声</td>
+</tr>
+<tr>
+<td>dropout <code>p</code></td>
+<td>0.25</td>
+<td>更大的 <code>p</code> 加宽训练/评估差距</td>
+</tr>
+<tr>
+<td><code>--mode</code></td>
+<td><code>all</code></td>
+<td><code>infer</code> 需要已有检查点</td>
+</tr>
+<tr>
+<td><code>--features</code></td>
+<td>默认未使用</td>
+<td>缩放后给一行原始数据打分</td>
+</tr>
+<tr>
+<td>种子</td>
+<td>42</td>
+<td>合成抽取与初始化</td>
+</tr>
+</tbody>
+</table>
+<p>改一个标志，预测打印，然后运行。</p>
+<h2 id="section-22">常见错误与调试提示</h2>
+<p><strong>只保存 <code>state_dict</code> 并忘记缩放器。</strong><br />
+重新加载的模型随后看到未缩放或缩放方式不同的输入。</p>
+<p><strong>在推理批次上重新拟合均值和标准差。</strong><br />
+使用检查点里存储的训练统计量。</p>
+<p><strong>在训练模式调用推理。</strong><br />
+Dropout 使重复前向不一致。打印 <code>model.training</code>。</p>
+<p><strong>在单行上忘记 <code>unsqueeze(0)</code>。</strong><br />
+形状 <code>(5,)</code> 不是一个批次。实验的 <code>predict_single</code> 修复这一点。</p>
+<p><strong>把权重加载进隐藏宽度不同的模型。</strong><br />
+从检查点元数据重建。</p>
+<p><strong>在只有 CPU 的机器上不带 <code>map_location</code> 使用 <code>torch.load</code>。</strong><br />
+CUDA 保存的张量需要显式映射。</p>
+<p><strong>在没有标准化的情况下给原始特征打分。</strong><br />
+训练使用缩放后的输入。推理必须匹配。</p>
+<p><strong>对已经 softmax 过的概率再做 softmax。</strong><br />
+在报告步骤之前保留 logits。</p>
+<p><strong>把训练模式的训练准确率与评估模式的验证准确率比较，仿佛 dropout 无关紧要。</strong><br />
+实验的训练准确率是在 dropout 开启时测量的。</p>
+<p><strong>在任何检查点存在之前运行 <code>--mode infer</code>。</strong><br />
+先训练，或使用 <code>--mode all</code>。</p>
+<p><strong>向 <code>--features</code> 传入四个数字。</strong><br />
+解析器要求五个。</p>
+<p><strong>把一次新抽取的准确率当作官方分数。</strong><br />
+检查点存储训练时的验证准确率。</p>
+<p>一份简短调试清单：</p>
+<pre><code class="language-text">1. confirm the checkpoint file exists and contains mean, std, and state_dict
+2. print model.training after load; it should be False
+3. run the dropout gap demo; eval diffs should be 0
+4. standardize with saved stats, never with the new batch stats
+5. compare batch predictions with single-sample predictions
+6. for one row, print class name and the three probabilities
+</code></pre>
+<h2 id="section-23">练习</h2>
+<ol>
+<li><p><strong>检查点键。</strong> 用一小段代码加载 <code>tiny_score_net.pt</code> 并打印每一个键。确认均值和标准差长度为 5。</p>
+</li>
+<li><p><strong>缺失 eval。</strong> 在 <code>predict_batch</code> 里注释掉 <code>model.eval()</code>，并运行两次推理。批次预测还会保持相同吗？</p>
+</li>
+<li><p><strong>缩放器消融。</strong> 在 <code>run_infer</code> 里跳过标准化，并给原始新抽取打分。准确率如何变化？</p>
+</li>
+<li><p><strong>一致性破坏。</strong> 去掉 <code>predict_single</code> 里的 <code>unsqueeze</code> 并阅读错误。然后恢复它。</p>
+</li>
+<li><p><strong>CLI 行。</strong> 运行 <code>--mode infer --features 0.2,-1.1,0.0,0.4,0.3</code>，并记录预测名称与概率。</p>
+</li>
+<li><p><strong>错误的特征数量。</strong> 运行 <code>--features 0.1,0.2</code> 并阅读解析器错误。</p>
+</li>
+<li><p><strong>只训练然后只推理。</strong> 运行 <code>--mode train</code>，再运行 <code>--mode infer</code>。确认推理不会重新训练。</p>
+</li>
+<li><p><strong>Dropout 扫描。</strong> 把 dropout 从 0.25 改成 0.0 和 0.5。重复训练/评估差距演示。训练模式 logits 差会发生什么？</p>
+</li>
+<li><p><strong>元数据不匹配。</strong> 临时在 <code>load_checkpoint</code> 里构造 <code>TinyScoreNet(hidden=16)</code>，并阅读 <code>load_state_dict</code> 错误。</p>
+</li>
+<li><p><strong>接近判断日志。</strong> 从打印出的三行概率中，找出最接近的一次判断，并解释为什么服务应当返回概率。</p>
+</li>
+</ol>
+<h2 id="section-24">小结</h2>
+<p>为以后使用而保存模型，意味着写出一个能重建网络、并再现训练时输入的检查点。实验存储了 <code>state_dict</code>、训练均值与标准差、架构宽度、类别名，以及一小段 <code>extra</code> 记录。加载重建了 <code>TinyScoreNet</code>，恢复了权重，并切换到评估模式。</p>
+<p>推理使用保存的缩放器、<code>eval()</code> 和 <code>no_grad()</code>。Dropout 使训练模式前向在探测批次上相差大约 0.42，而评估模式前向完全一致。在一次 64 样本抽取上，批次预测与单样本预测每一行都一致。带名称的概率让接近的判断变得可见。</p>
+<p>实用习惯是：把预处理与权重一起保存，用 <code>map_location</code> 加载，保持评估模式开启，给单行做 unsqueeze，并把 CLI 推理当作一份契约：同一架构、同一缩放器、同一类别名。</p>
+<h2 id="section-25">第 21 章预告：综合小项目</h2>
+<p>第 21 章把流水线各块拼成一个虚构的木箱检验项目。每一批货物有表格传感器、一张 8×8 的印章图像，以及一条短湿度轨迹。你将生成这些货物，只在训练部分上划分和缩放，拟合表格基线，训练带微型 CNN 和 GRU 的融合模型，报告精确率与召回率，按湿度切片误差，并保存检查点。</p>
+<p>请记住第 20 章的检查点习惯。综合项目也把缩放统计量与权重一起存储。如果某个阶段学不会，把第 19 章的分诊卡放在旁边。综合项目是数据准备、基线、指标、切片和保存必须一起工作的地方。</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#20">第 20 章 — 保存、推理与部署</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">学习目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">动机：训练不是产品</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">打分数据集与模型</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">标准化属于检查点</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">检查点包含什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">加载与重建</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">训练模式与评估模式</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">批次推理与单样本推理</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">命令行模式</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">实验代码逐步导读</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">阶段：训练</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">阶段：推理</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">实验写出的图像与文件</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">从实验脚本到微型服务</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">版本管理</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">推理时的设备放置</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">一个标准化计算示例</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">上线前检查检查点</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">本实验中的“部署”意味着什么</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">前向传播之前的输入校验</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#softmaxargmax">Softmax、Argmax 与带名称的类别</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">值得改动的超参数与标志</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">常见错误与调试提示</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">练习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#21">第 21 章预告：综合小项目</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 02 — NumPy Basics for Machine Learning · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 02 — NumPy Basics for Machine Learning</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-02-numpy-basics-for-machine-learning">Chapter 02 — NumPy Basics for Machine Learning</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch02_numpy/</code><br />
+Run from the repository root: <code>python -m code.ch02_numpy.main</code></p>
+</blockquote>
+<p>Chapter 01 treated vectors and matrices as mathematical objects: a weight vector, a residual, a gradient. This chapter gives those objects a home in working code. NumPy’s <code>ndarray</code> is the array type that almost every later lab in this repository still uses for data generation, metric computation, and sanity checks, even after PyTorch tensors arrive in Chapter 03.</p>
+<p>The goal is practical fluency. After this chapter you should be able to look at a printed <code>shape</code> and <code>dtype</code>, predict whether two arrays can combine, replace a nested Python loop with a vectorized expression, and fit a small linear model with matrix multiplication and reductions alone.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter you should be able to:</p>
+<ul>
+<li>Create arrays from lists and from constructors such as <code>zeros</code>, <code>ones</code>, <code>arange</code>, and <code>linspace</code>.</li>
+<li>Read and explain <code>shape</code>, <code>ndim</code>, <code>size</code>, and <code>dtype</code> before doing arithmetic.</li>
+<li>Select rows, columns, blocks, and boolean-masked subsets without mixing up views and copies.</li>
+<li>Apply broadcasting rules to combine an <code>(n, d)</code> matrix with a <code>(d,)</code> vector or an <code>(n, 1)</code> column.</li>
+<li>Replace element-wise Python loops with vectorized NumPy operations and explain why that is faster.</li>
+<li>Use <code>@</code> for matrix multiplication, <code>reshape</code> to change layout, and reductions such as <code>sum</code>, <code>mean</code>, and <code>std</code> along a chosen axis.</li>
+<li>Implement multivariate linear regression with a feature matrix, a bias column, mean squared error, and gradient descent written only with NumPy.</li>
+<li>Recognize the shape mistakes that later show up as silent bugs in tensor code.</li>
+</ul>
+<h2 id="how-to-run-the-lab">How to Run the Lab</h2>
+<p>From the repository root, after installing <code>requirements.txt</code>:</p>
+<pre><code class="language-bash">python -m code.ch02_numpy.main
+</code></pre>
+<p>The script seeds NumPy, prints a sequence of teaching demos, fits a two-feature linear model, and writes three figures under <code>code/ch02_numpy/outputs/</code>. Read the console output next to this chapter: every printed shape is there so you can check your mental model against the machine.</p>
+<pre class="mermaid">flowchart LR
+  seed[set_seed] --> demos[Array demos]
+  demos --> data[Synthetic feature matrix]
+  data --> gd[Vectorized gradient descent]
+  gd --> plots[Save loss, fit, and weight-path plots]
+</pre>
+<h2 id="motivation-why-arrays-come-before-tensors">Motivation: Why Arrays Come Before Tensors</h2>
+<p>A machine-learning table is rarely a single number. One house has several measurements. One minibatch has many rows. One training step updates many weights at once. Python lists can store those values, but they do not know about columns, dtypes, or matrix products. Nested loops can compute a prediction, but they hide the algebra and they run slowly once the table grows.</p>
+<p>NumPy sits between pure Python and PyTorch:</p>
+<pre><code class="language-text">Python lists          NumPy ndarray           PyTorch Tensor
+-----------          --------------           --------------
+flexible objects     typed numeric block      typed numeric block
+slow loops           vectorized CPU math      CPU or GPU math
+no broadcasting      broadcasting rules       same broadcasting rules
+no autograd          no autograd              autograd + optimizers
+</code></pre>
+<p>If you can already see a dataset as an <code>(n_samples, n_features)</code> matrix, Chapter 03 becomes a change of container. The shapes stay the same. The gradient formula stays the same. What changes is that PyTorch can record the operations and run them on a GPU.</p>
+<p>This chapter therefore spends its time on array thinking: layout, type, selection, broadcasting, and reductions. The mini project is linear regression because that model is almost entirely those ideas stacked together.</p>
+<h2 id="core-concepts">Core Concepts</h2>
+<h3 id="the-ndarray-as-a-typed-block-of-numbers">The ndarray as a typed block of numbers</h3>
+<p>An <code>ndarray</code> stores elements of one dtype in a rectangular layout. The values live in a flat buffer. The <code>shape</code> tuple tells NumPy how to interpret that buffer as rows, columns, or higher-dimensional axes.</p>
+<pre><code class="language-text">values in memory (row-major sketch):
+
+  [ 0, 1, 2, 3, 4, 5 ]
+
+shape (2, 3) interprets them as:
+
+        col0  col1  col2
+  row0    0     1     2
+  row1    3     4     5
+
+shape (3, 2) interprets the same six numbers as:
+
+        col0  col1
+  row0    0     1
+  row1    2     3
+  row2    4     5
+</code></pre>
+<p>That sketch is the reason <code>reshape</code> is cheap when the total number of elements stays the same: the buffer can stay put while the shape metadata changes.</p>
+<p>Useful constructors in this chapter:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Call</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>np.array([[1, 2], [3, 4]])</code></td>
+<td>array built from nested lists</td>
+</tr>
+<tr>
+<td><code>np.zeros((n, d))</code></td>
+<td>all zeros, default float64</td>
+</tr>
+<tr>
+<td><code>np.ones(n)</code></td>
+<td>all ones</td>
+</tr>
+<tr>
+<td><code>np.arange(12)</code></td>
+<td>integers <code>0 .. 11</code></td>
+</tr>
+<tr>
+<td><code>np.linspace(0, 1, 5)</code></td>
+<td>five evenly spaced floats</td>
+</tr>
+<tr>
+<td><code>np.random.uniform(...)</code></td>
+<td>synthetic features in the lab</td>
+</tr>
+</tbody>
+</table>
+<p>Always print the metadata of a new array before you trust a formula that uses it. The lab helper <code>describe_array</code> prints <code>shape</code>, <code>ndim</code>, <code>dtype</code>, and <code>size</code> for exactly this reason.</p>
+<h3 id="dtype-the-contract-for-every-element">dtype: the contract for every element</h3>
+<p><code>dtype</code> is the type of every element. Common choices in this book:</p>
+<table class="table">
+<thead>
+<tr>
+<th>dtype</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int64</code></td>
+<td>counts, class indices, <code>arange</code> output</td>
+</tr>
+<tr>
+<td><code>float32</code></td>
+<td>many neural-network weights later</td>
+</tr>
+<tr>
+<td><code>float64</code></td>
+<td>default for scientific NumPy work and this lab</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>masks from comparisons</td>
+</tr>
+</tbody>
+</table>
+<p>Integer arrays and float arrays do not behave the same way under division and under in-place updates. In modern NumPy, <code>np.array([1, 2, 3]) / 2</code> promotes to floats, but <code>//</code> still floors. A more dangerous pattern is writing a float into an integer array:</p>
+<pre><code class="language-python">counts = np.array([1, 2, 3], dtype=np.int32)
+# counts[0] = 1.8   # stores 1, silently truncating
+</code></pre>
+<p>The lab converts integer tables to <code>float64</code> before regression. Training code later in the book will usually keep features and weights in floating point from the start.</p>
+<p>A second dtype habit: reductions such as <code>mean</code> often promote integers to floats, which is convenient, but you should still know the dtype you started with. Mixed integer and float arithmetic produces floats. That promotion is helpful until a later <code>astype(int)</code> throws the fraction away.</p>
+<h3 id="shape-ndim-and-size">Shape, ndim, and size</h3>
+<p>Three attributes answer most layout questions:</p>
+<ul>
+<li><code>ndim</code>: how many axes</li>
+<li><code>shape</code>: length of each axis</li>
+<li><code>size</code>: product of the shape entries, the element count</li>
+</ul>
+<pre><code class="language-text">scalar-like array     shape ()        ndim 0    size 1
+vector                shape (n,)      ndim 1    size n
+matrix                shape (n, d)    ndim 2    size n*d
+batch of matrices     shape (b, n, d) ndim 3    size b*n*d
+</code></pre>
+<p>A 1-D array of length <code>n</code> is <strong>not</strong> the same object as a column matrix of shape <code>(n, 1)</code> or a row matrix of shape <code>(1, n)</code>, even though all three hold <code>n</code> numbers. Broadcasting and matrix multiplication treat them differently. This distinction returns in every later chapter.</p>
+<pre class="mermaid">flowchart TD
+  arr[ndarray] --> ndim[ndim: number of axes]
+  arr --> shape[shape: length of each axis]
+  arr --> size[size: total elements]
+  arr --> dtype[dtype: element type]
+  shape --> layout[How indexing and matmul interpret the buffer]
+</pre>
+<p>Axis numbering is zero-based and follows the shape tuple. For a matrix of shape <code>(n, d)</code>:</p>
+<pre><code class="language-text">axis 0  --&gt;  rows, usually samples
+axis 1  --&gt;  columns, usually features
+</code></pre>
+<p>When a function takes <code>axis=0</code>, it collapses rows and leaves one value per column. When it takes <code>axis=1</code>, it collapses columns and leaves one value per row. Drawing the axes on paper prevents most reduction bugs.</p>
+<h3 id="indexing-and-slicing">Indexing and slicing</h3>
+<p>Indexing a matrix uses commas, one entry per axis:</p>
+<pre><code class="language-python">table[1, 2]      # single element, row 1, column 2
+table[1]         # entire row 1, shape (d,)
+table[:, 2]      # entire column 2, shape (n,)
+table[1:3, 0:2]  # rows 1 and 2, columns 0 and 1
+</code></pre>
+<p>Slicing uses the half-open interval familiar from Python lists: start is included, stop is excluded. Negative indices count from the end. A bare colon keeps the whole axis.</p>
+<p>Boolean masks select entries or rows that satisfy a condition:</p>
+<pre><code class="language-python">mask = table[:, 0] &gt;= 6.0     # shape (n,), dtype bool
+kept = table[mask]            # rows whose first feature is large
+</code></pre>
+<pre><code class="language-text">table rows:     0    1    2    3
+first column:   0    3    6    9
+mask &gt;= 6:      F    F    T    T
+kept rows:                2    3
+</code></pre>
+<p>Masks are how later chapters drop invalid labels, keep a validation split, or inspect large residuals. The mask length must match the axis being filtered.</p>
+<p>Fancy indexing with an integer array, such as <code>table[[0, 2, 3]]</code>, also selects rows. Unlike a simple slice, many fancy-indexing results are copies. When you are unsure, print whether a later write changes the original table.</p>
+<h3 id="views-versus-copies">Views versus copies</h3>
+<p>A basic slice of an ndarray is often a <strong>view</strong>: a new Python object that still points at the same buffer. Writing through the view changes the original array.</p>
+<pre><code class="language-text">table[:, 1]  is a view of column 1
+
+   table                 view
+  +-----------+         +---+
+  | 0  1  2   | ------&gt; | 1 |
+  | 3  4  5   |         | 4 |
+  | 6  7  8   |         | 7 |
+  | 9 10 11   |         |10 |
+  +-----------+         +---+
+
+view[0] = -99  also changes table[0, 1]
+</code></pre>
+<p>A <code>.copy()</code> allocates a new buffer. Writes to the copy leave the original alone. The lab demonstrates both behaviors on purpose. Accidental view writes are a common source of “the dataset changed and I do not know why” bugs.</p>
+<p><code>reshape</code> often returns a view when the new shape is compatible with the existing memory layout. <code>flatten</code> always copies. If a later operation must not disturb the source table, copy first.</p>
+<h3 id="broadcasting">Broadcasting</h3>
+<p>Broadcasting lets NumPy combine arrays whose shapes are not identical, as long as the shapes are compatible. Compare shapes from the <strong>right</strong>. Two axis lengths are compatible when they are equal, or when one of them is 1.</p>
+<pre><code class="language-text">X        shape (4, 3)
+col_mean shape    (3,)     treated as (1, 3)
+--------------------------------
+result   shape (4, 3)      each row minus the same mean vector
+</code></pre>
+<p>ASCII picture of column centering:</p>
+<pre><code class="language-text">X                         col_mean
+[ 1, 10, 100 ]            [ 2.5, 25, 250 ]
+[ 2, 20, 200 ]     minus  [ 2.5, 25, 250 ]
+[ 3, 30, 300 ]            [ 2.5, 25, 250 ]
+[ 4, 40, 400 ]            [ 2.5, 25, 250 ]
+
+centered
+[-1.5, -15, -150 ]
+[-0.5,  -5,  -50 ]
+[ 0.5,   5,   50 ]
+[ 1.5,  15,  150 ]
+</code></pre>
+<p>A length-<code>n</code> vector does <strong>not</strong> broadcast as a column against an <code>(n, d)</code> matrix unless you reshape it to <code>(n, 1)</code>:</p>
+<pre><code class="language-text">row_scale shape (4,)     vs X shape (4, 3)   --&gt; error or wrong alignment
+row_scale shape (4, 1)   vs X shape (4, 3)   --&gt; each row scaled
+</code></pre>
+<pre class="mermaid">flowchart TD
+  align[Align shapes from the right] --> equal{Axis lengths equal?}
+  equal -->|yes| ok[Keep that length]
+  equal -->|no| one{One length is 1?}
+  one -->|yes| stretch[Stretch the length-1 axis]
+  one -->|no| fail[Broadcasting error]
+  stretch --> ok
+  ok --> next[Move one axis left]
+</pre>
+<p>Broadcasting is powerful and quiet. A wrong reshape can produce a numerically plausible array with the wrong meaning. After every broadcasted expression in early labs, print the result shape and a few values.</p>
+<h3 id="vectorization-versus-python-loops">Vectorization versus Python loops</h3>
+<p>Vectorization means expressing a computation as operations on whole arrays. The Python interpreter then steps aside while compiled loops walk the numeric buffer.</p>
+<p>The lab compares two ways to compute column means of a <code>(4000, 8)</code> matrix:</p>
+<pre><code class="language-python"># loop baseline
+for j in range(n_features):
+    total = 0.0
+    for i in range(n_samples):
+        total += float(X[i, j])
+    means[j] = total / n_samples
+
+# vectorized form
+means = X.mean(axis=0)
+</code></pre>
+<p>Both should agree numerically. The vectorized form is shorter, closer to the math, and typically much faster. The exact timing depends on the machine; the lesson is the gap, and the habit of reaching for array operations first.</p>
+<pre class="mermaid">flowchart LR
+  math[Math: mean of each column] --> loop[Python nested loops]
+  math --> vec["X.mean(axis=0)"]
+  loop --> slow[Interpreter overhead per element]
+  vec --> fast[Compiled reduction over the buffer]
+</pre>
+<p>Vectorization is not a ban on every loop. Training still loops over steps or epochs. The inner work of one step — prediction, residual, gradient — should be array-wide.</p>
+<h3 id="matrix-multiplication">Matrix multiplication</h3>
+<p>For linear models, the central operation is matrix multiplication. If <code>X</code> has shape <code>(n, d)</code> and <code>w</code> has shape <code>(d,)</code>, then <code>X @ w</code> has shape <code>(n,)</code>. Entry <code>i</code> is the dot product of row <code>i</code> with <code>w</code>.</p>
+<pre><code class="language-text">X (3, 2)          w (2,)         X @ w (3,)
+[ 1  2 ]          [  0.5 ]       [ 1*0.5 + 2*(-1) ] = [-1.5]
+[ 3  4 ]    @     [ -1.0 ]   =   [ 3*0.5 + 4*(-1) ]   [-2.5]
+[ 5  6 ]                         [ 5*0.5 + 6*(-1) ]   [-3.5]
+</code></pre>
+<p>The inner dimensions must match: <code>(n, d) @ (d,)</code> or <code>(n, d) @ (d, k)</code>. <code>X.T @ X</code> produces the <code>(d, d)</code> Gram matrix used by closed-form least squares and by many gradient formulas.</p>
+<p>Prefer <code>@</code> over <code>np.dot</code> in new code when you mean matrix multiplication. <code>*</code> is element-wise multiplication and will broadcast; it is the wrong operator for a linear layer.</p>
+<h3 id="reshape">Reshape</h3>
+<p><code>reshape</code> changes how the same elements are grouped. The product of the new shape must equal <code>size</code>. One dimension may be <code>-1</code>, meaning “infer this length.”</p>
+<pre><code class="language-text">X shape (3, 2)  --reshape(-1)--&gt;  flat shape (6,)
+flat            --reshape(3, 2)--&gt; restored shape (3, 2)
+</code></pre>
+<p>Reshape is the tool that turns a batch of images into a matrix, or a length-<code>n</code> prediction into an <code>(n, 1)</code> column for broadcasting. It does not sort, transpose, or invent values. If you need to swap axes, use <code>.T</code> or <code>transpose</code>.</p>
+<h3 id="reductions">Reductions</h3>
+<p>A reduction collapses one or more axes into a summary statistic. In this chapter the important ones are <code>sum</code>, <code>mean</code>, <code>std</code>, <code>min</code>, <code>max</code>, and <code>np.linalg.norm</code>.</p>
+<pre><code class="language-text">X shape (n, d)
+
+X.sum()         -&gt; scalar, all elements
+X.sum(axis=0)   -&gt; shape (d,), one sum per feature
+X.sum(axis=1)   -&gt; shape (n,), one sum per sample
+X.mean(axis=0)  -&gt; shape (d,), column means used for centering
+</code></pre>
+<p>Mean squared error is a reduction: square the residual vector, then take the mean. The gradient of that loss uses a matrix-vector product and then relies on the residual being reduced against every row of <code>X</code>. Once you can see MSE as “element-wise error, then reduce,” later loss functions look familiar.</p>
+<pre class="mermaid">flowchart LR
+  yhat[predictions] --> resid[residual = yhat - y]
+  y[targets] --> resid
+  resid --> sq[square each entry]
+  sq --> mean[mean over samples]
+  mean --> loss[scalar MSE]
+</pre>
+<h2 id="worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</h2>
+<p>The lab is split into two files. <code>data.py</code> builds the synthetic table. <code>main.py</code> runs the concept demos and the regression mini project. Both follow the Chapter 01 import pattern: the repository root is added to <code>sys.path</code>, then shared helpers are imported from <code>code.common</code>.</p>
+<h3 id="shared-setup">Shared setup</h3>
+<pre><code class="language-python">ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from code.ch02_numpy.data import add_bias_column, make_regression_table
+from code.common.seed import set_seed
+from code.common.viz import plot_contour_path, plot_curve, plot_scatter_with_line
+</code></pre>
+<p><code>parents[2]</code> walks from <code>main.py</code> to <code>ch02_numpy</code>, then <code>code</code>, then the repository root. Seeding happens once in <code>main</code>, so the synthetic table is reproducible. Plots are written with the shared visualization helpers.</p>
+<h3 id="synthetic-feature-matrix">Synthetic feature matrix</h3>
+<p><code>make_regression_table</code> draws features uniformly from <code>[-2, 2]</code>, then builds targets from a known linear rule:</p>
+<pre><code class="language-text">y = X @ w_true + b_true + noise
+</code></pre>
+<p>Default ground truth in the lab:</p>
+<pre><code class="language-text">w_true = [ 1.75, -0.85 ]
+b_true = 0.40
+n      = 160 samples
+d      = 2 features
+</code></pre>
+<p>Returned shapes:</p>
+<pre><code class="language-text">X        (160, 2)  float64
+y        (160,)    float64
+weights  (2,)      float64
+bias     Python float
+</code></pre>
+<pre class="mermaid">flowchart TD
+  rng[Seeded RNG] --> X["X ~ Uniform(-2, 2), shape (160, 2)"]
+  rng --> noise["noise ~ Normal(0, 0.28), shape (160,)"]
+  X --> y["y = X @ w_true + b_true + noise"]
+  w[true weights and bias] --> y
+  noise --> y
+</pre>
+<p><code>add_bias_column</code> appends a column of ones. After that, a single matrix-vector product can express both the feature weights and the intercept:</p>
+<pre><code class="language-text">X_aug = [ X | 1 ]     shape (160, 3)
+theta = [ w ; b ]     shape (3,)
+y_hat = X_aug @ theta
+</code></pre>
+<pre><code class="language-text">row i of X_aug:   [ x_i1,  x_i2,  1 ]
+theta:            [ w1,    w2,    b ]
+prediction:       w1*x_i1 + w2*x_i2 + b
+</code></pre>
+<p>This “design matrix with a ones column” pattern is the NumPy form of a linear layer with bias. Chapter 03 will write the same idea with tensors.</p>
+<h3 id="demo-array-basics">Demo: array basics</h3>
+<p><code>demo_array_basics</code> builds a small integer matrix from nested lists, casts it to <code>float64</code>, and constructs <code>zeros</code>, <code>ones</code>, and <code>linspace</code> arrays. The printed dtypes show that a list of Python ints becomes <code>int64</code>, while <code>linspace</code> becomes <code>float64</code>.</p>
+<p>The division lines are there to make promotion visible:</p>
+<pre><code class="language-text">ints / 2    -&gt; [0.5, 1.0, 1.5]     true division
+ints // 2   -&gt; [0, 1, 1]           floor division
+floats / 2  -&gt; [0.5, 1.0, 1.5]
+</code></pre>
+<p>If a later metric looks strangely quantized, check whether an intermediate array was still integer.</p>
+<h3 id="demo-indexing-slicing-and-masks">Demo: indexing, slicing, and masks</h3>
+<p><code>demo_indexing_slicing</code> builds <code>np.arange(12).reshape(4, 3)</code>:</p>
+<pre><code class="language-text">[[ 0,  1,  2],
+[ 3,  4,  5],
+[ 6,  7,  8],
+[ 9, 10, 11]]
+</code></pre>
+<p>The printed slices match the diagrams earlier in this chapter. The mask <code>table[:, 0] &gt;= 6</code> keeps the last two rows. Then the demo writes <code>-99</code> through a column view and shows that <code>table</code> itself changed. A later <code>.copy()</code> write does not leak back. Run this demo once, then change the slice bounds yourself and predict the printed block before looking at the output.</p>
+<h3 id="demo-broadcasting">Demo: broadcasting</h3>
+<p><code>demo_broadcasting</code> uses a 4-by-3 matrix whose columns live on very different scales: ones, tens, and hundreds. Column means are a <code>(3,)</code> vector. Subtracting that vector from <code>X</code> broadcasts across rows and produces a centered matrix whose column means are numerically zero.</p>
+<p>A second step reshapes a length-4 scale vector to <code>(4, 1)</code> and multiplies. Each row of the centered matrix is scaled by its own factor. If you delete the <code>.reshape(4, 1)</code> and re-run, NumPy will refuse the multiply or, in other shape pairings, broadcast along the wrong axis. That failure is useful. Read the error, then restore the column shape.</p>
+<h3 id="demo-vectorization-versus-loops">Demo: vectorization versus loops</h3>
+<p><code>column_means_loop</code> is intentionally plain. It exists so you can read the algorithm without array sugar. <code>demo_vectorization_vs_loop</code> times that function against <code>X.mean(axis=0)</code> on a <code>(4000, 8)</code> normal matrix and prints the maximum absolute difference, which should be zero or a tiny floating-point residue.</p>
+<p>Do not treat the printed milliseconds as a benchmark of your laptop. Treat them as evidence that the interpreter-level double loop is the expensive way to say “mean of each column.”</p>
+<h3 id="demo-matmul-reshape-reductions">Demo: matmul, reshape, reductions</h3>
+<p><code>demo_matmul_reshape_reductions</code> multiplies a <code>(3, 2)</code> matrix by a length-2 weight vector and prints <code>X @ w</code> together with <code>X.T @ X</code>. It then flattens and restores the matrix, and finally reduces a residual vector with <code>sum</code>, <code>mean</code>, and an L2 norm written as <code>sqrt(sum(squares))</code>.</p>
+<p>These four operations — matmul, transpose-matmul, reshape, reduce — are the entire computational core of the mini project. The regression section only adds a loop over gradient-descent steps around them.</p>
+<h3 id="mini-project-vectorized-linear-regression">Mini project: vectorized linear regression</h3>
+<p>The regression routine standardizes features, fits coefficients by gradient descent, maps the coefficients back to the original scale, and compares the result with <code>np.linalg.lstsq</code>.</p>
+<pre class="mermaid">flowchart TD
+  table[make_regression_table] --> shapes[Print X, y, X_aug shapes]
+  shapes --> std[Standardize columns of X]
+  std --> aug[Append bias column]
+  aug --> init[theta = zeros]
+  init --> pred["y_hat = X_std_aug @ theta"]
+  pred --> loss[MSE]
+  loss --> grad["grad = (2/n) X^T residual"]
+  grad --> update[theta = theta - lr * grad]
+  update --> pred
+  update --> recover[Map weights back to original scale]
+  recover --> check[Compare with lstsq]
+  check --> figs[Save three plots]
+</pre>
+<h4 id="why-standardize">Why standardize</h4>
+<p>Raw features in the lab already share a similar range, but standardization is still shown because it is the habit you want before gradient descent. For each column:</p>
+<pre><code class="language-text">X_std[:, j] = (X[:, j] - mean_j) / std_j
+</code></pre>
+<p>Broadcasting makes that a one-line expression: <code>feature_mean</code> and <code>feature_std</code> have shape <code>(2,)</code>, and they align with the columns of <code>X</code>. After standardization, each column has mean near 0 and standard deviation near 1. The printed values in the lab output are the check.</p>
+<p>Standardization changes the meaning of the learned weights. Gradient descent therefore runs in standardized coordinates. After training, the lab converts back:</p>
+<pre><code class="language-text">w_orig_j = theta_std_j / std_j
+b_orig   = theta_std_bias - sum_j theta_std_j * mean_j / std_j
+</code></pre>
+<p>That inverse map is ordinary algebra: the standardized model is still linear in the original features.</p>
+<h4 id="prediction-loss-and-gradient">Prediction, loss, and gradient</h4>
+<p>The three numeric kernels are deliberately tiny:</p>
+<pre><code class="language-python">def predict(X_aug, theta):
+    return X_aug @ theta
+
+def mse_loss(y_hat, y):
+    residual = y_hat - y
+    return float(np.mean(residual ** 2))
+
+def mse_grad(X_aug, y_hat, y):
+    n_samples = y.shape[0]
+    residual = y_hat - y
+    return (2.0 / n_samples) * (X_aug.T @ residual)
+</code></pre>
+<p>Shape check for one step, using the standardized design matrix:</p>
+<pre><code class="language-text">X_std_aug     (160, 3)
+theta         (3,)
+y_hat         (160,)
+residual      (160,)
+X_std_aug.T   (3, 160)
+grad          (3,)
+</code></pre>
+<pre><code class="language-text">          X_aug (n, 3)                 theta (3,)
+        +------------------+           +----+
+sample0 | x1   x2   1      |           | w1 |
+sample1 | ...              |     @     | w2 |   =   y_hat (n,)
+  ...   |                  |           | b  |
+        +------------------+           +----+
+</code></pre>
+<p>The factor <code>2/n</code> comes from differentiating mean squared error. You do not need to re-derive it to run the lab, but you should notice that the gradient has the same shape as <code>theta</code>. An update that changes shape is a bug.</p>
+<h4 id="gradient-descent-loop">Gradient descent loop</h4>
+<p><code>fit_linear_gd</code> starts at <code>theta = 0</code>, records MSE, and applies</p>
+<pre><code class="language-text">theta &lt;- theta - learning_rate * grad
+</code></pre>
+<p>for 80 steps with learning rate <code>0.15</code>. The console prints step 1, then every 20th step, then the last step. A typical run drops from an initial MSE near <code>5.4</code> to a final MSE near <code>0.068</code>, which is close to the variance of the injected noise. The recovered original-scale weights land near <code>[1.75, -0.85]</code> and the bias near <code>0.40</code>. They will not match exactly, because the targets contain noise and the sample is finite.</p>
+<p>The least-squares check solves the same linear problem without gradient descent. After a successful run, <code>max |GD - lstsq|</code> is near <code>1e-12</code>. That agreement is the strongest evidence that the manual gradient and the scale conversion are correct.</p>
+<h4 id="plots">Plots</h4>
+<p>Three figures are written with shared helpers:</p>
+<table class="table">
+<thead>
+<tr>
+<th>File</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>regression_loss.png</code></td>
+<td>MSE versus gradient-descent step</td>
+</tr>
+<tr>
+<td><code>pred_vs_actual.png</code></td>
+<td>predicted targets against true targets, with the identity line</td>
+</tr>
+<tr>
+<td><code>weight_path.png</code></td>
+<td>trajectory of the two standardized feature weights</td>
+</tr>
+</tbody>
+</table>
+<p>The loss curve should fall quickly and then flatten. The predicted-versus-actual scatter should hug the diagonal. The weight path should leave the origin and settle near the standardized coefficients, roughly <code>[2.07, -0.95]</code> on a seeded run. If the loss rises, the learning rate is too large. If the scatter is a cloud with no diagonal trend, the design matrix or the target alignment is wrong.</p>
+<pre><code class="language-text">loss
+| *
+|  *
+|    *
+|      **
+|        ****
+|            ********
++---------------------- step
+</code></pre>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<h3 id="confusing-n-n-1-and-1-n">Confusing <code>(n,)</code>, <code>(n, 1)</code>, and <code>(1, n)</code></h3>
+<p>A prediction vector of shape <code>(n,)</code> and a target vector of shape <code>(n, 1)</code> can broadcast into an <code>(n, n)</code> residual matrix. The subsequent <code>mean</code> still returns a number, so the bug can hide until the learned weights look nonsense. Print shapes of <code>y_hat</code> and <code>y</code> before subtracting.</p>
+<h3 id="using-when-you-meant">Using <code>*</code> when you meant <code>@</code></h3>
+<p><code>X * w</code> tries to broadcast <code>w</code> across rows and multiplies element-wise. For a length-<code>d</code> weight vector and an <code>(n, d)</code> matrix this may even run, producing an <code>(n, d)</code> array of scaled features. Linear models need matrix multiplication, which returns <code>(n,)</code> predictions.</p>
+<h3 id="reducing-the-wrong-axis">Reducing the wrong axis</h3>
+<p><code>X.mean(axis=1)</code> averages across features and returns one value per sample. Feature standardization needs <code>axis=0</code>. If standardized “columns” still have different scales, check the axis.</p>
+<h3 id="writing-through-a-view">Writing through a view</h3>
+<p>A slice such as <code>X_train = X[:100]</code> may be a view. Shuffling or scaling <code>X_train</code> in place can mutate <code>X</code>. Copy when a subset must become an independent table.</p>
+<h3 id="integer-features-or-labels-in-a-float-pipeline">Integer features or labels in a float pipeline</h3>
+<p>Casting after a truncating operation is too late. Convert to floating point before division, standardization, or gradient updates.</p>
+<h3 id="broadcasting-a-length-n-vector-as-if-it-were-a-column">Broadcasting a length-<code>n</code> vector as if it were a column</h3>
+<p>Row-wise scaling needs shape <code>(n, 1)</code>. A bare <code>(n,)</code> vector aligns with the last axis, which is the feature axis of an <code>(n, d)</code> matrix when <code>d == n</code>, and fails otherwise. The failure is lucky; the silent success when <code>n == d</code> is worse.</p>
+<h3 id="forgetting-the-bias-column-or-the-bias-term">Forgetting the bias column or the bias term</h3>
+<p>If you fit <code>X @ w</code> with no intercept, the model must pass through the origin in feature space. The lab’s true bias is <code>0.40</code>, so a no-bias fit leaves a systematic residual. Either append ones or keep an explicit bias parameter.</p>
+<h3 id="comparing-standardized-weights-with-original-scale-truth">Comparing standardized weights with original-scale truth</h3>
+<p>After standardization, the learned feature weights are not supposed to equal <code>[1.75, -0.85]</code>. Convert back to the original scale before comparing with the data-generating coefficients or with <code>lstsq</code> on the raw design matrix.</p>
+<h3 id="trusting-a-falling-loss-without-a-shape-audit">Trusting a falling loss without a shape audit</h3>
+<p>A bug can still reduce some scalar. The lab prints shapes at each stage so that a falling MSE is interpreted together with <code>X_aug.shape</code>, <code>theta.shape</code>, and <code>y_hat.shape</code>.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Metadata drill.</strong> Create a <code>(5, 4)</code> array of <code>float32</code> zeros. Print <code>shape</code>, <code>ndim</code>, <code>dtype</code>, and <code>size</code>. Cast it to <code>int64</code> and explain what happens to any non-zero fractional values you write before the cast.</p>
+</li>
+<li><p><strong>Slice prediction.</strong> Without running code, write down the shape and contents of <code>table[::2, 1:]</code> for the lab’s 4-by-3 <code>arange</code> table. Then verify.</p>
+</li>
+<li><p><strong>Masking.</strong> From the synthetic regression table, keep only rows whose first feature is positive. Report how many rows remain and the mean target on that subset.</p>
+</li>
+<li><p><strong>Broadcast repair.</strong> Take a length-160 vector of per-sample weights and multiply it onto <code>X</code> so that each row is scaled. Show the failing shape and the repaired shape.</p>
+</li>
+<li><p><strong>Loop versus vector.</strong> Rewrite <code>column_means_loop</code> so that it also returns column standard deviations, still with loops. Then write the vectorized equivalent with <code>axis=0</code> and compare.</p>
+</li>
+<li><p><strong>No standardization.</strong> Run gradient descent on the raw <code>X_aug</code> matrix with a smaller learning rate. Record how many steps you need to approach the <code>lstsq</code> solution, and explain the change.</p>
+</li>
+<li><p><strong>Bias ablation.</strong> Remove the ones column and refit. Compare final MSE with the biased model. Relate the gap to the true intercept <code>0.40</code>.</p>
+</li>
+<li><p><strong>Residual inspection.</strong> After fitting, compute the residual vector and print its mean, standard deviation, and the five rows with the largest absolute residual. Confirm that the residual mean is near zero for a model with intercept.</p>
+</li>
+<li><p><strong>Manual Gram solve.</strong> Using only <code>@</code>, <code>.T</code>, and <code>np.linalg.solve</code>, compute <code>theta = solve(X_aug.T @ X_aug, X_aug.T @ y)</code>. Compare with <code>lstsq</code>. This is the normal-equation form of the same linear fit.</p>
+</li>
+<li><p><strong>Shape journal.</strong> For every array in <code>run_linear_regression</code>, write a one-line journal entry: name, shape, and meaning. Keep that journal; Chapter 03 will reuse the same names with tensors.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>NumPy arrays are typed rectangular buffers. Most mistakes in early machine-learning code are layout mistakes: the wrong <code>dtype</code>, a missing axis, a view that aliased the dataset, or a broadcast that succeeded for the wrong reason. The constructive habits are equally concrete. Print metadata. Align shapes from the right. Prefer vectorized operations for inner numeric work. Use <code>@</code> for linear maps. Reduce along the axis that matches the question you are asking.</p>
+<p>The mini project assembled those habits into a complete fit. A synthetic feature matrix, a bias column, standardized inputs, matrix-vector prediction, MSE, and a gradient written as <code>(2/n) X.T @ residual</code> were enough to recover the data-generating weights. Least squares agreed with gradient descent, which is the numeric check that the manual algebra is consistent.</p>
+<p>You now have a working CPU array language for tables and linear models. The next chapter keeps the same shapes and the same regression story, and changes the container.</p>
+<h2 id="preview-of-chapter-03-pytorch-tensors">Preview of Chapter 03: PyTorch Tensors</h2>
+<p>Chapter 03 introduces <code>torch.Tensor</code>. A tensor looks like an ndarray: it has <code>shape</code>, <code>dtype</code>, indexing, broadcasting, matrix multiplication, and reductions. Two capabilities are new and central.</p>
+<p>First, tensors can live on a CPU or on an accelerator device. The numeric result of <code>X @ w</code> should match NumPy when both run on CPU with the same dtype, but the device becomes part of the metadata you must print.</p>
+<p>Second, tensors can record operations for automatic differentiation. In this chapter you wrote <code>mse_grad</code> by hand. In Chapter 03 you will compute the same gradient by calling backward on a scalar loss, then compare the autograd result with the NumPy formula you already trust.</p>
+<pre class="mermaid">flowchart LR
+  np[NumPy lab: manual grad] --> check[Same shapes and MSE]
+  torch[Tensor lab: autograd] --> check
+  check --> train[Later chapters: full training loops]
+</pre>
+<p>Keep the Chapter 02 lab nearby when you start Chapter 03. If a tensor expression is confusing, rewrite it with ndarrays first, print the shapes, and only then move the expression back to PyTorch. The array thinking from this chapter is the debugging language for everything that follows.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-02-numpy-basics-for-machine-learning">Chapter 02 — NumPy Basics for Machine Learning</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-to-run-the-lab">How to Run the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-why-arrays-come-before-tensors">Motivation: Why Arrays Come Before Tensors</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#core-concepts">Core Concepts</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#the-ndarray-as-a-typed-block-of-numbers">The ndarray as a typed block of numbers</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#dtype-the-contract-for-every-element">dtype: the contract for every element</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#shape-ndim-and-size">Shape, ndim, and size</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#indexing-and-slicing">Indexing and slicing</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#views-versus-copies">Views versus copies</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#broadcasting">Broadcasting</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#vectorization-versus-python-loops">Vectorization versus Python loops</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#matrix-multiplication">Matrix multiplication</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#reshape">Reshape</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#reductions">Reductions</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#shared-setup">Shared setup</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#synthetic-feature-matrix">Synthetic feature matrix</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#demo-array-basics">Demo: array basics</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#demo-indexing-slicing-and-masks">Demo: indexing, slicing, and masks</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#demo-broadcasting">Demo: broadcasting</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#demo-vectorization-versus-loops">Demo: vectorization versus loops</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#demo-matmul-reshape-reductions">Demo: matmul, reshape, reductions</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#mini-project-vectorized-linear-regression">Mini project: vectorized linear regression</a>
+                        </li>
+                        
+                        <li class="toc-h4">
+                          <a href="#why-standardize">Why standardize</a>
+                        </li>
+                        
+                        <li class="toc-h4">
+                          <a href="#prediction-loss-and-gradient">Prediction, loss, and gradient</a>
+                        </li>
+                        
+                        <li class="toc-h4">
+                          <a href="#gradient-descent-loop">Gradient descent loop</a>
+                        </li>
+                        
+                        <li class="toc-h4">
+                          <a href="#plots">Plots</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes">Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#confusing-and">Confusing , , and </a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#using-when-you-meant">Using  when you meant </a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#reducing-the-wrong-axis">Reducing the wrong axis</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#writing-through-a-view">Writing through a view</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#integer-features-or-labels-in-a-float-pipeline">Integer features or labels in a float pipeline</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#broadcasting-a-length--vector-as-if-it-were-a-column">Broadcasting a length- vector as if it were a column</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#forgetting-the-bias-column-or-the-bias-term">Forgetting the bias column or the bias term</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#comparing-standardized-weights-with-original-scale-truth">Comparing standardized weights with original-scale truth</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#trusting-a-falling-loss-without-a-shape-audit">Trusting a falling loss without a shape audit</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-03-pytorch-tensors">Preview of Chapter 03: PyTorch Tensors</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 16 — Vector Embeddings · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 16 — Vector Embeddings</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-16-vector-embeddings">Chapter 16 — Vector Embeddings</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch16_embeddings/main.py</code><br />
+Run from the repository root: <code>python -m code.ch16_embeddings.main</code></p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After this chapter you should be able to:</p>
+<ul>
+<li>Explain why discrete tokens need dense vectors before a neural net can mix them</li>
+<li>Describe an embedding table as a trainable lookup</li>
+<li>Compute cosine similarity between two embedding rows</li>
+<li>Train a skip-gram style model on a synthetic catalog vocabulary</li>
+<li>Read nearest-neighbor lists and a similarity heatmap</li>
+<li>Train a toy next-item predictor that uses the same table idea</li>
+<li>Avoid common embedding mistakes: frozen random ids, leaking the pad row, and judging raw Euclidean distance on unnormalized vectors</li>
+</ul>
+<h2 id="how-to-study-this-chapter">How to Study This Chapter</h2>
+<pre class="mermaid">flowchart LR
+  ids[Token ids] --> table[Embedding lookup]
+  table --> sim[Cosine similarity]
+  sim --> train[Train skip-gram lab]
+  train --> nn[Nearest neighbors]
+  nn --> next[Next-item prediction]
+  next --> exercises[Complete the exercises]
+</pre>
+<p>Chapters 14 and 15 consumed numeric pulses. This chapter switches to discrete names: <code>cat</code>, <code>car</code>, <code>apple</code>, and a few glue tokens. The names themselves never enter a matrix multiply. Their row indices do.</p>
+<hr />
+<h2 id="motivation-names-are-not-numbers">1. Motivation: Names Are Not Numbers</h2>
+<p>A network multiplies matrices. The token <code>cat</code> is not a matrix. You can assign <code>cat -&gt; 1</code>, <code>dog -&gt; 2</code>, <code>car -&gt; 5</code>, but those integers invent a false geometry:</p>
+<pre><code class="language-text">id(cat)=1, id(dog)=2, id(car)=5
+|1 - 2| = 1
+|1 - 5| = 4
+</code></pre>
+<p>The arithmetic says <code>cat</code> is closer to <code>dog</code> than to <code>car</code> only because of the order you typed the vocabulary. Swap two rows in the dictionary and the geometry changes. The model would be learning the clerical order of a Python list.</p>
+<p>One-hot vectors remove the fake order and keep a different problem. With vocabulary size V=15, <code>cat</code> becomes a length-15 vector with a single 1. One-hot rows are orthogonal: every pair of distinct tokens has cosine similarity 0. The representation says <code>cat</code> is unrelated to <code>dog</code> and unrelated to <code>car</code>. It also wastes space when V grows to tens of thousands.</p>
+<p>An <strong>embedding</strong> assigns each token a short dense vector, for example length 8. Similar tokens can share directions. Dissimilar tokens can sit farther apart. The vectors start random and become useful through training.</p>
+<pre><code class="language-text">one-hot cat:  [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+embed   cat:  [+0.19, +0.47, -0.07, -0.00, -0.12, -0.42, +0.24, -0.50]
+</code></pre>
+<pre class="mermaid">flowchart TD
+  token["token string: cat"] --> id["integer id: 1"]
+  id --> row["row 1 of table E"]
+  row --> vec["dense vector e_cat in R^d"]
+  vec --> model[RNN, MLP, attention, or decoder]
+</pre>
+<p>Embeddings are the standard bridge from symbols to the sequence models in the surrounding chapters. An RNN cell wants a feature vector <code>x_t</code>. An embedding table produces that vector from a token id.</p>
+<hr />
+<h2 id="the-embedding-table">2. The Embedding Table</h2>
+<p>Let V be the vocabulary size and D the embedding dimension. The table is a matrix:</p>
+<pre><code class="language-text">E in R^{V x D}
+</code></pre>
+<p>Lookup for a batch of ids is row selection:</p>
+<pre><code class="language-text">ids:     [1, 5, 9]          # cat, car, apple
+vectors: [E[1], E[5], E[9]] # shape (3, D)
+</code></pre>
+<p>In PyTorch:</p>
+<pre><code class="language-python">table = nn.Embedding(num_embeddings=15, embedding_dim=8)
+ids = torch.tensor([1, 5, 9])
+vectors = table(ids)   # shape (3, 8)
+</code></pre>
+<p><code>nn.Embedding</code> stores <code>weight</code> with shape <code>(V, D)</code>. The forward pass is differentiable with respect to the selected rows. Rows that never appear in the batch receive zero gradient on that step.</p>
+<pre><code class="language-text">        dim 0   dim 1   dim 2  ...  dim D-1
+id 0    e00     e01     e02         e0,D-1     &lt;pad&gt;
+id 1    e10     e11     e12         e1,D-1     cat
+id 2    ...
+id V-1  ...
+</code></pre>
+<p>ASCII lookup:</p>
+<pre><code class="language-text">ids ----&gt; [ row gather ] ----&gt; vectors
+     ^
+     |
+table E (V, D)
+</code></pre>
+<h3 id="padding-index">2.1 Padding index</h3>
+<p>Sequence batches often pad shorter examples with a reserved id, commonly 0. <code>nn.Embedding(..., padding_idx=0)</code> keeps that row at zeros and blocks its gradient. The Chapter 16 vocabulary includes <code>&lt;pad&gt;</code> even though the skip-gram sentences are unpadded, so you can see the reserved row in neighbor lists.</p>
+<h3 id="initialization">2.2 Initialization</h3>
+<p>The lab draws uniform values in <code>[-0.5, 0.5]</code>. Other common choices are small normals. The exact draw matters less than the later training signal. Untrained neighbors are meaningless; the lab prints three untrained rows so you can compare them with the trained neighbor lists.</p>
+<h3 id="parameter-count">2.3 Parameter count</h3>
+<pre><code class="language-text">parameters = V * D
+</code></pre>
+<p>A 50,000-token vocabulary with D=128 already holds 6.4 million embedding parameters. Embeddings are often the largest table in a text model. The Chapter 16 lab keeps V=15 and D=8 so every row can be printed.</p>
+<hr />
+<h2 id="similarity-cosine-first">3. Similarity: Cosine First</h2>
+<p>Once tokens are vectors, “similar” needs a numeric definition. Two standard scores:</p>
+<p><strong>Dot product</strong></p>
+<pre><code class="language-text">dot(u, v) = sum_i u_i v_i
+</code></pre>
+<p><strong>Cosine similarity</strong></p>
+<pre><code class="language-text">cos(u, v) = dot(u, v) / (||u|| * ||v||)
+</code></pre>
+<p>Cosine ignores length and compares direction. Two vectors that point the same way score 1. Orthogonal vectors score 0. Opposite vectors score -1.</p>
+<pre><code class="language-text">        ^ v
+|   /
+|  /  small angle -&gt; cosine near 1
+| /
+|/______&gt; u
+
+^ v
+|
+|______&gt; u     right angle -&gt; cosine near 0
+</code></pre>
+<p>The lab L2-normalizes every row, then multiplies the matrix by its transpose:</p>
+<pre><code class="language-python">normed = F.normalize(weight, dim=1)
+sim = normed @ normed.T
+</code></pre>
+<p><code>sim[i, j]</code> is cosine similarity between tokens i and j. The diagonal is 1.</p>
+<pre class="mermaid">flowchart LR
+  E[Embedding matrix] --> N[L2 normalize rows]
+  N --> S[S = N N^T]
+  S --> heat[Heatmap]
+  S --> knn[Nearest neighbors of a query row]
+</pre>
+<p>Nearest neighbors of token q are the other rows with the highest cosine to q. After a successful catalog training run, the lab reports:</p>
+<pre><code class="language-text">cat   -&gt; wolf, dog, fox, ...
+car   -&gt; bus, van, truck, ...
+apple -&gt; soup, bread, rice, ...
+cosine(cat, dog) ≈ 0.99
+cosine(cat, car) ≈ -0.13
+</code></pre>
+<p>Those numbers are the teaching check. Same-family items should cluster. Cross-family pairs should score much lower.</p>
+<h3 id="why-not-raw-euclidean-distance">3.1 Why not raw Euclidean distance</h3>
+<p>If two vectors point the same way and one is twice as long, cosine stays 1 while Euclidean distance grows. Embedding training does not always control length. Normalize before you rank neighbors, or use cosine directly.</p>
+<h3 id="similarity-is-not-a-human-definition-of-meaning">3.2 Similarity is not a human definition of meaning</h3>
+<p>The lab’s families are animals, vehicles, and foods because the synthetic sentences keep those words together. The embedding learns <strong>distributional</strong> similarity: tokens that share contexts receive similar vectors. In a real corpus, <code>cat</code> and <code>dog</code> share contexts such as pets, food, and sleep. In this lab, they share family sequences generated by the script.</p>
+<hr />
+<h2 id="synthetic-catalog-vocabulary">4. Synthetic Catalog Vocabulary</h2>
+<p>The lab vocabulary is:</p>
+<pre><code class="language-text">&lt;pad&gt;
+animals:  cat dog wolf fox
+vehicles: car bus truck van
+foods:    apple bread rice soup
+glue:     the a
+</code></pre>
+<p>Sentences are short same-family sequences, length 4 to 6, with an occasional leading <code>the</code>:</p>
+<pre><code class="language-text">the wolf dog dog fox cat wolf
+truck van truck van truck car
+apple apple rice soup apple
+</code></pre>
+<pre class="mermaid">flowchart TD
+  pick[Pick a family] --> draw[Draw 4 to 6 items with replacement]
+  draw --> glue{Add leading the?}
+  glue -->|rarely| sent[Sentence]
+  glue -->|usually| sent
+  sent --> pairs[Skip-gram pairs]
+</pre>
+<p>Same-family generation is deliberate. If every sentence used the template <code>the X a a Y</code> with glue tokens everywhere, the hubs <code>the</code> and <code>a</code> would co-occur with every content word. Skip-gram would then pull animals, vehicles, and foods toward one shared direction. The first draft of a catalog model can fail for that data reason even when the optimizer is healthy. The lab therefore keeps glue rare.</p>
+<p>Print a few sentences when you run the lab. Confirm that a sentence never mixes <code>cat</code> with <code>car</code>.</p>
+<hr />
+<h2 id="skip-gram-style-training">5. Skip-Gram Style Training</h2>
+<p>Skip-gram asks a center token to predict nearby context tokens. With window size 2, a sentence</p>
+<pre><code class="language-text">truck van truck van truck
+</code></pre>
+<p>yields pairs such as:</p>
+<pre><code class="language-text">center=van  context=truck
+center=van  context=truck
+center=van  context=van
+...
+</code></pre>
+<pre><code class="language-text">window = 2
+
+index:  0      1     2      3     4
+token:  truck  van   truck  van   truck
+                 ^
+              center
+         |------|------|
+         left          right
+</code></pre>
+<p>The lab model is:</p>
+<pre><code class="language-python">vectors = table(center_ids)          # (B, D)
+logits  = decoder(vectors)           # (B, V)
+loss    = cross_entropy(logits, context_ids)
+</code></pre>
+<p><code>decoder</code> is a linear map from D to V with no bias. For a tiny vocabulary, full softmax over all tokens is cheap. Large vocabularies often use negative sampling or hierarchical softmax. Those tricks reduce compute. They do not change the geometric goal: centers that share contexts should land near each other.</p>
+<pre class="mermaid">flowchart LR
+  center[Center id] --> emb[Embedding row]
+  emb --> dec[Linear decoder]
+  dec --> logits[Scores for every vocab item]
+  logits --> ce[Cross-entropy vs true context id]
+  ce --> upd[Update table and decoder]
+</pre>
+<p>Training settings in the lab:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sentences</td>
+<td>900</td>
+</tr>
+<tr>
+<td>window</td>
+<td>2</td>
+</tr>
+<tr>
+<td>embed dim</td>
+<td>8</td>
+</tr>
+<tr>
+<td>batch size</td>
+<td>64</td>
+</tr>
+<tr>
+<td>epochs</td>
+<td>25</td>
+</tr>
+<tr>
+<td>optimizer</td>
+<td>Adam, lr = 0.05</td>
+</tr>
+</tbody>
+</table>
+<p>A representative run drops skip-gram loss from about 1.58 to about 1.51. The absolute loss stays above zero because a center word has several plausible family neighbors, so the target distribution is not a single deterministic token. Neighbor quality matters more than driving loss to zero.</p>
+<h3 id="what-the-decoder-learns">5.1 What the decoder learns</h3>
+<p>The decoder rows can be read as output embeddings. Some word2vec writeups keep a separate input table and output table. The lab uses <code>nn.Embedding</code> plus <code>nn.Linear</code> for clarity. After training, neighbor search uses the input table <code>model.table.weight</code>.</p>
+<h3 id="cbow-as-the-reverse-task">5.2 CBOW as the reverse task</h3>
+<p>Continuous bag-of-words (CBOW) averages context embeddings and predicts the center. Skip-gram predicts context from the center. Both produce useful tables. The lab implements skip-gram because the pair construction is easy to print and to count.</p>
+<pre><code class="language-text">skip-gram:  center  -&gt; each context token
+CBOW:       mean(context tokens) -&gt; center
+</code></pre>
+<hr />
+<h2 id="toy-next-item-prediction">6. Toy Next-Item Prediction</h2>
+<p>A second lab stage treats the catalog as a next-item problem. Given a current item, predict a different item from the same family:</p>
+<pre><code class="language-text">cat  -&gt; dog or wolf or fox
+bus  -&gt; car or van or truck
+rice -&gt; apple or bread or soup
+</code></pre>
+<p>The model is again a table plus a linear head:</p>
+<pre><code class="language-python">logits = head(table(item_ids))
+</code></pre>
+<p>This stage is closer to a recommender or a next-token classifier. Accuracy stays modest because three successors are valid and the labels are sampled uniformly among them. The useful check is the top-3 list:</p>
+<pre><code class="language-text">given   cat -&gt; dog, wolf, fox
+given   bus -&gt; car, van, truck
+given  rice -&gt; bread, soup, apple
+</code></pre>
+<p>If those lists stay inside the family, the embedding-plus-head pipeline has learned the catalog rule.</p>
+<pre class="mermaid">flowchart TD
+  cur[Current item id] --> row[Lookup embedding]
+  row --> head[Linear scores over vocab]
+  head --> top[Top-3 next items]
+  top --> check{Same family?}
+</pre>
+<p>Skip-gram and next-item prediction share a moral: <strong>the table is a reusable representation</strong>. One training objective shapes the rows; another head can consume them. Chapter 13 made a similar point with pretrained vision backbones. Here the backbone is a lookup table.</p>
+<hr />
+<h2 id="from-embeddings-to-sequence-models">7. From Embeddings to Sequence Models</h2>
+<p>A token RNN step looks like this:</p>
+<pre><code class="language-text">id_t  -&gt;  e_t = E[id_t]  -&gt;  h_t = RNNCell(e_t, h_{t-1})
+</code></pre>
+<pre><code class="language-text">ids:     1    2    4    3
+embed:  e1   e2   e4   e3
+         |    |    |    |
+RNN:    h1 -&gt; h2 -&gt; h3 -&gt; h4 -&gt; readout
+</code></pre>
+<p>The embedding can be trained jointly with the RNN, or initialized from a skip-gram table and then fine-tuned. Joint training lets the task reshape the vectors. Pretraining helps when labeled sequences are scarce and unlabeled text is plentiful.</p>
+<p>Transformers in Chapter 18 also start with an embedding table. They add positional encodings because attention alone does not know order. Embeddings answer “which token is this?” Positions answer “where does it sit?”</p>
+<pre class="mermaid">flowchart LR
+  ids[Token ids] --> E[Embedding]
+  E --> plus[Add position code]
+  plus --> enc[Encoder or RNN]
+</pre>
+<hr />
+<h2 id="worked-lab-walkthrough">8. Worked Lab Walkthrough</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python -m code.ch16_embeddings.main
+</code></pre>
+<h3 id="stage-a-vocabulary-and-sentences">Stage A — vocabulary and sentences</h3>
+<p>Confirm <code>vocab_size=15</code>. Read four example sentences and check family purity.</p>
+<h3 id="stage-b-untrained-lookup">Stage B — untrained lookup</h3>
+<p>The lab prints ids and 8-D vectors for <code>cat</code>, <code>car</code>, and <code>apple</code>. These rows are random. Do not interpret them.</p>
+<h3 id="stage-c-skip-gram-training">Stage C — skip-gram training</h3>
+<p>Watch the loss. Then read nearest neighbors. Content words should retrieve same-family partners. Glue tokens have weaker, less meaningful neighbors because they appear rarely.</p>
+<h3 id="stage-d-cosine-check">Stage D — cosine check</h3>
+<pre><code class="language-text">cosine(cat, dog)  high, near 1
+cosine(cat, car)  low or negative
+</code></pre>
+<p>If both numbers are high, inspect the sentence generator. Mixed-family sentences or dominant glue tokens are the usual cause.</p>
+<h3 id="stage-e-next-item-top-3">Stage E — next-item top-3</h3>
+<p>Each probe should return three same-family names. Exact order among those three can vary.</p>
+<h3 id="stage-f-figures">Stage F — figures</h3>
+<ul>
+<li><code>outputs/skipgram_loss.png</code> — training curve</li>
+<li><code>outputs/cosine_heatmap.png</code> — V by V similarity</li>
+<li><code>outputs/embedding_pca.png</code> — 2-D PCA scatter with token labels</li>
+</ul>
+<p>On the heatmap, look for three bright blocks along the diagonal corresponding to animals, vehicles, and foods. On the PCA plot, look for three clusters.</p>
+<pre><code class="language-text">heatmap sketch (bright = similar):
+
+         cat dog wolf fox car bus ...
+cat       1   *   *    *   .   .
+dog       *   1   *    *   .   .
+wolf      *   *   1    *   .   .
+fox       *   *   *    1   .   .
+car       .   .   .    .   1   *
+bus       .   .   .    .   *   1
+</code></pre>
+<p>Shared helpers: <code>set_seed</code>, <code>get_device</code>, <code>plot_curve</code>, plus local heatmap and PCA plots. PCA uses a NumPy SVD so the lab stays inside the repository’s existing dependencies.</p>
+<hr />
+<h2 id="geometry-after-training">9. Geometry After Training</h2>
+<p>A trained 8-D table is hard to picture directly. Two reductions help:</p>
+<ol>
+<li><strong>Similarity matrix</strong> — keeps all pairwise cosines.</li>
+<li><strong>PCA scatter</strong> — projects rows onto the two directions of largest variance.</li>
+</ol>
+<p>PCA can overlap clusters that are separate in 8-D. Trust nearest neighbors and cosine pairs first. Use the scatter as a visual aid.</p>
+<pre class="mermaid">flowchart TD
+  table[Trained table] --> cos[Cosine neighbors]
+  table --> heat[Heatmap]
+  table --> pca[PCA scatter]
+  cos --> decision[Did families cluster?]
+  heat --> decision
+  pca --> decision
+</pre>
+<p>You can also measure a simple family score: average cosine among animal pairs, minus average cosine between animals and vehicles. A positive gap means the geometry matches the catalog.</p>
+<hr />
+<h2 id="implementation-notes-in-pytorch">10. Implementation Notes in PyTorch</h2>
+<h3 id="integer-dtype">Integer dtype</h3>
+<p>Embedding ids must be <code>torch.long</code>. Float ids raise an error. Cast after any arithmetic on indices.</p>
+<h3 id="device-movement">Device movement</h3>
+<p>Move the table and the id tensor to the same device. <code>get_device</code> in the lab selects CUDA when it is available.</p>
+<h3 id="out-of-range-ids">Out-of-range ids</h3>
+<p>An id equal to V or larger crashes. Build <code>TOKEN_TO_ID</code> from the same <code>VOCAB</code> list that sizes the table.</p>
+<h3 id="weight-tying">Weight tying</h3>
+<p>Language models sometimes share the embedding matrix with the output projection. Tying saves parameters and couples input and output geometry. The skip-gram lab keeps a separate decoder so the two roles stay visible.</p>
+<h3 id="freezing">Freezing</h3>
+<p>Set <code>table.weight.requires_grad = False</code> to freeze a pretrained table. Freezing is useful when the downstream set is tiny. The Chapter 16 lab trains the table, so gradients stay on.</p>
+<h3 id="sparse-gradients">Sparse gradients</h3>
+<p><code>nn.Embedding(..., sparse=True)</code> produces sparse gradients. Sparse optimizers can help huge tables. The lab uses the default dense gradients.</p>
+<hr />
+<h2 id="embeddings-beyond-words">11. Embeddings Beyond Words</h2>
+<p>The same lookup works for any discrete id:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Domain</th>
+<th>Token</th>
+<th>Typical neighbor meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>text</td>
+<td>word or subword</td>
+<td>similar usage</td>
+</tr>
+<tr>
+<td>catalog</td>
+<td>product id</td>
+<td>co-viewed or co-bought items</td>
+</tr>
+<tr>
+<td>music</td>
+<td>track id</td>
+<td>shared playlists</td>
+</tr>
+<tr>
+<td>code</td>
+<td>opcode or API name</td>
+<td>similar call sites</td>
+</tr>
+<tr>
+<td>biology</td>
+<td>discrete event code</td>
+<td>co-occurring measurements</td>
+</tr>
+</tbody>
+</table>
+<p>The Chapter 16 catalog is a stand-in for those domains. “Next-item prediction” is the catalog analogue of next-token prediction.</p>
+<p>Subword vocabularies (pieces of words) reduce unknown-token problems. The lab uses whole-word tokens because V is tiny and every token is known.</p>
+<p>Unknown tokens in a real system need a policy: a reserved <code>&lt;unk&gt;</code> row, a subword fallback, or a hashing trick. Pick one policy and keep it identical at train and serve time.</p>
+<hr />
+<h2 id="common-mistakes">12. Common Mistakes</h2>
+<ol>
+<li><p><strong>Feeding raw integer ids into a linear layer.</strong> The layer will treat id 5 as five times id 1. Use an embedding lookup.</p>
+</li>
+<li><p><strong>Judging untrained neighbors.</strong> Random rows produce random friends. Train first.</p>
+</li>
+<li><p><strong>Forgetting to normalize before cosine ranking.</strong> The lab normalizes inside <code>cosine_similarity_matrix</code>.</p>
+</li>
+<li><p><strong>Letting glue tokens dominate the corpus.</strong> Hub tokens warp the geometry. Inspect sentence templates.</p>
+</li>
+<li><p><strong>Mixing families in the synthetic generator and still expecting clean clusters.</strong> The training data defines the similarity.</p>
+</li>
+<li><p><strong>Using <code>float</code> ids.</strong> Cast to <code>long</code>.</p>
+</li>
+<li><p><strong>Comparing models with different vocabularies as if rows aligned.</strong> Row 3 is <code>wolf</code> only because of this lab’s list order.</p>
+</li>
+<li><p><strong>Ignoring the pad row.</strong> If pad participates in skip-gram pairs, it becomes a fake neighbor. Keep pad out of pair construction unless you intend to model it.</p>
+</li>
+<li><p><strong>Expecting next-item accuracy near 1.0.</strong> Three successors are valid. Read top-3 family membership.</p>
+</li>
+<li><p><strong>Evaluating cosine on the decoder matrix while reporting input-table neighbors.</strong> Pick one matrix and name it.</p>
+</li>
+<li><p><strong>PCA as the only quality check.</strong> Always print neighbors for a few query tokens.</p>
+</li>
+<li><p><strong>Training with window 0.</strong> A window of zero yields no pairs. The lab uses window 2.</p>
+</li>
+</ol>
+<hr />
+<h2 id="mini-reference-card">13. Mini Reference Card</h2>
+<pre><code class="language-text">table:        E shape (V, D)
+lookup:       vectors = E[ids]
+cosine:       dot(u, v) / (||u|| ||v||)
+neighbors:    highest cosine, excluding the query itself
+skip-gram:    center predicts context inside a window
+lab V, D:     15, 8
+lab window:   2
+success:      cat near dog; cat far from car
+next-item:    top-3 stay inside the family
+</code></pre>
+<p>ASCII pipeline:</p>
+<pre><code class="language-text">sentence tokens
+-&gt; ids
+-&gt; skip-gram pairs (center, context)
+-&gt; Embedding + Linear decoder
+-&gt; cross-entropy
+-&gt; trained rows
+-&gt; cosine neighbors and heatmap
+</code></pre>
+<hr />
+<h2 id="exercises">14. Exercises</h2>
+<ol>
+<li><p>Write the one-hot vector for <code>bus</code> using the lab vocabulary order.</p>
+</li>
+<li><p>Compute cosine similarity between <code>[1, 0, 0]</code> and <code>[1, 1, 0]</code> by hand.</p>
+</li>
+<li><p>Change <code>EMBED_DIM</code> from 8 to 2. Do family neighbors survive? Inspect the PCA plot.</p>
+</li>
+<li><p>Change <code>WINDOW</code> from 2 to 1. Describe neighbor-list changes.</p>
+</li>
+<li><p>Add the sentence template <code>the X a a Y</code> back into the generator, re-run, and report <code>cosine(cat, car)</code>.</p>
+</li>
+<li><p>Freeze the skip-gram table after training and fit a new next-item head on top of the frozen rows.</p>
+</li>
+<li><p>Implement CBOW: average the context embeddings and predict the center token.</p>
+</li>
+<li><p>Measure average within-family cosine and average cross-family cosine. Report the gap.</p>
+</li>
+<li><p>Remove L2 normalization from neighbor search and rank by raw dot product. Do the top neighbors change?</p>
+</li>
+<li><p>Add an <code>&lt;unk&gt;</code> token and replace one animal name with <code>&lt;unk&gt;</code> at evaluation time. What nearest neighbors appear?</p>
+</li>
+<li><p>Count skip-gram pairs for the sentence <code>cat dog wolf fox</code> with window 2.</p>
+</li>
+<li><p>Explain why a length-V one-hot table is a special case of an embedding whose rows are fixed and orthogonal.</p>
+</li>
+</ol>
+<hr />
+<h2 id="summary">15. Summary</h2>
+<p>Discrete tokens become neural inputs through an embedding table: each id selects a dense row. Cosine similarity compares those rows by direction. Skip-gram training pulls tokens together when they share nearby contexts. On the lab’s synthetic catalog, animals, vehicles, and foods form separate neighborhoods, and a next-item head predicts same-family successors.</p>
+<p>Embeddings feed RNNs, LSTMs, attention layers, and Transformers. They answer identity. They do not, by themselves, answer which memory slot matches a query. Chapter 17 introduces soft attention as a differentiable lookup over a set of vectors.</p>
+<h2 id="bridge-to-chapter-17">Bridge to Chapter 17</h2>
+<pre class="mermaid">flowchart LR
+  emb[Ch16 token vectors] --> keys[Keys and values in memory]
+  keys --> attn[Ch17 soft attention]
+  attn --> qkv[Single-head QKV retrieval]
+</pre>
+<p>Keep cosine similarity in mind. Attention scores are another way to compare a query vector with a set of key vectors, then mix the matching values.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-16-vector-embeddings">Chapter 16 — Vector Embeddings</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-to-study-this-chapter">How to Study This Chapter</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1-motivation-names-are-not-numbers">1. Motivation: Names Are Not Numbers</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2-the-embedding-table">2. The Embedding Table</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#21-padding-index">2.1 Padding index</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#22-initialization">2.2 Initialization</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#23-parameter-count">2.3 Parameter count</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3-similarity-cosine-first">3. Similarity: Cosine First</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#31-why-not-raw-euclidean-distance">3.1 Why not raw Euclidean distance</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#32-similarity-is-not-a-human-definition-of-meaning">3.2 Similarity is not a human definition of meaning</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4-synthetic-catalog-vocabulary">4. Synthetic Catalog Vocabulary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#5-skip-gram-style-training">5. Skip-Gram Style Training</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#51-what-the-decoder-learns">5.1 What the decoder learns</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#52-cbow-as-the-reverse-task">5.2 CBOW as the reverse task</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#6-toy-next-item-prediction">6. Toy Next-Item Prediction</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#7-from-embeddings-to-sequence-models">7. From Embeddings to Sequence Models</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#8-worked-lab-walkthrough">8. Worked Lab Walkthrough</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-a-vocabulary-and-sentences">Stage A — vocabulary and sentences</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-b-untrained-lookup">Stage B — untrained lookup</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-c-skip-gram-training">Stage C — skip-gram training</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-d-cosine-check">Stage D — cosine check</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-e-next-item-top-3">Stage E — next-item top-3</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-f-figures">Stage F — figures</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#9-geometry-after-training">9. Geometry After Training</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#10-implementation-notes-in-pytorch">10. Implementation Notes in PyTorch</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#integer-dtype">Integer dtype</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#device-movement">Device movement</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#out-of-range-ids">Out-of-range ids</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#weight-tying">Weight tying</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#freezing">Freezing</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#sparse-gradients">Sparse gradients</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#11-embeddings-beyond-words">11. Embeddings Beyond Words</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#12-common-mistakes">12. Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#13-mini-reference-card">13. Mini Reference Card</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#14-exercises">14. Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#15-summary">15. Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#bridge-to-chapter-17">Bridge to Chapter 17</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

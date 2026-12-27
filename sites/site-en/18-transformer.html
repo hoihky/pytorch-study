@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 18 — Transformer Networks · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 18 — Transformer Networks</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-18-transformer-networks">Chapter 18 — Transformer Networks</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch18_transformer/main.py</code><br />
+Run from the repository root: <code>python -m code.ch18_transformer.main</code></p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After this chapter you should be able to:</p>
+<ul>
+<li>Describe a Transformer encoder as stacked blocks of attention, feed-forward maps, residuals, and LayerNorm</li>
+<li>Explain sinusoidal positional encodings and why order-free attention needs them</li>
+<li>Implement multi-head self-attention with linear maps and scaled dots</li>
+<li>Relate that implementation to <code>nn.MultiheadAttention</code> without treating <code>nn.Transformer</code> as a black box</li>
+<li>Train a tiny encoder on the A-before-B order task</li>
+<li>Compare runs with and without positional encodings</li>
+<li>Read attention-weight shapes and test accuracy from the lab</li>
+</ul>
+<h2 id="how-to-study-this-chapter">How to Study This Chapter</h2>
+<pre class="mermaid">flowchart LR
+  attn[Ch17 QKV lookup] --> mha[Multi-head self-attention]
+  mha --> block[Encoder block]
+  block --> pe[Positional encoding]
+  pe --> run[Run the Chapter 18 lab]
+  run --> compare[PE vs no-PE accuracy]
+  compare --> exercises[Complete the exercises]
+</pre>
+<p>Chapter 17 retrieved a value from a memory bank with one query. This chapter lets every position in a sequence query every other position, then asks the encoder to decide whether token A appears before token B.</p>
+<hr />
+<h2 id="motivation-mix-every-position-in-one-hop">1. Motivation: Mix Every Position in One Hop</h2>
+<p>Recurrent encoders pass information along a chain. Position 1 reaches position 8 only after seven cell updates. Attention lets position 8 read position 1 directly.</p>
+<pre><code class="language-text">RNN mixing:
+  t1 -&gt; t2 -&gt; t3 -&gt; t4 -&gt; t5 -&gt; t6 -&gt; t7 -&gt; t8
+
+Self-attention mixing:
+  t8 can read t1, t2, t3, t4, t5, t6, t7, t8 in one layer
+</code></pre>
+<pre class="mermaid">flowchart LR
+  t1((t1)) --- t8((t8))
+  t2((t2)) --- t8
+  t3((t3)) --- t8
+  t4((t4)) --- t8
+  t5((t5)) --- t8
+  t6((t6)) --- t8
+  t7((t7)) --- t8
+  t8 --- t8
+</pre>
+<p>That one-hop mix is powerful and also incomplete. The attention weights depend on content. If two sequences contain the same tokens in different orders, a bag of content vectors looks identical unless positions are marked. The lab’s toy task is built on that fact:</p>
+<pre><code class="language-text">sequence:  X Y Y A Y B Y Y     A before B  -&gt; label 1
+sequence:  X Y Y B Y A Y Y     B before A  -&gt; label 0
+</code></pre>
+<p>Both sequences contain one A, one B, and the same kind of filler. A model that ignores order sees the same multiset. Positional encodings break the tie.</p>
+<p>The Chapter 18 lab therefore trains two tiny encoders:</p>
+<ul>
+<li>with sinusoidal positional encodings</li>
+<li>without positional encodings</li>
+</ul>
+<p>A representative CPU run:</p>
+<pre><code class="language-text">WITH PE     test_acc ≈ 1.000
+WITHOUT PE  test_acc ≈ 0.484
+</code></pre>
+<p>The gap is the chapter’s empirical result.</p>
+<hr />
+<h2 id="encoder-overview">2. Encoder Overview</h2>
+<p>A minimal encoder classifier has five stages:</p>
+<ol>
+<li>Token embedding</li>
+<li>Add positional encoding</li>
+<li>Stack of encoder layers</li>
+<li>Pool across time</li>
+<li>Linear class head</li>
+</ol>
+<pre><code class="language-text">token ids (B, T)
+-&gt; Embedding (B, T, D)
+-&gt; + positional code
+-&gt; EncoderLayer x N
+-&gt; LayerNorm
+-&gt; mean pool over T
+-&gt; Linear -&gt; class logits
+</code></pre>
+<pre class="mermaid">flowchart TD
+  ids[Token ids] --> emb[Embedding table]
+  emb --> add[Add positional encoding]
+  add --> L1[Encoder layer 1]
+  L1 --> L2[Encoder layer 2]
+  L2 --> norm[Final LayerNorm]
+  norm --> pool[Mean pool]
+  pool --> head[Classifier head]
+</pre>
+<p>The lab uses:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vocab</td>
+<td>PAD, A, B, X, Y</td>
+</tr>
+<tr>
+<td>sequence length</td>
+<td>8</td>
+</tr>
+<tr>
+<td>d_model</td>
+<td>32</td>
+</tr>
+<tr>
+<td>heads</td>
+<td>4</td>
+</tr>
+<tr>
+<td>feed-forward width</td>
+<td>64</td>
+</tr>
+<tr>
+<td>layers</td>
+<td>2</td>
+</tr>
+<tr>
+<td>train / test</td>
+<td>1024 / 256</td>
+</tr>
+<tr>
+<td>epochs</td>
+<td>25</td>
+</tr>
+<tr>
+<td>optimizer</td>
+<td>Adam, lr = 0.003</td>
+</tr>
+</tbody>
+</table>
+<p>This is a teaching encoder. Production models use larger widths, more layers, and carefully tuned schedules. The algebra is the same.</p>
+<p>The lab builds every piece from modules. It does <strong>not</strong> call <code>nn.Transformer</code> or <code>nn.TransformerEncoder</code> as a sealed box. You can read the residual adds, the LayerNorms, and the attention matmuls in <code>code/ch18_transformer/main.py</code>.</p>
+<hr />
+<h2 id="positional-encoding">3. Positional Encoding</h2>
+<p>Self-attention is permutation-sensitive only through content. If you permute tokens and permute the outputs the same way, the layer follows the permutation. Position must be injected.</p>
+<h3 id="sinusoidal-codes">3.1 Sinusoidal codes</h3>
+<p>The classic code for position <code>pos</code> and dimension index <code>i</code> is:</p>
+<pre><code class="language-text">PE(pos, 2i)   = sin(pos / 10000^(2i / D))
+PE(pos, 2i+1) = cos(pos / 10000^(2i / D))
+</code></pre>
+<p>Even channels use sine. Odd channels use cosine. Low dimensions oscillate quickly. High dimensions oscillate slowly. The resulting vector is a multi-scale clock.</p>
+<pre><code class="language-text">pos 0:  +0.000, +1.000, +0.000, +1.000, ...
+pos 1:  +0.841, +0.540, +0.100, +0.995, ...
+pos 2:  +0.909, -0.416, +0.199, +0.980, ...
+</code></pre>
+<p>The lab prints the first six positions for <code>d_model=8</code> and reports:</p>
+<pre><code class="language-text">cosine(pos0, pos1) ≈ 0.884
+cosine(pos0, pos5) ≈ 0.790
+</code></pre>
+<p>Nearby positions are more similar than distant ones, which gives the encoder a smooth notion of locality while still making every index unique.</p>
+<pre class="mermaid">flowchart LR
+  pos[Position index] --> angles[Frequencies across channels]
+  angles --> sincos[Sine on even, cosine on odd]
+  sincos --> pe[PE vector]
+  tok[Token embedding] --> sum[token + PE]
+  pe --> sum
+</pre>
+<p>The encoding is added, not concatenated:</p>
+<pre><code class="language-text">x = embedding(token_ids) + PE[:T]
+</code></pre>
+<p>Addition keeps width D. Concatenation would widen the tensor and force every later layer to change.</p>
+<h3 id="learned-position-embeddings">3.2 Learned position embeddings</h3>
+<p>Another common choice is <code>nn.Embedding(max_len, d_model)</code> for positions <code>0..T-1</code>. Learned positions work well when training sequences stay inside <code>max_len</code>. Sinusoids can be evaluated at unseen positions, which is why the original Transformer paper used them. The lab uses sinusoids so the clock formula stays visible.</p>
+<h3 id="what-happens-without-positions">3.3 What happens without positions</h3>
+<p>Without PE, the A-before-B task is almost unsolvable for a permutation-equivariant encoder plus mean pool. Mean pooling discards order. Attention without positions can still use accidental asymmetries in initialization, yet the lab’s no-PE run stays near chance. That is the expected teaching outcome.</p>
+<pre><code class="language-text">same tokens, two orders:
+
+  A ... B     label 1
+  B ... A     label 0
+
+content multiset: identical
+position pattern: different
+</code></pre>
+<hr />
+<h2 id="multi-head-self-attention">4. Multi-Head Self-Attention</h2>
+<p>Chapter 17 computed one head for one query. Encoder self-attention does the following for every position:</p>
+<ol>
+<li>Project the sequence to Q, K, and V</li>
+<li>Split each into <code>n_heads</code> chunks</li>
+<li>Run scaled dot-product attention inside each head</li>
+<li>Concatenate heads</li>
+<li>Apply an output projection</li>
+</ol>
+<pre><code class="language-text">x: (B, T, D)
+qkv = Linear(x) -&gt; (B, T, 3D)
+split into Q, K, V each (B, T, D)
+reshape to (B, n_heads, T, d_head) with d_head = D / n_heads
+scores = Q K^T / sqrt(d_head)          # (B, n_heads, T, T)
+weights = softmax(scores over keys)
+mixed = weights V
+merge heads -&gt; (B, T, D)
+output = Linear(mixed)
+</code></pre>
+<pre class="mermaid">flowchart TD
+  x[Sequence x] --> qkv[Linear to Q K V]
+  qkv --> split[Split heads]
+  split --> scores[Scaled dots]
+  scores --> sm[Softmax]
+  sm --> mix[Mix V]
+  mix --> merge[Merge heads]
+  merge --> out[Output projection]
+</pre>
+<p>The lab’s <code>MultiHeadSelfAttention</code> module follows that list exactly. Head width must divide <code>d_model</code>. With D=32 and 4 heads, each head has width 8, and the scale is <code>sqrt(8)</code>.</p>
+<h3 id="why-several-heads">4.1 Why several heads</h3>
+<p>One head produces one T-by-T weight matrix. Several heads produce several matrices. One head can focus on the A token while another focuses on nearby fillers. After concatenation, the output projection mixes those views.</p>
+<pre><code class="language-text">head 0 weights:  T x T
+head 1 weights:  T x T
+head 2 weights:  T x T
+head 3 weights:  T x T
+</code></pre>
+<p>The lab prints <code>last-layer attention weights shape=(1, 4, 8, 8)</code> for one test sequence: batch 1, four heads, eight queries, eight keys.</p>
+<h3 id="nn.multiheadattention-is-the-same-family-of-operation">4.2 <code>nn.MultiheadAttention</code> is the same family of operation</h3>
+<p>PyTorch provides:</p>
+<pre><code class="language-python">mha = nn.MultiheadAttention(embed_dim=32, num_heads=4, batch_first=True)
+out, weights = mha(x, x, x, need_weights=True, average_attn_weights=True)
+</code></pre>
+<p>Passing <code>x</code> three times means self-attention: queries, keys, and values all come from <code>x</code>. The library module packs the projections, head split, softmax, and output map into a fused implementation. The lab still writes an explicit module so you can see those steps. It also runs a shape check on <code>nn.MultiheadAttention</code>:</p>
+<pre><code class="language-text">input (2, 5, 16) -&gt; output (2, 5, 16) weights (2, 5, 5)
+</code></pre>
+<p>Use the library module in production code when you want speed and tested edge cases. Use the explicit module while you are learning. Both implement multi-head attention. Neither one, by itself, is a full Transformer: you still need residuals, LayerNorm, the feed-forward block, and positions.</p>
+<h3 id="masks">4.3 Masks</h3>
+<p>Encoder self-attention on the lab task uses no mask. Every position may read every position, including itself. Decoder self-attention would add a causal mask so a position cannot read the future. Padding masks hide PAD keys. Masks enter as large negative additions to the scores before softmax, the same trick mentioned in Chapter 17.</p>
+<pre><code class="language-text">scores[forbidden] = -1e9
+softmax -&gt; weight near 0
+</code></pre>
+<hr />
+<h2 id="position-wise-feed-forward-network">5. Position-Wise Feed-Forward Network</h2>
+<p>After attention mixes information across time, each position still needs a local nonlinear transform. The feed-forward network (FFN) is an MLP applied independently at every t:</p>
+<pre><code class="language-text">FFN(x_t) = Linear_2( GELU( Linear_1(x_t) ) )
+</code></pre>
+<p><code>Linear_1</code> widens D to <code>d_ff</code> (32 to 64 in the lab). <code>Linear_2</code> projects back to D. Weights are shared across positions, which is the sequence analogue of a 1-by-1 convolution.</p>
+<pre><code class="language-text">position t:  D -&gt; d_ff -&gt; D
+position t+1 uses the same two matrices
+</code></pre>
+<pre class="mermaid">flowchart LR
+  xt[Token vector] --> up[Linear D to d_ff]
+  up --> act[GELU]
+  act --> down[Linear d_ff to D]
+</pre>
+<p>Attention answers “whom should I read?” The FFN answers “how should I rewrite my own vector after reading?” Both are required. An encoder made only of attention stays closer to a linear mix of inputs. The FFN supplies channel mixing and nonlinearity.</p>
+<p>The original Transformer used ReLU. The lab uses GELU, a smooth alternative common in later encoder stacks. Either activation is acceptable for this toy task.</p>
+<hr />
+<h2 id="residuals-and-layernorm">6. Residuals and LayerNorm</h2>
+<p>Deep stacks train more reliably when each sublayer learns a residual correction:</p>
+<pre><code class="language-text">x = x + Sublayer(Norm(x))     # pre-norm, used by the lab
+</code></pre>
+<p>The original paper used post-norm:</p>
+<pre><code class="language-text">x = Norm(x + Sublayer(x))
+</code></pre>
+<p>Pre-norm keeps a clean identity path from input to output, which helps gradients in deeper stacks. The lab uses pre-norm and a final LayerNorm after the last layer.</p>
+<pre class="mermaid">flowchart TD
+  x[Input x] --> n1[LayerNorm]
+  n1 --> attn[Multi-head self-attention]
+  attn --> add1[Add residual]
+  x --> add1
+  add1 --> n2[LayerNorm]
+  n2 --> ffn[Feed-forward]
+  ffn --> add2[Add residual]
+  add1 --> add2
+  add2 --> y[Layer output]
+</pre>
+<p>ASCII of one encoder layer:</p>
+<pre><code class="language-text">x ----------------------+
+|                      |
+LayerNorm              |
+|                      |
+Multi-head attention   |
+|                      |
++ &lt;--------------------+
+|
++----------------------+
+|                      |
+LayerNorm              |
+|                      |
+FFN                    |
+|                      |
++ &lt;--------------------+
+y
+</code></pre>
+<h3 id="why-layernorm-rather-than-batchnorm">6.1 Why LayerNorm rather than BatchNorm</h3>
+<p>LayerNorm normalizes across the feature axis of each token vector. It does not depend on other examples in the batch. Sequence models see variable padding and small batches, so a per-token normalizer is a natural fit. BatchNorm remains common in CNNs (Chapter 12).</p>
+<p>For a vector u of width D:</p>
+<pre><code class="language-text">mean = average(u)
+var  = average((u - mean)^2)
+u_hat = (u - mean) / sqrt(var + eps)
+out = gamma * u_hat + beta
+</code></pre>
+<p><code>gamma</code> and <code>beta</code> are learned length-D parameters. <code>nn.LayerNorm(d_model)</code> implements this.</p>
+<h3 id="residuals-keep-a-gradient-highway">6.2 Residuals keep a gradient highway</h3>
+<p>The add <code>x + Sublayer(...)</code> gives backpropagation a path that skips the sublayer. That path is the Transformer’s analogue of the LSTM cell highway from Chapter 15. Attention can still mix content; the residual lets the original token vector survive if the sublayer has little to add.</p>
+<hr />
+<h2 id="the-a-before-b-task">7. The A-before-B Task</h2>
+<p>Vocabulary ids:</p>
+<pre><code class="language-text">0 PAD   (reserved, unused in the generated sequences)
+1 A
+2 B
+3 X
+4 Y
+</code></pre>
+<p>Generator rules:</p>
+<ul>
+<li>length T=8</li>
+<li>fillers are X or Y</li>
+<li>exactly one A and one B occupy two distinct positions</li>
+<li>label 1 if the index of A is smaller than the index of B</li>
+<li>label 0 otherwise</li>
+</ul>
+<pre><code class="language-text">example tokens: [3, 4, 4, 4, 3, 1, 2, 4]
+                 X  Y  Y  Y  X  A  B  Y
+label 1 because A sits before B
+</code></pre>
+<pre class="mermaid">flowchart TD
+  fill[Fill sequence with X/Y noise] --> place[Place A and B at two positions]
+  place --> lab["label = 1 if pos(A) &lt; pos(B)"]
+  lab --> enc[Tiny encoder]
+  enc --> acc[Test accuracy]
+</pre>
+<p>The positive rate stays near 0.5, so chance accuracy is about 0.5 and chance cross-entropy is about 0.693.</p>
+<p>Mean pooling after the encoder is allowed because positional encodings have already written order into the token vectors. Pooling then summarizes a sequence whose vectors know where they sat.</p>
+<hr />
+<h2 id="tiny-encoder-implementation-map">8. Tiny Encoder Implementation Map</h2>
+<p>Read <code>main.py</code> in this order:</p>
+<ol>
+<li><code>SinusoidalPositionalEncoding</code> — builds a <code>(1, max_len, D)</code> buffer and adds a prefix of it</li>
+<li><code>MultiHeadSelfAttention</code> — QKV linear, head reshape, scaled dots, merge, output projection</li>
+<li><code>FeedForward</code> — two linears with GELU</li>
+<li><code>EncoderLayer</code> — pre-norm residual attention, then pre-norm residual FFN</li>
+<li><code>TinyTransformerEncoder</code> — embed, optional PE, stacked layers, final norm, mean pool, head</li>
+</ol>
+<pre><code class="language-text">TinyTransformerEncoder
+embed
+pos
+layers[0]: EncoderLayer
+layers[1]: EncoderLayer
+final_norm
+mean over time
+head
+</code></pre>
+<p>The flag <code>use_positional_encoding</code> lets the same class train both comparison models. When the flag is false, the encoder sees content without clocks.</p>
+<p>Parameter intuition for the lab width:</p>
+<pre><code class="language-text">embedding:     5 * 32
+one attn QKV:  32 * 96 + biases
+one attn out:  32 * 32
+one FFN:       32*64 + 64*32
+LayerNorms:    small
+head:          32*2
+</code></pre>
+<p>The model is small enough for CPU training in seconds, and large enough to solve the order task when positions are present.</p>
+<hr />
+<h2 id="worked-lab-walkthrough">9. Worked Lab Walkthrough</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python -m code.ch18_transformer.main
+</code></pre>
+<h3 id="stage-a-positional-encoding-printout">Stage A — positional encoding printout</h3>
+<p>Check that even channels start at 0 and odd channels start at 1 for position 0, matching <code>sin(0)=0</code> and <code>cos(0)=1</code>. Confirm nearby-position cosine exceeds distant-position cosine.</p>
+<h3 id="stage-b-library-mha-shape-check">Stage B — library MHA shape check</h3>
+<p>Read the printed shapes. This stage exists to connect the explicit lab module with <code>nn.MultiheadAttention</code>. The trained encoder does not call the library module.</p>
+<h3 id="stage-c-task-tensors">Stage C — task tensors</h3>
+<p>Confirm one A and one B in the example, and confirm the label matches their order. Check that the train positive rate is near 0.5.</p>
+<h3 id="stage-d-train-with-pe">Stage D — train with PE</h3>
+<p>Accuracy should rise quickly. A representative run reaches 1.000 by epoch 5.</p>
+<h3 id="stage-e-train-without-pe">Stage E — train without PE</h3>
+<p>Accuracy should stay near chance through epoch 25. Loss stays near 0.693.</p>
+<h3 id="stage-f-inspection">Stage F — inspection</h3>
+<p>The lab prints one test sequence, the true label, the PE model’s prediction, and the last-layer attention shape <code>(B, heads, T, T)</code>. Then it prints both final accuracies.</p>
+<p>Figures:</p>
+<ul>
+<li><code>outputs/encoder_pe_loss.png</code></li>
+<li><code>outputs/pe_vs_no_pe_loss.png</code></li>
+</ul>
+<pre class="mermaid">flowchart TB
+  A[PE numeric demo] --> B[MHA shape check]
+  B --> C[Build order task]
+  C --> D[Train with PE]
+  D --> E[Train without PE]
+  E --> F[Compare accuracy]
+</pre>
+<p>Shared helpers match earlier labs: <code>set_seed</code>, <code>get_device</code>, <code>plot_curve</code>, and the Chapter 01 <code>sys.path</code> pattern.</p>
+<hr />
+<h2 id="reading-attention-maps">10. Reading Attention Maps</h2>
+<p>A weight tensor <code>(heads, T, T)</code> can be drawn as heatmaps. Row i is the query position. Column j is the key position. A bright cell means query i mixed key j strongly.</p>
+<pre><code class="language-text">query \ key  0  1  2  3  4  5  6  7
+0            .  .  .  .  .  #  .  .
+1            .  .  .  .  .  .  #  .
+...
+</code></pre>
+<p>On the A-before-B task, a useful head often places mass on the A and B positions. Do not expect every head to look interpretable. Some heads track fillers. Some heads stay diffuse. Use maps as diagnostics, then trust held-out accuracy for the scientific claim.</p>
+<p>You can ablate a head at evaluation time by zeroing its slice and measuring the accuracy drop. A large drop means the classifier relied on that head for this toy task.</p>
+<hr />
+<h2 id="encoder-decoder-and-full-transformer">11. Encoder, Decoder, and Full Transformer</h2>
+<p>This chapter implements an <strong>encoder</strong>: every position may read every position, and the output is a pooled class score.</p>
+<p>A <strong>decoder</strong> adds:</p>
+<ul>
+<li>causal self-attention</li>
+<li>cross-attention over encoder outputs</li>
+<li>typically a next-token head</li>
+</ul>
+<pre><code class="language-text">encoder:  bidirectional self-attention + FFN
+decoder:  causal self-attention + cross-attention + FFN
+</code></pre>
+<pre class="mermaid">flowchart LR
+  src[Source tokens] --> enc[Encoder stack]
+  enc --> mem[Memory keys and values]
+  tgt[Target tokens] --> dec[Decoder stack]
+  mem --> dec
+  dec --> next[Next-token logits]
+</pre>
+<p>Machine translation uses the full encoder-decoder. Classification and embedding models often use encoder-only stacks. Autoregressive language models often use decoder-only stacks with causal masks. The lab’s encoder is the right first build because the order task needs bidirectional reading and a single label.</p>
+<p><code>nn.Transformer</code> packages encoder and decoder stacks. Calling it without understanding the blocks hides residuals, norms, and masks. After you can draw one <code>EncoderLayer</code>, the library class becomes a convenience rather than a mystery.</p>
+<hr />
+<h2 id="training-notes-for-tiny-transformers">12. Training Notes for Tiny Transformers</h2>
+<h3 id="learning-rate">Learning rate</h3>
+<p>Attention stacks are sensitive to large learning rates. The lab uses 0.003 with Adam and clips gradients at max norm 1.0. If loss becomes NaN, lower the learning rate before you change the architecture.</p>
+<h3 id="depth">Depth</h3>
+<p>Two layers suffice for T=8. Extra layers help harder tasks and need more careful normalization. Pre-norm is already in place if you add layers in an exercise.</p>
+<h3 id="width-and-heads">Width and heads</h3>
+<p>Keep <code>d_model % n_heads == 0</code>. If you set <code>n_heads=3</code> with <code>d_model=32</code>, the lab raises an error on purpose.</p>
+<h3 id="pooling-choices">Pooling choices</h3>
+<p>Mean pool is simple. Another common choice is a dedicated CLS token prepended to the sequence, with the classifier reading only that position. CLS pooling needs an extra embedding and a position. Mean pool is enough here.</p>
+<h3 id="data-size">Data size</h3>
+<p>The order task is easy once positions exist. 1024 training sequences are plenty. If you shrink the training set to 64, watch for overfitting and report test accuracy.</p>
+<hr />
+<h2 id="from-rnn-memory-to-transformer-mixing">13. From RNN Memory to Transformer Mixing</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Theme</th>
+<th>RNN / LSTM</th>
+<th>Transformer encoder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mix past</td>
+<td>recurrent carry</td>
+<td>self-attention</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>built into the time loop</td>
+<td>injected by positional codes</td>
+</tr>
+<tr>
+<td>Path length</td>
+<td>grows with T</td>
+<td>one hop per layer</td>
+</tr>
+<tr>
+<td>Parallelism over T</td>
+<td>limited by the loop</td>
+<td>high, all positions at once</td>
+</tr>
+<tr>
+<td>Memory of long T</td>
+<td>gated state, still compressed</td>
+<td>every position remains addressable</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">flowchart LR
+  rnn[Ch14 RNN] --> lstm[Ch15 LSTM]
+  lstm --> emb[Ch16 embeddings]
+  emb --> attn[Ch17 attention]
+  attn --> xf[Ch18 Transformer encoder]
+</pre>
+<p>Transformers did not make recurrence useless. Streaming sensors, tiny devices, and some online filters still favor recurrent cells. Transformers dominate many text and vision settings because parallel mixing and direct long-range reads scale well on modern accelerators.</p>
+<p>The educational path in this book is cumulative: you needed hidden states to understand memory, embeddings to feed discrete tokens, and QKV attention to understand the mix that each encoder layer performs.</p>
+<hr />
+<h2 id="common-mistakes">14. Common Mistakes</h2>
+<ol>
+<li><p><strong>Calling <code>nn.Transformer</code> and skipping the block diagram.</strong> Learn the residual attention-FFN pattern first.</p>
+</li>
+<li><p><strong>Forgetting positional encodings on an order-sensitive task.</strong> The lab’s no-PE run is the cautionary baseline.</p>
+</li>
+<li><p><strong>Setting <code>d_model</code> not divisible by <code>n_heads</code>.</strong> Head reshape will fail.</p>
+</li>
+<li><p><strong>Softmax over the feature axis.</strong> Softmax belongs on the key axis of the T-by-T scores.</p>
+</li>
+<li><p><strong>Scaling by <code>sqrt(d_model)</code> instead of <code>sqrt(d_head)</code>.</strong> Each head’s dots use head width.</p>
+</li>
+<li><p><strong>Dropping residuals.</strong> Deep stacks become hard to train, and the identity path disappears.</p>
+</li>
+<li><p><strong>Using BatchNorm over the batch of sequences without care.</strong> LayerNorm is the default token normalizer here.</p>
+</li>
+<li><p><strong>Mean-pooling a no-PE encoder and expecting order accuracy.</strong> Pooling cannot invent positions.</p>
+</li>
+<li><p><strong>Reading <code>nn.MultiheadAttention</code> weights without checking <code>average_attn_weights</code>.</strong> Averaging heads changes the returned shape.</p>
+</li>
+<li><p><strong>Leaking labels through token identity.</strong> The task uses both A and B in every sequence so the classifier cannot succeed by detecting presence alone.</p>
+</li>
+<li><p><strong>Training only the PE model and skipping the ablation.</strong> The comparison is the evidence that positions matter.</p>
+</li>
+<li><p><strong>Assuming attention maps are a full explanation of the decision.</strong> Later FFN layers and pooling also shape the logits.</p>
+</li>
+</ol>
+<hr />
+<h2 id="mini-reference-card">15. Mini Reference Card</h2>
+<pre><code class="language-text">input:        token ids (B, T)
+embed + PE:   (B, T, D)
+MHA:          Q,K,V split into heads; softmax(QK^T / sqrt(d_head)) V
+FFN:          D -&gt; d_ff -&gt; D at each position
+block:        residual + LayerNorm around MHA and FFN
+pool:         mean over T
+lab task:     label 1 iff A appears before B
+lab result:   PE succeeds; no PE stays near chance
+library note: nn.MultiheadAttention matches the MHA family
+</code></pre>
+<p>ASCII of the lab encoder:</p>
+<pre><code class="language-text">ids -&gt; Embed -&gt; +PE -&gt; [MHA + FFN] -&gt; [MHA + FFN] -&gt; Norm -&gt; mean -&gt; logits
+^ residual      ^ residual
+^ LayerNorm     ^ LayerNorm
+</code></pre>
+<hr />
+<h2 id="exercises">16. Exercises</h2>
+<ol>
+<li><p>Compute <code>PE(0)</code> and <code>PE(1)</code> by hand for <code>d_model=4</code>. Use the formula in Section 3.</p>
+</li>
+<li><p>Change <code>N_LAYERS</code> from 2 to 1. Does the PE model still solve the task?</p>
+</li>
+<li><p>Replace sinusoidal PE with a learned <code>nn.Embedding(SEQ_LEN, D_MODEL)</code>. Compare test accuracy.</p>
+</li>
+<li><p>Swap mean pool for “read position 0 only” after inserting a CLS token. Report accuracy.</p>
+</li>
+<li><p>Set <code>use_positional_encoding=False</code> and also concatenate a one-hot position id onto each embedding. Does the ablation recover?</p>
+</li>
+<li><p>Replace the explicit <code>MultiHeadSelfAttention</code> with <code>nn.MultiheadAttention</code> inside <code>EncoderLayer</code>. Match PE accuracy.</p>
+</li>
+<li><p>Add a padding mask after appending two PAD tokens to every sequence. Confirm shapes still line up.</p>
+</li>
+<li><p>Visualize one head’s 8-by-8 attention matrix for a test sequence where A is at index 1 and B is at index 6.</p>
+</li>
+<li><p>Count parameters of <code>TinyTransformerEncoder</code> with the lab widths. Show the embedding, attention, FFN, and head contributions.</p>
+</li>
+<li><p>Train with <code>N_HEADS=1</code> and with <code>N_HEADS=8</code>. Keep <code>d_model=32</code>. Compare speed and accuracy.</p>
+</li>
+<li><p>Explain why the no-PE model cannot use “A is present” as a feature to solve the task.</p>
+</li>
+<li><p>Draw post-norm and pre-norm residual diagrams. Mark where LayerNorm sits in each.</p>
+</li>
+</ol>
+<hr />
+<h2 id="summary">17. Summary</h2>
+<p>A Transformer encoder embeds tokens, adds positional codes, and stacks layers that combine multi-head self-attention, a position-wise feed-forward network, residual connections, and LayerNorm. Self-attention lets every position read every other position in one hop. Positional codes supply the order that content-only attention lacks.</p>
+<p>The Chapter 18 lab builds that encoder from modules, checks shapes against <code>nn.MultiheadAttention</code>, and trains on the A-before-B task. With positional encodings, test accuracy reaches 1.000. Without them, accuracy stays near chance. That ablation shows why a Transformer is more than an attention call: the surrounding clocks, residuals, norms, and feed-forward maps are part of the architecture.</p>
+<p>You now have the sequence-model spine of this book: RNN memory, LSTM gates, embeddings, attention, and a tiny Transformer encoder. Later chapters turn to debugging, saving, and the limits of these systems.</p>
+<h2 id="bridge-to-chapter-19">Bridge to Chapter 19</h2>
+<pre class="mermaid">flowchart LR
+  xf[Ch18 tiny encoder] --> dbg[Ch19 debugging training]
+  dbg --> shapes[Shapes, NaNs, dead units]
+  shapes --> triage[Learning-rate triage]
+</pre>
+<p>When a Transformer run fails, the first suspects are the same as in earlier chapters: tensor shapes, unstable logits, and a learning rate that is too large. Chapter 19 organizes that triage.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-18-transformer-networks">Chapter 18 — Transformer Networks</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-to-study-this-chapter">How to Study This Chapter</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1-motivation-mix-every-position-in-one-hop">1. Motivation: Mix Every Position in One Hop</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2-encoder-overview">2. Encoder Overview</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3-positional-encoding">3. Positional Encoding</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#31-sinusoidal-codes">3.1 Sinusoidal codes</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#32-learned-position-embeddings">3.2 Learned position embeddings</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#33-what-happens-without-positions">3.3 What happens without positions</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4-multi-head-self-attention">4. Multi-Head Self-Attention</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#41-why-several-heads">4.1 Why several heads</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#42-is-the-same-family-of-operation">4.2  is the same family of operation</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#43-masks">4.3 Masks</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#5-position-wise-feed-forward-network">5. Position-Wise Feed-Forward Network</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#6-residuals-and-layernorm">6. Residuals and LayerNorm</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#61-why-layernorm-rather-than-batchnorm">6.1 Why LayerNorm rather than BatchNorm</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#62-residuals-keep-a-gradient-highway">6.2 Residuals keep a gradient highway</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#7-the-a-before-b-task">7. The A-before-B Task</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#8-tiny-encoder-implementation-map">8. Tiny Encoder Implementation Map</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#9-worked-lab-walkthrough">9. Worked Lab Walkthrough</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-a-positional-encoding-printout">Stage A — positional encoding printout</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-b-library-mha-shape-check">Stage B — library MHA shape check</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-c-task-tensors">Stage C — task tensors</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-d-train-with-pe">Stage D — train with PE</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-e-train-without-pe">Stage E — train without PE</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-f-inspection">Stage F — inspection</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#10-reading-attention-maps">10. Reading Attention Maps</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#11-encoder-decoder-and-full-transformer">11. Encoder, Decoder, and Full Transformer</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#12-training-notes-for-tiny-transformers">12. Training Notes for Tiny Transformers</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#learning-rate">Learning rate</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#depth">Depth</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#width-and-heads">Width and heads</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#pooling-choices">Pooling choices</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#data-size">Data size</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#13-from-rnn-memory-to-transformer-mixing">13. From RNN Memory to Transformer Mixing</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#14-common-mistakes">14. Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#15-mini-reference-card">15. Mini Reference Card</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#16-exercises">16. Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#17-summary">17. Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#bridge-to-chapter-19">Bridge to Chapter 19</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

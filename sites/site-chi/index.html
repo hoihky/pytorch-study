@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>前言与学习指南 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>前言与学习指南</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">前言与学习指南</h1>
+<p>欢迎阅读 <strong>PyTorch Study</strong>——面向机器学习（ML）与深度学习（DL）初学者的双语教程仓库与配套电子书。本项目从数学直觉与 NumPy 出发，经张量与训练流水线，逐步讲到 CNN、RNN、LSTM、向量嵌入、注意力机制与 Transformer。</p>
+<p>本仓库中的讲解文字与源代码均为本项目原创撰写。</p>
+<h2 id="section-1">适合谁读</h2>
+<ul>
+<li>具备基础 Python 能力的软件开发者</li>
+<li>希望从数组思维一路走到现代神经网络结构的学习者</li>
+<li>喜欢“长文讲解 + 可运行脚本”学习方式的读者</li>
+</ul>
+<p>你<strong>不需要</strong>已有机器学习经验，但应熟悉变量、函数、循环，并能用 <code>pip</code> 安装依赖。</p>
+<h2 id="section-2">你将学到什么</h2>
+<p>在 22 个教学章节中，你将：</p>
+<ol>
+<li>复习训练循环中反复出现的数学概念</li>
+<li>掌握 NumPy 的数组思维方式</li>
+<li>学会 PyTorch 张量与自动求导</li>
+<li>在不泄漏未来信息的前提下准备数据</li>
+<li>搭建完整的训练 / 验证 / 测试流水线</li>
+<li>深入理解损失函数与优化器</li>
+<li>构建回归网络与更深的 MLP</li>
+<li>做正则化与误差分析</li>
+<li>实现 CNN、迁移学习、RNN、LSTM、嵌入、注意力与 Transformer</li>
+<li>调试训练、保存模型、做推理、完成综合项目，并思考局限与伦理</li>
+</ol>
+<h2 id="section-3">仓库结构</h2>
+<pre><code class="language-text">pytorch-study/
+├── book/en/          # 英文电子书章节
+├── book/zh/          # 简体中文电子书章节
+├── code/             # 各章可运行实验
+│   └── common/       # 共享的随机种子、设备与绘图工具
+├── exercises/        # 供你存放自己的练习解答
+├── requirements.txt
+└── README.md
+</code></pre>
+<p>每一章通常包含：</p>
+<ul>
+<li>长文 Markdown 讲解（英文与中文）</li>
+<li><code>code/chXX_*</code> 下的配套代码</li>
+<li>文中的 Mermaid / ASCII 图示</li>
+</ul>
+<h2 id="section-4">推荐学习方法</h2>
+<pre class="mermaid">flowchart LR
+  read[阅读章节概念] --&gt; run[运行配套脚本]
+  run --&gt; modify[只改一个超参数]
+  modify --&gt; predict[预测会发生什么]
+  predict --&gt; verify[重新运行验证]
+  verify --&gt; exercises[完成章末练习]
+</pre>
+<ol>
+<li>阅读英文或中文章节（也可对照阅读）。</li>
+<li>在仓库根目录运行配套脚本。</li>
+<li>每次只改一个设置并重新运行。</li>
+<li>完成练习后再进入下一章。</li>
+</ol>
+<h2 id="section-5">环境配置</h2>
+<pre><code class="language-bash">cd pytorch-study
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+</code></pre>
+<p>运行实验：</p>
+<pre><code class="language-bash">python -m code.ch01_math_warmup.main
+</code></pre>
+<p>Phase 1 全部实验在 CPU 上即可完成。后续视觉章节也会用小型合成数据保证 CPU 可跑。</p>
+<h2 id="section-6">章节一览</h2>
+<table class="table">
+<thead>
+<tr>
+<th>章</th>
+<th>主题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>机器学习数学热身</td>
+</tr>
+<tr>
+<td>02</td>
+<td>NumPy 基础</td>
+</tr>
+<tr>
+<td>03</td>
+<td>PyTorch 张量基础</td>
+</tr>
+<tr>
+<td>04</td>
+<td>数据准备与特征工程</td>
+</tr>
+<tr>
+<td>05</td>
+<td>机器学习训练与测试流水线</td>
+</tr>
+<tr>
+<td>06</td>
+<td>损失函数与优化器</td>
+</tr>
+<tr>
+<td>07</td>
+<td>回归神经网络</td>
+</tr>
+<tr>
+<td>08</td>
+<td>多元 / 多输出回归网络</td>
+</tr>
+<tr>
+<td>09</td>
+<td>基础深度 MLP 网络</td>
+</tr>
+<tr>
+<td>10</td>
+<td>正则化与模型选择</td>
+</tr>
+<tr>
+<td>11</td>
+<td>评估指标与误差分析</td>
+</tr>
+<tr>
+<td>12</td>
+<td>CNN</td>
+</tr>
+<tr>
+<td>13</td>
+<td>迁移学习</td>
+</tr>
+<tr>
+<td>14</td>
+<td>RNN</td>
+</tr>
+<tr>
+<td>15</td>
+<td>LSTM</td>
+</tr>
+<tr>
+<td>16</td>
+<td>向量嵌入网络</td>
+</tr>
+<tr>
+<td>17</td>
+<td>注意力入门</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Transformer</td>
+</tr>
+<tr>
+<td>19</td>
+<td>训练过程调试</td>
+</tr>
+<tr>
+<td>20</td>
+<td>保存、推理与轻量部署</td>
+</tr>
+<tr>
+<td>21</td>
+<td>综合小项目</td>
+</tr>
+<tr>
+<td>22</td>
+<td>伦理与局限</td>
+</tr>
+</tbody>
+</table>
+<h2 id="en">双语术语表（EN / 简体中文）</h2>
+<table class="table">
+<thead>
+<tr>
+<th>English</th>
+<th>简体中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tensor</td>
+<td>张量</td>
+</tr>
+<tr>
+<td>batch</td>
+<td>批次</td>
+</tr>
+<tr>
+<td>epoch</td>
+<td>轮次 / 训练轮</td>
+</tr>
+<tr>
+<td>learning rate</td>
+<td>学习率</td>
+</tr>
+<tr>
+<td>loss function</td>
+<td>损失函数</td>
+</tr>
+<tr>
+<td>optimizer</td>
+<td>优化器</td>
+</tr>
+<tr>
+<td>gradient</td>
+<td>梯度</td>
+</tr>
+<tr>
+<td>backpropagation</td>
+<td>反向传播</td>
+</tr>
+<tr>
+<td>overfitting</td>
+<td>过拟合</td>
+</tr>
+<tr>
+<td>underfitting</td>
+<td>欠拟合</td>
+</tr>
+<tr>
+<td>activation</td>
+<td>激活函数</td>
+</tr>
+<tr>
+<td>embedding</td>
+<td>嵌入 / 向量嵌入</td>
+</tr>
+<tr>
+<td>attention</td>
+<td>注意力</td>
+</tr>
+<tr>
+<td>convolution</td>
+<td>卷积</td>
+</tr>
+<tr>
+<td>pooling</td>
+<td>池化</td>
+</tr>
+<tr>
+<td>feature</td>
+<td>特征</td>
+</tr>
+<tr>
+<td>label</td>
+<td>标签</td>
+</tr>
+<tr>
+<td>training set</td>
+<td>训练集</td>
+</tr>
+<tr>
+<td>validation set</td>
+<td>验证集</td>
+</tr>
+<tr>
+<td>test set</td>
+<td>测试集</td>
+</tr>
+<tr>
+<td>checkpoint</td>
+<td>检查点</td>
+</tr>
+<tr>
+<td>inference</td>
+<td>推理</td>
+</tr>
+<tr>
+<td>regularization</td>
+<td>正则化</td>
+</tr>
+<tr>
+<td>weight decay</td>
+<td>权重衰减</td>
+</tr>
+<tr>
+<td>dropout</td>
+<td>Dropout（随机失活）</td>
+</tr>
+<tr>
+<td>batch normalization</td>
+<td>批归一化</td>
+</tr>
+<tr>
+<td>transfer learning</td>
+<td>迁移学习</td>
+</tr>
+<tr>
+<td>fine-tuning</td>
+<td>微调</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-7">代码约定</h2>
+<ul>
+<li>Python 3.10+</li>
+<li>明确选择设备：有 CUDA 用 CUDA，否则用 CPU</li>
+<li>通过 <code>code.common.set_seed</code> 固定随机种子</li>
+<li>超参数全部命名，避免无说明的魔法数字</li>
+<li>清晰的阶段日志：形状、损失与最终指标</li>
+</ul>
+<h2 id="section-8">关于原创性</h2>
+<p>示例、玩具数据集、变量命名、图示与讲解均为本仓库原创，服务于教学清晰度，而非转载外部教程。</p>
+<h2 id="section-9">下一步</h2>
+<p>请开始阅读 <a href="01-math-warmup.html">第 01 章 — 机器学习数学热身</a>。</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#">前言与学习指南</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">适合谁读</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">你将学到什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">仓库结构</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">推荐学习方法</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">环境配置</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">章节一览</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#en">双语术语表（EN / 简体中文）</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">代码约定</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">关于原创性</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一步</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

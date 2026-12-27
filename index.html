@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyTorch Study — Bilingual Tutorial Ebook</title>
+  <meta name="description" content="Original bilingual PyTorch tutorial repository and companion ebook for beginners to machine learning and deep learning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #6366f1;
+      --accent-soft: #eef2ff;
+      --accent-hover: #4f46e5;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.04);
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 56px;
+      padding: 0 1.25rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; color: var(--text); }
+    .brand:hover { color: var(--accent); text-decoration: none; }
+    .lang-switch { display: flex; gap: 0.75rem; font-size: 0.95rem; }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      line-height: 1.25;
+      margin: 0 0 0.75rem;
+    }
+    .lede {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin: 0 0 2rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.35rem;
+    }
+    .card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+    .card p {
+      margin: 0 0 1rem;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn:hover {
+      background: var(--accent-hover);
+      color: #fff;
+      text-decoration: none;
+    }
+    .btn.secondary {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+    .btn.secondary:hover {
+      background: #e0e7ff;
+      color: var(--accent-hover);
+    }
+    h2 { margin-top: 2rem; font-size: 1.35rem; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: #eef2ff;
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">PyTorch Study</a>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="index.html" aria-current="page">English</a>
+      <a href="index-chi.html">简体中文</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1>PyTorch Study</h1>
+    <p class="lede">
+      An original bilingual tutorial repository and companion ebook for developers who are new to
+      machine learning and deep learning. Learn PyTorch step by step—from math and NumPy through
+      tensors, training pipelines, CNNs, RNNs, LSTMs, embeddings, attention, and Transformers—
+      with runnable labs beside every chapter.
+    </p>
+
+    <div class="cards">
+      <section class="card">
+        <h2>English ebook</h2>
+        <p>Full HTML site with sidebar navigation, search, diagrams, and 22 teaching chapters.</p>
+        <a class="btn" href="sites/site-en/index.html">Open English site</a>
+      </section>
+      <section class="card">
+        <h2>简体中文电子书</h2>
+        <p>完整中文 HTML 站点：侧边栏、搜索、图示与 22 个教学章节。</p>
+        <a class="btn secondary" href="sites/site-chi/index.html">打开中文站点</a>
+      </section>
+    </div>
+
+    <h2>About this project</h2>
+    <ul>
+      <li><strong>Audience:</strong> software developers who know basic Python and want a clear path into ML/DL with PyTorch.</li>
+      <li><strong>Format:</strong> long-form Markdown chapters (English + Simplified Chinese) plus matching Python labs under <code>code/</code>.</li>
+      <li><strong>Sites:</strong> static HTML built with <strong>MDWeb</strong> (same theme family as other study ebooks: sidebar, search, TOC, Mermaid).</li>
+      <li><strong>Original content:</strong> teaching prose and lab source code are written for this repository.</li>
+    </ul>
+
+    <h2>What the ebook covers</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Chapters</th>
+          <th>Topics</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01–03</td>
+          <td>Math warm-up, NumPy, PyTorch tensors &amp; autograd</td>
+        </tr>
+        <tr>
+          <td>04–06</td>
+          <td>Data preparation, train/val/test pipeline, losses &amp; optimizers</td>
+        </tr>
+        <tr>
+          <td>07–11</td>
+          <td>Regression nets, deep MLPs, regularization, metrics &amp; error analysis</td>
+        </tr>
+        <tr>
+          <td>12–18</td>
+          <td>CNN, transfer learning, RNN, LSTM, embeddings, attention, Transformer</td>
+        </tr>
+        <tr>
+          <td>19–22</td>
+          <td>Debugging, save/inference, capstone project, ethics &amp; limitations</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>How to study</h2>
+    <ol>
+      <li>Open the English or Chinese HTML site and read a chapter.</li>
+      <li>From the repository root, run the matching lab, e.g. <code>python -m code.ch01_math_warmup.main</code>.</li>
+      <li>Change one hyperparameter, re-run, then complete the chapter exercises.</li>
+    </ol>
+
+    <h2>Repository layout</h2>
+    <ul>
+      <li><code>book/en/</code>, <code>book/zh/</code> — ebook Markdown sources</li>
+      <li><code>code/chXX_*/</code> — runnable chapter labs</li>
+      <li><code>sites/site-en/</code>, <code>sites/site-chi/</code> — generated HTML ebooks</li>
+      <li><code>build-sites.sh</code> — rebuild both sites with MDWeb</li>
+    </ul>
+
+    <p class="footer">
+      Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong>
+      · <a href="index-chi.html">简体中文介绍</a>
+    </p>
+  </main>
+</body>
+</html>

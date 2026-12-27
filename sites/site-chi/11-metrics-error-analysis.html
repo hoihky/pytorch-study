@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 11 章 — 评估指标与误差分析 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>第 11 章 — 评估指标与误差分析</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">第 11 章 — 评估指标与误差分析</h1>
+<blockquote class="blockquote">
+<p>配套代码：<code>code/ch11_metrics_error_analysis/main.py</code><br />
+从仓库根目录运行：<code>python -m code.ch11_metrics_error_analysis.main</code></p>
+</blockquote>
+<p>第 10 章用验证分数选出模型，并只报告一次测试准确率。准确率是有用的标题。它是糟糕的最后一句话。分类器可以整体看起来很强，却仍然错过某一个类别。回归器可以交出体面的 MSE，却仍然在输入范围的嘈杂边缘失败。本章构建标题之后的检查工具：混淆矩阵、精确率、召回率、F1、学习曲线与切片误差。</p>
+<p>配套实验训练两个小网络。分类器看见三团高斯云。回归器看见一张弯曲的双特征表，其噪声随 <code>|x0|</code> 增长。训练之后，实验统计错误，按区域拆开这些错误，并在训练集不断增长的前缀上重新训练。生成器是本书原创的。检查习惯可以迁移到任何留出评估。</p>
+<h2 id="section-1">学习目标</h2>
+<p>学完本章后，你应当能够：</p>
+<ul>
+<li>从真实类别索引与预测类别索引构建混淆矩阵。</li>
+<li>计算准确率、各类别精确率、召回率与 F1，以及 macro-F1。</li>
+<li>解释为什么即使整体准确率看起来很高，blob-C 仍可能是弱类别。</li>
+<li>为回归报告计算 MAE、MSE、RMSE 与 R²。</li>
+<li>通过在不断增长的训练前缀上重新训练来绘制学习曲线。</li>
+<li>定义数据切片，并在每个切片内测量准确率或 MAE。</li>
+<li>把预测对真实的散点与切片 MAE 一起阅读。</li>
+<li>在留出行上计算指标，并让模型处于 eval 模式。</li>
+</ul>
+<h2 id="section-2">如何运行实验</h2>
+<p>从仓库根目录，在安装 <code>requirements.txt</code> 之后：</p>
+<pre><code class="language-bash">python -m code.ch11_metrics_error_analysis.main
+</code></pre>
+<p>脚本为运行设种子，训练一个分类器与一个回归器，打印报告，并把图写到 <code>code/ch11_metrics_error_analysis/outputs/</code> 下。</p>
+<pre class="mermaid">flowchart LR
+  blobs[三团云] --> clf[训练分类器]
+  clf --> cm[混淆矩阵与 F1]
+  cm --> slices[分类切片]
+  slices --> lc[学习曲线]
+  table[回归表] --> reg[训练回归器]
+  reg --> mets[MAE MSE RMSE R2]
+  mets --> rs[回归切片]
+</pre>
+<h2 id="section-3">动机：一个数字藏住结构</h2>
+<p>假设一个分类器在 240 个测试点上得到 0.917 准确率。这句话是真的，也是不完整的。哪个类别吸收了错误？错误是否聚集在原点附近？更多训练行是否仍有帮助？R² 为 <code>0.956</code> 的回归器提出同类问题。剩下的误差在哪里？</p>
+<pre><code class="language-text">headline:     accuracy 0.917
+inspection:   blob-A recall 0.875
+              blob-C precision 0.857
+              near-origin accuracy 0.857
+              |x0| large  MAE 0.514
+</code></pre>
+<pre class="mermaid">flowchart TD
+  pred[留出预测] --> head[标题指标]
+  pred --> cm[混淆矩阵]
+  pred --> slice[切片指标]
+  data[训练规模] --> curve[学习曲线]
+  head --> decide[下一步修什么]
+  cm --> decide
+  slice --> decide
+  curve --> decide
+</pre>
+<p>误差分析是询问模型在哪里失败的习惯。指标让这个问题可计数。切片让它变得局部。学习曲线询问下一次改进是更多数据，还是更好的模型。</p>
+<h2 id="section-4">核心概念</h2>
+<h3 id="softmax-mlp">三团云与 Softmax MLP</h3>
+<p><code>make_three_blobs</code> 在二维中画出三团高斯云。类别 A 与 B 坐落在左右两侧。类别 C 坐落得更高，并使用更宽的散布，因此它挤占决策区域。</p>
+<pre><code class="language-text">centers:
+blob-A  [-1.4, -0.2]
+blob-B  [ 1.3, -0.3]
+blob-C  [ 0.1,  1.35]
+</code></pre>
+<p>实验抽取独立的训练、验证与测试集：360、150 与 240 个点。<code>SoftmaxMLP</code> 把两个输入经两层宽度 24 的 ReLU 层映射到三个 logits。训练使用 Adam、交叉熵、60 轮与批次大小 32。训练之后，<code>predict_classifier</code> 在测试特征上返回 argmax 标签。</p>
+<pre class="mermaid">flowchart LR
+  xy[二维点] --> h1[Linear 24 + ReLU]
+  h1 --> h2[Linear 24 + ReLU]
+  h2 --> logits[3 个 logits]
+  logits --> pred[argmax 类别]
+</pre>
+<p>特征已经处在相近尺度上。有趣的结构是几何的：类别 C 更常与其他类别重叠。</p>
+<h3 id="section-5">混淆矩阵</h3>
+<p>混淆矩阵统计成对的 <code>(true class, predicted class)</code>。行是真实标签。列是预测标签。对角单元格是正确的。非对角单元格是具体错误。</p>
+<pre><code class="language-text">                 pred A    pred B    pred C
+true A            n_AA      n_AB      n_AC
+true B            n_BA      n_BB      n_BC
+true C            n_CA      n_CB      n_CC
+</code></pre>
+<p>实验的 <code>confusion_matrix</code> 走过成对标签，并递增 <code>cm[true, pred]</code>。一次设种子的测试评估打印：</p>
+<pre><code class="language-text">true\pred       blob-A    blob-B    blob-C
+blob-A              70         0        10
+blob-B               0        78         2
+blob-C               1         7        72
+accuracy=0.917  macro-F1=0.917
+</code></pre>
+<p>读行。在 80 个 blob-A 测试点中，70 个正确，10 个被叫成 blob-C。blob-A 从未被叫成 blob-B。blob-B 几乎干净。blob-C 把 1 个点丢给 A，把 7 个点丢给 B。</p>
+<pre><code class="language-text">A 的错误去向 C
+B 的错误去向 C
+C 的错误大多去向 B
+</code></pre>
+<p>这一模式与几何相符。C 坐落在 A 与 B 之间并偏上，且有额外散布。</p>
+<pre class="mermaid">flowchart TD
+  yt[真实标签] --> cm[统计成对]
+  yp[预测标签] --> cm
+  cm --> diag[对角线：正确]
+  cm --> off[非对角线：有类型的错误]
+</pre>
+<p><code>confusion_matrix.png</code> 把同样的计数画成热图。深色对角单元格与浅色非对角单元格是健康画面。深色非对角单元格是一个被命名的失败模式。</p>
+<p>准确率是迹除以总计数：</p>
+<pre><code class="language-text">accuracy = (70 + 78 + 72) / 240 = 220 / 240 = 0.9167
+</code></pre>
+<p>实验打印 <code>0.917</code>。准确率平等对待每一种错误。它不说哪个类别受损。</p>
+<h3 id="f1">精确率、召回率与 F1</h3>
+<p>对一个类别 <code>k</code>：</p>
+<pre><code class="language-text">TP = cm[k, k]
+FP = sum of column k, minus TP
+FN = sum of row k, minus TP
+
+precision = TP / (TP + FP)
+recall    = TP / (TP + FN)
+F1        = 2 * precision * recall / (precision + recall)
+</code></pre>
+<p>精确率问：在被预测为 <code>k</code> 的点中，有多少真正是 <code>k</code>？<br />
+召回率问：在真正是 <code>k</code> 的点中，我们抓住了多少？<br />
+F1 是调和平均，若精确率或召回率任一偏低，它就偏低。</p>
+<pre><code class="language-text">                 predicted k     predicted not k
+true k              TP                 FN
+true not k          FP                 TN
+</code></pre>
+<pre class="mermaid">flowchart LR
+  row[真实类别行] --> rec[召回率]
+  col[预测类别列] --> prec[精确率]
+  rec --> f1[F1]
+  prec --> f1
+</pre>
+<p>一份设种子的报告打印：</p>
+<pre><code class="language-text">blob-A: precision=0.986  recall=0.875  F1=0.927
+blob-B: precision=0.918  recall=0.975  F1=0.945
+blob-C: precision=0.857  recall=0.900  F1=0.878
+</code></pre>
+<p>blob-A 精确率高、召回率较低：当模型说 A 时，它几乎总是对的，并且它把一些真实 A 点叫成 C 而漏掉。blob-C 精确率最低、F1 最低：一些 A 与 B 点被叫成 C，因此一次 C 预测更不可信。</p>
+<p>Macro-F1 平均三个 F1 分数。这次运行打印 <code>0.917</code>，因舍入巧合与准确率相同。当类别不平衡时，Macro-F1 是更安全的标题，因为它给每个类别平等一票。第 04 章的稀有收获类别，就是准确率与 macro-F1 急剧分开的设定。</p>
+<p>若分母为零，实验对该精确率、召回率或 F1 返回 <code>0.0</code>。模型从不预测的类别，在某些教材中精确率未定义；返回零让报告保持数值化。</p>
+<h3 id="section-6">分类切片</h3>
+<p>切片是由掩码定义的留出行子集。实验在五个分类切片上测量准确率：</p>
+<pre><code class="language-text">near origin (r&lt;1.0)           n= 56  errors=  8  acc=0.857
+mid ring (1.0&lt;=r&lt;1.8)         n=108  errors=  7  acc=0.935
+outer (r&gt;=1.8)                n= 76  errors=  5  acc=0.934
+class blob-C only             n= 80  errors=  8  acc=0.900
+x1 &gt; 0.8 (upper band)         n= 67  errors=  8  acc=0.881
+</code></pre>
+<p>整体准确率是 <code>0.917</code>。靠近原点时，准确率降到 <code>0.857</code>。blob-C 所在的上带降到 <code>0.881</code>。这些切片给弱区域命名。中环与外环略高于标题。</p>
+<pre><code class="language-text">半径切片
+
+outer ring     acc 0.934
+mid ring       acc 0.935
+near origin    acc 0.857     更弱
+</code></pre>
+<pre class="mermaid">flowchart TD
+  test[测试行] --> r[到原点的半径]
+  r --> near[r &lt; 1]
+  r --> mid[1 &lt;= r &lt; 1.8]
+  r --> out[r >= 1.8]
+  test --> c[仅 blob-C]
+  test --> up[x1 > 0.8]
+  near --> acc[切片准确率]
+  mid --> acc
+  out --> acc
+  c --> acc
+  up --> acc
+</pre>
+<p><code>slice_accuracy.png</code> 把这些准确率画成条形。行数很少的切片估计更嘈杂。始终在指标旁边打印 <code>n</code>。实验最小的分类切片仍有 56 个点，足以认真对待。</p>
+<p>切片定义应当来自问题本身，而不是盯着测试错误、再发明一个把它们隔离出来的掩码。半径与类别身份是这个玩具上合法的几何切片。在你注意到弱切片之后，下一次实验属于验证数据。</p>
+<h3 id="section-7">学习曲线</h3>
+<p>学习曲线在训练集不断增长的前缀上，用同一结构重新训练，并记录训练与验证准确率。实验使用规模 40、80、160、240 与 360，每次重新设种子。</p>
+<pre><code class="language-text">n= 40  train_acc=0.975  val_acc=0.893
+n= 80  train_acc=0.988  val_acc=0.900
+n=160  train_acc=0.981  val_acc=0.933
+n=240  train_acc=0.975  val_acc=0.933
+n=360  train_acc=0.956  val_acc=0.947
+</code></pre>
+<pre><code class="language-text">accuracy
+|  train
+|  *  *  *  *  *
+|           *
+|        *     val
+|     *
+|  *
++---------------- n_train
+</code></pre>
+<p>验证准确率随训练前缀增长，从 <code>0.893</code> 升到 <code>0.947</code>。训练与验证之间的差距缩小。这一模式说明更多数据仍有帮助。若验证准确率已经变平，收集更多同类行，会是比改模型或改特征更弱的赌注。</p>
+<pre class="mermaid">flowchart LR
+  n40[n=40] --> n80[n=80]
+  n80 --> n160[n=160]
+  n160 --> n240[n=240]
+  n240 --> n360[n=360]
+  n360 --> plot[训练与验证准确率对 n]
+</pre>
+<p>每个点都是一次完整重新训练。学习曲线比混淆矩阵更昂贵。它们回答不同的问题：当前训练集是否足够大？</p>
+<p>前缀是 <code>x_train[:n]</code>。因为云表已经打乱，前缀是随机子集。在已排序文件上，前缀会是有偏切片。切前缀之前先打乱。</p>
+<h3 id="section-8">回归指标</h3>
+<p><code>make_regression_table</code> 在 <code>[-2, 2]</code> 中抽取两个特征，并构建</p>
+<pre><code class="language-text">y = 1.8*x0 - 0.7*x1 + 0.4*x0*x1 + noise
+</code></pre>
+<p>噪声标准差是 <code>0.15 + 0.25 * |x0|</code>，因此大 <code>|x0|</code> 行更嘈杂。<code>RegressorMLP</code> 把两个输入经宽度 32 的 ReLU 层映射到一个输出。训练使用 MSE，共 80 轮。</p>
+<p>训练之后，实验给 200 个测试行打分：</p>
+<pre><code class="language-text">MAE=0.359  MSE=0.228  RMSE=0.478  R^2=0.956
+</code></pre>
+<pre><code class="language-text">MAE  = mean |pred - y|
+MSE  = mean (pred - y)^2
+RMSE = sqrt(MSE)
+R^2  = 1 - SS_res / SS_tot
+</code></pre>
+<p>R² 把模型与一个总是预测 <code>y</code> 均值的常数基线比较。<code>0.956</code> 意味着模型解释了大部分测试方差。RMSE <code>0.478</code> 与 <code>y</code> 使用相同单位。MAE <code>0.359</code> 小于 RMSE，这是通常顺序，因为 RMSE 强调大残差。</p>
+<pre class="mermaid">flowchart TD
+  yhat[预测] --> err[残差]
+  y[目标] --> err
+  err --> mae[MAE]
+  err --> mse[MSE]
+  mse --> rmse[RMSE]
+  err --> r2[R 平方]
+</pre>
+<p><code>reg_pred_vs_true.png</code> 把预测 <code>y</code> 对真实 <code>y</code> 做散点，并画出恒等线。点应当贴着对角线。<code>reg_val_mse.png</code> 显示验证 MSE 对 epoch。</p>
+<h3 id="section-9">回归切片</h3>
+<p>实验按 <code>|x0|</code> 切分测试行：</p>
+<pre><code class="language-text">|x0| &lt; 0.7        n= 68  MAE=0.233
+0.7&lt;=|x0|&lt;1.4     n= 67  MAE=0.337
+|x0| &gt;= 1.4       n= 65  MAE=0.514
+</code></pre>
+<p>MAE 从内侧切片到外侧切片翻了一倍多。这与生成器相符：噪声随 <code>|x0|</code> 增长。单一 MAE <code>0.359</code> 把更容易区域与更难区域做了平均。</p>
+<pre><code class="language-text">MAE
+|                 ██  0.514
+|          ██     ██
+|   ██     ██     ██
++----------------------
+   inner   mid    outer |x0|
+</code></pre>
+<pre class="mermaid">flowchart LR
+  xt[测试 x0] --> abs[绝对值]
+  abs --> s1["|x0| &lt; 0.7"]
+  abs --> s2["0.7 到 1.4"]
+  abs --> s3["|x0| >= 1.4"]
+  s1 --> mae[切片 MAE]
+  s2 --> mae
+  s3 --> mae
+</pre>
+<p><code>reg_slice_mae.png</code> 画出这些条形。若部署后的模型会看见许多大 <code>|x0|</code> 行，外侧 MAE 才是运营数字。</p>
+<h2 id="section-10">完整示例：走读实验</h2>
+<p>把 <code>code/ch11_metrics_error_analysis/main.py</code> 打开在本节旁边。</p>
+<h3 id="section-11">步骤 1 — 分类器训练</h3>
+<p><code>main</code> 画出三团云的划分，训练 <code>SoftmaxMLP</code> 60 轮，并写出 <code>clf_train_loss.png</code>。训练损失是诊断。报告使用测试预测。</p>
+<h3 id="section-12">步骤 2 — 混淆矩阵与各类别报告</h3>
+<p><code>predict_classifier</code> 给 240 个测试点打标签。<code>confusion_matrix</code> 与 <code>classification_report</code> 产生打印表以及精确率 / 召回率 / F1 行。<code>plot_confusion</code> 写出热图。用对角线之和核对打印出的准确率。</p>
+<h3 id="section-13">步骤 3 — 分类切片</h3>
+<p>半径是 <code>np.linalg.norm(x_test, axis=1)</code>。五个掩码被打分。每一行打印 <code>n</code>、错误计数与准确率。条形图使用缩短的切片名。</p>
+<h3 id="section-14">步骤 4 — 学习曲线</h3>
+<p>五个前缀从重置种子重新训练。训练准确率在前缀本身上测量。验证准确率在固定的 150 点验证集上测量。<code>learning_curve.png</code> 把两条序列对训练规模作图。</p>
+<h3 id="section-15">步骤 5 — 回归训练与指标</h3>
+<p>独立的回归划分 400 / 120 / 200 训练 <code>RegressorMLP</code>。测试预测喂给 <code>regression_metrics</code>。打印四个数字。绘制验证 MSE。</p>
+<h3 id="section-16">步骤 6 — 回归切片与散点</h3>
+<p>三个 <code>|x0|</code> 掩码产生切片 MAE 值。预测对真实的散点结束实验。</p>
+<h3 id="section-17">实验写出的图</h3>
+<table class="table">
+<thead>
+<tr>
+<th>文件</th>
+<th>它显示什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clf_train_loss.png</code></td>
+<td>分类器训练交叉熵</td>
+</tr>
+<tr>
+<td><code>confusion_matrix.png</code></td>
+<td>3×3 测试计数</td>
+</tr>
+<tr>
+<td><code>slice_accuracy.png</code></td>
+<td>按切片的分类准确率</td>
+</tr>
+<tr>
+<td><code>learning_curve.png</code></td>
+<td>训练与验证准确率对训练规模</td>
+</tr>
+<tr>
+<td><code>reg_val_mse.png</code></td>
+<td>回归器验证 MSE</td>
+</tr>
+<tr>
+<td><code>reg_slice_mae.png</code></td>
+<td>按 <code>|x0|</code> 切片的回归 MAE</td>
+</tr>
+<tr>
+<td><code>reg_pred_vs_true.png</code></td>
+<td>回归预测对真实值</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-18">形状日志</h3>
+<pre><code class="language-text">classifier x_test     (240, 2)
+y_test, y_pred        (240,)
+confusion matrix      (3, 3)
+regressor xr_test     (200, 2)
+yhat                  (200,)
+</code></pre>
+<p><code>predict_regressor</code> 返回一维数组，因为 <code>RegressorMLP.forward</code> 压缩最后一轴。指标随后对两个形状为 <code>(200,)</code> 的向量做减法。</p>
+<h2 id="section-19">从指标到下一次实验</h2>
+<pre class="mermaid">flowchart TD
+  report[留出报告] --> weak{弱点在哪里?}
+  weak -->|一个类别| cls[检查该类别及其混淆]
+  weak -->|一个切片| sl[检查该区域]
+  weak -->|验证随 n 仍在上升| data[收集更多同类行]
+  weak -->|训练高，验证平坦| model[改模型或正则化]
+</pre>
+<p>本实验之后的实用顺序：</p>
+<ol>
+<li>在留出行上引用标题指标。</li>
+<li>打印混淆矩阵或残差汇总。</li>
+<li>给问题本身提示的切片打分。</li>
+<li>若你需要知道更多数据是否有帮助，在训练行与验证行上绘制学习曲线。</li>
+<li>改一件事，重新训练，并重复同一份报告。</li>
+</ol>
+<p>不要在看见测试错误之后发明新切片，再把该切片当作预先登记的结果来引用。用测试切片做理解。用验证切片做决定。</p>
+<h2 id="f1-1">调和平均以及 F1 为何使用它</h2>
+<p>F1 是精确率与召回率的调和平均：</p>
+<pre><code class="language-text">F1 = 2 * P * R / (P + R)
+</code></pre>
+<p>若任一输入偏低，调和平均就保持偏低。精确率 <code>1.0</code>、召回率 <code>0.1</code> 的类别，F1 接近 <code>0.18</code>，尽管算术平均会是 <code>0.55</code>。这就是期望行为：从不点火的检测器，在它偶尔点火的少数几次上可以看起来很精确，而召回率暴露漏检。</p>
+<pre><code class="language-text">P=0.986, R=0.875  -&gt;  F1=0.927     设种子运行上的 blob-A
+P=0.857, R=0.900  -&gt;  F1=0.878     设种子运行上的 blob-C
+</code></pre>
+<p>手算 blob-A：</p>
+<pre><code class="language-text">2 * 0.986 * 0.875 / (0.986 + 0.875) ≈ 1.7255 / 1.861 ≈ 0.927
+</code></pre>
+<pre class="mermaid">flowchart LR
+  p[精确率] --> h[调和平均]
+  r[召回率] --> h
+  h --> f1[F1]
+</pre>
+<p>当你引用一个类别分数时，说明你指的是精确率、召回率还是 F1。它们回答不同的运营问题。必须抓住成熟树木的收获警报关心召回率。不能浪费行程的班组关心精确率。</p>
+<h2 id="section-20">残差，而不只是散点图</h2>
+<p>预测对真实的散点显示整体一致性。残差显示剩下的结构。回归运行之后，计算 <code>yhat - yr_test</code>，并把残差对 <code>x0</code> 作图。若生成器的噪声随 <code>|x0|</code> 增长，残差云应当朝边缘张开。</p>
+<pre><code class="language-text">残差
+|  *                 *
+|    *             *
+|      *    *    *
+|        *  *  *
++---------------------- x0
+       扇形：误差随 |x0| 增长
+</code></pre>
+<pre class="mermaid">flowchart TD
+  pred[yhat] --> res[残差]
+  true[y] --> res
+  res --> vsx[绘制残差对 x0]
+  vsx --> fan{扇形还是曲线?}
+  fan -->|扇形| noise[异方差噪声]
+  fan -->|曲线| bias[模型错过一次弯折]
+</pre>
+<p>切片 MAE 已经把那把扇形汇总成三个数字。残差图是让切片表变得可信的画面。两者都要用。</p>
+<h2 id="section-21">本实验中的验证对测试</h2>
+<p>分类器用验证 loader 训练，并绘制训练损失。标题指标、混淆矩阵、切片与回归分数使用<strong>测试</strong>行。学习曲线使用<strong>验证</strong>准确率，因为它是模型开发图：它询问更多训练数据是否有帮助。这种角色划分与第 10 章匹配。测试回答最终报告。验证回答开发问题。</p>
+<pre><code class="language-text">开发：  验证准确率上的学习曲线
+最终报告：测试混淆矩阵、测试切片、测试回归指标
+</code></pre>
+<p>若你稍后调节阈值或切片定义，在验证行上做，然后冻结选择，并只重新计算一次测试报告。</p>
+<h2 id="section-22">常见错误</h2>
+<p><strong>停在准确率上。</strong><br />
+blob-A 召回率是 <code>0.875</code>，而准确率是 <code>0.917</code>。标题藏住了更弱的类别。</p>
+<p><strong>转置混淆矩阵。</strong><br />
+本实验中行是真实标签。转置矩阵会交换精确率与召回率。</p>
+<p><strong>在训练预测上计算指标。</strong><br />
+实验给 <code>x_test</code> 打分。训练指标描述拟合。它们不描述泛化。</p>
+<p><strong>Macro-F1 与 micro-F1 混淆。</strong><br />
+Macro 平均各类别 F1。准确率更接近 micro 平均。说明你打印的是哪一种。</p>
+<p><strong>n 很小的切片。</strong><br />
+4 行的切片可能剧烈摆动。打印 <code>n</code>。</p>
+<p><strong>在已排序文件上取学习曲线前缀。</strong><br />
+先打乱，否则小前缀是有偏的。</p>
+<p><strong>把不同测试集上的 R² 当作 MAE 来比较。</strong><br />
+R² 依赖于该集合中 <code>y</code> 的方差。</p>
+<p><strong>忽略 RMSE 对 MAE。</strong><br />
+少数大残差会把 RMSE 拉高。切片 MAE 显示大 <code>|x0|</code> 行携带更多误差。</p>
+<p><strong>在 train 模式下评估。</strong><br />
+<code>predict_classifier</code> 调用 <code>model.eval()</code>。保持这一点。</p>
+<p><strong>用测试学习曲线选择 n。</strong><br />
+实验的曲线使用验证准确率。测试保持为最终报告。</p>
+<p><strong>忘记 blob-C 更宽。</strong><br />
+生成器让 C 更难。更低的 C F1 是数据加模型的属性。两者都要说。</p>
+<p>一份简短审计：</p>
+<pre><code class="language-text">1. model.eval() 与留出行
+2. 混淆矩阵行 = 真实标签
+3. 各类别精确率、召回率、F1
+4. 带 n 的切片指标
+5. 以目标单位表示的回归指标
+6. 学习曲线使用验证集
+7. 回归的预测对真实散点
+</code></pre>
+<h2 id="section-23">练习</h2>
+<ol>
+<li><p><strong>手算准确率。</strong> 从打印出的混淆矩阵，把迹除以 240 计算准确率。确认 <code>0.917</code>。</p>
+</li>
+<li><p><strong>Blob-A 召回率。</strong> 从矩阵计算 blob-A 召回率：<code>70 / 80</code>。确认 <code>0.875</code>。</p>
+</li>
+<li><p><strong>Blob-C 精确率。</strong> 模型把 blob-C 预测了 <code>10 + 2 + 72 = 84</code> 次，其中 72 次正确。计算精确率并确认 <code>0.857</code>。</p>
+</li>
+<li><p><strong>Macro-F1。</strong> 平均三个打印出的 F1 分数，并确认打印出的 macro-F1。</p>
+</li>
+<li><p><strong>对调轴。</strong> 重写 <code>confusion_matrix</code>，使行为预测。重新计算精确率与召回率。什么被交换了？</p>
+</li>
+<li><p><strong>新切片。</strong> 增加一个 <code>x0 &lt; -1.0</code> 的切片，并报告其准确率与 <code>n</code>。</p>
+</li>
+<li><p><strong>学习曲线预算。</strong> 用 20 轮而不是 50 轮重新训练学习曲线模型。验证曲线是否仍随 <code>n</code> 上升？</p>
+</li>
+<li><p><strong>手算 R²。</strong> 使用打印出的 MSE 与测试目标，计算 <code>SS_res</code> 并核对 R²。你需要通过一次额外短打印得到 <code>y_true.mean()</code>。</p>
+</li>
+<li><p><strong>RMSE 核对。</strong> 确认 <code>sqrt(0.228)</code> 接近 <code>0.478</code>。</p>
+</li>
+<li><p><strong>噪声切片。</strong> 改回归噪声，使它随 <code>|x1|</code> 而不是 <code>|x0|</code> 增长。分别按 <code>|x0|</code> 与 <code>|x1|</code> 重新切片。现在哪个切片族显示上升的 MAE？</p>
+</li>
+<li><p><strong>训练指标。</strong> 在训练集上给分类器打分，并与测试准确率比较。哪个数字属于报告？</p>
+</li>
+<li><p><strong>检查备忘。</strong> 为设种子的运行写半页误差分析：标题、最弱类别、最弱切片，以及更多数据是否仍有帮助。</p>
+</li>
+</ol>
+<h2 id="section-24">小结</h2>
+<p>评估是一份有结构的报告。混淆矩阵给错误命名。精确率、召回率与 F1 描述每个类别。Macro-F1 平均那些类别分数。切片指标询问误差是否集中在某个区域。学习曲线询问更多训练行是否仍提高验证准确率。回归报告 MAE、MSE、RMSE 与 R²，然后在残差上重复切片习惯。</p>
+<p>设种子的分类器得到测试准确率 <code>0.917</code>。blob-C 的 F1 最低。靠近原点的准确率降到 <code>0.857</code>。学习曲线上的验证准确率从 40 行时的 <code>0.893</code> 升到 360 行时的 <code>0.947</code>。回归器得到 MAE <code>0.359</code> 与 R² <code>0.956</code>，而外侧 <code>|x0|</code> 的 MAE 达到 <code>0.514</code>。这些句子合在一起才是评估。单靠标题并不是。</p>
+<p>第 12 章离开表格点，用卷积网络分类微小图像。</p>
+<h2 id="section-25">第 12 章预告：卷积神经网络</h2>
+<p>第 12 章画出 16×16 灰度形状：水平条、竖直条、交叉与正方形。线性基线把像素展平。微型 CNN 保留空间布局，滑动 3×3 滤波器，并池化到 4×4 图。你将手算输出大小，阅读 ASCII 预览，比较测试准确率，并检查第一层滤波器。</p>
+<pre class="mermaid">flowchart LR
+  metrics[第 11 章留出报告] --> img[图像批次 NCHW]
+  img --> conv[卷积与池化]
+  conv --> acc[各类别测试准确率]
+</pre>
+<p>保持各类别准确率。第 12 章为每种形状打印它，并在仍有错误时打印一张被误分类的 ASCII 图像。</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#11">第 11 章 — 评估指标与误差分析</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">学习目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">如何运行实验</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">动机：一个数字藏住结构</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">核心概念</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#softmax-mlp">三团云与 Softmax MLP</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">混淆矩阵</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#f1">精确率、召回率与 F1</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">分类切片</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">学习曲线</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">回归指标</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">回归切片</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">完整示例：走读实验</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#1">步骤 1 — 分类器训练</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#2">步骤 2 — 混淆矩阵与各类别报告</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#3">步骤 3 — 分类切片</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#4">步骤 4 — 学习曲线</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#5">步骤 5 — 回归训练与指标</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#6">步骤 6 — 回归切片与散点</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">实验写出的图</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">形状日志</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">从指标到下一次实验</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#f1">调和平均以及 F1 为何使用它</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">残差，而不只是散点图</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">本实验中的验证对测试</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">练习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#12">第 12 章预告：卷积神经网络</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

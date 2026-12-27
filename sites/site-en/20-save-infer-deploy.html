@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 20 — Save, Infer, Deploy · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 20 — Save, Infer, Deploy</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-20-save-infer-deploy">Chapter 20 — Save, Infer, Deploy</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch20_save_infer_deploy/main.py</code><br />
+Run from the repository root: <code>python -m code.ch20_save_infer_deploy.main</code></p>
+</blockquote>
+<p>Training produces a set of numbers that live in a process. Those numbers disappear when the process ends unless you write them to disk. <strong>Saving</strong> a model means writing the trained parameters, and the preprocessing statistics the model expects, into a checkpoint. <strong>Inference</strong> means loading that checkpoint, putting the network in evaluation mode, and turning new feature rows into class predictions. <strong>Deployment</strong>, in this book’s small sense, means a repeatable command that can train, or infer, or do both, without rewriting the model.</p>
+<p>This chapter trains <code>TinyScoreNet</code>, a three-class MLP with dropout, on synthetic five-feature records. The classes are named <code>calm</code>, <code>watch</code>, and <code>alert</code>. After training, the lab saves a checkpoint, demonstrates the train-versus-eval dropout gap, reloads the checkpoint, and checks that batch inference and single-sample inference agree. Command-line flags switch among <code>all</code>, <code>train</code>, and <code>infer</code> modes, and an optional <code>--features</code> flag scores one raw row.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After this chapter you should be able to:</p>
+<ul>
+<li>Explain why a checkpoint must store more than raw weights</li>
+<li>Train a small classifier and record validation accuracy</li>
+<li>Save <code>state_dict</code>, feature mean, feature std, and architecture metadata with <code>torch.save</code></li>
+<li>Reload a checkpoint with <code>map_location</code> and <code>load_state_dict</code></li>
+<li>Standardize new inputs with the <strong>training-set</strong> mean and standard deviation</li>
+<li>Call <code>model.eval()</code> and <code>torch.no_grad()</code> for inference</li>
+<li>Show that dropout makes train-mode forwards stochastic</li>
+<li>Run batch inference and single-sample inference and compare their predictions</li>
+<li>Use CLI modes <code>all</code>, <code>train</code>, and <code>infer</code>, plus an optional feature vector</li>
+<li>Recognize deployment mistakes: missing scaler stats, forgotten eval mode, and architecture mismatch</li>
+</ul>
+<h2 id="motivation-training-is-not-the-product">Motivation: Training Is Not the Product</h2>
+<p>A training script that prints a good validation score has finished only half the job. Someone later needs to score a new row. That later process must rebuild the same architecture, load the same weights, apply the same scaling, and turn logits into named classes. If any of those pieces is missing, the reloaded model can run and still be wrong.</p>
+<pre class="mermaid">flowchart LR
+  train[train on scaled features] --> ckpt[checkpoint on disk]
+  ckpt --> load[rebuild model and load weights]
+  load --> eval[eval mode]
+  raw[new raw features] --> scale[apply saved mean and std]
+  scale --> eval
+  eval --> pred[class name and probabilities]
+</pre>
+<p>The lab’s default command does the whole path:</p>
+<pre><code class="language-bash">python -m code.ch20_save_infer_deploy.main
+</code></pre>
+<p>That invocation uses <code>--mode all</code>: train, save, then infer. Later you can train once and infer many times:</p>
+<pre><code class="language-bash">python -m code.ch20_save_infer_deploy.main --mode train
+python -m code.ch20_save_infer_deploy.main --mode infer
+python -m code.ch20_save_infer_deploy.main --mode infer --features 0.2,-1.1,0.0,0.4,0.3
+</code></pre>
+<h2 id="the-score-dataset-and-the-model">The Score Dataset and the Model</h2>
+<p><code>make_synthetic_scores</code> draws 540 rows of five Gaussian features. A hidden score mixes those features, including a product term:</p>
+<pre><code class="language-text">score = 0.9 x0 - 0.6 x1 + 0.4 x2 + 0.25 x3 x4
+class = calm   if score &lt;= -0.15
+        watch  if -0.15 &lt; score &lt;= 0.85
+        alert  if score &gt; 0.85
+</code></pre>
+<pre><code class="language-text">CLASS_NAMES = (&quot;calm&quot;, &quot;watch&quot;, &quot;alert&quot;)
+</code></pre>
+<p>The product term means a purely linear model is incomplete. The MLP can still learn a useful decision surface.</p>
+<p><code>TinyScoreNet</code> is:</p>
+<pre><code class="language-text">Linear 5 -&gt; 20, ReLU, Dropout 0.25,
+Linear 20 -&gt; 20, ReLU, Dropout 0.25,
+Linear 20 -&gt; 3
+</code></pre>
+<p>Dropout is present so train mode and eval mode differ. During training, dropout randomly zeros hidden units and scales the survivors. During evaluation, dropout is off and the full hidden vector is used. A deployed scorer must use evaluation mode, or two identical requests can receive different answers.</p>
+<pre class="mermaid">flowchart TB
+  x[5 features] --> l1[Linear 20]
+  l1 --> r1[ReLU]
+  r1 --> d1[Dropout 0.25]
+  d1 --> l2[Linear 20]
+  l2 --> r2[ReLU]
+  r2 --> d2[Dropout 0.25]
+  d2 --> l3[Linear 3]
+  l3 --> logits[calm / watch / alert logits]
+</pre>
+<h2 id="standardization-belongs-in-the-checkpoint">Standardization Belongs in the Checkpoint</h2>
+<p>Chapter 04 taught that scaling statistics must come from the training split. Deployment adds a second requirement: those statistics must travel with the model. A new process does not remember <code>mean</code> and <code>std</code> unless the checkpoint stores them.</p>
+<p>The lab computes:</p>
+<pre><code class="language-python">mean = x_train.mean(dim=0)
+std = x_train.std(dim=0)
+x_train_s = standardize(x_train, mean, std)
+x_val_s = standardize(x_val, mean, std)
+</code></pre>
+<pre><code class="language-python">def standardize(x, mean, std):
+return (x - mean) / std.clamp_min(1e-6)
+</code></pre>
+<p>The clamp keeps a constant feature from dividing by zero. Validation rows use the training mean and std. Inference rows must do the same.</p>
+<pre><code class="language-text">training process                     inference process
+----------------                     -----------------
+fit mean, std on train               load mean, std from checkpoint
+scale train and val                  scale the new raw row
+train on scaled tensors              score the scaled tensor
+save mean, std, weights              never refit mean, std on one row
+</code></pre>
+<p>Refitting a scaler on a single inference row is meaningless: a one-row standard deviation is zero. Refitting on a new unlabeled batch silently changes the model’s input space. The checkpoint exists to prevent both mistakes.</p>
+<h2 id="what-a-checkpoint-contains">What a Checkpoint Contains</h2>
+<p><code>save_checkpoint</code> writes a dictionary, not a bare <code>state_dict</code>:</p>
+<pre><code class="language-python">payload = {
+    &quot;state_dict&quot;: model.state_dict(),
+    &quot;feature_mean&quot;: feature_mean.cpu(),
+    &quot;feature_std&quot;: feature_std.cpu(),
+    &quot;n_features&quot;: N_FEATURES,
+    &quot;n_classes&quot;: N_CLASSES,
+    &quot;class_names&quot;: CLASS_NAMES,
+    &quot;hidden&quot;: HIDDEN,
+    &quot;extra&quot;: extra,
+}
+torch.save(payload, path)
+</code></pre>
+<table class="table">
+<thead>
+<tr>
+<th>Key</th>
+<th>Why it is saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state_dict</code></td>
+<td>trained weights and biases</td>
+</tr>
+<tr>
+<td><code>feature_mean</code>, <code>feature_std</code></td>
+<td>training-set scaler</td>
+</tr>
+<tr>
+<td><code>n_features</code>, <code>hidden</code>, <code>n_classes</code></td>
+<td>rebuild the same architecture</td>
+</tr>
+<tr>
+<td><code>class_names</code></td>
+<td>map predicted indices to <code>calm</code> / <code>watch</code> / <code>alert</code></td>
+</tr>
+<tr>
+<td><code>extra</code></td>
+<td>validation accuracy, epochs, learning rate</td>
+</tr>
+</tbody>
+</table>
+<p><code>state_dict</code> is an ordered map from parameter names to tensors. Saving the whole model object is possible, and it ties the file to the exact class definition and import path. Saving a <code>state_dict</code> plus a small metadata block is the more portable teaching pattern used here.</p>
+<p>Means and stds are moved to CPU before saving so the file can be loaded on a machine without the original device.</p>
+<pre class="mermaid">flowchart TD
+  model[trained TinyScoreNet] --> sd[state_dict]
+  scaler[train mean and std] --> payload[checkpoint dict]
+  meta[architecture and class names] --> payload
+  sd --> payload
+  extra[val_acc, epochs, lr] --> payload
+  payload --> disk[tiny_score_net.pt]
+</pre>
+<h2 id="loading-and-rebuilding">Loading and Rebuilding</h2>
+<p><code>load_checkpoint</code> refuses a missing file, loads the payload onto the requested device, rebuilds <code>TinyScoreNet</code> from the stored widths, loads the weights, and switches to eval mode:</p>
+<pre><code class="language-python">payload = torch.load(path, map_location=device, weights_only=False)
+model = TinyScoreNet(
+    in_features=int(payload[&quot;n_features&quot;]),
+    hidden=int(payload[&quot;hidden&quot;]),
+    n_classes=int(payload[&quot;n_classes&quot;]),
+)
+model.load_state_dict(payload[&quot;state_dict&quot;])
+model.to(device)
+model.eval()
+</code></pre>
+<p><code>map_location=device</code> lets a checkpoint saved on one device load on another. <code>weights_only=False</code> is required here because the payload is a dictionary with tensors, strings, and Python numbers, not a pure weights file.</p>
+<p>The architecture metadata matters. If the loader constructed a different hidden width, <code>load_state_dict</code> would fail a shape check. That failure is useful: it stops a silent mismatch.</p>
+<p>After loading, the lab prints:</p>
+<pre><code class="language-text">loaded checkpoint extra={'val_acc': 0.8055555820465088, 'epochs': 16, 'lr': 0.04}
+model.training=False (False means eval mode)
+</code></pre>
+<p><code>model.training</code> is the flag that dropout and batch-norm consult. <code>False</code> means evaluation behavior.</p>
+<h2 id="train-mode-versus-eval-mode">Train Mode Versus Eval Mode</h2>
+<p><code>show_dropout_mode_gap</code> runs the same probe batch twice in train mode and twice in eval mode:</p>
+<pre><code class="language-python">model.train()
+train_logits_a = model(x_probe)
+train_logits_b = model(x_probe)
+model.eval()
+eval_logits_a = model(x_probe)
+eval_logits_b = model(x_probe)
+</code></pre>
+<p>A representative printout:</p>
+<pre><code class="language-text">--- Train mode vs eval mode on the same probe batch ---
+mean |logit diff| across two train-mode forwards: 0.419405
+mean |logit diff| across two eval-mode forwards:  0.000000
+Inference should call model.eval() so dropout stays off.
+</code></pre>
+<p>Train-mode forwards differ by about 0.42 on average because dropout masks change. Eval-mode forwards match exactly. A deployed service that forgets <code>eval()</code> becomes a random number generator with a neural-network costume.</p>
+<pre><code class="language-text">same input, two forwards
+train mode:  logits_a  !=  logits_b
+eval mode:   logits_a  ==  logits_b
+</code></pre>
+<p><code>torch.no_grad()</code> is a separate switch. It disables autograd so inference does not build a graph. Eval mode does not by itself disable autograd. Inference should use both: <code>model.eval()</code> and <code>torch.no_grad()</code>.</p>
+<pre class="mermaid">flowchart TD
+  req[inference request] --> ev[model.eval]
+  ev --> ng[torch.no_grad]
+  ng --> fwd[forward]
+  fwd --> sm[softmax]
+  sm --> name[class name]
+</pre>
+<h2 id="batch-inference-and-single-sample-inference">Batch Inference and Single-Sample Inference</h2>
+<p><code>predict_batch</code> scores a rank-2 tensor of shape <code>(n, 5)</code> and returns predicted indices plus softmax probabilities.</p>
+<p><code>predict_single</code> accepts a row of shape <code>(5,)</code> or <code>(1, 5)</code>. A rank-1 row is unsqueezed to a batch of one, because <code>Linear</code> expects a batch axis.</p>
+<pre><code class="language-python">if x_row.ndim == 1:
+x_row = x_row.unsqueeze(0)
+</code></pre>
+<p>The lab then scores 64 fresh rows as a batch, scores the same rows one at a time, and measures agreement:</p>
+<pre><code class="language-text">--- Batch inference ---
+batch size=64 pred[:8]=[1, 1, 0, 0, 2, 1, 1, 0]
+batch accuracy on this fresh draw: 0.875
+
+--- Single-sample inference, one row at a time ---
+single vs batch prediction agreement: 1.000
+First three single-sample probability rows:
+  row 0: pred=watch probs={'calm': 0.192, 'watch': 0.426, 'alert': 0.383}
+  row 1: pred=watch probs={'calm': 0.244, 'watch': 0.403, 'alert': 0.353}
+  row 2: pred=calm probs={'calm': 0.806, 'watch': 0.146, 'alert': 0.047}
+</code></pre>
+<p>Agreement of 1.000 means the batch path and the single-row path implement the same function. That check catches a missing unsqueeze, a forgotten eval call on one path, or a scaler applied twice.</p>
+<p>Row 0 is a close call: <code>watch</code> at 0.426 versus <code>alert</code> at 0.383. Row 2 is a confident <code>calm</code> at 0.806. Deployment logs should keep probabilities, not only the winning name. Chapter 22 returns to confidence and calibration.</p>
+<pre><code class="language-text">index 0 -&gt; calm
+index 1 -&gt; watch
+index 2 -&gt; alert
+</code></pre>
+<p>The first eight batch predictions mix all three names. The model is not stuck on one class.</p>
+<h2 id="command-line-modes">Command-Line Modes</h2>
+<p><code>parse_args</code> defines the deployment surface:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--mode</code></td>
+<td><code>all</code></td>
+<td><code>all</code>, <code>train</code>, or <code>infer</code></td>
+</tr>
+<tr>
+<td><code>--epochs</code></td>
+<td>16</td>
+<td>training epochs</td>
+</tr>
+<tr>
+<td><code>--lr</code></td>
+<td>0.04</td>
+<td>SGD learning rate</td>
+</tr>
+<tr>
+<td><code>--batch-size</code></td>
+<td>32</td>
+<td>mini-batch size</td>
+</tr>
+<tr>
+<td><code>--checkpoint</code></td>
+<td>lab <code>outputs/tiny_score_net.pt</code></td>
+<td>checkpoint path</td>
+</tr>
+<tr>
+<td><code>--features</code></td>
+<td>empty</td>
+<td>optional five comma-separated numbers</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">flowchart TD
+  cli[parse CLI] --> mode{mode}
+  mode -->|all or train| tr[run_train]
+  tr --> save[write checkpoint]
+  mode -->|all or infer| inf[run_infer]
+  save --> inf
+  inf --> batch[batch predictions]
+  inf --> single[single-row predictions]
+  inf --> feat{--features given?}
+  feat -->|yes| one[score that raw vector]
+</pre>
+<p><code>--mode infer</code> fails if the checkpoint is missing. That is the correct failure: inference without a saved model is undefined.</p>
+<p><code>--features</code> expects exactly five numbers. The parser raises if the count is wrong. The raw vector is standardized with the checkpoint mean and std before <code>predict_single</code>.</p>
+<p>The lab’s default run does not pass <code>--features</code>, so the representative printout ends after the three probability rows.</p>
+<h2 id="worked-walkthrough-of-the-lab-code">Worked Walkthrough of the Lab Code</h2>
+<p>Open <code>code/ch20_save_infer_deploy/main.py</code> beside this section. <code>main()</code> seeds with 42, selects CPU, parses arguments, and runs the requested stages.</p>
+<h3 id="stage-train">Stage: train</h3>
+<p>A representative CPU run reports:</p>
+<pre><code class="language-text">=== Chapter 20: Save, Infer, Deploy Lab ===
+device=cpu mode=all checkpoint=.../tiny_score_net.pt
+
+=== Stage: train ===
+train=(432, 5) val=(108, 5)
+  epoch 01  loss=1.0806  train_acc=0.435
+  epoch 02  loss=1.0657  train_acc=0.472
+  epoch 04  loss=1.0391  train_acc=0.461
+  epoch 08  loss=0.9488  train_acc=0.521
+  epoch 12  loss=0.8256  train_acc=0.681
+  epoch 16  loss=0.7039  train_acc=0.690
+validation accuracy after training: 0.806
+Saved checkpoint to .../tiny_score_net.pt
+</code></pre>
+<p>Training accuracy is noisy because dropout is on and the batches are small. Validation accuracy is measured in eval mode and is the number stored in <code>extra</code>. 0.806 on 108 validation rows is a usable teaching score for this synthetic task.</p>
+<p><code>train_loss.png</code> stores the 16 training-loss values.</p>
+<pre><code class="language-text">train loss
+1.08 | *
+0.95 |     *
+0.83 |         *
+0.70 |             *
+     +---------------- epoch
+      1  4  8  12  16
+</code></pre>
+<p>The dropout gap demo runs immediately after saving, on 16 validation rows.</p>
+<h3 id="stage-infer">Stage: infer</h3>
+<p>Inference reloads the checkpoint, rebuilds the scaler from the payload, draws 64 fresh raw rows, standardizes them, and runs both prediction paths. The representative numbers were shown above. Fresh-draw accuracy of 0.875 is a check, not a replacement for the validation score stored at training time. A new random draw can land higher or lower.</p>
+<pre class="mermaid">sequenceDiagram
+  participant CLI
+  participant Train
+  participant Disk
+  participant Infer
+  CLI->>Train: mode all
+  Train->>Disk: save state_dict, mean, std, metadata
+  Train->>Train: dropout gap demo
+  CLI->>Infer: load checkpoint
+  Infer->>Infer: batch and single-sample scores
+  Infer-->>CLI: agreement 1.000
+</pre>
+<h3 id="figures-and-files-written-by-the-lab">Figures and files written by the lab</h3>
+<ul>
+<li><code>code/ch20_save_infer_deploy/outputs/train_loss.png</code></li>
+<li><code>code/ch20_save_infer_deploy/outputs/tiny_score_net.pt</code></li>
+</ul>
+<h2 id="from-a-lab-script-to-a-tiny-service">From a Lab Script to a Tiny Service</h2>
+<p>The lab is still a script. A small service would keep the same contracts:</p>
+<ol>
+<li>Load the checkpoint once at startup</li>
+<li>Keep the model in eval mode</li>
+<li>Validate that each request has five finite features</li>
+<li>Apply the saved scaler</li>
+<li>Return class name and probabilities</li>
+<li>Log the checkpoint’s <code>extra</code> metadata with the service version</li>
+</ol>
+<pre><code class="language-text">request JSON  -&gt;  validate width  -&gt;  scale  -&gt;  eval forward  -&gt;  response JSON
+</code></pre>
+<p>The lab’s <code>--features</code> flag is a command-line sketch of that request path. It is enough to practice the contracts before any web framework appears.</p>
+<h3 id="versioning">Versioning</h3>
+<p>If you change hidden width, retrain and write a new checkpoint. An old loader that hard-codes <code>HIDDEN = 20</code> will fail when the file stores a different width, provided the loader reads metadata. Hard-coding architecture in the inference script and also saving metadata is acceptable only when the two stay in lockstep. The lab rebuilds from metadata.</p>
+<h3 id="device-placement-at-inference">Device placement at inference</h3>
+<p>The lab uses CPU. A GPU deployment would move the model and the input batch to the same device. The checkpoint stores CPU copies of the scaler tensors; those can be moved as needed. Predictions are moved back to CPU before printing.</p>
+<h2 id="a-worked-standardization-example">A Worked Standardization Example</h2>
+<p>Suppose the training split produced:</p>
+<pre><code class="language-text">mean = [0.02, -0.11, 0.05, 0.00, 0.08]
+std  = [0.98, 1.04, 0.97, 1.01, 0.99]
+</code></pre>
+<p>A raw inference row <code>[0.20, -1.10, 0.00, 0.40, 0.30]</code> becomes:</p>
+<pre><code class="language-text">z0 = (0.20 - 0.02) / 0.98 ≈  0.184
+z1 = (-1.10 + 0.11) / 1.04 ≈ -0.952
+z2 = (0.00 - 0.05) / 0.97 ≈ -0.052
+z3 = (0.40 - 0.00) / 1.01 ≈  0.396
+z4 = (0.30 - 0.08) / 0.99 ≈  0.222
+</code></pre>
+<p>The model never sees the raw row. It sees <code>z</code>. If a later process forgets the scaler and feeds the raw row, every coordinate is on the wrong scale, and the logits describe a different input space.</p>
+<p>The same arithmetic must use the <strong>saved</strong> mean and std. Recomputing mean and std from one new row would divide by a zero or near-zero std. Recomputing them from a new unlabeled batch would silently change the contract.</p>
+<pre class="mermaid">flowchart LR
+  raw[raw 5-vector] --> z["(x - train_mean) / train_std"]
+  z --> net[TinyScoreNet eval]
+  net --> logits[3 logits]
+  logits --> probs[softmax]
+</pre>
+<p>Print one scaled row during inference debugging. If the scaled values are huge, the raw units probably changed, or the wrong checkpoint was loaded.</p>
+<h2 id="inspecting-a-checkpoint-before-serving">Inspecting a Checkpoint Before Serving</h2>
+<p>After <code>torch.load</code>, print the payload keys and a few tensor shapes before scoring traffic:</p>
+<pre><code class="language-text">state_dict keys: net.0.weight, net.0.bias, net.3.weight, ...
+feature_mean shape: (5,)
+feature_std shape:  (5,)
+n_features=5 hidden=20 n_classes=3
+class_names=('calm', 'watch', 'alert')
+extra={'val_acc': 0.806, 'epochs': 16, 'lr': 0.04}
+</code></pre>
+<p>A missing <code>feature_mean</code> is a broken checkpoint for this lab, even if <code>state_dict</code> loads. A <code>hidden</code> value that disagrees with the live class definition is also a broken pairing. Fail loudly at load time.</p>
+<p><code>weights_only=False</code> is required for this dictionary payload. A future hardening step can store tensors in a weights file and metadata in JSON. The teaching checkpoint keeps one file so the scaler cannot be separated from the weights by accident.</p>
+<h2 id="what-deploy-means-in-this-lab">What “Deploy” Means in This Lab</h2>
+<p>This chapter’s deployment is a command-line contract, not a cloud service. The contract still has the same pieces a service would need:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Contract piece</th>
+<th>Lab mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>versioned artifact</td>
+<td><code>tiny_score_net.pt</code></td>
+</tr>
+<tr>
+<td>architecture rebuild</td>
+<td>metadata widths</td>
+</tr>
+<tr>
+<td>input schema</td>
+<td>five finite floats</td>
+</tr>
+<tr>
+<td>preprocessing</td>
+<td>saved mean and std</td>
+</tr>
+<tr>
+<td>deterministic scoring</td>
+<td><code>eval()</code> and <code>no_grad()</code></td>
+</tr>
+<tr>
+<td>human-readable output</td>
+<td>class name plus probabilities</td>
+</tr>
+<tr>
+<td>train/infer split</td>
+<td><code>--mode train</code> and <code>--mode infer</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">train once  -&gt;  artifact on disk  -&gt;  infer many times
+</code></pre>
+<p>If <code>--mode infer</code> is run on a new machine, copy the checkpoint, not the training script’s in-memory model. The checkpoint is the product of training.</p>
+<h3 id="input-validation-before-the-forward-pass">Input validation before the forward pass</h3>
+<p>The lab’s <code>--features</code> parser checks width. A service should also reject non-finite values:</p>
+<pre><code class="language-text">reject if length != 5
+reject if any value is NaN or Inf
+then scale, then score
+</code></pre>
+<p>A NaN feature becomes a NaN logit. The debugging chapter’s finiteness habit applies at inference too.</p>
+<h2 id="softmax-argmax-and-named-classes">Softmax, Argmax, and Named Classes</h2>
+<p>The model emits logits. Softmax turns logits into probabilities that sum to 1. Argmax picks the winning index. <code>CLASS_NAMES</code> maps that index to a word.</p>
+<pre><code class="language-python">probs = torch.softmax(logits, dim=1)
+pred = probs.argmax(dim=1)
+</code></pre>
+<p>Reporting only the name hides close calls. Reporting only the index hides meaning. The lab prints both, with probabilities rounded to three decimals.</p>
+<p>Never apply softmax twice. <code>CrossEntropyLoss</code> already expects raw logits during training. Inference applies softmax once for reporting.</p>
+<h2 id="hyperparameters-and-flags-worth-changing">Hyperparameters and Flags Worth Changing</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Name</th>
+<th>Lab value</th>
+<th>What you should observe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--epochs</code></td>
+<td>16</td>
+<td>fewer epochs may lower val acc</td>
+</tr>
+<tr>
+<td><code>--lr</code></td>
+<td>0.04</td>
+<td>a much larger SGD rate can stall or explode</td>
+</tr>
+<tr>
+<td><code>--batch-size</code></td>
+<td>32</td>
+<td>mainly changes training noise</td>
+</tr>
+<tr>
+<td>dropout <code>p</code></td>
+<td>0.25</td>
+<td>larger <code>p</code> widens the train/eval gap</td>
+</tr>
+<tr>
+<td><code>--mode</code></td>
+<td><code>all</code></td>
+<td><code>infer</code> requires an existing checkpoint</td>
+</tr>
+<tr>
+<td><code>--features</code></td>
+<td>unused by default</td>
+<td>one raw row scored after scaling</td>
+</tr>
+<tr>
+<td>seed</td>
+<td>42</td>
+<td>the synthetic draw and initialization</td>
+</tr>
+</tbody>
+</table>
+<p>Change one flag, predict the printout, then run.</p>
+<h2 id="common-mistakes-and-debugging-tips">Common Mistakes and Debugging Tips</h2>
+<p><strong>Saving only <code>state_dict</code> and forgetting the scaler.</strong><br />
+The reloaded model then sees unscaled or differently scaled inputs.</p>
+<p><strong>Refitting mean and std on the inference batch.</strong><br />
+Use the training statistics stored in the checkpoint.</p>
+<p><strong>Calling inference in train mode.</strong><br />
+Dropout makes repeated forwards disagree. Print <code>model.training</code>.</p>
+<p><strong>Forgetting <code>unsqueeze(0)</code> on a single row.</strong><br />
+A shape <code>(5,)</code> is not a batch. The lab’s <code>predict_single</code> repairs that.</p>
+<p><strong>Loading weights into a model with a different hidden width.</strong><br />
+Rebuild from checkpoint metadata.</p>
+<p><strong>Using <code>torch.load</code> without <code>map_location</code> on a CPU-only machine.</strong><br />
+A CUDA-saved tensor needs an explicit map.</p>
+<p><strong>Scoring raw features without standardization.</strong><br />
+Training used scaled inputs. Inference must match.</p>
+<p><strong>Applying softmax to probabilities that were already softmaxed.</strong><br />
+Keep logits until the reporting step.</p>
+<p><strong>Comparing train-mode training accuracy with eval-mode validation accuracy as if dropout were irrelevant.</strong><br />
+The lab’s train accuracy is measured with dropout on.</p>
+<p><strong>Running <code>--mode infer</code> before any checkpoint exists.</strong><br />
+Train first, or use <code>--mode all</code>.</p>
+<p><strong>Passing four numbers to <code>--features</code>.</strong><br />
+The parser requires five.</p>
+<p><strong>Trusting a single fresh-draw accuracy as the official score.</strong><br />
+The checkpoint stores the validation accuracy from training.</p>
+<p>A short debugging checklist:</p>
+<pre><code class="language-text">1. confirm the checkpoint file exists and contains mean, std, and state_dict
+2. print model.training after load; it should be False
+3. run the dropout gap demo; eval diffs should be 0
+4. standardize with saved stats, never with the new batch stats
+5. compare batch predictions with single-sample predictions
+6. for one row, print class name and the three probabilities
+</code></pre>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Checkpoint keys.</strong> Load <code>tiny_score_net.pt</code> in a short snippet and print every key. Confirm that mean and std have length 5.</p>
+</li>
+<li><p><strong>Missing eval.</strong> Comment out <code>model.eval()</code> in <code>predict_batch</code> and run inference twice. Do the batch predictions stay identical?</p>
+</li>
+<li><p><strong>Scaler ablation.</strong> In <code>run_infer</code>, skip standardization and score the raw fresh draw. How does accuracy change?</p>
+</li>
+<li><p><strong>Agreement break.</strong> Remove the <code>unsqueeze</code> in <code>predict_single</code> and read the error. Restore it.</p>
+</li>
+<li><p><strong>CLI row.</strong> Run <code>--mode infer --features 0.2,-1.1,0.0,0.4,0.3</code> and record the predicted name and probabilities.</p>
+</li>
+<li><p><strong>Bad feature count.</strong> Run <code>--features 0.1,0.2</code> and read the parser error.</p>
+</li>
+<li><p><strong>Train-only then infer-only.</strong> Run <code>--mode train</code>, then <code>--mode infer</code>. Confirm that inference does not retrain.</p>
+</li>
+<li><p><strong>Dropout sweep.</strong> Change dropout from 0.25 to 0.0 and to 0.5. Repeat the train/eval gap demo. What happens to the train-mode logit difference?</p>
+</li>
+<li><p><strong>Metadata mismatch.</strong> Temporarily construct <code>TinyScoreNet(hidden=16)</code> in <code>load_checkpoint</code> and read the <code>load_state_dict</code> error.</p>
+</li>
+<li><p><strong>Close-call log.</strong> From the three printed probability rows, identify the closest call and explain why a service should return probabilities.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Saving a model for later use means writing a checkpoint that can rebuild the network and recreate the training-time inputs. The lab stored <code>state_dict</code>, training mean and std, architecture widths, class names, and a small <code>extra</code> record. Loading rebuilt <code>TinyScoreNet</code>, restored the weights, and switched to eval mode.</p>
+<p>Inference used the saved scaler, <code>eval()</code>, and <code>no_grad()</code>. Dropout made train-mode forwards differ by about 0.42 on the probe batch, while eval-mode forwards matched exactly. Batch and single-sample predictions agreed on every row of a 64-example draw. Named probabilities made close calls visible.</p>
+<p>The practical habits are to save preprocessing with the weights, load with <code>map_location</code>, keep eval mode on, unsqueeze single rows, and treat CLI infer as a contract: same architecture, same scaler, same class names.</p>
+<h2 id="preview-of-chapter-21-capstone-mini-project">Preview of Chapter 21: Capstone Mini Project</h2>
+<p>Chapter 21 joins the pipeline pieces into one fictional crate-inspection project. Each lot has tabular sensors, an 8-by-8 stamp image, and a short humidity trace. You will generate the lots, split and scale on the training portion only, fit a tabular baseline, train a fusion model with a tiny CNN and a GRU, report precision and recall, slice errors by moisture, and save a checkpoint.</p>
+<p>Keep the Chapter 20 checkpoint habit in mind. The capstone also stores scaler statistics with the weights. Keep the Chapter 19 triage card nearby if a stage fails to learn. The capstone is the place where data prep, baselines, metrics, slices, and saving have to work together.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-20-save-infer-deploy">Chapter 20 — Save, Infer, Deploy</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-training-is-not-the-product">Motivation: Training Is Not the Product</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#the-score-dataset-and-the-model">The Score Dataset and the Model</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#standardization-belongs-in-the-checkpoint">Standardization Belongs in the Checkpoint</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#what-a-checkpoint-contains">What a Checkpoint Contains</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#loading-and-rebuilding">Loading and Rebuilding</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#train-mode-versus-eval-mode">Train Mode Versus Eval Mode</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#batch-inference-and-single-sample-inference">Batch Inference and Single-Sample Inference</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#command-line-modes">Command-Line Modes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-walkthrough-of-the-lab-code">Worked Walkthrough of the Lab Code</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-train">Stage: train</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-infer">Stage: infer</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#figures-and-files-written-by-the-lab">Figures and files written by the lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#from-a-lab-script-to-a-tiny-service">From a Lab Script to a Tiny Service</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#versioning">Versioning</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#device-placement-at-inference">Device placement at inference</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#a-worked-standardization-example">A Worked Standardization Example</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#inspecting-a-checkpoint-before-serving">Inspecting a Checkpoint Before Serving</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#what-deploy-means-in-this-lab">What “Deploy” Means in This Lab</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#input-validation-before-the-forward-pass">Input validation before the forward pass</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#softmax-argmax-and-named-classes">Softmax, Argmax, and Named Classes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#hyperparameters-and-flags-worth-changing">Hyperparameters and Flags Worth Changing</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes-and-debugging-tips">Common Mistakes and Debugging Tips</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-21-capstone-mini-project">Preview of Chapter 21: Capstone Mini Project</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

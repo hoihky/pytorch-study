@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 21 — Capstone Mini Project · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 21 — Capstone Mini Project</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-21-capstone-mini-project">Chapter 21 — Capstone Mini Project</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch21_capstone/main.py</code><br />
+Run from the repository root: <code>python -m code.ch21_capstone.main</code></p>
+</blockquote>
+<p>The earlier chapters each isolated one skill: tensors, data splits, training loops, CNNs, transfer, recurrence, embeddings, attention, debugging, and checkpoints. A real project asks those skills to work in one script. This capstone is a fictional <strong>crate inspection</strong> task. Each lot arrives with four tabular sensor values, an 8-by-8 grayscale stamp, and a short humidity trace. The decision is binary: <strong>keep</strong> the lot, or send it to <strong>rework</strong>.</p>
+<p>The lab prints eight stages. It generates 640 synthetic lots, splits them into train, validation, and test, scales tabular features with training statistics only, fits a linear tabular baseline, trains a fusion model that reads all three modalities, reports test metrics, slices errors by moisture, saves a checkpoint, and sketches single-lot inference. The point is the pipeline, not a contest score. A baseline that uses only tabular features is required, because extra modalities have to earn their place.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After this chapter you should be able to:</p>
+<ul>
+<li>Describe a multi-modal example as tabular features, a tiny image, and a short sequence</li>
+<li>Generate a labeled synthetic dataset whose risk score mixes several signals</li>
+<li>Split lots into train, validation, and test without leaking test rows into scaling</li>
+<li>Fit a tabular mean and std on the training split only</li>
+<li>Build a <code>Dataset</code> that returns four tensors per lot</li>
+<li>Train a linear tabular baseline and a fusion inspector on the same loaders</li>
+<li>Read accuracy, precision, recall, F1, and a confusion matrix for the rework class</li>
+<li>Slice test accuracy by a moisture bin and report both slices</li>
+<li>Save a checkpoint that includes fusion weights and tabular scaler statistics</li>
+<li>Run a single-lot inference sketch with softmax probabilities</li>
+</ul>
+<h2 id="motivation-one-decision-several-kinds-of-evidence">Motivation: One Decision, Several Kinds of Evidence</h2>
+<p>A warehouse inspector rarely sees only a table. Mass, moisture, dock temperature, and days since packing sit in a row. A stamp image may show a bruise-like blob. A humidity logger may show a spike during transit. The keep-versus-rework decision can depend on all three.</p>
+<p>A tabular baseline answers a necessary question: how far can the four sensor values go alone? If the fusion model cannot beat that baseline on the held-out test split, the image encoder and the sequence encoder have not earned their complexity.</p>
+<pre class="mermaid">flowchart LR
+  tab[4 tabular sensors] --> base[linear baseline]
+  tab --> fuse[fusion inspector]
+  img[8x8 stamp] --> fuse
+  seq[humidity trace] --> fuse
+  base --> cmp[compare test metrics]
+  fuse --> cmp
+  cmp --> slice[moisture slices]
+  slice --> ckpt[checkpoint]
+</pre>
+<p>The lab’s class names are <code>keep</code> and <code>rework</code>. Rework is the positive class for precision, recall, and F1.</p>
+<h2 id="the-synthetic-lot">The Synthetic Lot</h2>
+<p><code>make_crate_lots</code> draws 640 lots. For each lot it samples:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Signal</th>
+<th>Generator</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mass</td>
+<td>Normal around 18</td>
+<td>tabular feature 0</td>
+</tr>
+<tr>
+<td>moisture</td>
+<td>Normal around 0.42</td>
+<td>tabular feature 1, also a slice key</td>
+</tr>
+<tr>
+<td>dock temperature</td>
+<td>Normal around 16</td>
+<td>tabular feature 2</td>
+</tr>
+<tr>
+<td>days since packing</td>
+<td>Uniform 0.5 to 9</td>
+<td>tabular feature 3</td>
+</tr>
+<tr>
+<td>bruise</td>
+<td>Beta(2, 5)</td>
+<td>hidden image factor</td>
+</tr>
+<tr>
+<td>humidity spike</td>
+<td>Bernoulli 0.28</td>
+<td>hidden sequence factor</td>
+</tr>
+</tbody>
+</table>
+<p>The humidity trace is a gently waving baseline plus noise. With probability 0.28, one interior step receives a spike of size 0.18 to 0.32. The stamp is a Gaussian blob whose radius and intensity grow with the bruise factor.</p>
+<p>The label is a threshold on a hidden risk score:</p>
+<pre><code class="language-text">risk = 1.6 * (moisture - 0.40)
+     + 1.1 * bruise
+     + 0.08 * (days - 4.0)
+     + 0.55 * spike
+     - 0.03 * (mass - 18.0)
+rework if risk &gt; 0.55 else keep
+</code></pre>
+<p>Moisture, bruise, days, and spikes raise risk. Heavier mass slightly lowers it. Dock temperature is recorded and <strong>does not</strong> enter the risk formula. A model may still assign it a small weight; the generator does not need it.</p>
+<pre><code class="language-text">one lot
+-------
+tabular:  [mass, moisture, dock_temp, days]
+image:    1 x 8 x 8 stamp, brighter/larger if bruise is high
+sequence: 12 humidity readings, maybe one spike
+label:    keep or rework
+slice:    moisture_bin = 1 if moisture &gt; 0.48 else 0
+</code></pre>
+<pre class="mermaid">flowchart TD
+  draw[sample sensors, bruise, spike]
+  draw --> tab[tabular row]
+  draw --> img[blob stamp]
+  draw --> seq[humidity trace]
+  draw --> risk[hidden risk score]
+  risk --> y[keep or rework]
+  tab --> moisture[moisture bin]
+</pre>
+<p>A representative generation printout:</p>
+<pre><code class="language-text">=== Stage 1: generate synthetic lots ===
+n=640  tabular=(640, 4)  images=(640, 1, 8, 8)  seq=(640, 12, 1)
+rework rate=0.486
+</code></pre>
+<p>The rework rate is near one half, so accuracy is interpretable without a heavy class imbalance. The three modalities have the shapes a fusion model expects: rank-2 table, rank-4 image batch later, rank-3 sequence.</p>
+<h3 id="why-the-hidden-factors-matter">Why the hidden factors matter</h3>
+<p>The tabular baseline sees moisture, days, and mass. It does <strong>not</strong> see bruise or spike directly. Those factors leak only into the image and the sequence. Fusion can win if the CNN reads bruise from the stamp and the GRU reads the spike from the trace. That is the experimental design.</p>
+<h2 id="dataset-split-and-train-only-scaling">Dataset, Split, and Train-Only Scaling</h2>
+<p><code>CrateLotDataset</code> stores the four aligned tensors and returns one lot at a time:</p>
+<pre><code class="language-python">return self.tabular[idx], self.images[idx], self.sequences[idx], self.labels[idx]
+</code></pre>
+<p><code>split_indices</code> permutes 640 indices and cuts 96 test lots, 96 validation lots, and 448 training lots.</p>
+<pre><code class="language-text">=== Stage 2: split and scale tabular features on train only ===
+train=448 val=96 test=96
+tabular mean=[17.925, 0.407, 16.028, 4.779]
+</code></pre>
+<p>The printed mean is close to the generator centers: mass near 18, moisture near 0.42, dock temperature near 16, days near the middle of 0.5 to 9.</p>
+<p>Scaling uses training rows only:</p>
+<pre><code class="language-python">mean, std = fit_tabular_scaler(data[&quot;tabular&quot;][train_idx])
+tabular_scaled = apply_tabular_scaler(data[&quot;tabular&quot;], mean, std)
+</code></pre>
+<p>Validation and test tables are transformed with the training mean and std. Images and sequences are already on a roughly unit scale and are left unstandardized in this lab. A production vision pipeline might also normalize pixels; the teaching point here is the tabular leak rule from Chapter 04.</p>
+<pre class="mermaid">flowchart LR
+  all[640 lots] --> split[permute and cut]
+  split --> tr[448 train]
+  split --> va[96 val]
+  split --> te[96 test]
+  tr --> stats[fit mean and std]
+  stats --> scale[scale all tabular rows]
+  scale --> loaders[three DataLoaders]
+</pre>
+<p>Train loaders shuffle. Validation and test loaders keep a fixed order. Batch size is 32.</p>
+<h2 id="the-tabular-baseline">The Tabular Baseline</h2>
+<p><code>TabularBaseline</code> is a single linear map from 4 features to 2 logits:</p>
+<pre><code class="language-python">self.linear = nn.Linear(in_features, n_classes)
+</code></pre>
+<p>Its <code>forward</code> accepts unused image and sequence arguments so the same <code>run_epoch</code> loop can call both models:</p>
+<pre><code class="language-python">logits = model(tabular, images, sequences)
+</code></pre>
+<p>The baseline ignores the extra modalities. That is the definition of a tabular baseline.</p>
+<p>A representative 10-epoch baseline run:</p>
+<pre><code class="language-text">=== Stage 3: tabular linear baseline ===
+epoch 01  train_loss=0.6171  val_loss=0.5986  val_acc=0.729
+epoch 02  train_loss=0.5761  val_loss=0.5946  val_acc=0.760
+epoch 05  train_loss=0.5689  val_loss=0.5969  val_acc=0.760
+epoch 10  train_loss=0.5668  val_loss=0.5980  val_acc=0.729
+</code></pre>
+<p>Validation accuracy sits around 0.73 to 0.76. The linear model learns the tabular part of the risk score and then plateaus. Moisture and days are visible in the table. Bruise and spike are not.</p>
+<pre><code class="language-text">baseline val acc
+0.76 |   *     *
+0.73 | *         *
+     +------------ epoch
+      1  2  5   10
+</code></pre>
+<p><code>baseline_loss.png</code> stores the training-loss curve. The loss falls only modestly, which matches a linear model on a partly hidden risk rule.</p>
+<h2 id="the-fusion-inspector">The Fusion Inspector</h2>
+<p><code>FusionInspector</code> has three encoders and one head.</p>
+<p><strong>Tabular branch.</strong> Two linear layers with ReLU map 4 features to a 12-vector.</p>
+<p><strong>Image branch.</strong> A tiny CNN:</p>
+<pre><code class="language-text">Conv 1-&gt;6, ReLU, MaxPool 2,
+Conv 6-&gt;8, ReLU, AdaptiveAvgPool 1x1
+</code></pre>
+<p>The 8-by-8 stamp becomes an 8-vector.</p>
+<p><strong>Sequence branch.</strong> <code>nn.GRU(input_size=1, hidden_size=10, batch_first=True)</code> reads the humidity trace. The last hidden state is a 10-vector.</p>
+<p><strong>Head.</strong> Concatenate 12 + 8 + 10 = 30 features, then <code>Linear 30-&gt;16</code>, ReLU, <code>Linear 16-&gt;2</code>.</p>
+<pre class="mermaid">flowchart TB
+  tab[tabular 4] --> tmlp[MLP to 12]
+  img[image 1x8x8] --> cnn[tiny CNN to 8]
+  seq[sequence 12x1] --> gru[GRU to 10]
+  tmlp --> cat[concat 30]
+  cnn --> cat
+  gru --> cat
+  cat --> head[MLP head]
+  head --> logits[keep / rework]
+</pre>
+<pre><code class="language-python">tab_h = self.tab(tabular)
+img_h = self.cnn(images).flatten(1)
+_, seq_h = self.seq(sequences)
+seq_h = seq_h.squeeze(0)
+fused = torch.cat([tab_h, img_h, seq_h], dim=1)
+return self.head(fused)
+</code></pre>
+<p><code>nn.GRU</code> returns <code>(output, h_n)</code>. The lab uses <code>h_n</code>, the final hidden state, and squeezes the layer axis. <code>batch_first=True</code> matches the dataset layout <code>(batch, time, 1)</code>.</p>
+<p>Adaptive average pooling makes the CNN output width independent of small spatial leftovers after the pool. Flatten then produces <code>(batch, 8)</code>.</p>
+<p>A representative fusion run:</p>
+<pre><code class="language-text">=== Stage 4: fusion model (tabular + tiny image + short sequence) ===
+epoch 01  train_loss=0.6349  val_loss=0.5901  val_acc=0.698
+epoch 02  train_loss=0.5837  val_loss=0.5351  val_acc=0.802
+epoch 07  train_loss=0.4244  val_loss=0.5147  val_acc=0.729
+epoch 12  train_loss=0.2721  val_loss=0.4144  val_acc=0.865
+epoch 14  train_loss=0.2876  val_loss=0.3407  val_acc=0.875
+</code></pre>
+<p>Fusion starts near the baseline and then pulls ahead. Validation accuracy reaches 0.875 by epoch 14. Training loss falls further than the baseline loss, which is expected: the fusion model can see bruise and spike evidence.</p>
+<pre><code class="language-text">val acc
+0.88 |                    fusion *
+0.80 |   fusion *
+0.73 | baseline plateau
+     +--------------------------- epoch
+</code></pre>
+<p><code>fusion_loss.png</code> stores the fusion training-loss curve. Fusion uses Adam at <code>0.03</code> for 14 epochs. The baseline uses Adam at <code>0.05</code> for 10 epochs. Those settings are lab defaults, not a claim that every fusion model needs a different optimizer family.</p>
+<h2 id="shared-training-and-evaluation-loop">Shared Training and Evaluation Loop</h2>
+<p><code>run_epoch</code> is shared:</p>
+<ol>
+<li>Set train or eval mode</li>
+<li>Move the four tensors to the device</li>
+<li>Compute logits and cross-entropy</li>
+<li>If training, backward and step</li>
+<li>Collect predictions and labels</li>
+</ol>
+<p><code>train_model</code> logs train loss, validation loss, and validation accuracy every epoch. <code>predict_loader</code> gathers test predictions after training.</p>
+<p>The capstone device helper uses <code>prefer_cuda=False</code>, so the representative numbers are CPU numbers. The seed is 7, which differs from many earlier labs. The generator and the split both depend on that seed.</p>
+<h2 id="metrics-accuracy-is-not-enough">Metrics: Accuracy Is Not Enough</h2>
+<p><code>classification_report</code> builds a 2-by-2 confusion matrix with rows as true labels and columns as predictions, in order <code>[keep, rework]</code>.</p>
+<pre><code class="language-text">                 pred keep    pred rework
+true keep           TN            FP
+true rework         FN            TP
+</code></pre>
+<p>Precision, recall, and F1 use rework as the positive class:</p>
+<pre><code class="language-text">precision = TP / (TP + FP)
+recall    = TP / (TP + FN)
+F1        = 2 * precision * recall / (precision + recall)
+</code></pre>
+<p>A representative test report:</p>
+<pre><code class="language-text">=== Stage 5: test metrics ===
+
+--- baseline test ---
+acc=0.729  precision=0.789  recall=0.625  f1=0.698
+confusion matrix rows=true, cols=pred  [keep, rework]
+  [40, 8]
+  [18, 30]
+
+--- fusion test ---
+acc=0.854  precision=1.000  recall=0.708  f1=0.829
+confusion matrix rows=true, cols=pred  [keep, rework]
+  [48, 0]
+  [14, 34]
+</code></pre>
+<p>Read the baseline matrix first. Of 48 true keep lots, 40 were kept and 8 were sent to rework. Of 48 true rework lots, 30 were caught and 18 were missed. Recall 0.625 means the baseline misses a substantial share of rework lots.</p>
+<p>The fusion matrix keeps all 48 true keep lots and catches 34 of 48 rework lots. Precision is 1.000: every predicted rework was truly rework. Recall is 0.708: 14 rework lots were still missed. Accuracy 0.854 and F1 0.829 both beat the baseline.</p>
+<pre><code class="language-text">fusion errors on this draw
+--------------------------
+false rework:  0
+missed rework: 14
+</code></pre>
+<p>The remaining errors are missed rework lots. If a warehouse cares more about catching bad crates than about avoiding extra inspections, recall is the number to watch. If extra inspections are expensive, precision matters. The lab prints both.</p>
+<pre class="mermaid">flowchart TD
+  pred[test predictions] --> cm[confusion matrix]
+  cm --> acc[accuracy]
+  cm --> pr[precision and recall]
+  pr --> f1[F1]
+  pred --> sl[moisture slices]
+</pre>
+<h2 id="slice-analysis-by-moisture">Slice Analysis by Moisture</h2>
+<p>Overall accuracy can hide a weak slice. Stage 6 splits the test lots by the moisture bin stored at generation time:</p>
+<pre><code class="language-text">=== Stage 6: slice error analysis on moisture bins ===
+slice low/medium moisture: n=71 acc=0.845
+slice high moisture: n=25 acc=0.880
+</code></pre>
+<p>Both slices sit near the overall 0.854. The high-moisture slice is small, 25 lots, so its accuracy is noisier. The habit still matters: print <code>n</code> with every slice. A slice of five lots cannot support a strong claim.</p>
+<p>Moisture is a fair slice key here because it is available at decision time and it participates in the risk score. Chapter 22 will slice by group membership on a biased table and show a larger gap.</p>
+<h2 id="checkpoint-and-single-lot-inference">Checkpoint and Single-Lot Inference</h2>
+<p>Stage 7 saves:</p>
+<pre><code class="language-python">{
+    &quot;state_dict&quot;: model.state_dict(),
+    &quot;tabular_mean&quot;: mean,
+    &quot;tabular_std&quot;: std,
+    &quot;metrics&quot;: {k: v for k, v in metrics.items() if k != &quot;cm&quot;},
+}
+</code></pre>
+<p>The confusion matrix stays out of the file because it is a NumPy array used for printing. Scalar metrics travel with the weights. The tabular scaler travels too, as Chapter 20 required.</p>
+<p>Stage 8 sketches single-lot inference on the first test index:</p>
+<pre><code class="language-text">=== Stage 8: single-lot inference sketch ===
+true=rework  probs={keep:0.063, rework:0.937}
+</code></pre>
+<p>The model is in eval mode. The three modalities are unsqueezed to batch size 1. Softmax turns logits into probabilities. On this lot the true label is rework, and the model assigns 0.937 to rework.</p>
+<pre class="mermaid">sequenceDiagram
+  participant Main
+  participant Data
+  participant Base
+  participant Fuse
+  Main->>Data: generate, split, scale
+  Main->>Base: train tabular baseline
+  Main->>Fuse: train fusion inspector
+  Main->>Fuse: test metrics and slices
+  Main->>Fuse: save checkpoint
+  Main->>Fuse: score one test lot
+</pre>
+<h3 id="files-written-by-the-lab">Files written by the lab</h3>
+<ul>
+<li><code>baseline_loss.png</code></li>
+<li><code>fusion_loss.png</code></li>
+<li><code>fusion_inspector.pt</code></li>
+</ul>
+<h2 id="worked-walkthrough-of-the-eight-stages">Worked Walkthrough of the Eight Stages</h2>
+<p>Open <code>code/ch21_capstone/main.py</code> beside this section and follow the printed stage banners.</p>
+<p><strong>Stage 1.</strong> Confirm shapes <code>(640, 4)</code>, <code>(640, 1, 8, 8)</code>, and <code>(640, 12, 1)</code>. Confirm the rework rate is near 0.5.</p>
+<p><strong>Stage 2.</strong> Confirm 448 / 96 / 96. Confirm the tabular mean is computed after the split.</p>
+<p><strong>Stage 3.</strong> Watch the baseline validation accuracy plateau near 0.73.</p>
+<p><strong>Stage 4.</strong> Watch fusion validation accuracy climb past the baseline, reaching 0.875 on the representative run.</p>
+<p><strong>Stage 5.</strong> Compare confusion matrices. Fusion should reduce errors if the image and sequence branches are doing useful work.</p>
+<p><strong>Stage 6.</strong> Read both moisture slices and their counts.</p>
+<p><strong>Stage 7.</strong> Confirm <code>fusion_inspector.pt</code> exists.</p>
+<p><strong>Stage 8.</strong> Confirm the single-lot probabilities sum to 1 and match the printed true label when the model is confident.</p>
+<pre><code class="language-text">pipeline checklist
+------------------
+generate -&gt; split -&gt; scale on train -&gt; baseline -&gt; fusion
+        -&gt; test metrics -&gt; slices -&gt; checkpoint -&gt; one-lot score
+</code></pre>
+<h2 id="a-worked-risk-example">A Worked Risk Example</h2>
+<p>Take one invented lot:</p>
+<pre><code class="language-text">moisture = 0.55
+bruise   = 0.60
+days     = 8.0
+spike    = 1
+mass     = 17.0
+</code></pre>
+<p>The hidden risk is:</p>
+<pre><code class="language-text">1.6 * (0.55 - 0.40) = 0.240
+1.1 * 0.60          = 0.660
+0.08 * (8.0 - 4.0)  = 0.320
+0.55 * 1            = 0.550
+-0.03 * (17.0 - 18) = 0.030
+risk                = 1.800
+</code></pre>
+<p><code>1.800 &gt; 0.55</code>, so the label is rework. The tabular baseline sees moisture, days, and mass. It does not see bruise or spike. Those two terms contribute <code>0.660 + 0.550 = 1.210</code> of the risk. That missing mass is why fusion can beat the table-only model.</p>
+<p>Work a keep example too. Low moisture, small bruise, few days, no spike, and ordinary mass should push risk below <code>0.55</code>. If your hand calculation disagrees with <code>make_crate_lots</code>, the generator or the threshold is the bug.</p>
+<pre><code class="language-text">tabular-visible terms: moisture, days, mass
+hidden terms:          bruise -&gt; image, spike -&gt; sequence
+</code></pre>
+<h2 id="tensor-shapes-through-fusion">Tensor Shapes Through Fusion</h2>
+<p>For a batch of 32 lots:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Tensor</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tabular</td>
+<td><code>(32, 4)</code></td>
+</tr>
+<tr>
+<td>images</td>
+<td><code>(32, 1, 8, 8)</code></td>
+</tr>
+<tr>
+<td>sequences</td>
+<td><code>(32, 12, 1)</code></td>
+</tr>
+<tr>
+<td>labels</td>
+<td><code>(32,)</code></td>
+</tr>
+<tr>
+<td>tabular MLP output</td>
+<td><code>(32, 12)</code></td>
+</tr>
+<tr>
+<td>CNN output after flatten</td>
+<td><code>(32, 8)</code></td>
+</tr>
+<tr>
+<td>GRU <code>h_n</code> before squeeze</td>
+<td><code>(1, 32, 10)</code></td>
+</tr>
+<tr>
+<td>GRU vector after squeeze</td>
+<td><code>(32, 10)</code></td>
+</tr>
+<tr>
+<td>concatenated fusion</td>
+<td><code>(32, 30)</code></td>
+</tr>
+<tr>
+<td>logits</td>
+<td><code>(32, 2)</code></td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">flowchart LR
+  t["tab (B,4)"] --> t12["(B,12)"]
+  i["img (B,1,8,8)"] --> i8["(B,8)"]
+  s["seq (B,12,1)"] --> s10["(B,10)"]
+  t12 --> c["(B,30)"]
+  i8 --> c
+  s10 --> c
+  c --> y["logits (B,2)"]
+</pre>
+<p>If concatenation fails, print those six encoder shapes. The usual bug is a GRU hidden state that still has a leading layer axis, or an image batch that lost its channel axis.</p>
+<h2 id="reading-the-representative-confusion-matrices">Reading the Representative Confusion Matrices</h2>
+<p>Baseline test matrix:</p>
+<pre><code class="language-text">true keep    -&gt;  40 keep,  8 rework
+true rework  -&gt;  18 keep, 30 rework
+</code></pre>
+<p>Eighteen missed rework lots are the baseline’s main cost. Fusion’s matrix:</p>
+<pre><code class="language-text">true keep    -&gt;  48 keep,  0 rework
+true rework  -&gt;  14 keep, 34 rework
+</code></pre>
+<p>Fusion eliminated false rework calls on this draw and caught four more true rework lots. Fourteen rework lots remain missed. If the warehouse cost of a missed rework is high, the next experiment is a threshold on <code>P(rework)</code> rather than a larger CNN. Lowering the decision threshold can raise recall and lower precision. The lab’s argmax rule is the default threshold of equal logits after softmax ranking.</p>
+<pre><code class="language-text">argmax decision: predict rework if P(rework) &gt;= P(keep)
+</code></pre>
+<p>Print both probabilities on error rows during your own analysis. A missed rework with <code>P(rework)=0.49</code> is a near miss. A missed rework with <code>P(rework)=0.05</code> is a confident mistake and a better debugging target.</p>
+<h2 id="design-choices-you-can-defend">Design Choices You Can Defend</h2>
+<p><strong>Synthetic data.</strong> The generator is fully visible. You can point to bruise and spike as the hidden factors the table lacks.</p>
+<p><strong>Tiny images and short sequences.</strong> CPU training finishes quickly. The CNN and GRU still have to encode spatial and temporal patterns.</p>
+<p><strong>Linear baseline.</strong> A weak baseline would flatter fusion. A linear model on informative tabular features is a fair first opponent.</p>
+<p><strong>Shared loop.</strong> Baseline and fusion see the same batches and the same loss. The comparison stays paired.</p>
+<p><strong>Positive class = rework.</strong> Precision and recall then answer warehouse questions: of the lots we flagged, how many needed rework, and of the lots that needed rework, how many did we catch?</p>
+<h2 id="hyperparameters-worth-changing">Hyperparameters Worth Changing</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Name</th>
+<th>Lab value</th>
+<th>What you should observe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPOCHS</code></td>
+<td>14</td>
+<td>fewer fusion epochs may stop before the late jump</td>
+</tr>
+<tr>
+<td><code>LR</code></td>
+<td>0.03</td>
+<td>a much larger rate can destabilize fusion</td>
+</tr>
+<tr>
+<td><code>BATCH_SIZE</code></td>
+<td>32</td>
+<td>mainly changes training noise</td>
+</tr>
+<tr>
+<td>spike probability</td>
+<td>0.28</td>
+<td>rarer spikes make the sequence branch less useful</td>
+</tr>
+<tr>
+<td>bruise influence</td>
+<td>1.1 in the risk score</td>
+<td>weaker bruise makes the image branch less useful</td>
+</tr>
+<tr>
+<td>seed</td>
+<td>7</td>
+<td>split and generator change; re-read all metrics</td>
+</tr>
+<tr>
+<td>moisture threshold</td>
+<td>0.48</td>
+<td>slice sizes change</td>
+</tr>
+</tbody>
+</table>
+<p>Change one name, predict whether fusion still beats the baseline, then run.</p>
+<h2 id="common-mistakes-and-debugging-tips">Common Mistakes and Debugging Tips</h2>
+<p><strong>Scaling tabular features with the full dataset.</strong><br />
+Fit mean and std on training indices only.</p>
+<p><strong>Letting the baseline see images by accident.</strong><br />
+The baseline forward must ignore image and sequence tensors.</p>
+<p><strong>Comparing baseline and fusion on different splits.</strong><br />
+The lab builds one set of loaders and reuses them.</p>
+<p><strong>Reporting only fusion accuracy.</strong><br />
+Always print the baseline on the same test split.</p>
+<p><strong>Reading precision without naming the positive class.</strong><br />
+Here the positive class is rework.</p>
+<p><strong>Slicing without printing <code>n</code>.</strong><br />
+A high accuracy on five lots is a weak result.</p>
+<p><strong>Forgetting <code>squeeze(0)</code> on the GRU hidden state.</strong><br />
+<code>h_n</code> has shape <code>(1, batch, 10)</code> for a one-layer GRU. Concatenation needs <code>(batch, 10)</code>.</p>
+<p><strong>Feeding images without a channel axis.</strong><br />
+The CNN expects <code>(batch, 1, 8, 8)</code>.</p>
+<p><strong>Saving weights without the tabular scaler.</strong><br />
+Single-lot inference must scale with training statistics.</p>
+<p><strong>Running stage 8 in train mode.</strong><br />
+The sketch calls <code>fusion.eval()</code>.</p>
+<p><strong>Treating dock temperature as a known cause of rework.</strong><br />
+The generator does not use it in the risk score.</p>
+<p><strong>Declaring fusion useless from epoch 1.</strong><br />
+The representative fusion run started at 0.698 validation accuracy and later reached 0.875.</p>
+<p>A short debugging checklist:</p>
+<pre><code class="language-text">1. print modality shapes and the rework rate
+2. confirm train/val/test sizes and train-only scaler stats
+3. train the tabular baseline and record test F1
+4. train fusion and require a paired test comparison
+5. print confusion matrices, not only accuracy
+6. print slice n and accuracy, then save scaler plus weights
+</code></pre>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Risk by hand.</strong> Invent one lot with moisture 0.55, bruise 0.6, days 8, spike true, and mass 17. Compute the hidden risk and the label.</p>
+</li>
+<li><p><strong>Shape journal.</strong> For a batch of 32, write the shapes of tabular, images, sequences, each encoder output, the concatenated vector, and the logits.</p>
+</li>
+<li><p><strong>Scaler leak.</strong> Fit the tabular scaler on all 640 rows and retrain fusion. Compare test accuracy with the honest run. Explain the leak.</p>
+</li>
+<li><p><strong>Baseline only moisture.</strong> Train a linear model on the moisture column alone. How close does it get to the four-feature baseline?</p>
+</li>
+<li><p><strong>Drop the CNN.</strong> Zero the image branch or replace images with zeros. Does fusion still beat the baseline?</p>
+</li>
+<li><p><strong>Drop the GRU.</strong> Replace sequences with zeros and retrain fusion. Which hidden factor did you remove?</p>
+</li>
+<li><p><strong>Recall focus.</strong> From the fusion confusion matrix, compute the missed-rework count. Propose a threshold change on <code>P(rework)</code> that might raise recall.</p>
+</li>
+<li><p><strong>Slice by spike.</strong> Store the spike flag in the generator and slice fusion test accuracy by spike versus no spike.</p>
+</li>
+<li><p><strong>Checkpoint reload.</strong> Write a short script that loads <code>fusion_inspector.pt</code>, rebuilds <code>FusionInspector</code>, and scores one test lot.</p>
+</li>
+<li><p><strong>Epoch budget.</strong> Stop fusion at epoch 7 and report test metrics. Would you have concluded that fusion barely beat the baseline?</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>The capstone joined the book’s pipeline into one crate-inspection project. Each lot carried tabular sensors, an 8-by-8 stamp, and a humidity trace. The hidden risk score used moisture, bruise, days, spike, and mass. Dock temperature was recorded and unused by the generator.</p>
+<p>A linear tabular baseline reached 0.729 test accuracy and 0.625 rework recall. The fusion inspector, with a tabular MLP, a tiny CNN, and a GRU, reached 0.854 test accuracy, 1.000 precision, and 0.708 recall on the representative run. Moisture slices stayed close to the overall accuracy. The checkpoint stored fusion weights, tabular scaler statistics, and scalar metrics. A single-lot sketch returned named probabilities.</p>
+<p>The practical habits are to keep a baseline, scale on training rows only, compare models on the same split, read the confusion matrix, slice with counts, and save preprocessing with the weights.</p>
+<h2 id="preview-of-chapter-22-ethics-and-limitations">Preview of Chapter 22: Ethics and Limitations</h2>
+<p>A fusion model that beats a baseline can still be unfit to ship. Chapter 22 turns evaluation into audits. You will measure slice gaps on a biased table, compare predicted confidence with empirical hit rates, watch a leaked label column produce a fake perfect score, and see a linear baseline beat a wide MLP on a tiny mostly linear task.</p>
+<p>Keep the capstone metrics in mind. Accuracy, F1, and moisture slices were the start of responsible reporting. Chapter 22 adds calibration, leakage tests, and the rule that an overall score is not enough when a slice or a missing-feature check fails.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-21-capstone-mini-project">Chapter 21 — Capstone Mini Project</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-one-decision-several-kinds-of-evidence">Motivation: One Decision, Several Kinds of Evidence</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#the-synthetic-lot">The Synthetic Lot</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#why-the-hidden-factors-matter">Why the hidden factors matter</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#dataset-split-and-train-only-scaling">Dataset, Split, and Train-Only Scaling</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#the-tabular-baseline">The Tabular Baseline</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#the-fusion-inspector">The Fusion Inspector</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#shared-training-and-evaluation-loop">Shared Training and Evaluation Loop</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#metrics-accuracy-is-not-enough">Metrics: Accuracy Is Not Enough</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#slice-analysis-by-moisture">Slice Analysis by Moisture</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#checkpoint-and-single-lot-inference">Checkpoint and Single-Lot Inference</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#files-written-by-the-lab">Files written by the lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-walkthrough-of-the-eight-stages">Worked Walkthrough of the Eight Stages</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#a-worked-risk-example">A Worked Risk Example</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#tensor-shapes-through-fusion">Tensor Shapes Through Fusion</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#reading-the-representative-confusion-matrices">Reading the Representative Confusion Matrices</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#design-choices-you-can-defend">Design Choices You Can Defend</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#hyperparameters-worth-changing">Hyperparameters Worth Changing</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes-and-debugging-tips">Common Mistakes and Debugging Tips</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-22-ethics-and-limitations">Preview of Chapter 22: Ethics and Limitations</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 01 章 — 机器学习数学热身 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>第 01 章 — 机器学习数学热身</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">第 01 章 — 机器学习数学热身</h1>
+<blockquote class="blockquote">
+<p>配套代码：<code>code/ch01_math_warmup/main.py</code><br />
+从仓库根目录运行：<code>python -m code.ch01_math_warmup.main</code></p>
+</blockquote>
+<p>本章重建一组精简的数学想法，后续每一个训练循环都依赖它们。你已经会写 Python：变量、列表、函数和循环。这就够了。向量将是有顺序的数字列表，矩阵将是表格，导数将是斜率，梯度下降将是一个把参数沿坡往下推的循环。概率会作为故事出现，用来说明为什么某个损失是值得最小化的合理数字。</p>
+<p>配套实验使用 NumPy，好让算术保持可见，并把 PyTorch 留给后续章节。第 02 章会把 NumPy 本身当作主题。第 03 章用 PyTorch 张量替换这些数组，并让自动微分去计算你将在这里亲手推导的同一组梯度。</p>
+<h2 id="section-1">学习目标</h2>
+<p>学完本章后，你应当能够：</p>
+<ul>
+<li>把一条数据样本表示为向量，把一个数据集表示为矩阵。</li>
+<li>用手算完成点积、向量长度，以及一个小型矩阵乘积。</li>
+<li>把导数解释为局部斜率，把偏导数解释为沿某一个坐标的斜率。</li>
+<li>把链式法则应用到两步标量计算，以及一个简单损失上。</li>
+<li>在纸上走完一步梯度下降，并预测学习率会如何改变路径。</li>
+<li>把均方误差解释为平方残差的平均，并把这个平均与高斯噪声故事联系起来。</li>
+<li>阅读 <code>code/ch01_math_warmup/main.py</code>，并把每个函数对应到它所实现的数学。</li>
+<li>识别常见的形状、符号与学习率错误，它们稍后会表现为 NaN 或训练停滞。</li>
+</ul>
+<pre class="mermaid">flowchart TD
+  python[Python 列表与循环] --> vectors[向量与矩阵]
+  vectors --> dots[点积与矩阵乘法]
+  dots --> models[线性模型]
+  models --> loss[损失作为一个数字]
+  loss --> deriv[导数与偏导数]
+  deriv --> chain[链式法则]
+  chain --> gd[梯度下降]
+  gd --> lab[第 01 章实验]
+  lab --> numpy[第 02 章 NumPy]
+</pre>
+<h2 id="section-2">动机</h2>
+<p>神经网络是一叠算术。输入以数字的形式到来。权重把这些数字混合起来。损失把混合结果与目标相比较。训练要问的是：如果我把这个权重轻轻推一下，损失会上升还是下降，幅度有多大？</p>
+<p>这个问题属于微积分。被推动的对象是向量与矩阵。与目标的比较是损失，常常用概率故事来论证。施加这些推动的循环是梯度下降。</p>
+<p>你可以先把其中一部分往后放，仍然去调用库。代价会在后面显现。矩阵乘积里的形状错误会变成一段难懂的回溯。过大的学习率看起来像一次神秘爆炸。拒绝下降的损失看起来像模型坏了，其实往往只是梯度符号反了。本章就是一层翻译：把你已经会写的 Python，接到你即将编写的训练循环上。</p>
+<p>考虑一个很小的预测问题。一家商店记录广告时长 <code>x</code> 与日销售额 <code>y</code>。线性模型说 <code>ŷ = w * x + b</code>。这里 <code>w</code> 是斜率，<code>b</code> 是截距。若真实关系接近 <code>y = 2.5 x - 1</code>，一个好的学习者应当恢复出接近这些值的数字。实验正是用合成点做到这一点。在任何代码运行之前，你需要知道 <code>w</code> 与 <code>b</code> 是什么，残差 <code>ŷ - y</code> 如何形成，平方残差的平均如何变成损失，以及该损失的斜率如何告诉你应当朝哪个方向移动 <code>w</code> 与 <code>b</code>。</p>
+<pre><code class="language-text">广告时长 x ----+
+               |     线性混合          预测 ŷ
+权重 w, b -----+----&gt;  w*x + b  ----&gt;     |
+                                          |  比较
+观测 y  ----------------------------------+----&gt; 损失 L
+                                                  |
+                                                  v
+                                           L 的梯度
+                                                  |
+                                                  v
+                                           更新 w 与 b
+</code></pre>
+<p>本章其余部分会给每个方框补上定义、图示，以及一个你可以用计算器核对的数值例子。</p>
+<h2 id="section-3">向量</h2>
+<p><strong>向量</strong>是一列有顺序的数字。在 Python 里你已经会写这样的列表：<code>house = [120.0, 3.0, 8.0]</code>，分别表示面积、房间数与房龄。在机器学习中，同一个对象就是特征向量。顺序很重要。第一个槽位是面积，第二个是房间数，第三个是房龄。交换两个槽位，会改变后面每一个与它们相乘的权重的含义。</p>
+<p>我们把列向量写成竖直堆叠，把行向量写成水平列表。对手算而言，这一区分主要关系到矩阵从哪一侧相乘。眼下，把长度为 <code>n</code> 的向量当作 <code>n</code> 个对齐的数字即可。</p>
+<pre><code class="language-text">列向量 x                        行向量 x^T
+
+[ 120 ]                       [ 120  3  8 ]
+[   3 ]
+[   8 ]
+</code></pre>
+<h3 id="section-4">加法与缩放</h3>
+<p>两个等长向量按槽位相加。一个标量会乘到每一个槽位上。设 <code>a = [1, 2, -1]</code>，<code>b = [3, 0, 4]</code>。则</p>
+<pre><code class="language-text">a + b = [1+3, 2+0, -1+4] = [4, 2, 3]
+2 a   = [2, 4, -2]
+a - b = [1-3, 2-0, -1-4] = [-2, 2, -5]
+</code></pre>
+<p>Python 循环让同样的运算一目了然：</p>
+<pre><code class="language-python">add = [ai + bi for ai, bi in zip(a, b)]
+scaled = [2 * ai for ai in a]
+</code></pre>
+<p>稍后，NumPy 与 PyTorch 会在编译后的代码里执行这些循环。含义仍然是按槽位进行。</p>
+<h3 id="section-5">点积</h3>
+<p>两个等长向量的<strong>点积</strong>，是把对应槽位相乘再把乘积加总：<code>a · b = a1*b1 + a2*b2 + ... + an*bn</code>。用同一组 <code>a</code> 与 <code>b</code>：</p>
+<pre><code class="language-text">a · b = (1)(3) + (2)(0) + (-1)(4) = 3 + 0 - 4 = -1
+</code></pre>
+<p>线性模型就是点积加上偏置。若房屋向量是 <code>x = [area, rooms, age]</code>，权重向量是 <code>w = [w_area, w_rooms, w_age]</code>，则预测为 <code>ŷ = w · x + b</code>。点积就是混合这一步。每一个权重说明某一个特征贡献得有多强。</p>
+<pre class="mermaid">flowchart LR
+  x1[x1 面积] --> m1[乘以 w1]
+  x2[x2 房间数] --> m2[乘以 w2]
+  x3[x3 房龄] --> m3[乘以 w3]
+  m1 --> s[求和]
+  m2 --> s
+  m3 --> s
+  s --> plus[加上偏置 b]
+  plus --> yhat[预测]
+</pre>
+<h3 id="section-6">长度与方向</h3>
+<p>向量的欧几里得长度是 <code>||a|| = sqrt(a · a)</code>。对 <code>a = [1, 2, -1]</code>：</p>
+<pre><code class="language-text">a · a = 1 + 4 + 1 = 6
+||a|| = sqrt(6) ≈ 2.449
+</code></pre>
+<p>稍后谈到梯度大小时，长度会再次出现。很长的梯度意味着损失在当前点变化得很快。梯度下降用这个大小，再乘上学习率，作为步长。当两个向量的点积相对它们的长度较大时，它们指向相近的方向。你暂时还不需要完整的余弦公式。记住这个操作事实：损失的梯度是一个指向最陡上升方向的向量。下降沿着相反方向走。</p>
+<h3 id="section-7">数据集作为向量的堆叠</h3>
+<p>若你有 80 套房屋，你就有 80 个特征向量。把它们叠起来就得到矩阵。对第 01 章实验而言，直线拟合例子更简单：每条样本是单个数字 <code>x</code>，因此特征“向量”长度为 1，数据集是一个含 80 个值的一维数组。</p>
+<pre><code class="language-text">一条样本：       x_i
+一个预测：       ŷ_i = w * x_i + b
+一个批量：       x = [x_0, x_1, ..., x_79]
+一批预测：       ŷ = w * x + b     （同一组 w, b 作用于每一个 x_i）
+</code></pre>
+<p>把标量 <code>w</code> 广播到整个数组上，是 NumPy 提供的便利。数学仍然是“把每个 <code>x_i</code> 乘以 <code>w</code> 再加上 <code>b</code>”。</p>
+<h2 id="section-8">矩阵与矩阵乘法</h2>
+<p><strong>矩阵</strong>是一张矩形数字表。行常常用来索引样本。列常常用来索引特征。</p>
+<pre><code class="language-text">X  （3 条样本，2 个特征）
+
+        面积   房间数
+ex 0  [  50      1  ]
+ex 1  [  80      2  ]
+ex 2  [ 120      3  ]
+</code></pre>
+<p>形状写成 <code>(rows, columns)</code>，这里是 <code>(3, 2)</code>。训练脚本失败时，形状是你应当首先打印的东西。大多数初学者错误都是形状错误。</p>
+<h3 id="section-9">矩阵乘向量</h3>
+<p>矩阵乘以向量，就是一叠点积。矩阵的每一行与该向量做点积，产生一个输出数字。设</p>
+<pre><code class="language-text">A = [ 1  2 ]        v = [ 4 ]
+[ 0  3 ]            [ 5 ]
+[-1  1 ]
+</code></pre>
+<p>则</p>
+<pre><code class="language-text">row0 · v = 1*4 + 2*5 = 14
+row1 · v = 0*4 + 3*5 = 15
+row2 · v = -1*4 + 1*5 = 1
+A v = [14, 15, 1]^T
+</code></pre>
+<p>若 <code>A</code> 存放三条样本，<code>v</code> 存放两个权重，则 <code>A v</code> 存放三个尚未加偏置的预测。这就是一个没有偏置项的批量线性层。</p>
+<pre class="mermaid">flowchart TD
+  A[矩阵 A：3 乘 2] --> r0[第 0 行与 v 点积]
+  A --> r1[第 1 行与 v 点积]
+  A --> r2[第 2 行与 v 点积]
+  v[向量 v：长度 2] --> r0
+  v --> r1
+  v --> r2
+  r0 --> o0[输出 0]
+  r1 --> o1[输出 1]
+  r2 --> o2[输出 2]
+</pre>
+<h3 id="section-10">矩阵乘矩阵</h3>
+<p>矩阵乘法 <code>C = A B</code> 要求内侧维度匹配。若 <code>A</code> 是 <code>(m, k)</code>，<code>B</code> 是 <code>(k, n)</code>，则 <code>C</code> 是 <code>(m, n)</code>。元素 <code>C[i, j]</code> 是 <code>A</code> 的第 <code>i</code> 行与 <code>B</code> 的第 <code>j</code> 列的点积。</p>
+<pre><code class="language-text">A = [ 1  2 ]        B = [ 0  1 ]
+    [ 3  4 ]            [ 2  3 ]
+
+C00 = 1*0 + 2*2 = 4     C01 = 1*1 + 2*3 = 7
+C10 = 3*0 + 4*2 = 8     C11 = 3*1 + 4*3 = 15
+C = [ 4   7 ]
+    [ 8  15 ]
+</code></pre>
+<p>同一乘积的 ASCII 布局，内侧下标沿着 <code>A</code> 的一行横向走，并沿着 <code>B</code> 的一列纵向走：</p>
+<pre><code class="language-text">          B 的各列
+          [ 0 ] [ 1 ]
+          [ 2 ] [ 3 ]
+
+A 第 0 行 [1 2]  -&gt;  1*0+2*2=4    1*1+2*3=7
+A 第 1 行 [3 4]  -&gt;  3*0+4*2=8    3*1+4*3=15
+</code></pre>
+<p>顺序很重要。<code>B A</code> 是另一张矩阵：</p>
+<pre><code class="language-text">B A = [ 0  1 ] [ 1  2 ] = [  3   4 ]
+[ 2  3 ] [ 3  4 ]   [ 11  16 ]
+</code></pre>
+<p>在代码里，对方阵来说 <code>A @ B</code> 与 <code>B @ A</code> 都合法，而且通常给出不同答案。写成 <code>X @ W</code> 的线性层假定 <code>X</code> 是 <code>(batch, in_features)</code>，<code>W</code> 是 <code>(in_features, out_features)</code>。把它们对调，要么通不过内侧维度检查，要么在数字碰巧是方阵时静默算出错误的混合。</p>
+<h3 id="section-11">为什么矩阵乘法是主力运算</h3>
+<p>稠密神经网络层是矩阵乘积加上偏置，然后通常再接一个非线性：<code>H = X W + b</code>，然后 <code>Z = activation(H)</code>。即便第 01 章的直线拟合，也是退化的矩阵乘法：一列 <code>x</code> 值乘以一个 1 乘 1 的权重。后续章节会加宽 <code>W</code>。算术保持不变：样本成行，权重成列，每条样本对应一行输出。</p>
+<pre><code class="language-text">X (batch, in)     W (in, out)      b (out,)        H (batch, out)
+
+[ x00 x01 ]       [ w00 w01 ]      [ b0 b1 ]       [ h00 h01 ]
+[ x10 x11 ]   @   [ w10 w11 ]  +   广播      =    [ h10 h11 ]
+[ x20 x21 ]                                        [ h20 h21 ]
+</code></pre>
+<p>记住这张图。第 07 章会构建一个几乎就是这张图的回归网络。</p>
+<p>单位矩阵 <code>I</code> 让向量保持不变：<code>I v = v</code>。转置 <code>A^T</code> 交换行与列。若 <code>A</code> 是 <code>(3, 2)</code>，则 <code>A^T</code> 是 <code>(2, 3)</code>。转置出现在梯度公式里，因为链式法则必须把误差信号沿同一套混合送回去，只是方向反过来。这本书不需要一份矩阵恒等式目录。你需要的是：相乘之前检查形状，并且知道一批预测就是一次矩阵–向量乘积或矩阵–矩阵乘积。</p>
+<h2 id="section-12">导数与偏导数</h2>
+<p><strong>导数</strong>度量：当输入发生极小变化时，函数输出如何变化。对单变量函数 <code>f(x)</code>，导数 <code>f'(x)</code> 是 <code>x</code> 处切线的斜率。</p>
+<pre><code class="language-text">          f(x)
+^
+|                 /
+|               /
+|             •  &lt;- 点 (x, f(x))
+|           /|
+|         /  |  上升
+|       /    |
+|     /______| 前进
++-------------------&gt; x
+     切线斜率 = f'(x)
+</code></pre>
+<p>若 <code>f'(x)</code> 为正，<code>x</code> 的小幅增加会使 <code>f</code> 增大。若为负，<code>x</code> 的小幅增加会使 <code>f</code> 减小。若为零，切线是平的：这是最小值、最大值或平台的候选位置。</p>
+<h3 id="section-13">从第一性原理得到数值斜率</h3>
+<p>微积分里使用的定义是极限。为了计算，一个很小的有限差分就足以建立直觉：对很小的 <code>h</code>，有 <code>f'(x) ≈ [f(x + h) - f(x)] / h</code>。设 <code>f(x) = x^2</code>，<code>x = 3</code>。取 <code>h = 0.001</code>：</p>
+<pre><code class="language-text">f(3)     = 9
+f(3.001) = 9.006001
+斜率     ≈ (9.006001 - 9) / 0.001 = 6.001
+</code></pre>
+<p><code>x^2</code> 的精确导数是 <code>2x</code>，因此 <code>f'(3) = 6</code>。有限差分落在附近。PyTorch 的 autograd 在训练时并不使用这种有限差分技巧；它使用链式法则。当你亲手写梯度时，有限差分仍然是有用的核对手段，而这正是实验所做的事。</p>
+<h3 id="section-14">你真正会用到的求导规则</h3>
+<pre><code class="language-text">常数：             d/dx [c]     = 0
+幂：               d/dx [x^n]   = n x^(n-1)
+和：               d/dx [f+g]   = f' + g'
+积：               d/dx [f g]   = f' g + f g'
+缩放：             d/dx [c f]   = c f'
+平方：             d/dx [x^2]   = 2x
+</code></pre>
+<p>设 <code>f(x) = (x - 1)^2</code>。展开：<code>f(x) = x^2 - 2x + 1</code>，因此 <code>f'(x) = 2x - 2 = 2(x - 1)</code>。在 <code>x = -2</code> 处，<code>f'(-2) = 2(-2 - 1) = -6</code>。实验中的碗形损失，在第一个坐标上使用的就是同一导数。</p>
+<h3 id="section-15">偏导数</h3>
+<p>机器学习中的损失几乎从不只依赖于单个数字。它依赖于许多参数。<strong>偏导数</strong>询问的是：其余参数保持固定时，沿某一个参数的斜率。设</p>
+<pre><code class="language-text">f(w0, w1) = (w0 - 1)^2 + 2 (w1 + 0.5)^2
+</code></pre>
+<p>这就是实验中的碗形损失。当你对 <code>w0</code> 求导时，把 <code>w1</code> 当作常数：<code>∂f/∂w0 = 2 (w0 - 1)</code>。当你对 <code>w1</code> 求导时，把 <code>w0</code> 当作常数：<code>∂f/∂w1 = 4 (w1 + 0.5)</code>。因子 <code>4</code> 出现，是因为第二项在平方前面有系数 <code>2</code>，而平方本身又贡献另一个因子 <code>2</code>。</p>
+<p>在实验起点 <code>w = [-2, 2]</code> 处：</p>
+<pre><code class="language-text">∂f/∂w0 = 2 (-2 - 1) = -6
+∂f/∂w1 = 4 (2 + 0.5) = 10
+∇f(w)  = [-6, 10]
+</code></pre>
+<p><strong>梯度</strong>就是全部偏导数组成的那个向量。</p>
+<pre><code class="language-text">起点 w = (-2, 2)
+梯度 = (-6, 10)
+
+含义：
+  增大 w0 会降低损失  （偏导数为负）
+  增大 w1 会升高损失  （偏导数为正）
+
+因此下降会：
+  增大 w0
+  减小 w1
+</code></pre>
+<p>在损失的等高线图上，梯度垂直于等高线，并指向上坡。等高线是损失相等的曲线。沿着等高线走，损失保持不变。沿着梯度走，损失变化得尽可能快。</p>
+<pre><code class="language-text">碗形损失的等高线，最小值靠近 (1, -0.5)
+
+    w1
+     ^
+ 2   |  .  .  .  .  .  .
+     | .              .
+ 0   | .      * 最小   .     * = (1, -0.5)
+     | .              .
+-1   |  .  .  .  .  .  .
+     +-------------------&gt; w0
+          -2    0    1    2
+</code></pre>
+<p>实验从 <code>(-2, 2)</code> 出发，该点位于一条较高的等高线上，然后走向 <code>(1, -0.5)</code>。若模型有一百万个权重，梯度就是长度为一百万的向量。每一个分量仍然是一个偏导数：如果我只推动这一个权重、并冻结其余权重，损失会如何变化？训练用链式法则算出它们，再从权重中减去整个向量的一个小倍数。</p>
+<h2 id="section-16">链式法则</h2>
+<p>模型是复合。预测依赖于权重。损失依赖于预测。<strong>链式法则</strong>说：复合函数的导数，等于各局部导数的乘积。对标量：若 <code>y = f(u)</code> 且 <code>u = g(x)</code>，则 <code>dy/dx = (dy/du) * (du/dx)</code>。</p>
+<pre class="mermaid">flowchart LR
+  x[x] --> g[u = g 作用于 x]
+  g --> f[y = f 作用于 u]
+  f --> y[y]
+  y -.->|dy/du| f
+  f -.->|du/dx| g
+  g -.->|乘积 dy/dx| x
+</pre>
+<p>实线箭头是前向计算。虚线箭头是反向导数。训练始终具有这种两遍形状：先算出数值，再把敏感度往回送。</p>
+<h3 id="section-17">实验中的标量演示，用手算完成</h3>
+<p><code>code/ch01_math_warmup/main.py</code> 中的函数 <code>chain_rule_demo</code> 使用 <code>u = 3x + 1</code> 与 <code>y = u^2</code>，并在 <code>x = 2</code> 处求值。</p>
+<pre><code class="language-text">前向：     x = 2,  u = 3*2 + 1 = 7,  y = 7^2 = 49
+局部：     dy/du = 2u = 14,  du/dx = 3
+链式：     dy/dx = 14 * 3 = 42
+展开：     y = (3x + 1)^2 = 9x^2 + 6x + 1
+           dy/dx = 18x + 6；  在 x = 2 处：  36 + 6 = 42
+有限差分 h： y(2.001) = 7.003^2 = 49.042009
+           (49.042009 - 49) / 0.001 = 42.009
+</code></pre>
+<p>三种方法一致。这就是你应当要求任何自己写出的梯度达到的标准：解析公式、展开公式，以及一个很小的有限差分，应当在舍入误差内彼此吻合。</p>
+<h3 id="section-18">穿过平方残差的链式法则</h3>
+<p>直线模型的单样本平方误差是 <code>ŷ = w x + b</code>，<code>r = ŷ - y</code>，<code>L = r^2</code>。取 <code>x = 2</code>，<code>y = 4</code>，<code>w = 0.5</code>，<code>b = 0</code>：</p>
+<pre><code class="language-text">ŷ = 1,   r = -3,   L = 9
+dL/dr = 2r = -6,   dr/dŷ = 1,   dŷ/dw = 2,   dŷ/db = 1
+dL/dw = (-6) * 1 * 2 = -12
+dL/db = (-6) * 1 * 1 = -6
+</code></pre>
+<pre class="mermaid">flowchart TD
+  w[w] --> yhat[ŷ = w x + b]
+  b[b] --> yhat
+  x[x] --> yhat
+  yhat --> r[r = ŷ - y]
+  y[y] --> r
+  r --> L[L = r 的平方]
+  L -.->|dL/dr = 2r| r
+  r -.->|dr/dŷ = 1| yhat
+  yhat -.->|dŷ/dw = x| w
+  yhat -.->|dŷ/db = 1| b
+</pre>
+<p>负的 <code>dL/dw</code> 说明：在这一点增大 <code>w</code> 会降低损失。预测 <code>1</code> 低于目标 <code>4</code>，而 <code>x</code> 为正，因此抬高 <code>w</code> 会把预测推向目标。</p>
+<h3 id="section-19">均方误差使用同一条链，再取平均</h3>
+<p>实验中的 <code>linear_mse</code> 对 <code>n</code> 条样本的平方残差取平均：<code>L = (1/n) * sum_i (w x_i + b - y_i)^2</code>。对平均求导会乘上 <code>1/n</code>。对每一个平方求导会乘上 <code>2</code> 倍残差。对残差关于 <code>w</code> 求导会乘上 <code>x_i</code>。把各项收集起来：</p>
+<pre><code class="language-text">dL/dw = (2/n) * sum_i residual_i * x_i
+dL/db = (2/n) * sum_i residual_i
+</code></pre>
+<p>这正是实验中的 <code>linear_grads</code>：<code>dw = (2/n) * np.dot(residual, x)</code> 以及 <code>db = (2/n) * np.sum(residual)</code>。<code>np.dot(residual, x)</code> 就是 <code>residual_i * x_i</code> 的求和。那一行向量化代码，就是把链式法则写成一个由 NumPy 展开的循环。</p>
+<p>深层网络是一条长链：输入、第 1 层、第 2 层，如此下去，然后是损失。反向传播就是从损失回到第一层地应用链式法则，并复用前向过程中算出的中间值。你会在第 03 章以 PyTorch autograd 的形式遇见这套机制。本章的标量演示是同一想法，只有两个链节，而深层网络可能有二十个。</p>
+<h2 id="section-20">梯度下降</h2>
+<p><strong>梯度下降</strong>通过沿梯度反方向迈步来更新参数：<code>w &lt;- w - learning_rate * ∇L(w)</code>。学习率是一个正标量。它把“有多陡”转换成“走多远”。</p>
+<pre class="mermaid">flowchart TD
+  init[选择起始参数] --> eval[计算损失与梯度]
+  eval --> step[减去 学习率 乘以 梯度]
+  step --> check{步数足够或损失已小？}
+  check -->|否| eval
+  check -->|是| done[报告参数]
+</pre>
+<p>这个循环是后续各章每一个优化器的骨架。Adam 及其同类会改变步长如何缩放。它们仍然沿着梯度的反方向行走。</p>
+<h3 id="section-21">一维图像</h3>
+<p>设 <code>L(w) = (w - 1)^2</code>。则 <code>L'(w) = 2(w - 1)</code>。从 <code>w = -2</code> 出发，学习率为 <code>0.1</code>：</p>
+<pre><code class="language-text">第 0 步：  w = -2,   L = 9,   L' = -6
+           w &lt;- -2 - 0.1*(-6) = -1.4
+第 1 步：  w = -1.4, L = 5.76, L' = -4.8
+           w &lt;- -1.4 - 0.1*(-4.8) = -0.92
+</code></pre>
+<p>每一步都朝 <code>w = 1</code> 移动；在那里斜率为零，损失为零。随着斜率变小，步子也会变小。靠近底部时地面更平坦。</p>
+<pre><code class="language-text">L
+^
+| *
+|  *
+|    *
+|      *  *
+|          *   *
+|              *  *  *
+|                    * * *  最小值在 w=1
++---------------------------------&gt; w
+  -2  -1.4 -0.92              1
+</code></pre>
+<h3 id="section-22">实验中的碗：前两步手算</h3>
+<p>实验最小化 <code>L(w0, w1) = (w0 - 1)^2 + 2 (w1 + 0.5)^2</code>，起点为 <code>w = [-2, 2]</code>，学习率为 <code>0.15</code>。起点损失与梯度：</p>
+<pre><code class="language-text">L = (-2-1)^2 + 2(2+0.5)^2 = 9 + 12.5 = 21.5
+∇L = [-6, 10]
+w  &lt;- [-2, 2] - 0.15 * [-6, 10] = [-1.1, 0.5]
+L  = (-1.1-1)^2 + 2(0.5+0.5)^2 = 4.41 + 2 = 6.41
+</code></pre>
+<p>在 <code>[-1.1, 0.5]</code> 处的第二个梯度是 <code>[-4.2, 4]</code>。第二次更新：</p>
+<pre><code class="language-text">w &lt;- [-1.1, 0.5] - 0.15 * [-4.2, 4] = [-0.47, -0.1]
+L = (-0.47-1)^2 + 2(-0.1+0.5)^2 = 2.1609 + 0.32 = 2.4809
+</code></pre>
+<p>这三个损失——<code>21.5</code>、<code>6.41</code>、<code>2.4809</code>——就是实验记录的前三个值。经过 35 步之后，同一循环到达大约 <code>w = [0.99999, -0.5]</code>，损失接近 <code>1.3e-10</code>。这只碗的最小值恰好是 <code>(1, -0.5)</code>，在那里两个偏导数都消失。</p>
+<pre class="mermaid">flowchart LR
+  s0["起点 (-2, 2) L=21.5"] --> s1["(-1.1, 0.5) L=6.41"]
+  s1 --> s2["(-0.47, -0.1) L=2.48"]
+  s2 --> sN["... 35 步 ..."]
+  sN --> sE["靠近 (1, -0.5) L≈0"]
+</pre>
+<h3 id="section-23">学习率</h3>
+<pre><code class="language-text">过小：     每一步都很怯；损失下降，但很慢
+可用：     损失平稳下降，朝向最小值
+过大：     步子越过目标；损失可能振荡或增大
+</code></pre>
+<pre><code class="language-text">损失
+^
+|  *                         过大：来回弹跳
+|    *     *     *
+|      * *   * *
+|        最小
+|
+|  *                         可用：逐渐安定
+|   **
+|     ***
+|        ****
+|            ***** 最小
+|
+|  *                         过小：缓慢爬行
+|  **
+|   **
+|    **
+|     **
+|      **  ... 仍远离最小值
++----------------------------&gt; 步数
+</code></pre>
+<p>在这只碗上，第二个坐标的曲率更陡，因为损失里有因子 <code>2</code>。对 <code>w0</code> 安全的学习率，对 <code>w1</code> 仍可能偏猛。实验中的 <code>0.15</code> 对这只特定的碗是舒适的。若你改变碗的系数，可能需要不同的学习率。第 06 章会带着真正的优化器回到这一主题。</p>
+<p>实验中的直线拟合使用<strong>批量</strong>梯度下降：每一步都查看全部 80 个点，算出一个平均梯度，并更新一次。<strong>随机</strong>梯度下降会在每一个单独的点之后更新。<strong>小批量</strong>下降会在一小群点之后更新。三者使用同一公式。它们的差别在于有多少残差进入平均。对 80 个合成点，批量下降稳定，也容易绘图。对上百万张图像，小批量是实用默认。</p>
+<p>实验在固定步数后停止：碗形问题 35 步，直线问题 120 步。其他停止规则会观察损失变化或梯度长度。对本章而言，固定步数能让你在改变学习率时，图像仍然可以比较。</p>
+<h2 id="section-24">损失背后的概率直觉</h2>
+<p>损失是一个数字：当预测与目标匹配时，它就小。概率解释了为什么某些公式是合理选择，以及为什么平均是把许多样本合在一起的正确方式。</p>
+<h3 id="section-25">残差即噪声</h3>
+<p>假设真实直线是 <code>y = 2.5 x - 1</code>，而每一次观测都是该值加上一个很小、不可预测的误差：<code>y_i = 2.5 x_i - 1 + ε_i</code>。实验从均值为 <code>0</code>、标准差为 <code>0.35</code> 的正态分布中抽取每一个 <code>ε_i</code>。大多数误差不大。大误差很少见。</p>
+<pre><code class="language-text">高斯噪声的典型残差直方图
+
+计数
+  ^
+  |        ██
+  |      ██████
+  |    ██████████
+  |  ██████████████
+  |██████████████████
+  +-------------------&gt; 残差
+       -1  0  +1
+</code></pre>
+<p>若噪声是高斯的，并且在样本之间相互独立，那么使观测数据最可能出现的参数，就是使平方残差之和最小的参数。这句话就是均方误差背后的最大似然故事。你不必掌握完整推导才能使用这一结果。你需要的是直觉：平方误差把大的偏差当作特别昂贵，这与这样一个世界相符——巨大的高斯噪声很少见，因此一旦出现就令人惊讶。</p>
+<h3 id="section-26">均方误差</h3>
+<p><code>MSE = (1/n) * sum_i (ŷ_i - y_i)^2</code>。用三个点做完整例题。设 <code>ŷ = [2.0, 0.0, 3.0]</code> 与 <code>y = [2.5, -0.5, 2.0]</code>。残差是 <code>[-0.5, 0.5, 1.0]</code>。平方残差是 <code>[0.25, 0.25, 1.00]</code>。则 <code>MSE = (0.25 + 0.25 + 1.00) / 3 = 0.50</code>。</p>
+<p>第三个点的贡献是前两个点各自贡献的四倍，因为它的残差大一倍，而平方把 <code>2</code> 变成了 <code>4</code>。平方损失对离群点敏感。当大误差确实很糟时，这种敏感是有用的；当少数标签本身就是错的时，这种敏感会变得别扭。后续关于指标与误差分析的章节会回到这一权衡。</p>
+<p>若你收集更多数据，即便模型同样好，平方残差之和也会变大。除以 <code>n</code> 报告的是平均偏差。来自不同规模数据集的平均损失因此可以比较。梯度也会停留在相近的尺度上，这使得同一个学习率更容易复用。实验梯度中的因子 <code>2/n</code> 来自两处：对平方求导得到的 <code>2</code>，以及来自均值的 <code>1/n</code>。有些教材会丢掉 <code>2</code>，并把它吸收进学习率。实验保留 <code>2</code>，好让打印出的梯度与微积分精确一致。</p>
+<p>本章实验是回归，因此 MSE 是主角。分类使用另一种概率故事。模型发出分数，这些分数常常通过 softmax 变成概率。损失随后询问：模型对真实类别有多惊讶。这种惊讶就是交叉熵。第 06 章会详细处理这些损失。共同的想法已经在这里：损失是对不匹配程度的一个标量概括，训练则降低这个标量。</p>
+<p>当人们说“期望损失”时，他们指的是：若你能从同一过程中抽取无限多新鲜样本，你会看到的平均损失。有限数据集给出的是样本平均。在该样本平均上做梯度下降，是在试图降低长期平均。更多数据通常会让样本平均成为更好的替身。这也是第 04 章花时间做数据准备的原因之一：有偏的样本会产生有偏的平均，而优化器会忠实地去最小化那个错误的数字。</p>
+<pre class="mermaid">flowchart TD
+  process[数据生成过程] --> sample[有限数据集]
+  sample --> mse[样本 MSE]
+  mse --> gd[梯度下降]
+  gd --> params[拟合得到的 w 与 b]
+  process -.->|真实平均损失| hope[期望：样本拟合能够泛化]
+  params --> hope
+</pre>
+<h2 id="section-27">实验代码的完整走读</h2>
+<p>打开 <code>code/ch01_math_warmup/main.py</code>。该文件是一个带有若干小函数的单一脚本。本节按执行顺序走读该文件，并把每一块对应到上面的数学。</p>
+<p>脚本把仓库根目录加入 <code>sys.path</code>，然后导入 <code>set_seed</code> 与三个绘图辅助函数。<code>main</code> 调用 <code>set_seed(42)</code>，使合成噪声在每次运行时都相同。图像落到 <code>code/ch01_math_warmup/outputs/</code>。从仓库根目录运行 <code>python -m code.ch01_math_warmup.main</code>。CPU 就足够。实验写出四个 PNG 文件，并打印数值摘要。</p>
+<pre class="mermaid">flowchart TD
+  seed[set_seed 42] --> chain[chain_rule_demo]
+  chain --> bowl[run_bowl_descent]
+  bowl --> plots1[碗形损失曲线与等高线路径]
+  plots1 --> data[make_synthetic_line]
+  data --> fit[fit_line_gd]
+  fit --> plots2[散点拟合与 MSE 曲线]
+  plots2 --> done[打印 Done]
+</pre>
+<h3 id="section-28">链式法则演示</h3>
+<p><code>chain_rule_demo</code> 设定 <code>x = 2.0</code>，计算 <code>u = 3x + 1</code> 与 <code>y = u^2</code>，再把 <code>dy/du = 2u</code> 乘以 <code>du/dx = 3</code>。这就是链式法则一节中的手算。预期打印为：</p>
+<pre><code class="language-text">--- Chain-rule scalar demo ---
+x=2.0, u=3x+1=7.0, y=u^2=49.0
+dy/du=14.0, du/dx=3.0, dy/dx=42.0
+</code></pre>
+<p>若你的打印不同，说明你运行的不是这个文件，或者本地修改改动了常数。</p>
+<h3 id="section-29">碗形损失、梯度与下降</h3>
+<p><code>bowl_loss</code> 实现 <code>L(w) = (w0 - 1)^2 + 2 (w1 + 0.5)^2</code>。<code>bowl_grad</code> 返回 <code>[2 (w0 - 1), 4 (w1 + 0.5)]</code>。下标 <code>0</code> 是 <code>w0</code>。下标 <code>1</code> 是 <code>w1</code>。这里没有 autograd。若你改了 <code>bowl_loss</code> 却忘记改 <code>bowl_grad</code>，下降会朝错误方向走。在你已经有正确基线之后，这是一次值得故意试一次的有用失败。</p>
+<p><code>run_bowl_descent</code> 复制起始向量，记录路径与损失，然后重复执行 <code>w = w - learning_rate * bowl_grad(w)</code>。<code>main</code> 会覆盖默认值：起点 <code>[-2, 2]</code>，学习率 <code>0.15</code>，<code>35</code> 步。<code>.copy()</code> 调用很重要。没有它们，<code>path</code> 会保存同一数组的别名，每一个被记录的点看起来都会像最终点。</p>
+<pre><code class="language-text">step  0:  w = [-2.0000,  2.0000]    loss = 21.5000
+step  1:  w = [-1.1000,  0.5000]    loss =  6.4100
+step  2:  w = [-0.4700, -0.1000]    loss =  2.4809
+step  5:  w ≈ [ 0.4958, -0.4744]    loss ≈  0.2555
+step 10:  w ≈ [ 0.9153, -0.4997]    loss ≈  0.0072
+step 35:  w ≈ [ 0.99999, -0.5000]   loss ≈  1.3e-10
+</code></pre>
+<p>打印摘要应当看起来像：</p>
+<pre><code class="language-text">--- Quadratic bowl descent ---
+start w=[-2.  2.], loss=21.5000
+end   w=[ 0.99998864 -0.5       ], loss=0.0000
+</code></pre>
+<p>损失以四位小数打印，因此接近零的最终损失会显示为 <code>0.0000</code>。<code>plot_curve</code> 绘制损失随步数的变化。你应当看到前几步急剧下降，然后是一段变平的尾巴。<code>plot_contour_path</code> 绘制从绿色起点到红色终点的 <code>(w0, w1)</code> 轨迹。路径并不是直线，因为两个坐标的曲率不同，并且随着点的移动，梯度方向也会改变。</p>
+<h3 id="mse">合成直线、MSE 与拟合</h3>
+<p><code>make_synthetic_line</code> 构造 <code>x = np.linspace(-2.0, 2.0, 80)</code> 与 <code>y = 2.5 x - 1 + noise</code>，其中 <code>noise_std = 0.35</code>。在种子 42 下，前三个目标大约是 <code>-5.826</code>、<code>-5.922</code> 与 <code>-5.520</code>。这些 <code>x</code> 处无噪声的真值分别是 <code>-6.0</code>、大约 <code>-5.873</code>、以及大约 <code>-5.747</code>。因为 <code>x</code> 关于 0 对称，<code>x</code> 的均值实质上是 0。在这一次抽样上，<code>mean(y) ≈ -1.043</code>。拟合良好的截距应当落在该值附近，实验最终的 <code>b</code> 也确实如此。</p>
+<p><code>linear_mse</code> 返回平方残差的均值。<code>linear_grads</code> 构造 <code>residual = (w * x + b) - y</code>，并应用上面推导出的 <code>(2/n)</code> 公式。在 <code>w = 0</code>、<code>b = 0</code> 时，每一个预测都是 0，因此 MSE 等于 <code>y^2</code> 的均值，大约是 <code>9.800</code>。梯度大约是 <code>dw ≈ -6.858</code> 与 <code>db ≈ 2.087</code>。负的 <code>dw</code> 意味着增大 <code>w</code> 会降低损失：点云向上倾斜，而 <code>w</code> 仍然是 0。</p>
+<p><code>fit_line_gd</code> 从 <code>w = 0</code>、<code>b = 0</code> 出发，记录当前 MSE，然后以学习率 <code>0.08</code> 更新 120 步。先记录，再更新。历史中的最后一个值是 119 次更新之后的损失，而返回的 <code>w, b</code> 是 120 次更新之后的参数。对这次运行，两个损失在许多小数位上一致，因为拟合已经安定下来。</p>
+<pre><code class="language-text">step 0:  w = 0.0000   b =  0.0000   MSE ≈ 9.800
+         dw ≈ -6.858  db ≈  2.087
+         w &lt;- 0 - 0.08*(-6.858) ≈ 0.549
+         b &lt;- 0 - 0.08*( 2.087) ≈ -0.167
+step 1:  w ≈ 0.549    b ≈ -0.167    MSE ≈ 6.129
+step 2:  w ≈ 0.977    b ≈ -0.307    MSE ≈ 3.857
+step 10: w ≈ 2.296    b ≈ -0.861    MSE ≈ 0.206
+step 20: w ≈ 2.490    b ≈ -1.011    MSE ≈ 0.112
+step 50: w ≈ 2.508    b ≈ -1.043    MSE ≈ 0.111
+</code></pre>
+<p>在种子 42 下的最终打印摘要：</p>
+<pre><code class="language-text">--- Linear fit via gradient descent ---
+estimated w=2.5083, b=-1.0433 (true ~ 2.5, -1.0)
+final MSE=0.1108
+</code></pre>
+<p>斜率很接近地恢复了 <code>2.5</code>。截距落在 <code>-1.04</code> 附近，略偏离 <code>-1.0</code>，因为有限的噪声样本具有非零均值。残留的 MSE 接近 <code>0.111</code>，主要来自噪声的方差。在 <code>noise_std = 0.35</code> 时，即便完美恢复真实直线，在大样本上仍会留下接近 <code>0.35^2 = 0.1225</code> 的 MSE。落到 <code>0.11</code> 附近，说明优化器完成了它的工作。把 MSE 压到零，意味着去拟合噪声；一条两参数直线在 80 个点上既做不到、也不应当做到这一点。</p>
+<pre><code class="language-text">y
+^
+|                 *  *
+|              *    *
+|           *  *  *
+|        *   *
+|     *  *
+|   * *
+| *
++-----------------------&gt; x
+ -2                    2
+
+拟合直线：  ŷ ≈ 2.508 x - 1.043
+真实直线：  y  = 2.500 x - 1.000
+</code></pre>
+<p><code>plot_scatter_with_line</code> 把 80 个带噪声的点与拟合直线叠在一起。<code>plot_curve</code> 绘制 MSE 随步数的变化。你应当看到早期从大约 <code>9.8</code> 迅速降到 <code>0.2</code> 以下，然后是一段靠近 <code>0.11</code> 的长而平坦的尾巴。</p>
+<h3 id="section-30">第一次成功运行之后可以改什么</h3>
+<p>按前言的建议，一次只改一个设置。</p>
+<ol>
+<li>把碗形学习率设为 <code>0.01</code>。路径仍然到达最小值，但更慢。35 步之后的损失仍会明显高于零。</li>
+<li>把碗形学习率设为 <code>0.6</code>。观察损失。若它增大或振荡，说明你越过了目标。</li>
+<li>把 <code>noise_std</code> 设为 <code>0.0</code>。直线拟合应当把 <code>w</code> 与 <code>b</code> 恢复到极其接近 <code>2.5</code> 与 <code>-1.0</code>，最终 MSE 应当接近零。</li>
+<li>把 <code>noise_std</code> 设为 <code>1.0</code>。拟合出的斜率与截距会离真值更远，残留 MSE 也会增大。</li>
+<li>通过编辑 <code>fit_line_gd</code>，让直线拟合从 <code>w = 10</code>、<code>b = 10</code> 出发。在这个学习率下，运行仍可能收敛，但早期损失会很大。若你同时提高学习率，起点可能变得不稳定。</li>
+</ol>
+<p>每一次实验都是本章语言中的一句话：曲率、步长、噪声与初始化。</p>
+<h2 id="section-31">常见错误</h2>
+<p><strong>点积长度不匹配。</strong> 长度为 3 的权重向量不能与长度为 2 的特征向量做点积。混合之前先打印形状。</p>
+<p><strong>矩阵乘法顺序对调。</strong> <code>X @ W</code> 与 <code>W @ X</code> 回答的是不同问题。对一批按行排列的样本，样本在前：<code>(batch, in) @ (in, out)</code>。</p>
+<p><strong>忘记因子 2，或忘记因子 1/n。</strong> 若有限差分核对与你的解析梯度相差一个因子 2，或相差一个因子 <code>n</code>，你几乎肯定丢掉了其中一个常数。实验把两者都保留了。</p>
+<p><strong>残差符号写反。</strong> 实验使用 <code>residual = prediction - target</code>。若你写成 <code>target - prediction</code> 并沿用同一更新公式，你就会沿损失上升。</p>
+<p><strong>用梯度本身更新，而不是沿梯度反方向更新。</strong> 下降是 <code>w - lr * grad</code>。加号是上升，对拟合这条直线来说，这是错误的符号。</p>
+<p><strong>从另一个问题照搬学习率。</strong> <code>0.15</code> 在实验的碗上有效。它并不是普适常数。当新模型爆炸时，先试更小的学习率，再去改写结构。</p>
+<p><strong>记录历史时发生别名。</strong> 在碗形循环中，没有 <code>.copy()</code> 的 <code>path.append(w)</code> 会保存引用。循环结束后，每一项都显示最终的 <code>w</code>。当你给一个稍后还会被改写的数组拍快照时，请复制。</p>
+<p><strong>指望 MSE 在带噪声的数据上到达零。</strong> 残留损失接近噪声方差就是成功。在带噪声的标签上得到零训练损失，常常是模型正在拟合噪声的警告。</p>
+<p><strong>把梯度当作概率。</strong> 梯度是一个斜率向量。概率语言属于噪声模型与分类分数。</p>
+<p><strong>比较多次运行时跳过随机种子。</strong> 没有 <code>set_seed(42)</code>，合成的 <code>y</code> 值会改变，你打印出的 <code>w</code> 与 <code>b</code> 也不会与本章一致。</p>
+<pre class="mermaid">flowchart TD
+  bug[训练看起来不对] --> lossQ{损失是否下降？}
+  lossQ -->|上升| sign[检查残差符号与更新符号]
+  lossQ -->|NaN 或爆炸| lr[减小学习率并检查尺度]
+  lossQ -->|下降后停在高处| noise[把残留损失与噪声水平比较]
+  lossQ -->|形状错误| shapes[打印每一个数组的形状]
+  sign --> recheck[用手重新计算一个梯度]
+  lr --> recheck
+  noise --> recheck
+  shapes --> recheck
+</pre>
+<h2 id="section-32">练习</h2>
+<p>先在纸上完成这些练习，再用 Python 作为核对工具。若你想留下个人记录，可以把解答放到 <code>exercises/</code>。</p>
+<ol>
+<li><p><strong>向量算术。</strong> 设 <code>p = [2, -1, 4]</code>，<code>q = [0, 3, -2]</code>。计算 <code>p + q</code>、<code>p - q</code>、<code>3p</code>、<code>p · q</code> 与 <code>||p||</code>。然后写一段五行的 Python 片段，打印同样的五个结果。</p>
+</li>
+<li><p><strong>矩阵乘积。</strong> 设 <code>A</code> 是 <code>(2, 3)</code> 矩阵，两行分别为 <code>[2, 0, 1]</code> 与 <code>[1, -1, 3]</code>；设 <code>B</code> 是 <code>(3, 2)</code> 矩阵，三行分别为 <code>[1, 2]</code>、<code>[0, 1]</code> 与 <code>[4, 0]</code>。用手算 <code>A B</code>。写出 <code>A</code>、<code>B</code> 与 <code>A B</code> 的形状。解释为什么 <code>B A</code> 没有定义。</p>
+</li>
+<li><p><strong>碗上的偏导数。</strong> 对 <code>L(w0, w1) = (w0 - 1)^2 + 2 (w1 + 0.5)^2</code>，计算在 <code>(0, 0)</code> 与 <code>(1, -0.5)</code> 处的梯度。从 <code>(0, 0)</code> 出发，取学习率 <code>0.2</code>，走一步梯度下降。报告新的点与新的损失。</p>
+</li>
+<li><p><strong>链式法则：展开与因式。</strong> 设 <code>y = (2x - 5)^2</code>。用三种方式计算 <code>x = 4</code> 处的 <code>dy/dx</code>：展开平方、用 <code>u = 2x - 5</code> 应用链式法则、以及用 <code>h = 0.001</code> 估计有限差分。确认三个答案一致。</p>
+</li>
+<li><p><strong>手算 MSE。</strong> 四个残差是 <code>[0.2, -0.4, 0.0, 0.6]</code>。计算 MSE。然后假设加入第五个残差 <code>2.0</code>。重新计算 MSE，并用一两句话解释平均值为何跳升。</p>
+</li>
+<li><p><strong>一步线性回归。</strong> 使用三个点的玩具数据集：<code>(x, y) = (0, -1)</code>、<code>(1, 1)</code>、<code>(2, 4)</code>。从 <code>w = 0</code>、<code>b = 0</code> 出发。用实验中的公式计算三个残差、MSE、<code>dL/dw</code> 与 <code>dL/db</code>。取学习率 <code>0.1</code>，走一步。</p>
+</li>
+<li><p><strong>实验。</strong> 运行 <code>python -m code.ch01_math_warmup.main</code>。然后只把直线拟合的学习率从 <code>0.08</code> 改成 <code>0.01</code> 并重新运行。记录最终的 <code>w</code>、<code>b</code> 与 MSE。解释为什么 120 步可能不再足够。</p>
+</li>
+<li><p><strong>梯度核对。</strong> 写一个短函数，用有限差分估计 <code>bowl_grad</code>，在每个坐标上使用 <code>h = 1e-5</code>。在 <code>[-2, 2]</code> 与 <code>[0.3, -0.7]</code> 处，把它与解析的 <code>bowl_grad</code> 比较。报告你观察到的最大绝对差。</p>
+</li>
+</ol>
+<h2 id="section-33">小结</h2>
+<p>机器学习训练就是算术加上记账。向量存放特征与参数。矩阵存放批量与权重表。矩阵乘法把特征混合成预测。损失把预测与目标变成一个标量。偏导数汇集成梯度。链式法则穿过复合运算构建这个梯度。梯度下降一步接一步地减去学习率乘以梯度。</p>
+<p>第 01 章实验让这些句子变得具体。一次标量链式计算得到 <code>dy/dx = 42</code>。一只二次碗从损失 <code>21.5</code> 降到几乎为零。一条真实斜率为 <code>2.5</code>、截距为 <code>-1</code> 的带噪声直线，被恢复到接近 <code>2.508</code> 与 <code>-1.043</code>，残留 MSE 接近噪声底。这些数字中的每一个，都来自你现在可以亲手重算的公式。</p>
+<p>请从本章带走三个习惯。打印形状。当你自己写出一个梯度时，用有限差分核对一次。一次只改一个超参数，并在看图之前先预测图像会怎样。</p>
+<h2 id="numpy">第 02 章预告：NumPy</h2>
+<p>第 02 章会把本章的列表与手写循环变成 NumPy 数组。你将创建数组，读取它们的形状与 dtype，对它们切片，并使用广播，使得 <code>w * x + b</code> 能在一个表达式里作用于整个数据集。你还会用向量化形式重写线性回归，那与 <code>linear_mse</code> 和 <code>linear_grads</code> 是同一套数学，只是用数组运算来表达。</p>
+<p>心智模型保持不变。形状为 <code>(80,)</code> 的 NumPy 数组仍然是 80 个数字组成的向量。矩阵乘积仍然是一张点积表。梯度下降仍然是一个减去 <code>learning_rate * gradient</code> 的循环。NumPy 让循环更短、更快，并为第 03 章的 PyTorch 张量铺路；在那里，同样的数组会获得自动梯度，以及可选的 GPU 放置。</p>
+<p>当你打开第 02 章时，请把 <code>code/ch01_math_warmup/main.py</code> 放在手边。下一实验里几乎每一种 NumPy 模式，都已经在这里以缩小版出现：<code>np.array</code>、<code>np.linspace</code>、<code>np.mean</code>、<code>np.dot</code>、<code>np.random.normal</code>，以及对整个数组的逐元素算术。</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#01">第 01 章 — 机器学习数学热身</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">学习目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">动机</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">向量</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">加法与缩放</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">点积</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">长度与方向</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">数据集作为向量的堆叠</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">矩阵与矩阵乘法</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">矩阵乘向量</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">矩阵乘矩阵</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么矩阵乘法是主力运算</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">导数与偏导数</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">从第一性原理得到数值斜率</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">你真正会用到的求导规则</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">偏导数</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">链式法则</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">实验中的标量演示，用手算完成</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">穿过平方残差的链式法则</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">均方误差使用同一条链，再取平均</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">梯度下降</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">一维图像</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">实验中的碗：前两步手算</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">学习率</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">损失背后的概率直觉</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">残差即噪声</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">均方误差</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">实验代码的完整走读</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">链式法则演示</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">碗形损失、梯度与下降</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#mse">合成直线、MSE 与拟合</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">第一次成功运行之后可以改什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">练习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#02-numpy">第 02 章预告：NumPy</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

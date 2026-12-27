@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 14 章 — 循环神经网络 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>第 14 章 — 循环神经网络</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">第 14 章 — 循环神经网络</h1>
+<blockquote class="blockquote">
+<p>配套代码：<code>code/ch14_rnn/main.py</code><br />
+从仓库根目录运行：<code>python -m code.ch14_rnn.main</code></p>
+</blockquote>
+<h2 id="section-1">学习目标</h2>
+<p>学完本章后，你应当能够：</p>
+<ul>
+<li>解释为什么前馈网络不适合有序序列</li>
+<li>写出 Elman RNN 循环，并沿时间展开它</li>
+<li>在短数值序列上亲手追踪隐藏状态</li>
+<li>通过沿时间步循环，在 PyTorch 中构建微型 RNN 分类器</li>
+<li>训练首词元记忆任务，并阅读隐藏状态轨迹</li>
+<li>测量早期步骤梯度如何随序列长度增长而缩小</li>
+<li>说出促成第 15 章带门单元的实际局限</li>
+</ul>
+<h2 id="section-2">如何学习本章</h2>
+<pre class="mermaid">flowchart LR
+  read[阅读循环与展开] --> hand[追踪标量隐藏状态]
+  hand --> run[运行第 14 章实验]
+  run --> grads[检查梯度消失表]
+  grads --> task[训练首词元记忆]
+  task --> exercises[完成练习]
+</pre>
+<p>先读图。然后运行实验。然后改一个设置：序列长度、隐藏大小，或梯度演示中使用的循环尺度。在重新运行之前，先预测新数字。</p>
+<hr />
+<h2 id="section-3">1. 动机：顺序就是信息</h2>
+<p>一袋像素可以描述一张静止图像。一袋词元无法描述一个句子、一条传感器轨迹，或一条价格路径。在那些问题中，观察的<strong>顺序</strong>携带意义。</p>
+<p>考虑三条带符号脉冲的短序列：</p>
+<pre><code class="language-text">A:  +1, -1, -1, +1
+B:  -1, +1, +1, -1
+C:  +1, +1, -1, -1
+</code></pre>
+<p>若你对每条序列排序，A 与 B 变得相同。任何忽略顺序的模型都会把它们当作同一对象。序列模型保持运行摘要，使“什么先来”在结束时仍然可以要紧。</p>
+<p>第 09 章的多层感知机（MLP）期望固定长度向量。你可以把长度为 T 的序列展平成 T 个特征，但那种设计有三项代价：</p>
+<ol>
+<li>输入宽度被粘在某一个 T 上。更长的流需要新网络。</li>
+<li>第一个位置与最后一个位置使用无关权重，因此模型无法复用在时间上滑动的局部模式。</li>
+<li>即使底层规则在每一步相同，参数仍随 T 增长。</li>
+</ol>
+<p>循环神经网络（RNN）保持一个<strong>隐藏状态</strong>，并在每个时间索引施加<strong>同一单元</strong>。序列长度变成循环上界，参数量保持恒定。</p>
+<pre><code class="language-text">time:     t=1        t=2        t=3        t=T
+input:    x_1        x_2        x_3   ...  x_T
+            |          |          |          |
+cell:     [RNN] ---&gt; [RNN] ---&gt; [RNN] ---&gt; [RNN]
+            |          |          |          |
+hidden:   h_1        h_2        h_3        h_T
+                                              |
+                                           readout
+</code></pre>
+<p>隐藏状态是网络的工作记忆。在步骤 t，它把新输入 x_t 与上一摘要 h_ 混合。最后一步之后，线性头部读取 h_T，并产生类别分数、回归值，或下一词元分布。</p>
+<p>本章使用故意很小的玩具：<strong>首词元记忆</strong>。每条序列是 +1 与 -1 脉冲流。当且仅当第一个脉冲是 +1 时，标签为 1。后续脉冲是干扰项。成功的唯一方式，是把第一个比特携带过剩余步骤。</p>
+<pre class="mermaid">flowchart TD
+  x1["x_1 = 第一个脉冲，标签比特"] --> h1[h_1 存储该比特]
+  x2["x_2 干扰项"] --> h2[h_2 必须保住该比特]
+  x3["x_3 干扰项"] --> h3[h_3 必须保住该比特]
+  xt["x_T 干扰项"] --> hT[h_T 仍持有该比特]
+  h1 --> h2 --> h3 --> hT --> y["由 h_T 得到类别"]
+</pre>
+<p>若隐藏状态忘记 x_1，准确率会朝随机猜测（50%）下降。这种失败模式是本章稍后梯度消失演示的教学要点。</p>
+<hr />
+<h2 id="section-4">2. 作为张量的序列</h2>
+<p>PyTorch 把一批序列存储为三维张量。野外出现两种布局约定：</p>
+<table class="table">
+<thead>
+<tr>
+<th>布局</th>
+<th>形状</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>batch-first</td>
+<td><code>(B, T, F)</code></td>
+<td>批次、时间、特征</td>
+</tr>
+<tr>
+<td>time-first</td>
+<td><code>(T, B, F)</code></td>
+<td>时间、批次、特征</td>
+</tr>
+</tbody>
+</table>
+<p>本书处处使用 <strong>batch-first</strong>。批次大小 32、长度 12 的单条标量流是 <code>(32, 12, 1)</code>。</p>
+<pre><code class="language-text">batch index 0:  [ x_1 | x_2 | x_3 | ... | x_T ]   每个 x_t 有 F 个数
+batch index 1:  [ x_1 | x_2 | x_3 | ... | x_T ]
+...
+batch index B-1
+</code></pre>
+<p>变长批次需要填充与掩码。本章实验让每条序列长度相同，好让你聚焦循环本身。第 04 章已经把填充当作数据准备想法讲过；这里序列是合成且均匀的。</p>
+<p>训练前有用的形状检查：</p>
+<ul>
+<li><code>x.shape == (batch, seq_len, input_size)</code></li>
+<li><code>h.shape == (batch, hidden_size)</code></li>
+<li>展开之后，<code>hidden_trace.shape == (batch, seq_len, hidden_size)</code></li>
+<li>分类 logits：<code>(batch, n_classes)</code></li>
+</ul>
+<p>把那些形状打印一次。大多数 RNN 错误是沉默的形状错误。</p>
+<hr />
+<h2 id="elman">3. Elman 循环</h2>
+<p>经典 Elman RNN 单元是：</p>
+<pre><code class="language-text">h_t = tanh(W_xh x_t + W_hh h_{t-1} + b)
+</code></pre>
+<p>用行批次张量写成矩阵形式：</p>
+<ul>
+<li><code>x_t</code> 形状为 <code>(B, F)</code></li>
+<li><code>h_{t-1}</code> 形状为 <code>(B, H)</code></li>
+<li><code>W_xh</code> 映射 <code>F -&gt; H</code></li>
+<li><code>W_hh</code> 映射 <code>H -&gt; H</code></li>
+<li><code>h_t</code> 形状为 <code>(B, H)</code></li>
+</ul>
+<p>双曲正切把每个坐标压进 <code>(-1, 1)</code>。这防止状态在单一步骤上爆炸，也造成稍后削弱梯度的饱和。</p>
+<p>一步的 ASCII 视图：</p>
+<pre><code class="language-text">          x_t ----+
+                  |
+                  v
+               [ W_xh ]
+                  |
+h_{t-1} --&gt; [ W_hh ] --+--&gt;  + b  --&gt; tanh --&gt; h_t
+                       |
+                       +
+</code></pre>
+<p>同一组权重在每个 t 被复用。这种复用叫做<strong>跨时间的权重共享</strong>。它是卷积跨空间共享核的序列类比。</p>
+<h3 id="section-5">3.1 初始隐藏状态</h3>
+<p>循环需要起始记忆。通常选择是零：</p>
+<pre><code class="language-text">h_0 = 0
+</code></pre>
+<p>零表示“尚无证据”。你也可以把 h_0 学成参数。第 14 章实验使用零，使展开打印保持易读。</p>
+<h3 id="section-6">3.2 读出风格</h3>
+<p>不同任务以不同方式取用隐藏轨迹：</p>
+<pre class="mermaid">flowchart TB
+  subgraph many_to_one [多对一]
+    a1[h_1] --> a2[h_2] --> aT[h_T] --> y1[一个标签]
+  end
+  subgraph many_to_many [对齐的多对多]
+    b1[h_1] --> yb1[y_1]
+    b2[h_2] --> yb2[y_2]
+    bT[h_T] --> ybT[y_T]
+  end
+  subgraph last_token [语言模型风格]
+    c1[h_1] --> yc1[下一词元]
+    c2[h_2] --> yc2[下一词元]
+  end
+</pre>
+<p>首词元记忆任务是多对一：只有 h_T 喂给分类器。字符级语言模型是多对多：每个 h_t 预测下一个字符。</p>
+<h3 id="section-7">3.3 深层与双向堆叠</h3>
+<p>你可以堆叠单元，使第 1 层的隐藏序列变成第 2 层的输入序列。你也可以反向运行第二个 RNN，并拼接两个隐藏状态。那些扩展帮助大型语言与语音系统。实验保持一层前向，使展开保持可见。</p>
+<hr />
+<h2 id="section-8">4. 亲手展开</h2>
+<p>展开意味着把循环写成一串普通层，每个时间步一层，权重共享。</p>
+<p>取实验中的标量演示：</p>
+<pre><code class="language-text">w_xh = 0.9,  w_hh = 0.6,  b = 0.05,  h_0 = 0
+x = [0.8, -0.3, 0.5, 0.1, -0.6]
+</code></pre>
+<p>步骤 t=1：</p>
+<pre><code class="language-text">pre_1 = 0.9*0.8 + 0.6*0.0 + 0.05 = 0.77
+h_1   = tanh(0.77) ≈ 0.6469
+</code></pre>
+<p>步骤 t=2：</p>
+<pre><code class="language-text">pre_2 = 0.9*(-0.3) + 0.6*0.6469 + 0.05 ≈ 0.1682
+h_2   = tanh(0.1682) ≈ 0.1666
+</code></pre>
+<p>实验打印每一步。运行之后，检查你的手算是否匹配前两行。其余行是同一套算术，只是换了新的 x_t 与上一 h。</p>
+<pre><code class="language-text">t |   x_t |    pre |     h_t
+--+-------+--------+--------
+0 |       |        |  0.0000
+1 | +0.80 | +0.770 | +0.6469
+2 | -0.30 | +0.168 | +0.1666
+3 | +0.50 | +0.600 | +0.5370
+4 | +0.10 | +0.462 | +0.4319
+5 | -0.60 | -0.231 | -0.2269
+</code></pre>
+<p>注意负输入可以把状态拉过零。隐藏值是有泄漏的摘要：近期输入占主导，更早输入只有在 <code>w_hh</code> 与 tanh 局部斜率让它们存活时才会留下。</p>
+<pre class="mermaid">flowchart LR
+  h0((h0=0)) --> s1[步骤 1]
+  x1[x1=0.8] --> s1
+  s1 --> h1((h1=0.65))
+  h1 --> s2[步骤 2]
+  x2[x2=-0.3] --> s2
+  s2 --> h2((h2=0.17))
+  h2 --> s3[步骤 3]
+  x3[x3=0.5] --> s3
+  s3 --> h3((h3=0.54))
+</pre>
+<p>展开也说明为什么穿过 RNN 的反向传播叫做 <strong>BPTT</strong>（沿时间反向传播）。计算图是一条长链。梯度从末端损失出发，穿过 h_T、h_、...，回到 h_1 与每一个 x_t。</p>
+<pre><code class="language-text">loss
+ ^
+ |  readout
+h_T &lt;--- h_{T-1} &lt;--- h_{T-2} &lt;--- ... &lt;--- h_1 &lt;--- h_0
+ ^         ^           ^                    ^
+x_T       x_{T-1}     x_{T-2}              x_1
+</code></pre>
+<p>每条反向箭头乘以一个局部雅可比。一长串雅可比乘积，就是梯度消失与梯度爆炸的来源。</p>
+<hr />
+<h2 id="pytorch">5. PyTorch 中的手工单元</h2>
+<p>实验用两个线性映射实现该单元：</p>
+<pre><code class="language-python">class ManualRNNCell(nn.Module):
+def __init__(self, input_size, hidden_size):
+    super().__init__()
+    self.input_to_hidden = nn.Linear(input_size, hidden_size, bias=True)
+    self.hidden_to_hidden = nn.Linear(hidden_size, hidden_size, bias=False)
+
+def forward(self, x_t, h_prev):
+    return torch.tanh(self.input_to_hidden(x_t) + self.hidden_to_hidden(h_prev))
+</code></pre>
+<p><code>nn.Linear</code> 已经存储权重矩阵与可选偏置。把输入到隐藏与隐藏到隐藏拆开，使循环可读。隐藏到隐藏映射省略偏置，因为输入映射已经有一个。</p>
+<p>分类器展开该单元：</p>
+<pre><code class="language-python">h = x.new_zeros(batch, hidden_size)
+for t in range(seq_len):
+    h = cell(x[:, t, :], h)
+logits = head(h)
+</code></pre>
+<p>这个循环就是整个序列模型。<code>nn.RNN</code> 把同一套数学打包进融合内核。自己写循环是正确的第一次实现：你可以在每个 t 打印 <code>h</code>，插入断点，或换入自定义单元。</p>
+<pre class="mermaid">sequenceDiagram
+  participant X as 输入批次
+  participant C as ManualRNNCell
+  participant H as 隐藏状态
+  participant Y as 线性头部
+  X->>H: h = zeros
+  loop t = 1 到 T
+    X->>C: x[:, t, :]
+    H->>C: h_prev
+    C->>H: h_t = tanh(...)
+  end
+  H->>Y: h_T
+  Y->>Y: logits
+</pre>
+<p>把隐藏状态保持在前向传播内部。不要把它作为跨批次存活的 Python 属性存在模块上，除非你有意实现有状态流式处理。意外残留的状态会把一个批次的信息泄漏到下一个批次。</p>
+<hr />
+<h2 id="section-9">6. 首词元记忆任务</h2>
+<p>实验构建长度为 12 的序列。每一步独立取 +1 或 -1。当第一步是 +1 时标签等于 1，否则为 0。</p>
+<pre><code class="language-text">sequence:  -1, +1, -1, -1, +1, +1, -1, +1, -1, +1, -1, +1
+label:     0     因为第一个词元是 -1
+</code></pre>
+<p>只看最后一个词元的模型得分接近随机猜测。对整条序列取平均的模型也得分接近随机猜测，因为干扰项会冲掉第一个比特。记忆是必需的。</p>
+<pre class="mermaid">flowchart TD
+  gen[采样 +/-1 脉冲] --> lab["若第一个脉冲是 +1，标签 = 1"]
+  lab --> split[训练与测试张量]
+  split --> rnn[展开的 RNN]
+  rnn --> ce[对最后隐藏状态做交叉熵]
+  ce --> acc[测试准确率]
+</pre>
+<p>实验使用的训练细节：</p>
+<table class="table">
+<thead>
+<tr>
+<th>设置</th>
+<th>取值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列长度</td>
+<td>12</td>
+</tr>
+<tr>
+<td>训练 / 测试规模</td>
+<td>640 / 160</td>
+</tr>
+<tr>
+<td>隐藏大小</td>
+<td>16</td>
+</tr>
+<tr>
+<td>批次大小</td>
+<td>32</td>
+</tr>
+<tr>
+<td>优化器</td>
+<td>Adam, lr = 0.01</td>
+</tr>
+<tr>
+<td>epoch</td>
+<td>35</td>
+</tr>
+<tr>
+<td>梯度裁剪</td>
+<td>最大范数 1.0</td>
+</tr>
+</tbody>
+</table>
+<p>在典型 CPU 运行中，网络有若干轮停在随机猜测附近，然后跳到完美测试准确率。这种延迟跳跃在记忆任务上很常见：循环权重必须先发现一条保住第一个比特的路径。</p>
+<p>训练之后，实验打印一条测试序列每一步的平均绝对隐藏激活。你应当看见状态在干扰尾巴中保持活跃。分类器只需要 h_T，然而每一个更早的 h_t 都是把比特向前携带的路径的一部分。</p>
+<h3 id="rnn">6.1 为什么这个任务属于 RNN 章节</h3>
+<p>任务故意是合成的。真实序列问题同时藏着许多困难：分词、变长、类别不平衡与标签噪声。首词元记忆隔离一项技能：<strong>让一个比特跨时间存活</strong>。第 15 章用更长长度复用同一生成器，使 RNN 与 LSTM 面对完全相同的规则。</p>
+<h3 id="section-10">6.2 多对一训练循环</h3>
+<p>训练步骤与较早章节匹配：</p>
+<ol>
+<li>把批次移到所选设备。</li>
+<li>清空梯度。</li>
+<li>前向穿过展开与头部。</li>
+<li>计算交叉熵。</li>
+<li>反向传播。</li>
+<li>裁剪全局梯度范数。</li>
+<li>优化器步进。</li>
+</ol>
+<p>裁剪在这里比在浅层 MLP 中更重要。一次突然的大循环梯度，可以把隐藏动力学推进饱和，之后学习停滞。</p>
+<hr />
+<h2 id="section-11">7. 沿时间反向传播</h2>
+<p>令 L 为依赖于 h_T 的损失。对早期隐藏状态的梯度是一个乘积：</p>
+<pre><code class="language-text">dL/dh_t = (dL/dh_T) * (dh_T/dh_{T-1}) * ... * (dh_{t+1}/dh_t)
+</code></pre>
+<p>每个因子 <code>dh_{k}/dh_{k-1}</code> 是单元的雅可比。对标量循环 <code>h_k = tanh(w_hh h_{k-1} + w_xh x_k + b)</code>，局部导数是：</p>
+<pre><code class="language-text">dh_k / dh_{k-1} = (1 - h_k^2) * w_hh
+</code></pre>
+<p>因为 tanh(z) 的导数是 <code>1 - tanh(z)^2</code>。立刻得到两个事实：</p>
+<ol>
+<li>若 <code>|w_hh|</code> 很小，每个因子都很小，乘积缩向零。</li>
+<li>若 <code>|h_k|</code> 接近 1，则 <code>1 - h_k^2</code> 接近 0，因子再次缩小。</li>
+</ol>
+<p>第二个事实是<strong>饱和</strong>。自信的隐藏状态可以阻断学习，即使循环权重并不微小。</p>
+<pre><code class="language-text">乘积长度 = T - t
+
+若每个因子的量级 r &lt; 1：
+    梯度量级 ~ r^(T-t)
+
+T-t = 4   且 r = 0.5  -&gt;  0.0625
+T-t = 16  且 r = 0.5  -&gt;  约 1.5e-5
+T-t = 32  且 r = 0.5  -&gt;  约 2e-10
+</code></pre>
+<p>相反的失败是梯度爆炸：若因子大于 1，乘积随长度增长。梯度爆炸产生 NaN 或狂野更新。梯度消失产生更安静的失败：损失几乎不动，早期输入从未收到有用的教学信号。</p>
+<pre class="mermaid">flowchart TD
+  loss[最后一步的损失] --> jT[T 处的雅可比]
+  jT --> jT1[T-1 处的雅可比]
+  jT1 --> dots[...]
+  dots --> j1[步骤 1 的雅可比]
+  j1 --> early[早期输入上的梯度]
+  jT -.->|许多因子的乘积| early
+</pre>
+<h3 id="section-12">7.1 实验测量什么</h3>
+<p>梯度消失演示构建一个全新手工单元，把循环权重缩小，喂入随机序列，并把损失设为最后隐藏状态的平方 L2 范数。<code>backward()</code> 之后，它读取 <code>x.grad</code>。</p>
+<p>它报告两个范数：</p>
+<ul>
+<li><code>||dL/dx_0||</code> — 第一个输入仍能多强地改变损失</li>
+<li><code>||dL/dx_{T-1}||</code> — 最后一个输入能多强地改变损失</li>
+</ul>
+<p>循环尺度为 0.45 时，一次代表性 CPU 运行看起来像这样：</p>
+<pre><code class="language-text">T= 4   ratio ||dL/dx_0|| / ||dL/dx_T||  ~  5.9e-02
+T= 8   ratio                             ~  1.9e-06
+T=12   ratio                             ~  2.9e-08
+T=16   ratio                             ~  6.5e-11
+T=24   ratio                             ~  7.2e-21
+T=32   ratio                             ~  4.1e-24
+</code></pre>
+<p>最后一步梯度保持在 0.1 到 1 的量级。第一步梯度塌缩。那张表就是“消失”的操作含义。</p>
+<pre><code class="language-text">gradient
+magnitude
+  ^
+  |  *                         last step stays large
+  |  *  *
+  |        *
+  |           *
+  |              *  .  .  .    first step falls off a cliff
+  +------------------------&gt; sequence length
+</code></pre>
+<p>演示使用未训练单元。训练可以通过让隐藏单元离开饱和、并学习保住选定方向的循环权重来改善这幅图。训练无法废除雅可比乘积结构。对普通 RNN 而言，更长的记忆仍然更难。</p>
+<h3 id="section-13">7.2 梯度爆炸与裁剪</h3>
+<p>若你把循环尺度提高到 1 以上并重新运行类似测量，早期梯度可能变得巨大。实验的训练循环以最大范数 1.0 调用 <code>clip_grad_norm_</code>。裁剪在整个梯度向量长度超过上限时对其重新缩放。它修不好梯度消失。它只防止一次爆炸步骤毁掉权重。</p>
+<pre class="mermaid">flowchart LR
+  raw[原始梯度向量] --> check{范数 > 上限?}
+  check -->|是| scale[重新缩放到最大范数]
+  check -->|否| keep[保持不变]
+  scale --> step[优化器步进]
+  keep --> step
+</pre>
+<h3 id="bptt">7.3 截断 BPTT</h3>
+<p>生产序列训练器有时每隔 K 步切断反向图。这种技巧叫做截断 BPTT。它限制内存与计算，也限制梯度能走多远。第 14 章实验使用完整 BPTT，因为 T 很小。当你稍后在长日志或音频窗口上训练时，记住截断这一想法。</p>
+<hr />
+<h2 id="section-14">8. 隐藏状态直觉</h2>
+<p>把 h_t 想成 x_1 ... x_t 的压缩素描。素描只有 H 个数，因此它无法存储原始过去。训练决定哪些事实存活。</p>
+<p>对首词元记忆，成功的素描表现得像闩锁：</p>
+<pre><code class="language-text">at t=1:  把 x_1 的符号写入 h 的某些坐标
+at t&gt;1:  忽略干扰项；保持闩住的符号
+at t=T:  把闩住的符号读进分类头
+</code></pre>
+<p>失败的素描表现得像短移动平均。干扰项覆盖第一个比特，h_T 与近期脉冲相关。</p>
+<p>训练之后你可以探测闩锁：</p>
+<ul>
+<li>只翻转测试序列的第一个词元，并确认预测类别翻转。</li>
+<li>翻转中间干扰项，并确认预测类别保持。</li>
+<li>在展开中途把隐藏状态置零，并确认准确率塌缩。</li>
+</ul>
+<p>这三次探测比单个准确率数字教得更多。</p>
+<pre><code class="language-text">原始：     +1, -1, +1, -1, -1, +1     预测应为 1
+翻转首位： -1, -1, +1, -1, -1, +1     预测应变为 0
+翻转中段： +1, -1, -1, -1, -1, +1     预测应保持 1
+</code></pre>
+<hr />
+<h2 id="section-15">9. 实验完整走读</h2>
+<p>运行：</p>
+<pre><code class="language-bash">python -m code.ch14_rnn.main
+</code></pre>
+<p>脚本打印五个阶段。</p>
+<h3 id="a">阶段 A — 标量展开</h3>
+<p>你应当看见 h_0 = 0 与五次更新。对照第 4 节确认 t=1 与 t=2。图 <code>outputs/scalar_unroll.png</code> 绘制隐藏值，包括起始零。</p>
+<h3 id="b">阶段 B — 梯度消失</h3>
+<p>读比值列。随着 T 增长，第一步梯度变得比最后一步梯度小许多个数量级。图 <code>outputs/vanishing_grads.png</code> 把两条范数曲线对长度列表的索引叠在一起。</p>
+<h3 id="c">阶段 C — 任务张量</h3>
+<p>实验打印 <code>train x=(640, 12, 1)</code> 以及一条带标签的示例序列。检查标签是否匹配第一个条目。</p>
+<h3 id="d">阶段 D — 训练日志</h3>
+<p>预期第 1 轮准确率接近随机猜测，然后上升。健康运行在这个短长度上达到测试准确率 1.000。若准确率停在 0.5 附近，检查学习率、种子，以及标签是否由第一个词元构建。</p>
+<h3 id="e">阶段 E — 隐藏轨迹</h3>
+<p>实验打印 <code>hidden shape=(1, 12, 16)</code> 以及每一步的平均绝对激活。图 <code>outputs/hidden_unit0.png</code> 显示单条测试序列上 h_t 的一个坐标随时间的变化。</p>
+<pre class="mermaid">flowchart TB
+  A[阶段 A：标量展开] --> B[阶段 B：梯度范数]
+  B --> C[阶段 C：构建记忆任务]
+  C --> D[阶段 D：训练分类器]
+  D --> E[阶段 E：检查 h_t]
+</pre>
+<p>实验使用的共享辅助函数：</p>
+<ul>
+<li><code>code.common.seed.set_seed</code>，用于可复现的脉冲与权重初始化</li>
+<li><code>code.common.device.get_device</code>，用于 CUDA 或 CPU 选择</li>
+<li><code>code.common.viz.plot_curve</code>，用于损失与隐藏状态图</li>
+</ul>
+<p>仓库根目录以与 <code>code/ch01_math_warmup/main.py</code> 相同的方式插入 <code>sys.path</code>，因此 <code>python -m code.ch14_rnn.main</code> 可以导入那些辅助函数。</p>
+<hr />
+<h2 id="nn.rnn">10. <code>nn.RNN</code> 以及何时使用它</h2>
+<p>一旦手工循环说得通，库模块就是便利：</p>
+<pre><code class="language-python">rnn = nn.RNN(input_size=1, hidden_size=16, batch_first=True)
+# x: (B, T, F)
+out, h_n = rnn(x)
+# out: (B, T, H)   hidden state at every step
+# h_n: (1, B, H)   last hidden state for a one-layer forward RNN
+</code></pre>
+<p>对这一配置，<code>out[:, -1, :]</code> 与 <code>h_n[0]</code> 匹配。优先使用 <code>batch_first=True</code>，使布局与本书其余部分匹配。</p>
+<p>在以下情况使用库模块：</p>
+<ul>
+<li>你想要快速的融合实现</li>
+<li>你需要堆叠层或层间 dropout</li>
+<li>你正在把 RNN 与其他库模块组合</li>
+</ul>
+<p>在以下情况保留手工循环：</p>
+<ul>
+<li>你正在学习循环</li>
+<li>你需要自定义单元</li>
+<li>你想在每一步记录门或中间值</li>
+</ul>
+<p>第 14 章实验保持手工，使展开就是你阅读的代码。</p>
+<hr />
+<h2 id="section-16">11. 影响记忆的设计选择</h2>
+<h3 id="section-17">隐藏大小</h3>
+<p>更大的隐藏状态可以存储更多事实，但它也增加参数，并可能过拟合微小玩具集。在记忆任务上从 16 起步。若闩锁失败，在改结构之前先试 32。</p>
+<h3 id="section-18">非线性</h3>
+<p><code>tanh</code> 是经典选择。<code>ReLU</code> RNN 存在，并且可以帮助某些长程任务，但它们也可能更容易爆炸，因为 ReLU 不做压缩。在你研究梯度消失时，停留在 <code>tanh</code>。</p>
+<h3 id="section-19">输入编码</h3>
+<p>实验喂入原始 +1/-1 标量。真实词元通常先穿过嵌入表（第 16 章）。循环数学保持不变：单元仍在每一步接收特征向量。</p>
+<h3 id="section-20">序列长度课程</h3>
+<p>一个实用技巧是先在短序列上训练，再增长 T。短阶段让闩锁形成，同时梯度仍能到达步骤 1。第 14 章实验使用固定长度 12，普通 RNN 可以解决它。第 15 章把同一任务加长，直到普通 RNN 停滞。</p>
+<pre class="mermaid">flowchart LR
+  short[训练 T=8] --> mid[训练 T=16]
+  mid --> long[训练 T=32]
+  long --> eval[在目标长度上评估]
+</pre>
+<hr />
+<h2 id="section-21">12. 常见错误</h2>
+<ol>
+<li><p><strong>错误的张量布局。</strong> 把 <code>(T, B, F)</code> 喂进 batch-first 循环，会悄悄把时间与批次混在一起。在第一轮之前打印 <code>x.shape</code>。</p>
+</li>
+<li><p><strong>跨批次复用隐藏状态。</strong> 若 <code>h</code> 存在模块上且未被重置，批次 2 会带着批次 1 的残留记忆起步。在 <code>forward</code> 内部初始化零。</p>
+</li>
+<li><p><strong>读取错误的时间索引。</strong> 对 batch-first 轨迹，最后状态是 <code>hidden[:, -1, :]</code>。使用 <code>hidden[:, 0, :]</code> 会从第一步分类，并忽略序列的其余部分。</p>
+</li>
+<li><p><strong>忘记 <code>h_0</code> 上的批次维。</strong> 形状为 <code>(H,)</code> 的隐藏向量，无法干净地加到形状为 <code>(B, H)</code> 的批次线性输出上。</p>
+</li>
+<li><p><strong>把随机猜测准确率解读为一次完成的运行。</strong> 在均衡二值记忆任务上，50% 意味着模型忽略第一个词元。在宣布结构不合格之前，训练更久或缩短 T。</p>
+</li>
+<li><p><strong>在长 T 上跳过梯度裁剪。</strong> 一次爆炸步骤可以把权重填满 NaN。先裁剪，再检查。</p>
+</li>
+<li><p><strong>假定 <code>nn.RNN</code> 只返回最后状态。</strong> 第一个返回值是完整的隐藏状态序列。解包两个输出。</p>
+</li>
+<li><p><strong>在一条序列内部打乱时间。</strong> 打乱样本是正确的。打乱一条样本的时间轴会毁掉任务。</p>
+</li>
+<li><p><strong>用不同序列长度比较模型。</strong> 第 15 章的比较只有在 RNN 与 LSTM 看见相同 T、相同划分与相同隐藏大小时才有意义。</p>
+</li>
+<li><p><strong>把梯度消失当作神秘错误。</strong> 它们是雅可比乘积。测量它们，然后决定是缩短 T、改初始化、裁剪，还是转向带门单元。</p>
+</li>
+</ol>
+<hr />
+<h2 id="section-22">13. 迷你参考卡</h2>
+<pre><code class="language-text">Elman 单元：    h_t = tanh(W_xh x_t + W_hh h_{t-1} + b)
+起始状态：      h_0 = 0
+批次优先 x：    (B, T, F)
+隐藏轨迹：      (B, T, H)
+多对一：        logits = Linear(h_T)
+BPTT：          沿链的 dh_t / dh_{t-1} 乘积
+局部斜率：      (1 - h_t^2) * W_hh     （标量 tanh 情形）
+裁剪：          若全局范数超过上限则缩放梯度
+实验任务：      当且仅当第一个脉冲为 +1 时 label = 1
+</code></pre>
+<p>实验模型的 ASCII 地图：</p>
+<pre><code class="language-text">x (B,12,1)
+|
++--&gt; t=1 cell --&gt; h1
++--&gt; t=2 cell --&gt; h2
++--&gt; ...
++--&gt; t=12 cell -&gt; h12 --&gt; Linear --&gt; 2 logits
+</code></pre>
+<hr />
+<h2 id="section-23">14. 练习</h2>
+<ol>
+<li><p>从第 4 节的标量展开重新计算 h_3。写出激活前值与 tanh 值。</p>
+</li>
+<li><p>把实验序列长度从 12 改成 20。重新运行。测试准确率是否保持很高？把结果与梯度表联系起来。</p>
+</li>
+<li><p>在梯度消失演示中，把 <code>recurrent_scale</code> 从 0.45 改成 0.9。描述比值列如何变化。</p>
+</li>
+<li><p>增加一个探针，翻转 32 条测试序列的第一个词元，并统计预测翻转的次数。</p>
+</li>
+<li><p>用 <code>nn.RNN(..., batch_first=True)</code> 替换手工展开，并在同一种子上匹配测试准确率。</p>
+</li>
+<li><p>去掉梯度裁剪，并把学习率提高到 0.1。记录损失是否保持有限。</p>
+</li>
+<li><p>对同一条测试序列，分别绘制未训练模型与已训练模型的平均 <code>|h_t|</code>。什么改变了？</p>
+</li>
+<li><p>构建第二个玩具任务，其标签依赖于<strong>最后</strong>一个词元。解释为什么普通 RNN 觉得这比首词元记忆更容易。</p>
+</li>
+<li><p>为 ReLU RNN 单元 <code>h_t = relu(W_xh x_t + W_hh h_{t-1})</code> 写出雅可比因子 <code>dh_t / dh_{t-1}</code>。该因子何时恰好为零？</p>
+</li>
+<li><p>为在每个时间步求和分类损失的多对多损失勾画 BPTT。额外梯度路径出现在哪里？</p>
+</li>
+<li><p>对输入大小 1、隐藏大小 16 与 2 类，统计 <code>ManualRNNCell</code> 加分类头的参数。与一个把 12 个输入经 16 单元隐藏层映射到 2 类的展平 MLP 比较。</p>
+</li>
+<li><p>实验给 NumPy、Python 与 PyTorch 设种子。若你在设种子之后只改批次打乱顺序，为什么两次运行仍可能不同？</p>
+</li>
+</ol>
+<hr />
+<h2 id="section-24">15. 小结</h2>
+<p>RNN 把隐藏状态跨时间携带，并在每一步复用一个单元。展开把该循环变成带共享权重的深链。首词元记忆任务让对这条链的需要变得具体：标签住在 t=1，分类器只读取 h_T。</p>
+<p>沿时间反向传播每一步乘一个雅可比。当那些因子小于一时，早期梯度消失。第 14 章实验把这种塌缩打印成长度对范数的表，然后在长度 12 的序列上训练手工 RNN。</p>
+<p>普通 RNN 对短流仍然有用，也可以作为基线。当有信息的步骤与读出之间的差距变大时，带门单元成为实用工具。第 15 章保持同一玩具规则，加长序列，并引入 LSTM。</p>
+<h2 id="section-25">通向第 15 章的桥</h2>
+<pre class="mermaid">flowchart LR
+  rnn[第 14 章 RNN 展开] --> vanish[梯度消失]
+  vanish --> lstm[第 15 章 LSTM 门与细胞状态]
+  lstm --> compare[同一记忆任务，更长的 T]
+</pre>
+<p>记住首词元生成器。下一章不改变规则。它改变必须服从该规则的单元。</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#14">第 14 章 — 循环神经网络</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">学习目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">如何学习本章</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1">1. 动机：顺序就是信息</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2">2. 作为张量的序列</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3-elman">3. Elman 循环</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#31">3.1 初始隐藏状态</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#32">3.2 读出风格</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#33">3.3 深层与双向堆叠</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4">4. 亲手展开</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#5-pytorch">5. PyTorch 中的手工单元</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#6">6. 首词元记忆任务</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#61-rnn">6.1 为什么这个任务属于 RNN 章节</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#62">6.2 多对一训练循环</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#7">7. 沿时间反向传播</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#71">7.1 实验测量什么</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#72">7.2 梯度爆炸与裁剪</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#73-bptt">7.3 截断 BPTT</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#8">8. 隐藏状态直觉</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#9">9. 实验完整走读</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#a">阶段 A — 标量展开</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#b">阶段 B — 梯度消失</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#c">阶段 C — 任务张量</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#d">阶段 D — 训练日志</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#e">阶段 E — 隐藏轨迹</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#10">10.  以及何时使用它</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#11">11. 影响记忆的设计选择</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">隐藏大小</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">非线性</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">输入编码</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">序列长度课程</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#12">12. 常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#13">13. 迷你参考卡</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#14">14. 练习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#15">15. 小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#15">通向第 15 章的桥</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 03 — PyTorch Tensors · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 03 — PyTorch Tensors</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-03-pytorch-tensors">Chapter 03 — PyTorch Tensors</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch03_tensors/main.py</code><br />
+Run from the repository root: <code>python -m code.ch03_tensors.main</code></p>
+</blockquote>
+<p>Chapter 01 built the math vocabulary: vectors, matrices, derivatives, and the chain rule. Chapter 02 put that vocabulary into NumPy arrays. This chapter moves the same ideas onto <strong>PyTorch tensors</strong>, the objects later chapters will train, batch, and send through neural networks.</p>
+<p>A tensor looks like a NumPy array on purpose. The difference that matters for learning is that a tensor can live on a GPU, remember how it was computed, and report gradients after a backward pass. Those three abilities sit under every training loop in this book.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After this chapter you should be able to:</p>
+<ul>
+<li>Create tensors from Python lists, ranges, random draws, and NumPy arrays</li>
+<li>Read and change <code>shape</code>, <code>dtype</code>, and <code>device</code></li>
+<li>Index, slice, and mask tensors with the same habits you used in NumPy</li>
+<li>Predict the result of a broadcasted operation and check it against NumPy</li>
+<li>Convert between NumPy arrays and CPU tensors without accidental shared writes</li>
+<li>Mark parameters with <code>requires_grad=True</code> and call <code>.backward()</code> on a scalar loss</li>
+<li>Draw the computation graph for a short expression and label leaf tensors</li>
+<li>Explain why gradients accumulate and why a training step clears <code>.grad</code></li>
+<li>Recognize in-place writes that break backward</li>
+<li>Fit a linear model with <strong>manual SGD</strong>: tensor math, autograd, and a hand-written update, with no <code>nn.Module</code> and no <code>torch.optim</code></li>
+</ul>
+<h2 id="motivation-why-tensors-exist">Motivation: Why Tensors Exist</h2>
+<p>A NumPy linear fit already works. Chapter 02 can estimate a slope and intercept with vectorized arithmetic. Training still asks for one extra job that grows expensive as models deepen: after a prediction and a loss, each parameter needs a gradient.</p>
+<p>The training loop has four jobs:</p>
+<ol>
+<li>Compute a prediction from the current parameters</li>
+<li>Measure how wrong that prediction is</li>
+<li>Ask how each parameter contributed to the error</li>
+<li>Nudge the parameters a little in the direction that reduces the error</li>
+</ol>
+<p>You can derive every gradient by hand, as Chapter 01 did for a line. PyTorch instead records the forward computation and walks that record backward. That recording system is called <strong>autograd</strong>.</p>
+<pre class="mermaid">flowchart LR
+  data[Input tensors] --> fwd[Forward computation]
+  params[Parameters with requires_grad] --> fwd
+  fwd --> loss[Scalar loss]
+  loss --> bwd[loss.backward]
+  bwd --> grads[Parameter .grad buffers]
+  grads --> step[Manual SGD update]
+  step --> params
+</pre>
+<p>The rest of this chapter stays close to that loop: tensor mechanics first, then autograd, then a heater-calibration fit written entirely with tensors.</p>
+<h2 id="what-a-tensor-is">What a Tensor Is</h2>
+<p>A <strong>tensor</strong> is a multi-dimensional array of numbers with a fixed element type, stored on a chosen device. Rank is the number of axes:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Rank</th>
+<th>Everyday name</th>
+<th>Example shape</th>
+<th>Teaching use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>scalar</td>
+<td><code>()</code></td>
+<td>a single loss value</td>
+</tr>
+<tr>
+<td>1</td>
+<td>vector</td>
+<td><code>(90,)</code></td>
+<td>90 heater voltages</td>
+</tr>
+<tr>
+<td>2</td>
+<td>matrix</td>
+<td><code>(32, 4)</code></td>
+<td>a batch of 32 rows, 4 features</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3-D tensor</td>
+<td><code>(8, 16, 16)</code></td>
+<td>8 small grayscale images</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4-D tensor</td>
+<td><code>(8, 3, 16, 16)</code></td>
+<td>8 RGB images</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">scalar          vector                 matrix
+  3.5           [1.0, 2.0, 3.0]        [[1, 2, 3],
+                                        [4, 5, 6]]
+shape ()        shape (3,)             shape (2, 3)
+</code></pre>
+<p>Every tensor also carries metadata. NumPy users already know shape and dtype. PyTorch adds device and autograd fields:</p>
+<pre><code class="language-text">tensor
+├── data buffer          the numbers themselves
+├── shape / stride       how to walk those numbers
+├── dtype                float32, float64, int64, bool, ...
+├── device               cpu, cuda:0, ...
+├── requires_grad        whether autograd should track this value
+└── grad_fn / is_leaf    how this value was produced, if at all
+</code></pre>
+<pre class="mermaid">flowchart TB
+  T[torch.Tensor] --> S[shape / dtype / device]
+  T --> G[requires_grad]
+  T --> L[is_leaf and grad_fn]
+  S --> ops[indexing, reshape, matmul]
+  G --> graph[computation graph]
+  L --> graph
+</pre>
+<p>Print those fields whenever a later chapter throws a shape or device error. Most training bugs are metadata bugs.</p>
+<h2 id="creating-tensors">Creating Tensors</h2>
+<p>The lab starts with six constructors. Each one answers a different question: “I already have numbers,” “I need a blank slate,” “I need a regular grid,” or “I need noise.”</p>
+<pre><code class="language-python">from_list = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+zeros = torch.zeros(2, 3)
+ones = torch.ones(2, 3)
+sequence = torch.arange(0, 6, dtype=torch.float32).reshape(2, 3)
+grid = torch.linspace(-1.0, 1.0, steps=5)
+noise = torch.randn(2, 3)
+</code></pre>
+<p><code>torch.tensor(...)</code> copies the Python values you pass in and infers a dtype. Nested lists of floats become <code>float32</code> by default, which is the dtype this book uses for almost every trainable value. <code>torch.zeros</code> and <code>torch.ones</code> allocate filled buffers for accumulators, masks, and dummy batches.</p>
+<p><code>torch.arange</code> builds a half-open range. The lab casts it to <code>float32</code> and reshapes it into a <code>(2, 3)</code> table:</p>
+<pre><code class="language-text">arange(0, 6)  -&gt;  [0, 1, 2, 3, 4, 5]
+reshape(2, 3) -&gt;  [[0, 1, 2],
+                   [3, 4, 5]]
+</code></pre>
+<p><code>torch.linspace(-1.0, 1.0, steps=5)</code> includes both endpoints: <code>-1.0, -0.5, 0.0, 0.5, 1.0</code>. The heater dataset later uses the same constructor to place 90 voltages between <code>-2</code> and <code>2</code>. <code>torch.randn(2, 3)</code> draws from a standard normal distribution. Combined with <code>set_seed(42)</code> at the start of <code>main()</code>, those draws are repeatable.</p>
+<pre class="mermaid">flowchart TD
+  need{What do you already have?}
+  need -->|Python numbers| tensor["torch.tensor"]
+  need -->|a shape to fill| fill["zeros / ones"]
+  need -->|a numeric range| range["arange / linspace"]
+  need -->|random values| rand["randn"]
+  need -->|a NumPy array| numpy["from_numpy or torch.tensor"]
+  tensor --> meta[inspect shape, dtype, device]
+  fill --> meta
+  range --> meta
+  rand --> meta
+  numpy --> meta
+</pre>
+<p>After every creation, print <code>tuple(t.shape)</code> and <code>t.dtype</code>. Shape bugs hide until a later multiply fails. Dtype bugs hide until a loss becomes an integer or a gradient refuses to exist.</p>
+<p><code>reshape</code>, <code>view</code>, <code>unsqueeze</code>, and <code>squeeze</code> rearrange axes and keep the same measurements.</p>
+<pre><code class="language-text">voltage shape (90,)  --unsqueeze(1)--&gt;  column shape (90, 1)
+</code></pre>
+<p>A later chapter will want that column so a bias or a weight matrix can broadcast cleanly. Prefer <code>reshape</code> unless you specifically need a view: <code>reshape</code> can copy when needed, while <code>view</code> requires compatible strides.</p>
+<h2 id="device-and-dtype">Device and Dtype</h2>
+<p>Two tensors can hold the same numbers and still refuse to add, because they live on different devices or use incompatible dtypes.</p>
+<h3 id="device-where-the-buffer-lives">Device: where the buffer lives</h3>
+<p>The shared helper <code>code.common.device.get_device()</code> returns CUDA when it is available and CPU otherwise. The lab prints the selected device, then moves the training voltages and readings with <code>.to(device)</code>. On a laptop without a GPU the move leaves the tensors on CPU, and the same source still runs on a CUDA machine.</p>
+<pre class="mermaid">flowchart LR
+  create[Create tensor on CPU] --> check{CUDA available?}
+  check -->|yes| gpu[tensor.to cuda]
+  check -->|no| cpu[tensor stays on cpu]
+  gpu --> compute[All operands must share a device]
+  cpu --> compute
+</pre>
+<pre><code class="language-text">CPU memory                         GPU memory
++------------------+               +------------------+
+| voltage, reading |  --.to()--&gt;   | voltage, reading |
+| weight, bias     |               | weight, bias     |
++------------------+               +------------------+
+ plotting / NumPy                    training kernels
+</code></pre>
+<p>Rules that prevent the most common device errors:</p>
+<ul>
+<li>Create a tensor on the device you intend to use, or move it immediately with <code>.to(device)</code></li>
+<li>Move every operand of an operation: inputs, targets, and parameters</li>
+<li>Move results back to CPU before converting to NumPy or calling Matplotlib</li>
+<li>Keep a single <code>device</code> variable and pass it around</li>
+</ul>
+<p>The lab converts training tensors back for plotting with:</p>
+<pre><code class="language-python">voltage_cpu = voltage.detach().cpu().numpy()
+</code></pre>
+<p><code>detach()</code> drops the autograd history so the conversion is a plain numeric buffer. <code>cpu()</code> is harmless on a CPU-only run and required on a GPU run.</p>
+<h3 id="dtype-what-kind-of-number-each-slot-stores">Dtype: what kind of number each slot stores</h3>
+<p>PyTorch’s default floating dtype is <code>float32</code>. That choice uses half the memory of <code>float64</code> and runs quickly on GPUs. Scientific NumPy code often defaults to <code>float64</code>. When you convert arrays into tensors, state the dtype you want.</p>
+<table class="table">
+<thead>
+<tr>
+<th>dtype</th>
+<th>Typical role in this book</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>torch.float32</code></td>
+<td>features, parameters, activations, losses</td>
+</tr>
+<tr>
+<td><code>torch.float64</code></td>
+<td>rare high-precision checks</td>
+</tr>
+<tr>
+<td><code>torch.int64</code></td>
+<td>class indices, gather indices</td>
+</tr>
+<tr>
+<td><code>torch.bool</code></td>
+<td>masks such as <code>table &gt; 6</code></td>
+</tr>
+</tbody>
+</table>
+<p>The lab creates a <code>float32</code> vector, casts a copy to <code>float64</code>, and builds an <code>int64</code> mask tensor. Integer tensors are excellent labels. Trainable weights stay in floating point, because autograd tracks floating-point values.</p>
+<pre><code class="language-text">[1.25, -0.5, 3.0]   dtype=float32   can require grad
+[1.25, -0.5, 3.0]   dtype=float64   can require grad, more memory
+[1, 0, 1]           dtype=int64     indices / masks
+</code></pre>
+<p>Mixing dtypes in one expression often promotes the result. Pick <code>float32</code> for the training path and stay there, so a saved checkpoint and a plotted prediction agree on width.</p>
+<h2 id="indexing-and-slicing">Indexing and Slicing</h2>
+<p>If you can slice a NumPy array, you can slice a tensor. The lab builds a <code>(3, 4)</code> table with <code>torch.arange(12).reshape(3, 4)</code>:</p>
+<pre><code class="language-text">        col0  col1  col2  col3
+row0     0     1     2     3
+row1     4     5     6     7
+row2     8     9    10    11
+</code></pre>
+<pre><code class="language-python">table[1]          # row 1            -&gt; [4, 5, 6, 7]
+table[:, 2]       # column 2         -&gt; [2, 6, 10]
+table[:2, :2]     # top-left block   -&gt; [[0, 1], [4, 5]]
+table[table &gt; 6]  # boolean mask     -&gt; [7, 8, 9, 10, 11]
+</code></pre>
+<pre class="mermaid">flowchart TD
+  table["table shape (3, 4)"]
+  table --> row["table[1] -> (4,)"]
+  table --> col["table[:, 2] -> (3,)"]
+  table --> block["table[:2, :2] -> (2, 2)"]
+  table --> mask["table[table > 6] -> 1-D selection"]
+</pre>
+<p>Two indexing facts matter later:</p>
+<ol>
+<li>A basic slice such as <code>table[:, 2]</code> is usually a <strong>view</strong>. Writing into the slice writes into the original table.</li>
+<li>A boolean mask or a list of integer indices usually returns a <strong>copy</strong>. The selected values are gathered into a new buffer.</li>
+</ol>
+<pre><code class="language-text">view (shares storage)              copy (independent)
+table[:, 2]                        table[table &gt; 6]
+     |                                  |
+     +--&gt; edit affects table            +--&gt; edit stays local
+</code></pre>
+<p>When a training bug looks like “I changed a batch and the dataset changed too,” suspect a view. Call <code>.clone()</code> when you need an independent tensor. Negative indices and <code>...</code> work as they do in NumPy. <code>table[-1]</code> is the last row. For a 4-D image batch, <code>images[:, 0, ...]</code> keeps every sample, the first channel, and all remaining spatial axes.</p>
+<h2 id="broadcasting-versus-numpy">Broadcasting versus NumPy</h2>
+<p>Broadcasting lets a smaller tensor stretch across a larger one without writing an explicit loop. PyTorch follows the same rule you practiced in Chapter 02.</p>
+<p>Compare shapes from the <strong>right</strong>. Two axes are compatible when they are equal, or when one of them is <code>1</code>. Missing axes on the left count as <code>1</code>.</p>
+<pre><code class="language-text">column shape:     3  1
+row shape:        1  4
+----------------------
+result shape:     3  4
+</code></pre>
+<p>The lab builds exactly that pair and adds them:</p>
+<pre><code class="language-python">column = torch.tensor([[10.0], [20.0], [30.0]])  # (3, 1)
+row = torch.tensor([[1.0, 2.0, 3.0, 4.0]])       # (1, 4)
+torch_sum = column + row                         # (3, 4)
+</code></pre>
+<pre><code class="language-text">column          row stretched              result
+[[10],          [[1, 2, 3, 4],             [[11, 12, 13, 14],
+ [20],     +     [1, 2, 3, 4],      =       [21, 22, 23, 24],
+ [30]]           [1, 2, 3, 4]]              [31, 32, 33, 34]]
+</code></pre>
+<p>The same addition in NumPy produces the same matrix. The lab checks that with <code>np.allclose</code>. Once broadcasting is familiar, tensor arithmetic feels like array arithmetic with extra metadata.</p>
+<pre class="mermaid">flowchart LR
+  a["column (3, 1)"] --> rule[align axes from the right]
+  b["row (1, 4)"] --> rule
+  rule --> ok{each axis equal or 1?}
+  ok -->|yes| out["result (3, 4)"]
+  ok -->|no| err[shape error]
+</pre>
+<p>A linear model uses broadcasting constantly. In the lab, <code>weight * voltage + bias</code> multiplies a scalar weight by a <code>(90,)</code> voltage vector and adds a scalar bias. Both scalars stretch across the 90 samples.</p>
+<p>Broadcasting fails when two axes are both greater than 1 and unequal. <code>(90,)</code> plus <code>(89,)</code> is an error. <code>(90, 1)</code> plus <code>(90,)</code> becomes <code>(90, 90)</code>, which is legal and almost never what a regression model wanted. When a residual suddenly becomes a square matrix, print both shapes before you blame the optimizer.</p>
+<h2 id="numpy-interoperability">NumPy Interoperability</h2>
+<p>Early chapters move data between the two libraries often. The conversion rules are short and easy to get wrong.</p>
+<table class="table">
+<thead>
+<tr>
+<th>Direction</th>
+<th>Call</th>
+<th>Memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NumPy → tensor, shared</td>
+<td><code>torch.from_numpy(array)</code></td>
+<td>shares the buffer</td>
+</tr>
+<tr>
+<td>NumPy → tensor, copied</td>
+<td><code>torch.tensor(array)</code></td>
+<td>independent copy</td>
+</tr>
+<tr>
+<td>tensor → NumPy, shared</td>
+<td><code>tensor.numpy()</code></td>
+<td>shares the buffer, CPU only</td>
+</tr>
+<tr>
+<td>tensor → NumPy, copied</td>
+<td><code>tensor.detach().clone().numpy()</code></td>
+<td>independent copy</td>
+</tr>
+</tbody>
+</table>
+<p>The lab demonstrates the shared path:</p>
+<pre><code class="language-python">array = np.array([0.5, 1.5, 2.5], dtype=np.float32)
+shared = torch.from_numpy(array)
+copied = torch.tensor(array)
+array[0] = 9.0
+# shared becomes [9.0, 1.5, 2.5]
+# copied stays  [0.5, 1.5, 2.5]
+</code></pre>
+<pre><code class="language-text">NumPy array ----from_numpy----&gt; shared tensor
+     ^                               |
+     +--------- .numpy() ------------+
+              same storage
+
+torch.tensor(array)  --&gt;  separate storage
+.clone().numpy()     --&gt;  separate storage
+</code></pre>
+<pre class="mermaid">flowchart TD
+  np[NumPy array] -->|from_numpy| shared[shared CPU tensor]
+  np -->|torch.tensor| copied[copied tensor]
+  shared -->|write either side| both[both views change]
+  copied -->|write either side| one[only that object changes]
+  gpu[CUDA tensor] --> cpu[".cpu() first"] --> np2[then .numpy]
+</pre>
+<p><code>from_numpy</code> and <code>.numpy()</code> require a CPU tensor. <code>.numpy()</code> also requires a detached tensor, or a tensor that does not need grad. Shared memory is convenient and easy to misuse: if a plotting helper mutates the array, the tensor changes too. The lab’s last conversion uses <code>shared.detach().clone().numpy()</code> to freeze an independent snapshot.</p>
+<p>Dtype also travels with the conversion. A NumPy <code>float64</code> array becomes a <code>float64</code> tensor under <code>from_numpy</code>. Cast with <code>.to(torch.float32)</code> when the training path expects the default width.</p>
+<h2 id="autograd-requires_grad-and-backward">Autograd: <code>requires_grad</code> and <code>backward</code></h2>
+<p>Autograd is a tape recorder. When a tensor has <code>requires_grad=True</code>, every arithmetic operation that touches it appends a node to a computation graph. The forward pass produces a result <strong>and</strong> a recipe for differentiating that result.</p>
+<p>The lab’s scalar demo is small enough to check by hand:</p>
+<pre><code class="language-text">x = 2.0                  constant
+w = 1.5                  leaf, requires_grad
+b = -0.5                 leaf, requires_grad
+hidden = w * x + b       = 2.5
+y      = hidden ** 2     = 6.25
+</code></pre>
+<p>Hand derivatives, using the chain rule from Chapter 01:</p>
+<pre><code class="language-text">dy/d(hidden) = 2 * hidden = 5.0
+d(hidden)/dw = x          = 2.0
+d(hidden)/db = 1
+dy/dw = 10.0
+dy/db =  5.0
+</code></pre>
+<pre><code class="language-python">x = torch.tensor(2.0)
+w = torch.tensor(1.5, requires_grad=True)
+b = torch.tensor(-0.5, requires_grad=True)
+hidden = w * x + b
+y = hidden ** 2
+y.backward()
+</code></pre>
+<p>After <code>y.backward()</code>, the lab prints <code>w.grad=10.0000</code> and <code>b.grad=5.0000</code>. Autograd and the hand calculation agree.</p>
+<pre class="mermaid">flowchart BT
+  w["w = 1.5  leaf"] --> mul["Mul  w * x"]
+  x["x = 2.0  constant"] --> mul
+  mul --> add["Add  + b"]
+  b["b = -0.5  leaf"] --> add
+  add --> hidden["hidden = 2.5"]
+  hidden --> pow["Pow  hidden ** 2"]
+  pow --> y["y = 6.25"]
+  y -.->|backward| pow
+  pow -.->|d=5.0| hidden
+  hidden -.-> add
+  add -.->|w.grad = 10| w
+  add -.->|b.grad = 5| b
+</pre>
+<p>Read that graph from the bottom on the forward pass and from the top on the backward pass. Each node knows a local derivative. Autograd multiplies those local derivatives along every path back to a leaf.</p>
+<p><code>.backward()</code> is defined for a <strong>scalar</strong> output in the usual training pattern. A loss such as mean squared error is already a scalar, so <code>loss.backward()</code> is the standard call. After backward, leaf parameters hold gradients in <code>.grad</code>. <code>x</code> never receives a gradient in the demo because it was created without <code>requires_grad</code>. Inputs and labels usually stay in that state. Parameters opt in.</p>
+<h2 id="computation-graphs-in-more-detail">Computation Graphs in More Detail</h2>
+<p>A computation graph is a directed record of “this value was produced from those values by this operation.”</p>
+<pre><code class="language-text">        [w]          [x]          [b]
+         |            |            |
+         +---- Mul ---+            |
+                |                  |
+                +------- Add ------+
+                          |
+                       [hidden]
+                          |
+                         Pow
+                          |
+                         [y]
+
+forward:  leaves --&gt; hidden --&gt; y
+backward: y --&gt; hidden --&gt; w.grad and b.grad
+</code></pre>
+<p>Each box is a tensor. Each named operation is a <code>grad_fn</code> living on the output tensor. The lab prints <code>hidden.grad_fn = AddBackward0</code> and <code>y.grad_fn = PowBackward0</code>. A tensor with a <code>grad_fn</code> was produced by the graph. A user-created parameter usually has <code>grad_fn is None</code>.</p>
+<p>Graphs are built dynamically. A Python <code>if</code> or a data-dependent loop can change the graph from step to step. By default, <code>backward()</code> frees the saved buffers after it finishes. A second <code>backward()</code> on the same <code>y</code> then fails unless the first call used <code>retain_graph=True</code>. Training loops run a fresh forward pass every step, which builds a fresh graph.</p>
+<p>The same idea scales to the heater model. Voltage, weight, and bias feed a multiply and an add. The prediction meets the reading in a residual, a square, and a mean. Backward starts at that scalar mean and returns to the two parameter leaves.</p>
+<pre class="mermaid">flowchart BT
+  voltage[voltage] --> mul[Mul]
+  weight[weight leaf] --> mul
+  mul --> add[Add]
+  bias[bias leaf] --> add
+  add --> pred[pred]
+  pred --> sub[residual]
+  reading[reading] --> sub
+  sub --> sq[square]
+  sq --> mean[mean MSE]
+  mean -.->|backward| weight
+  mean -.->|backward| bias
+</pre>
+<h2 id="gradient-accumulation">Gradient Accumulation</h2>
+<p><code>.grad</code> is a buffer, and <code>backward()</code> <strong>adds</strong> into that buffer. It keeps the previous contents and sums the new derivative on top.</p>
+<pre><code class="language-python">w = torch.tensor(2.0, requires_grad=True)
+first = w ** 2          # derivative 2*w = 4
+first.backward()        # w.grad = 4
+second = 3.0 * w        # derivative 3
+second.backward()       # w.grad = 4 + 3 = 7
+w.grad.zero_()
+third = w ** 2
+third.backward()        # w.grad = 4 again
+</code></pre>
+<pre class="mermaid">flowchart TD
+  start["w.grad empty"] --> b1[first.backward]
+  b1 --> g4["w.grad = 4"]
+  g4 --> b2[second.backward, no zero]
+  b2 --> g7["w.grad = 7"]
+  g7 --> z["w.grad.zero_()"]
+  z --> b3[third.backward]
+  b3 --> g4b["w.grad = 4"]
+</pre>
+<pre><code class="language-text">step without clearing          step with clearing
+----------------------         -------------------
+backward -&gt; grad = 4           backward -&gt; grad = 4
+backward -&gt; grad = 7           zero     -&gt; grad = 0
+backward -&gt; grad = 10          backward -&gt; grad = 4
+</code></pre>
+<p>Accumulation is a feature. Some training recipes split one large batch into smaller micro-batches and add their gradients before a single parameter update. For the ordinary loop in this chapter, leftover gradients distort the next step. If you skip the clear, step 2 uses the sum of step 1 and step 2, and the updates grow even when the learning rate stays fixed.</p>
+<p>The lab’s manual SGD therefore ends every step with <code>weight.grad.zero_()</code> and <code>bias.grad.zero_()</code>. Setting <code>.grad</code> to <code>None</code> is another valid reset. Either habit works if you use it every step, after the parameter update has already read the gradient.</p>
+<h2 id="leaf-versus-non-leaf-tensors">Leaf versus Non-leaf Tensors</h2>
+<p>A <strong>leaf</strong> tensor is a starting point of the graph. Parameters you create with <code>requires_grad=True</code> are leaves. A <strong>non-leaf</strong> tensor is produced by an operation on other tensors.</p>
+<pre><code class="language-text">w       is_leaf=True     created by the user, requires_grad
+b       is_leaf=True
+hidden  is_leaf=False    produced by Mul and Add
+y       is_leaf=False    produced by Pow
+</code></pre>
+<pre class="mermaid">flowchart TB
+  subgraph leaves[Leaf tensors]
+    w[w]
+    b[b]
+  end
+  subgraph internals[Non-leaf tensors]
+    hidden[hidden]
+    y[y]
+  end
+  w --> hidden
+  b --> hidden
+  hidden --> y
+  y -->|backward fills| wgrad[w.grad]
+  y -->|backward fills| bgrad[b.grad]
+</pre>
+<p>Autograd keeps <code>.grad</code> on leaves because those are the values an optimizer updates. Non-leaf gradients are discarded after backward unless you call <code>.retain_grad()</code> on that intermediate tensor. The lab therefore inspects <code>is_leaf</code> and <code>grad_fn</code> on <code>hidden</code>. After <code>loss.backward()</code>, inspect <code>weight.grad</code>. The loss itself is a non-leaf scalar; the backward walk has already consumed its local gradient of 1.</p>
+<p>Leaves have a second restriction: many in-place writes on a leaf that requires grad are forbidden, because autograd needs the original leaf value.</p>
+<h2 id="in-place-pitfalls">In-place Pitfalls</h2>
+<p>An <strong>in-place</strong> operation writes into an existing buffer. Names that end with an underscore are the usual signal: <code>add_</code>, <code>mul_</code>, <code>zero_</code>, <code>copy_</code>. The syntax <code>hidden += 1.0</code> is also in-place.</p>
+<p>In-place writes save memory. They also overwrite numbers that backward may still need. PyTorch tracks a version counter on each tensor. If backward discovers that a saved value was overwritten, it raises a <code>RuntimeError</code>.</p>
+<pre><code class="language-python">w = torch.tensor(1.5, requires_grad=True)
+hidden = w * 2.0
+y = hidden ** 2
+hidden.add_(1.0)   # overwrites the buffer y.backward() needs
+y.backward()
+</code></pre>
+<p>The run catches the error and prints a message about a variable needed for gradient computation that was modified in-place. The safe rewrite uses a new tensor:</p>
+<pre><code class="language-python">hidden2 = w2 * 2.0
+safe = (hidden2 + 1.0) ** 2
+safe.backward()    # prints w2.grad=16.0000
+</code></pre>
+<pre><code class="language-text">hidden2 = 3.0, shifted = 4.0, safe = 16.0
+d(safe)/dw2 = (2 * 4.0) * 1 * 2 = 16
+</code></pre>
+<pre class="mermaid">flowchart TD
+  fwd[forward builds graph] --> choice{next write}
+  choice -->|out of place: hidden + 1| fresh[new tensor, old buffer kept]
+  choice -->|in place: hidden.add_ 1| overwrite[saved buffer changes]
+  fresh --> ok[backward succeeds]
+  overwrite --> fail[backward raises RuntimeError]
+</pre>
+<pre><code class="language-text">Unsafe                                 Safe
+------                                 ----
+hidden = w * 2                         hidden = w * 2
+y = hidden ** 2                        y = (hidden + 1) ** 2
+hidden.add_(1)                         y.backward()
+y.backward()  -&gt; error
+</code></pre>
+<p>Some in-place writes stay quiet when backward never needed the overwritten buffer. A later change to the formula can make the same write illegal. Prefer out-of-place arithmetic in model code.</p>
+<p>There is one in-place pattern this chapter does use, and it is safe because it sits inside <code>torch.no_grad()</code> after backward has finished:</p>
+<pre><code class="language-python">with torch.no_grad():
+weight -= learning_rate * weight.grad
+bias -= learning_rate * bias.grad
+weight.grad.zero_()
+bias.grad.zero_()
+</code></pre>
+<p>The parameter update must change the leaf values. <code>no_grad</code> tells autograd to skip recording that write, so the next forward pass starts a clean graph from the updated leaves. <code>weight.grad.zero_()</code> is also in-place. It is the standard way to clear a gradient buffer and is expected.</p>
+<h2 id="manual-sgd-a-tensor-linear-model">Manual SGD: A Tensor Linear Model</h2>
+<p>The chapter project calibrates a toy lab bench. A heater voltage <code>x</code> produces a sensor reading <code>y</code>. The synthetic generator uses a hidden true line plus noise:</p>
+<pre><code class="language-text">y ≈ 1.75 * x - 0.60 + noise
+x takes 90 evenly spaced values from -2 to 2
+noise_std = 0.28
+prediction = weight * voltage + bias
+loss       = mean( (prediction - reading)^2 )
+</code></pre>
+<pre class="mermaid">flowchart LR
+  v[voltage] --> pred[weight * voltage + bias]
+  w[weight leaf] --> pred
+  b[bias leaf] --> pred
+  pred --> loss[MSE vs reading]
+  r[reading] --> loss
+  loss --> bw[backward]
+  bw --> sgd[manual SGD + zero grads]
+  sgd --> w
+  sgd --> b
+</pre>
+<p>The lab uses tensor math, autograd, and a hand-written update. <code>nn.Linear</code> and <code>torch.optim.SGD</code> stay out of this chapter so every tensor in the loop remains visible.</p>
+<pre><code class="language-python">pred = weight * voltage + bias
+loss = mse_loss(pred, reading)
+loss.backward()
+with torch.no_grad():
+    weight -= learning_rate * weight.grad
+    bias -= learning_rate * bias.grad
+    weight.grad.zero_()
+    bias.grad.zero_()
+</code></pre>
+<pre><code class="language-text">one SGD step
+------------
+1. forward:   pred, loss
+2. backward:  fill weight.grad and bias.grad
+3. update:    param := param - lr * param.grad
+4. clear:     param.grad := 0
+5. repeat with the new param values
+</code></pre>
+<p>The learning rate is <code>0.08</code> and the loop runs <code>160</code> steps. Those names live at the top of <code>train_linear_manual_sgd</code> so you can change one number and re-run.</p>
+<p>A representative CPU run with seed 42 reports:</p>
+<pre><code class="language-text">voltage shape=(90,), reading shape=(90,)
+start weight=0.0000, bias=0.0000
+step   0  loss=4.5811  w=0.3817  b=-0.0936  pred_shape=(90,)
+step   1  loss=2.8580  w=0.6801  b=-0.1723  pred_shape=(90,)
+step   9  loss=0.1294  w=1.6003  b=-0.4829  pred_shape=(90,)
+step  39  loss=0.0648  w=1.7496  b=-0.5848  pred_shape=(90,)
+step 159  loss=0.0648  w=1.7497  b=-0.5853  pred_shape=(90,)
+estimated w=1.7497, b=-0.5853 (true ~ 1.75, -0.60)
+final MSE=0.0648
+</code></pre>
+<p>The slope lands on the true <code>1.75</code>. The intercept lands near <code>-0.60</code>; leftover noise keeps it a little high. The MSE falls quickly in the first ten steps and then sits near the noise floor.</p>
+<pre><code class="language-text">loss
+4.6 |*
+2.9 |  *
+0.13|     **
+0.06|       **************
+    +---------------------- step
+     0  1  9          159
+</code></pre>
+<p>Three figures are written to <code>code/ch03_tensors/outputs/</code>: <code>sgd_loss.png</code>, <code>linear_fit.png</code>, and <code>sgd_path.png</code>. The path plot uses <code>plot_contour_path</code>, which labels the axes <code>w0</code> and <code>w1</code>. In this lab those axes are the slope and the intercept.</p>
+<h2 id="worked-walkthrough-of-the-lab-code">Worked Walkthrough of the Lab Code</h2>
+<p>Open <code>code/ch03_tensors/main.py</code> beside this section. The file is one runnable script with small demo functions and a <code>main()</code> that calls them in teaching order.</p>
+<pre><code class="language-python">ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from code.common.device import get_device
+from code.common.seed import set_seed
+from code.common.viz import plot_contour_path, plot_curve, plot_scatter_with_line
+</code></pre>
+<p>This is the same import pattern as <code>code/ch01_math_warmup/main.py</code>. The repository root is added to <code>sys.path</code> so <code>python -m code.ch03_tensors.main</code> can find the shared helpers. <code>set_seed</code> fixes Python, NumPy, and PyTorch RNGs. <code>get_device</code> chooses CPU or CUDA.</p>
+<p><code>demo_creation</code> prints the shape and dtype of a list-built matrix, then shows zeros, ones, a reshaped range, a linspace grid, and a random draw. Confirm that <code>torch.tensor</code> produced <code>float32</code> and shape <code>(2, 3)</code>. <code>demo_device_and_dtype</code> creates a CPU <code>float32</code> vector, moves it to the selected device, casts a copy to <code>float64</code>, and builds an <code>int64</code> mask. On a CPU-only machine the printed device stays <code>cpu</code> after <code>.to(device)</code>.</p>
+<p><code>demo_indexing</code> prints the <code>(3, 4)</code> table, one row, one column, a <code>2 x 2</code> block, and the values greater than 6. <code>demo_broadcasting</code> adds a <code>(3, 1)</code> column to a <code>(1, 4)</code> row, prints the <code>(3, 4)</code> result, and asserts agreement with NumPy. A row of shape <code>(4,)</code> still broadcasts; a row of shape <code>(3,)</code> fails the right-aligned rule. <code>demo_numpy_interop</code> writes into a NumPy array and shows that <code>from_numpy</code> sees the write while <code>torch.tensor</code> keeps the original copy. The final clone is the snapshot you would keep for a report.</p>
+<p><code>demo_autograd</code> builds <code>y = (w * x + b) ** 2</code>, calls <code>y.backward()</code>, and prints leaf flags, gradients, and <code>grad_fn</code> names. Confirm <code>w.grad=10</code> and <code>b.grad=5</code>. <code>demo_grad_accumulation</code> calls backward twice without clearing, prints <code>7</code>, then zeros the buffer and shows a fresh <code>4</code>. <code>demo_inplace_pitfall</code> wraps the illegal <code>hidden.add_(1.0)</code> in <code>try/except</code> so the rest of the lab can continue; the safe path prints gradient <code>16</code>.</p>
+<p><code>make_heater_readings</code> builds the synthetic bench data. <code>mse_loss</code> returns a scalar tensor that still belongs to the graph. <code>train_linear_manual_sgd</code> owns the parameter leaves and the 160-step loop. After training, <code>main()</code> detaches the fitted parameters, builds a dense <code>x_line</code> with NumPy, evaluates the fitted line, and saves the three plots.</p>
+<pre class="mermaid">sequenceDiagram
+  participant Main
+  participant Model
+  participant Autograd
+  Main->>Model: train_linear_manual_sgd
+  loop 160 steps
+    Model->>Model: pred and MSE
+    Model->>Autograd: loss.backward
+    Autograd-->>Model: weight.grad, bias.grad
+    Model->>Model: no_grad SGD update and zero grads
+  end
+  Model-->>Main: fitted weight, bias, history
+</pre>
+<table class="table">
+<thead>
+<tr>
+<th>Name</th>
+<th>Lab value</th>
+<th>What you should observe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>learning_rate</code></td>
+<td><code>0.08</code></td>
+<td>larger values fit faster until they oscillate</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td><code>160</code></td>
+<td>fewer steps may stop before the noise floor</td>
+</tr>
+<tr>
+<td><code>noise_std</code></td>
+<td><code>0.28</code></td>
+<td>more noise raises the final MSE</td>
+</tr>
+<tr>
+<td><code>true_w</code>, <code>true_b</code></td>
+<td><code>1.75</code>, <code>-0.60</code></td>
+<td>the estimates should follow the new truth</td>
+</tr>
+<tr>
+<td>seed</td>
+<td><code>42</code></td>
+<td>a new seed changes the noise draw; the true line stays</td>
+</tr>
+</tbody>
+</table>
+<p>Change one name, predict the printout, then run.</p>
+<h2 id="common-mistakes-and-debugging-tips">Common Mistakes and Debugging Tips</h2>
+<p><strong>Forgetting <code>requires_grad</code> on a parameter.</strong> The forward pass still runs. <code>loss.backward()</code> then fails, or <code>.grad</code> stays <code>None</code>. Print <code>weight.requires_grad</code> before the loop.</p>
+<p><strong>Calling <code>.backward()</code> twice on the same graph.</strong> The second call fails because the default backward frees saved buffers. Run a new forward pass each step.</p>
+<p><strong>Skipping <code>grad.zero_()</code>.</strong> Updates use a growing sum of old gradients. Print <code>weight.grad</code> at the start of a step; it should be freshly filled.</p>
+<p><strong>Updating parameters outside <code>torch.no_grad()</code>.</strong> The update is recorded, and later backwards become confusing or illegal. Keep the update and the <code>zero_()</code> calls inside <code>no_grad</code>.</p>
+<p><strong>In-place edits on tensors that belong to the graph.</strong> <code>relu_</code>, <code>+=</code>, and slice writes are frequent offenders. Prefer out-of-place forms in the forward pass.</p>
+<p><strong>Device mismatch.</strong> <code>voltage</code> on CUDA and <code>weight</code> on CPU cannot multiply. Move the whole group with the same <code>device</code> variable. After training, <code>.cpu()</code> before NumPy.</p>
+<p><strong>Dtype mismatch or integer parameters.</strong> Cast features and parameters to <code>float32</code> at the boundary. An <code>int64</code> weight cannot require grad.</p>
+<p><strong>Shared NumPy memory.</strong> <code>torch.from_numpy</code> is a view. Copy when the two objects must live independent lives.</p>
+<p><strong>Broadcasting that runs and is still wrong.</strong> <code>(90, 1) - (90,)</code> becomes <code>(90, 90)</code>. Print <code>pred.shape</code> and <code>reading.shape</code> and require them to match.</p>
+<p><strong>Using <code>.item()</code> before the loss exists.</strong> <code>.item()</code> returns a Python float and cuts the graph. Use it for logging.</p>
+<p><strong>Plotting a CUDA tensor.</strong> Matplotlib wants CPU NumPy arrays. Use <code>detach().cpu().numpy()</code>.</p>
+<p><strong>Expecting non-leaf <code>.grad</code> to be populated.</strong> Read leaf gradients. Call <code>.retain_grad()</code> only when you are deliberately inspecting an intermediate value.</p>
+<pre><code class="language-text">1. print shape, dtype, device for every operand
+2. print requires_grad and is_leaf for every parameter
+3. print loss.item() and both .grad values after backward
+4. confirm grads are cleared at the end of the step
+5. if backward fails, look for an in-place write in the forward pass
+</code></pre>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><strong>Hand check.</strong> Let <code>w = 0.5</code>, <code>x = 4.0</code>, <code>b = 1.0</code>, and <code>y = (w * x + b) ** 2</code>. Compute <code>hidden</code>, <code>y</code>, <code>dy/dw</code>, and <code>dy/db</code> on paper. Then edit <code>demo_autograd</code> to use those values and confirm the printed gradients.</li>
+<li><strong>Accumulation on purpose.</strong> Modify <code>demo_grad_accumulation</code> so the second backward is preceded by <code>w.grad.zero_()</code>. Predict the three printed gradients before you run.</li>
+<li><strong>Broadcast audit.</strong> In <code>demo_broadcasting</code>, replace the row with a tensor of shape <code>(4,)</code>. Does the result shape change? Then try a row of shape <code>(3,)</code> and explain the error from the right-aligned rule.</li>
+<li><strong>Shared versus copied memory.</strong> After <code>demo_numpy_interop</code>, add a write into <code>copied</code> and print <code>array</code>, <code>shared</code>, and <code>copied</code>. Which objects move together?</li>
+<li><strong>Break the SGD loop.</strong> Comment out both <code>grad.zero_()</code> lines in <code>train_linear_manual_sgd</code>. Run the lab and describe the loss curve. Restore the lines afterward.</li>
+<li><strong>Learning-rate sweep.</strong> Run the fit with learning rates <code>0.01</code>, <code>0.08</code>, and <code>0.5</code>. Record the step-0 loss, the step-39 loss, and the final <code>(w, b)</code>.</li>
+<li><strong>Column shapes.</strong> Rewrite the forward pass as <code>voltage.unsqueeze(1) * weight + bias</code> so the prediction has shape <code>(90, 1)</code>. Adjust the reading tensor to match.</li>
+<li><strong>Device printout.</strong> Print <code>weight.device</code> inside the training loop after <code>voltage</code> and <code>reading</code> have been moved. Does that device match <code>get_device()</code>?</li>
+<li><strong>Safe rewrite.</strong> Replace the failing in-place demo with <code>hidden = hidden + 1.0</code> before <code>y = hidden ** 2</code>. Does backward succeed? How does the printed gradient change?</li>
+<li><strong>From tensors toward a pipeline.</strong> Split the 90 readings into the first 70 for training and the last 20 for a held-out check. After training, compute MSE on the held-out voltages with backward turned off. Chapter 04 formalizes that split.</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>A PyTorch tensor is an array with a dtype, a device, and optional autograd history. Creation, indexing, and broadcasting follow the NumPy habits from Chapter 02, with extra care around shared memory and device placement. <code>requires_grad=True</code> marks the leaves of a computation graph. A scalar loss can call <code>.backward()</code>, which walks the graph and <strong>adds</strong> into each leaf’s <code>.grad</code> buffer, so training clears those buffers every step. In-place writes can overwrite buffers that backward still needs; the SGD update itself runs under <code>torch.no_grad()</code>.</p>
+<p>The chapter lab closes the loop: heater voltages and readings, a two-parameter linear model, mean squared error, autograd, and a hand-written SGD step. The fitted slope recovers <code>1.75</code>, and the loss curve falls to the noise floor. Later chapters keep this loop and replace the hand-written pieces with <code>Dataset</code>, <code>nn.Module</code>, and <code>torch.optim</code>.</p>
+<h2 id="preview-of-chapter-04-data-preparation">Preview of Chapter 04: Data Preparation</h2>
+<p>A correct tensor loop can still learn the wrong lesson if the data are poorly prepared. Chapter 04 turns to that problem. You will split examples into training, validation, and test portions; scale features with statistics computed on the training split only; and watch how leakage appears when future information sneaks into those statistics. You will also meet simple <code>Dataset</code> transforms that turn raw rows into the tensors this chapter already knows how to train.</p>
+<p>Keep the heater fit in mind as you read. The voltages in this lab were already numeric and complete. Real tables arrive with missing entries, mixed units, and a tempting urge to normalize with the whole file before splitting. Chapter 04 is the discipline that keeps the tensors honest before Chapter 05 wraps them in a full training pipeline.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-03-pytorch-tensors">Chapter 03 — PyTorch Tensors</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-why-tensors-exist">Motivation: Why Tensors Exist</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#what-a-tensor-is">What a Tensor Is</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#creating-tensors">Creating Tensors</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#device-and-dtype">Device and Dtype</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#device-where-the-buffer-lives">Device: where the buffer lives</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#dtype-what-kind-of-number-each-slot-stores">Dtype: what kind of number each slot stores</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#indexing-and-slicing">Indexing and Slicing</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#broadcasting-versus-numpy">Broadcasting versus NumPy</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#numpy-interoperability">NumPy Interoperability</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#autograd-and">Autograd:  and </a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#computation-graphs-in-more-detail">Computation Graphs in More Detail</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#gradient-accumulation">Gradient Accumulation</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#leaf-versus-non-leaf-tensors">Leaf versus Non-leaf Tensors</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#in-place-pitfalls">In-place Pitfalls</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#manual-sgd-a-tensor-linear-model">Manual SGD: A Tensor Linear Model</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-walkthrough-of-the-lab-code">Worked Walkthrough of the Lab Code</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes-and-debugging-tips">Common Mistakes and Debugging Tips</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-04-data-preparation">Preview of Chapter 04: Data Preparation</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

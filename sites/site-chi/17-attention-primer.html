@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 17 章 — 注意力入门 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>第 17 章 — 注意力入门</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">第 17 章 — 注意力入门</h1>
+<blockquote class="blockquote">
+<p>配套代码：<code>code/ch17_attention_primer/main.py</code><br />
+在仓库根目录运行：<code>python -m code.ch17_attention_primer.main</code></p>
+</blockquote>
+<h2 id="section-1">学习目标</h2>
+<p>学完本章后，你应当能够：</p>
+<ul>
+<li>把软注意力解释为带有学到的或计算出的权重的加权平均</li>
+<li>计算对齐分数、对它们缩放，并用 softmax 把它们变成一个分布</li>
+<li>在检索图景中区分查询、键和值</li>
+<li>用矩阵乘法实现单头缩放点积注意力</li>
+<li>训练一个小型 QKV 检索器，从匹配的记忆槽复制值</li>
+<li>从实验中阅读注意力权重与对齐准确率</li>
+<li>看清这种查找如何成为第 18 章 Transformer 块的核心</li>
+</ul>
+<h2 id="section-2">如何学习本章</h2>
+<pre class="mermaid">flowchart LR
+  bottleneck[RNN 记忆瓶颈] --> soft[软注意力权重]
+  soft --> scores[对齐分数]
+  scores --> qkv[查询、键、值]
+  qkv --> run[运行第 17 章实验]
+  run --> heat[阅读注意力热力图]
+  heat --> exercises[完成练习]
+</pre>
+<p>在训练任何东西之前，先用计算器或一小段 Python 做完第 4 节的数值演示。实验的第一段打印就是同一套算术。</p>
+<hr />
+<h2 id="section-3">1. 动机：固定隐藏状态是一根窄管子</h2>
+<p>RNN 或 LSTM 读取一个序列，并把它压缩成宽度为 H 的隐藏向量。对短记忆任务，这种压缩可以成功。对长源句、字幕编码器，或带有许多槽的记忆库，一个向量会变成瓶颈。</p>
+<pre><code class="language-text">x_1, x_2, ..., x_T  --&gt;  RNN  --&gt;  h_T  --&gt;  decoder
+         ^
+         |
+all past must fit here
+</code></pre>
+<p>注意力提供另一种接口。保留一组向量，每个源位置或记忆槽一个。当模型需要信息时，它构造一个<strong>查询</strong>，把该查询与每一个<strong>键</strong>比较，并混合对应的<strong>值</strong>。</p>
+<pre><code class="language-text">memory slots:   (k_1, v_1), (k_2, v_2), (k_3, v_3), (k_4, v_4)
+query:          q  matches  k_3
+weights:        small, small, large, small
+output:         mostly v_3
+</code></pre>
+<pre class="mermaid">flowchart TD
+  q[查询] --> cmp[与每一个键比较]
+  k1[键 1] --> cmp
+  k2[键 2] --> cmp
+  k3[键 3] --> cmp
+  cmp --> w[Softmax 权重]
+  v1[值 1] --> mix[加权求和]
+  v2[值 2] --> mix
+  v3[值 3] --> mix
+  w --> mix
+  mix --> ctx[上下文向量]
+</pre>
+<p>这种混合是<strong>软</strong>的。每个槽都可以贡献一点。软权重可微，因此梯度下降可以训练这种比较。硬选择（挑出单个最佳槽）更容易描述、更难训练，因为 argmax 几乎处处梯度为零。</p>
+<p>本章停留在一个查询、一个头。第 18 章把许多查询、许多头和位置编码叠成一个 Transformer 编码器。</p>
+<hr />
+<h2 id="section-4">2. 软注意力的一个方程</h2>
+<p>给定查询向量 q 以及源状态列表 s_1 ... s_S：</p>
+<pre><code class="language-text">score_j     = align(q, s_j)
+weight_j    = softmax(score)_j
+context     = sum_j weight_j * s_j
+</code></pre>
+<p>如果源状态同时扮演键角色和值角色，这就是对编码器输出的经典加性或点积注意力。QKV 形式把这些角色拆开：</p>
+<pre><code class="language-text">key_j   = K_proj(source_j)
+value_j = V_proj(source_j)
+query   = Q_proj(cue)
+</code></pre>
+<p>然后，同样的三行在投影后的向量上运行。</p>
+<pre><code class="language-text">        keys                 values
+k1 k2 k3 k4          v1 v2 v3 v4
+ \ |  | /              \ |  | /
+  scores vs q           weighted by softmax
+       |                      |
+    softmax weights ----------+
+                              |
+                           context
+</code></pre>
+<p>需要记住的性质：</p>
+<ul>
+<li>权重非负</li>
+<li>权重之和为 1</li>
+<li>上下文与一个值向量宽度相同</li>
+<li>尖锐的分布复制一个值；平坦的分布对许多值取平均</li>
+</ul>
+<hr />
+<h2 id="section-5">3. 对齐分数</h2>
+<p>对齐分数回答：这个查询与这个键匹配得有多好？</p>
+<h3 id="section-6">3.1 点积</h3>
+<pre><code class="language-text">score(q, k) = q · k
+</code></pre>
+<p>如果两个向量都做了长度归一化，点积就等于第 16 章的余弦相似度。未归一化的点积也会随向量长度增大，这可能让 softmax 饱和。</p>
+<h3 id="section-7">3.2 缩放点积</h3>
+<p>Transformer 惯例除以键宽度 D 的平方根：</p>
+<pre><code class="language-text">score(q, k) = (q · k) / sqrt(D)
+</code></pre>
+<p>如果 q 和 k 的坐标大致独立、方差为 1，原始点积的方差大约是 D。除以 <code>sqrt(D)</code> 把方差拉回 1 附近，使 softmax 停在敏感区间。</p>
+<pre><code class="language-text">D=4,   sqrt(D)=2
+raw scores:     [0.92, 0.24, -0.47]
+scaled scores:  [0.46, 0.12, -0.235]
+</code></pre>
+<p>实验的数值演示使用 D=3，因此它除以 <code>sqrt(3)</code>。</p>
+<h3 id="section-8">3.3 加性对齐</h3>
+<p>更早的 seq2seq 模型使用一个小型 MLP：</p>
+<pre><code class="language-text">score(q, k) = v^T tanh(W_q q + W_k k)
+</code></pre>
+<p>当 q 和 k 宽度不同时，加性分数可以工作得很好。缩放点积主导现代 Transformer 代码，因为它们能映射到快速矩阵乘法。本章教授缩放点积，并提到加性分数，好让更早的图仍然可读。</p>
+<pre class="mermaid">flowchart LR
+  q[查询] --> dot[点积]
+  k[键] --> dot
+  dot --> scale[除以 sqrt D]
+  scale --> soft[在键上做 Softmax]
+</pre>
+<hr />
+<h2 id="section-9">4. 手算数值演示</h2>
+<p>实验从一个固定查询、三个键和三个二维值开始：</p>
+<pre><code class="language-text">query = [1.0, 0.2, -0.1]
+
+keys:
+  k1 = [ 0.9, 0.1, 0.0]
+  k2 = [ 0.1, 0.8, 0.2]
+  k3 = [-0.4, 0.0, 0.7]
+
+values:
+  v1 = [1.0, 0.0]
+  v2 = [0.0, 1.0]
+  v3 = [0.5, 0.5]
+</code></pre>
+<p>与查询的原始点积：</p>
+<pre><code class="language-text">q·k1 = 1.0*0.9 + 0.2*0.1 + (-0.1)*0.0 = 0.92
+q·k2 = 1.0*0.1 + 0.2*0.8 + (-0.1)*0.2 = 0.24
+q·k3 = 1.0*(-0.4) + 0.2*0.0 + (-0.1)*0.7 = -0.47
+</code></pre>
+<p>按 <code>sqrt(3) ≈ 1.732</code> 缩放：</p>
+<pre><code class="language-text">scaled ≈ [0.531, 0.139, -0.271]
+</code></pre>
+<p>Softmax（先做通常的减最大值以保持稳定）：</p>
+<pre><code class="language-text">weights ≈ [0.471, 0.318, 0.211]
+sum     = 1.000
+</code></pre>
+<p>上下文：</p>
+<pre><code class="language-text">context = 0.471*v1 + 0.318*v2 + 0.211*v3
+≈ [0.576, 0.424]
+</code></pre>
+<pre><code class="language-text">weight
+0.47 |  *
+0.32 |      *
+0.21 |          *
+     +----------------
+       k1   k2   k3
+</code></pre>
+<p>查询偏向 k1，因此上下文偏向 v1 = <code>[1, 0]</code>，同时仍有可观质量落在 v2 和 v3 上。除非匹配分数占压倒优势，软注意力很少产生纯粹的独热。</p>
+<p>自己重算 softmax：</p>
+<pre><code class="language-text">exp(0.531) ≈ 1.701
+exp(0.139) ≈ 1.149
+exp(-0.271) ≈ 0.763
+sum ≈ 3.613
+weights ≈ [0.471, 0.318, 0.211]
+</code></pre>
+<p>实验打印同样的四舍五入数字。如果你的手算值在第三位小数漂移，检查你是否在 softmax 之前做了缩放。</p>
+<hr />
+<h2 id="softmax">5. Softmax 作为可微查找</h2>
+<p>硬字典查找返回一个值。软注意力返回一种混合。这种混合有用，原因有二：</p>
+<ol>
+<li>梯度流入分数，因此模型可以学会“匹配”意味着什么。</li>
+<li>当提示有噪声时，部分匹配仍可贡献。</li>
+</ol>
+<pre class="mermaid">flowchart TD
+  scores[对齐分数] --> stable[减去最大值]
+  stable --> exp[取指数]
+  exp --> norm[除以总和]
+  norm --> w[权重]
+  w --> mix[混合各个值]
+</pre>
+<p>温度是分数上可选的额外除数。更高的温度使权重变平。更低的温度使它们变尖。实验在 <code>sqrt(D)</code> 缩放之后使用温度 1。</p>
+<p>掩码是 softmax 的另一位常见同伴。在 softmax 之前把禁止位置设成很大的负分数，它们的权重就会变成约 0。第 18 章的填充掩码和因果掩码正是这个技巧。第 17 章的记忆库没有填充，因此每个槽都可见。</p>
+<hr />
+<h2 id="section-10">6. 查询、键和值</h2>
+<p>这三个名称来自信息检索：</p>
+<table class="table">
+<thead>
+<tr>
+<th>角色</th>
+<th>日常类比</th>
+<th>实验中的张量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查询</td>
+<td>搜索短语</td>
+<td>投影到注意力宽度的提示</td>
+</tr>
+<tr>
+<td>键</td>
+<td>每条记录上的索引卡</td>
+<td>每个记忆键的投影</td>
+</tr>
+<tr>
+<td>值</td>
+<td>记录正文</td>
+<td>每个记忆值的投影</td>
+</tr>
+</tbody>
+</table>
+<p>图书馆检索不会先把短语与书的全文比较。它把短语与目录键比较，然后返回匹配的书。QKV 注意力就是用向量实现的这种模式。</p>
+<pre><code class="language-text">cue  --Q_proj--&gt; q
+keys --K_proj--&gt; K
+vals --V_proj--&gt; V
+
+weights = softmax(q K^T / sqrt(D))
+context = weights V
+pred    = out_proj(context)
+</code></pre>
+<p>为什么还要投影？原始提示和原始键可能已经生活在有用的空间里，数值演示就是如此。学到的投影让模型选择比较空间和值空间。在自注意力中，同一批词元向量通过三个映射产生 Q、K 和 V。第 18 章使用那种自注意力形式。</p>
+<pre class="mermaid">flowchart LR
+  cue[提示] --> Q[Q 投影]
+  keys[键] --> K[K 投影]
+  vals[值] --> V[V 投影]
+  Q --> attn[缩放点积注意力]
+  K --> attn
+  V --> attn
+  attn --> out[输出投影]
+</pre>
+<p>实验对 Q、K 和 V 使用无偏置线性映射，注意力宽度 8，键宽度 4，值宽度 3。</p>
+<hr />
+<h2 id="section-11">7. 单头检索任务</h2>
+<p>每个训练样本构造四个记忆槽。</p>
+<ul>
+<li>键是随机的 4 维向量，并做 L2 归一化。</li>
+<li>槽 s 存储基于宽度 3 独热的值模式，再向下一个坐标溢出 0.25。</li>
+<li>目标槽均匀抽取。</li>
+<li>提示是该槽键的一份拷贝。</li>
+<li>目标是该槽的值。</li>
+</ul>
+<pre><code class="language-text">slot 0 key:  random unit vector    value: [1.00, 0.25, 0.00]
+slot 1 key:  random unit vector    value: [0.00, 1.00, 0.25]
+slot 2 key:  random unit vector    value: [0.25, 0.00, 1.00]
+slot 3 key:  random unit vector    value: [1.00, 0.25, 0.00]
+cue = key of the chosen slot
+target = value of the chosen slot
+</code></pre>
+<p>模型从不接收槽索引。它必须把提示与键比较，把注意力放在匹配槽上，并重建该值。</p>
+<pre class="mermaid">flowchart TD
+  gen[采样四个键] --> pick[挑选目标槽]
+  pick --> cue[提示 = 匹配的键]
+  pick --> tgt[目标 = 匹配的值]
+  cue --> model[单头检索器]
+  keys[全部键] --> model
+  vals[全部值] --> model
+  model --> mse[与目标的 MSE]
+  model --> acc[权重 argmax 与真实槽比较]
+</pre>
+<p>两项指标重要：</p>
+<ul>
+<li>预测值与目标值之间的 <strong>MSE</strong></li>
+<li><strong>对齐准确率</strong>：<code>argmax(weights)</code> 是否等于真实槽</li>
+</ul>
+<p>一次有代表性的 CPU 运行：</p>
+<pre><code class="language-text">epoch 01  test_mse ≈ 0.111  align_acc ≈ 0.977
+epoch 05  test_mse ≈ 0.012  align_acc ≈ 1.000
+epoch 30  test_mse ≈ 0.004  align_acc ≈ 1.000
+</code></pre>
+<p>训练之后，打印出的权重在真实槽上几乎呈独热，预测值与目标模式匹配。</p>
+<pre><code class="language-text">ex0: true_slot=1  weights=[0.0, 1.0, 0.0, 0.0]
+ex1: true_slot=3  weights=[0.0, 0.0, 0.0, 1.0]
+</code></pre>
+<p>图像 <code>outputs/attention_heatmap.png</code> 显示 12 行测试样本。成功的热力图是：每一行在真实槽上有一个亮格，其余格子是暗的。</p>
+<pre><code class="language-text">example \ slot   0    1    2    3
+0                .    #    .    .
+1                .    .    .    #
+2                #    .    .    .
+</code></pre>
+<hr />
+<h2 id="section-12">8. 单头注意力的矩阵形式</h2>
+<p>对一行查询和 S 个键：</p>
+<pre><code class="language-text">Q: (1, D)
+K: (S, D)
+V: (S, D_v)
+
+scores  = Q K^T / sqrt(D)     # (1, S)
+weights = softmax(scores)     # (1, S)
+context = weights V           # (1, D_v)
+</code></pre>
+<p>实验用批次维写出这一点：</p>
+<pre><code class="language-python">def scaled_dot_product_attention(query, key, value):
+d = query.shape[-1]
+scores = torch.matmul(query, key.transpose(-2, -1)) / (d ** 0.5)
+weights = torch.softmax(scores, dim=-1)
+context = torch.matmul(weights, value)
+return context, weights
+</code></pre>
+<p>检索器中的形状：</p>
+<pre><code class="language-text">cue:     (B, key_dim)
+keys:    (B, S, key_dim)
+values:  (B, S, value_dim)
+q:       (B, 1, attn_dim)
+k:       (B, S, attn_dim)
+v:       (B, S, attn_dim)
+weights: (B, S)
+pred:    (B, value_dim)
+</code></pre>
+<p>把这些形状打印一次。注意力故障通常是 <code>K^T</code> 乘法里轴被对调。</p>
+<pre><code class="language-text">Q (B, 1, D)  x  K^T (B, D, S)  -&gt; scores (B, 1, S)
+weights (B, 1, S)  x  V (B, S, D) -&gt; context (B, 1, D)
+</code></pre>
+<hr />
+<h2 id="section-13">9. 自注意力与交叉注意力</h2>
+<p>本章的检索器是一种<strong>交叉注意力</strong>：查询来自提示，键/值来自记忆库。</p>
+<p><strong>自注意力</strong>从同一序列构造 Q、K 和 V。每个位置查询每一个位置。</p>
+<pre><code class="language-text">cross-attention:
+  Q from decoder or cue
+  K, V from encoder or memory
+
+self-attention:
+  Q, K, V from one sequence
+</code></pre>
+<pre class="mermaid">flowchart TB
+  subgraph cross [交叉注意力检索]
+    cue2[提示] --> q2[Q]
+    mem[记忆] --> kv[K 与 V]
+    q2 --> mix2[上下文]
+    kv --> mix2
+  end
+  subgraph self [自注意力]
+    seq[序列] --> qkv[由同一批词元产生 Q K V]
+    qkv --> mix3[每个位置读取整个序列]
+  end
+</pre>
+<p>编码器自注意力让词元 3 一跳就能读到词元 7。RNN 需要若干次循环步进才能混合那些位置。这种一跳混合，是 Transformer 在许多 NLP 系统中取代循环编码器的核心原因。第 18 章实现编码器形式。</p>
+<p>因果自注意力加上掩码，使位置 t 不能读取大于 t 的位置。第 17 章实验没有因果掩码，因为检索被允许检查每一个槽。</p>
+<hr />
+<h2 id="section-14">10. 注意力作为软字典查找</h2>
+<p>你可以把记忆库当作一本可微字典：</p>
+<pre><code class="language-text">dictionary = { key_s : value_s  for s in slots }
+query      = cue
+result     = soft_lookup(dictionary, query)
+</code></pre>
+<p>硬字典需要键完全相等。软查找使用相似度，因此只要投影学会忽略噪声，有噪声的提示仍能检索。实验里提示是某一个键的精确拷贝，这让任务干净。做完练习之后，给提示加上一点高斯噪声，并观察对齐准确率。</p>
+<pre><code class="language-text">exact cue:   align_acc high, weights sharp
+noisy cue:   align_acc may drop, weights spread
+</code></pre>
+<p>这个实验把注意力连回余弦相似度：只要提示仍比干扰键更接近真实键，检索就会成功。</p>
+<hr />
+<h2 id="section-15">11. 实验逐步导读</h2>
+<p>运行：</p>
+<pre><code class="language-bash">python -m code.ch17_attention_primer.main
+</code></pre>
+<h3 id="a">阶段 A — 数值软注意力</h3>
+<p>把打印出的原始分数、缩放分数、权重和上下文与第 4 节对照。确认权重之和为 1。</p>
+<h3 id="b">阶段 B — 检索张量</h3>
+<p>阅读示例提示、4 乘 4 键矩阵、目标槽和目标值。检查提示是否等于目标槽的键行。</p>
+<h3 id="c">阶段 C — 训练</h3>
+<p>观察 MSE 下降、对齐准确率上升。对齐常常在 MSE 到达地板之前就达到 1.0，因为 argmax 可以已经正确，而复制出的值仍略有偏差。</p>
+<h3 id="d">阶段 D — 检查</h3>
+<p>阅读三个测试样本。权重应当在真实槽上达到峰值。预测应当靠近目标三元组。</p>
+<h3 id="e">阶段 E — 图像</h3>
+<ul>
+<li><code>outputs/retrieval_loss.png</code></li>
+<li><code>outputs/attention_heatmap.png</code></li>
+</ul>
+<p>共享辅助函数：<code>set_seed</code>、<code>get_device</code>、<code>plot_curve</code>。仓库根目录在 <code>sys.path</code> 上，与第 01 章一致。</p>
+<pre class="mermaid">flowchart TB
+  A[数值演示] --> B[构造检索批次]
+  B --> C[训练 QKV 检索器]
+  C --> D[打印权重与预测]
+  D --> E[保存损失曲线与热力图]
+</pre>
+<hr />
+<h2 id="section-16">12. 多头注意力预告</h2>
+<p>一个头产生一组权重。多头注意力并行运行若干组 QKV 投影，每组宽度更小，然后把各头输出拼接起来。</p>
+<pre><code class="language-text">head 1:  maybe match on identity
+head 2:  maybe match on a secondary cue
+concat + output projection -&gt; mixed vector
+</code></pre>
+<pre class="mermaid">flowchart LR
+  x[输入] --> h1[头 1]
+  x --> h2[头 2]
+  x --> h3[头 3]
+  x --> h4[头 4]
+  h1 --> cat[拼接]
+  h2 --> cat
+  h3 --> cat
+  h4 --> cat
+  cat --> proj[输出投影]
+</pre>
+<p>头可以专门化。在检索玩具上，一个头就够了，因为单一提示就能识别槽。在语言上，一个头可能跟踪句法，另一个头跟踪共指。第 18 章在宽度 32 的编码器上使用四个头。</p>
+<p>每个头内部的缩放规则使用<strong>头</strong>维度，而不是完整模型宽度。如果 <code>d_model=32</code> 且 <code>n_heads=4</code>，每个头宽度为 8，除数是 <code>sqrt(8)</code>。</p>
+<hr />
+<h2 id="section-17">13. 注意力不会自动提供什么</h2>
+<p>注意力混合内容。它本身并不编码顺序。如果你打乱记忆槽，并连同值一起打乱，同一个提示仍会检索到同一个值。无序查找对字典是优点，对意义依赖位置的序列则是弱点。</p>
+<p>因此第 18 章在编码器堆叠之前加上位置编码。没有那些编码，A-在-B-之前的玩具任务会停在接近随机猜测。</p>
+<p>注意力也不会创造值所缺乏的信息。如果每个值都是零，无论权重多么尖锐，上下文都是零。</p>
+<p>最后，注意力权重是有用的诊断，却是不完整的解释。高权重意味着该头强烈混合了那个槽。它并不能证明，在后续层之后，该槽导致了最终类别决定。</p>
+<hr />
+<h2 id="section-18">14. 常见错误</h2>
+<ol>
+<li><p><strong>在错误的轴上做 Softmax。</strong> Softmax 必须在槽（键）上运行，而不是在特征通道上。</p>
+</li>
+<li><p><strong>忘记 <code>sqrt(D)</code>。</strong> 未缩放的点积可能让 softmax 在初始化时极度尖锐，并拖慢早期梯度。</p>
+</li>
+<li><p><strong>在分数乘法里使用未转置的 <code>K</code>。</strong> 检查分数形状是否为 <code>(..., n_queries, n_keys)</code>。</p>
+</li>
+<li><p><strong>把键宽度和值宽度混在一起。</strong> 分数比较 Q 与 K。混合使用 V。那些宽度可以不同；实验有意让它们保持区分。</p>
+</li>
+<li><p><strong>只报告 MSE。</strong> 模型可以通过预测平均值来降低 MSE。对齐准确率检查是否找到了正确的槽。</p>
+</li>
+<li><p><strong>解读未训练的权重。</strong> 随机投影会产生杂乱的热力图。先训练。</p>
+</li>
+<li><p><strong>把槽索引泄漏进模型。</strong> 提示必须是键向量，而不是整数槽 id。</p>
+</li>
+<li><p><strong>假定注意力取代了对损失的需要。</strong> 权重是中间量。实验仍用重建值上的 MSE 训练。</p>
+</li>
+<li><p><strong>在应当完全可见的检索库上施加因果掩码。</strong> 掩码编码约束。只在约束真实存在时使用它们。</p>
+</li>
+<li><p><strong>在没有投影的情况下比较宽度不同的查询和键。</strong> 点积需要最后一维相等。</p>
+</li>
+<li><p><strong>丢掉输出投影，却期望从注意力宽度的上下文得到值宽度的输出。</strong> 实验的 <code>out</code> 层把注意力宽度映射回值宽度。</p>
+</li>
+<li><p><strong>把注意力当成循环状态。</strong> 每个查询直接读取记忆库。除非你额外加上，否则没有隐藏状态的传递。</p>
+</li>
+</ol>
+<hr />
+<h2 id="section-19">15. 迷你参考卡</h2>
+<pre><code class="language-text">score:     (q · k) / sqrt(D)
+weights:   softmax(scores) over keys
+context:   sum_j weight_j * value_j
+QKV:       q = Q(cue), k = K(keys), v = V(values)
+lab slots: 4
+lab heads: 1
+metrics:   MSE and alignment accuracy
+success:   weights peak on the true slot
+next:      multi-head self-attention in Ch 18
+</code></pre>
+<p>实验检索器的 ASCII：</p>
+<pre><code class="language-text">cue ---- Q_proj ---- q --+
+                         |  scores / sqrt(D) -&gt; softmax -&gt; weights
+keys --- K_proj ---- K --+
+values - V_proj ---- V -------- weighted sum -&gt; context -&gt; out -&gt; pred
+</code></pre>
+<hr />
+<h2 id="section-20">16. 练习</h2>
+<ol>
+<li><p>从缩放分数重算第 4 节的 softmax 权重。写出指数。</p>
+</li>
+<li><p><strong>不</strong>除以 <code>sqrt(D)</code>，重复数值演示。权重如何变化？</p>
+</li>
+<li><p>给检索提示加上标准差为 0.05 的高斯噪声。报告对齐准确率。</p>
+</li>
+<li><p>把 <code>N_SLOTS</code> 从 4 增加到 8，并按需加宽值规则。对齐还能保持很高吗？</p>
+</li>
+<li><p>去掉 Q/K/V 投影，把值填充到宽度 4 之后，用原始键和值做注意力。会发生什么？</p>
+</li>
+<li><p>用加性分数 MLP 替换缩放点积。在同一种子上匹配对齐准确率。</p>
+</li>
+<li><p>在评估时强制均匀权重。你观察到什么 MSE，为什么？</p>
+</li>
+<li><p>在第 1 轮之后和最后一轮之后，绘制测试集上最大注意力权重的直方图。</p>
+</li>
+<li><p>为第五个键为零的虚拟槽实现填充掩码。确认训练后它的权重保持接近零。</p>
+</li>
+<li><p>当 <code>query</code> 为 <code>(B, T, D)</code>、<code>key</code> 为 <code>(B, S, D)</code> 时，写出 <code>scores</code> 的批次形状。这是第 18 章使用的自注意力形状。</p>
+</li>
+<li><p>解释为什么对齐准确率可以是 1.0，而 MSE 仍高于零。</p>
+</li>
+<li><p>数值演示的上下文大约是 <code>[0.576, 0.424]</code>。如果权重塌缩成 k1 上的独热，你会期望哪个值向量？</p>
+</li>
+</ol>
+<hr />
+<h2 id="section-21">17. 小结</h2>
+<p>软注意力把一个查询与一组键比较，把分数变成权重，并返回值的加权和。缩放点积让 softmax 停在稳定区间。第 17 章实验先打印一个完全数值化的三键例子，然后在四槽记忆库上训练单头 QKV 检索器。训练之后，注意力质量集中在匹配槽上，预测值复制所存储的模式。</p>
+<p>这种查找是 Transformer 的计算核心。第 18 章加上多个头、前馈块、残差路径、LayerNorm 和位置编码，然后在一个仅凭顺序就能解决的序列任务上训练小型编码器。</p>
+<h2 id="section-22">通向第 18 章</h2>
+<pre class="mermaid">flowchart LR
+  primer[第 17 章单头 QKV] --> mha[第 18 章多头自注意力]
+  mha --> block[残差、FFN、LayerNorm]
+  block --> pe[位置编码]
+  pe --> toy[A-在-B-之前的编码器任务]
+</pre>
+<p>请记住分数—softmax—混合这个循环。Transformer 层对每个位置运行这个循环，然后在每个位置应用一个小型 MLP。</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#17">第 17 章 — 注意力入门</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">学习目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">如何学习本章</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1">1. 动机：固定隐藏状态是一根窄管子</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2">2. 软注意力的一个方程</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3">3. 对齐分数</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#31">3.1 点积</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#32">3.2 缩放点积</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#33">3.3 加性对齐</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4">4. 手算数值演示</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#5-softmax">5. Softmax 作为可微查找</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#6">6. 查询、键和值</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#7">7. 单头检索任务</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#8">8. 单头注意力的矩阵形式</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#9">9. 自注意力与交叉注意力</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#10">10. 注意力作为软字典查找</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#11">11. 实验逐步导读</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#a">阶段 A — 数值软注意力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#b">阶段 B — 检索张量</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#c">阶段 C — 训练</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#d">阶段 D — 检查</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#e">阶段 E — 图像</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#12">12. 多头注意力预告</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#13">13. 注意力不会自动提供什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#14">14. 常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#15">15. 迷你参考卡</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#16">16. 练习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#17">17. 小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#18">通向第 18 章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

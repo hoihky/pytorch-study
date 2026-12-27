@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 06 — Loss Functions and Optimizers · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 06 — Loss Functions and Optimizers</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-06-loss-functions-and-optimizers">Chapter 06 — Loss Functions and Optimizers</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch06_loss_and_optimizers/main.py</code><br />
+Run from the repository root: <code>python -m code.ch06_loss_and_optimizers.main</code></p>
+</blockquote>
+<p>Chapter 05 built a training pipeline: minibatches, an <code>nn.Module</code>, a loss, an optimizer, validation, and a checkpoint. Two of those pieces still deserve a closer look. The <strong>loss</strong> defines what “wrong” means. The <strong>optimizer</strong> decides how the parameters move after autograd fills the gradients. Change either one and the same architecture can follow a different path.</p>
+<p>The companion lab is a sequence of small, full-batch demos. Full-batch training keeps the comparison easy to read: every step sees the whole toy set, so a curve changes because the loss or the optimizer changed. Later chapters return to minibatches. The instruments stay the same.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter you should be able to:</p>
+<ul>
+<li>Write MSE and MAE for a regression residual and explain how outliers pull each fit.</li>
+<li>Train a binary classifier with <code>BCEWithLogitsLoss</code> and convert logits to probabilities only at evaluation time.</li>
+<li>Train a multiclass classifier with <code>CrossEntropyLoss</code> and show that it matches <code>NLLLoss</code> on <code>log_softmax</code> logits.</li>
+<li>Contrast SGD and Adam on the same tiny MLP and the same data.</li>
+<li>Apply a <code>StepLR</code> schedule and read the learning rate from <code>optimizer.param_groups</code>.</li>
+<li>Compute a global gradient L2 norm and clip it with <code>nn.utils.clip_grad_norm_</code>.</li>
+<li>Keep logits, targets, and loss modules in the shapes and dtypes each loss expects.</li>
+<li>Choose a loss from the task, then choose an optimizer and a learning rate that make the curve fall.</li>
+</ul>
+<h2 id="how-to-run-the-lab">How to Run the Lab</h2>
+<p>From the repository root, after installing <code>requirements.txt</code>:</p>
+<pre><code class="language-bash">python -m code.ch06_loss_and_optimizers.main
+</code></pre>
+<p>The script seeds the run, prints six demos, and writes curves under <code>code/ch06_loss_and_optimizers/outputs/</code>. Read the console next to this chapter.</p>
+<pre class="mermaid">flowchart LR
+  seed[set_seed] --> mse[MSE vs MAE]
+  mse --> bce[Binary BCE with logits]
+  bce --> ce[Cross-entropy vs NLL]
+  ce --> opt[SGD vs Adam]
+  opt --> sched[StepLR schedule]
+  sched --> clip[Gradient clipping]
+</pre>
+<h2 id="motivation-the-update-rule-has-two-jobs">Motivation: The Update Rule Has Two Jobs</h2>
+<p>A training step always looks like this:</p>
+<pre><code class="language-text">prediction = model(x)
+loss_value = loss(prediction, target)
+loss_value.backward()
+optimizer.step()
+</code></pre>
+<p>The model decides what can be represented. The loss decides which mistakes are expensive. The optimizer decides how far to move given the gradient of that loss.</p>
+<pre><code class="language-text">same data, same model
+|
++-- MSE  --&gt; one fitted line
++-- MAE  --&gt; another fitted line
+|
++-- SGD  --&gt; one loss curve
++-- Adam --&gt; another loss curve
+</code></pre>
+<pre class="mermaid">flowchart TD
+  task{What is the target?}
+  task -->|continuous number| reg[MSE or MAE]
+  task -->|two classes| bce[BCE with logits]
+  task -->|three or more classes| ce[Cross-entropy]
+  reg --> opt{How to step?}
+  bce --> opt
+  ce --> opt
+  opt --> sgd[SGD]
+  opt --> adam[Adam]
+  sgd --> extra[Optional schedule and clipping]
+  adam --> extra
+</pre>
+<p>If the loss does not match the task, a falling curve can still be the wrong victory. If the optimizer or learning rate is a poor match, a correct loss can stall or explode. This chapter trains those two judgments with small, inspectable examples.</p>
+<h2 id="core-concepts">Core Concepts</h2>
+<h3 id="residuals-mse-and-mae">Residuals, MSE, and MAE</h3>
+<p>A regression residual is <code>pred - target</code>. Two common reductions turn a vector of residuals into one scalar.</p>
+<p><strong>Mean squared error</strong></p>
+<pre><code class="language-text">MSE = mean( (pred - target)^2 )
+</code></pre>
+<p><strong>Mean absolute error</strong></p>
+<pre><code class="language-text">MAE = mean( |pred - target| )
+</code></pre>
+<p>Squaring makes a residual of 4 contribute 16, while a residual of 1 contributes 1. Absolute error makes those contributions 4 and 1. MSE therefore spends more of its attention on the worst misses. MAE treats each unit of error more evenly.</p>
+<pre><code class="language-text">residual     |r|     r^2
+0.2      0.2     0.04
+1.0      1.0     1.00
+4.0      4.0    16.00
+</code></pre>
+<pre class="mermaid">flowchart TD
+  pred[Prediction] --> res[residual]
+  tgt[Target] --> res
+  res --> mae[absolute value, mean]
+  res --> mse[square, mean]
+  mse --> pull[large misses dominate]
+  mae --> even[misses count linearly]
+</pre>
+<p>The lab builds a line <code>y = 1.8 x - 0.4</code> plus small noise, then kicks 10 of 120 points several units away. Those outliers are the teaching device. An MSE fit is willing to tilt toward them because their squared residuals are huge. An MAE fit is more willing to stay with the majority of ordinary points.</p>
+<p>A seeded run printed:</p>
+<pre><code class="language-text">MSE fit: w=1.758  b=-0.471  (true w=1.8, b=-0.4)
+MAE fit: w=1.813  b=-0.437
+final MSE-loss value=1.6149  final MAE-loss value=0.5198
+</code></pre>
+<p>The two final loss values are not comparable with each other: one is a mean square, the other is a mean absolute error. Compare each fit with the true slope and intercept, and look at the scatter plots <code>mse_fit.png</code> and <code>mae_fit.png</code>. The MAE slope landed closer to <code>1.8</code> on this seeded draw. Your later tables may reverse that ranking if the outliers happen to sit differently. The durable lesson is the mechanism.</p>
+<pre><code class="language-text">MSE line, cartoon
+
+  y |  o                 o  outlier
+    |     *  *  *
+    |  *           *          fitted line lifted toward outliers
+    |                 o
+    +---------------------- x
+
+MAE line, cartoon
+
+  y |  o                 o
+    |     *  *  *
+    |  *           *          fitted line stays with the band
+    |
+    +---------------------- x
+</code></pre>
+<p>PyTorch names:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Math</th>
+<th>Module</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSE</td>
+<td><code>nn.MSELoss()</code></td>
+<td>default reduction is mean</td>
+</tr>
+<tr>
+<td>MAE</td>
+<td><code>nn.L1Loss()</code></td>
+<td>L1 is the absolute-error name</td>
+</tr>
+</tbody>
+</table>
+<p><code>fit_linear_torch</code> uses <code>nn.Linear(1, 1)</code> and SGD. Inputs and targets are unsqueezed to shape <code>(n, 1)</code> so the linear layer and the loss see matching columns. The MSE run uses learning rate <code>0.08</code>. The MAE run uses <code>0.05</code>, a slightly smaller step because absolute-error gradients do not shrink as the residual shrinks.</p>
+<h3 id="binary-classification-and-bce-with-logits">Binary classification and BCE with logits</h3>
+<p>A binary classifier can emit one logit per example. The logistic sigmoid turns that logit into a probability:</p>
+<pre><code class="language-text">p = 1 / (1 + exp(-logit))
+</code></pre>
+<p>Binary cross-entropy then compares <code>p</code> with a target in <code>{0, 1}</code>:</p>
+<pre><code class="language-text">BCE = - [ y log p + (1 - y) log (1 - p) ]
+</code></pre>
+<p><code>nn.BCEWithLogitsLoss</code> takes the <strong>logit</strong>, applies a numerically stable sigmoid internally, and returns the BCE. That is the module the lab uses. Feeding it a probability that you already passed through sigmoid would apply the squash twice.</p>
+<pre class="mermaid">flowchart LR
+  x[2-D features] --> lin[Linear 2 to 1]
+  lin --> logit[logit]
+  logit --> loss[BCEWithLogitsLoss]
+  y[target 0 or 1] --> loss
+  logit --> sig[sigmoid at eval]
+  sig --> acc[threshold 0.5]
+</pre>
+<p><code>train_binary_bce</code> builds two Gaussian blobs, trains <code>nn.Linear(2, 1)</code> for 80 steps, then reports accuracy after thresholding sigmoid probabilities at 0.5. A seeded run printed:</p>
+<pre><code class="language-text">binary accuracy after 80 steps: 0.985
+</code></pre>
+<pre><code class="language-text">logit     sigmoid     class if threshold 0.5
+-4.0      0.018       0
+ 0.0      0.500       1   (the boundary convention in the lab is &gt;= 0.5)
+ 3.2      0.961       1
+</code></pre>
+<p>Shape rules for this loss:</p>
+<pre><code class="language-text">logits: (B,) or (B, 1)
+targets: same shape, float32, values 0.0 or 1.0
+</code></pre>
+<p>The lab squeezes the linear output from <code>(B, 1)</code> to <code>(B,)</code> and keeps <code>y</code> as a float vector of zeros and ones. Integer labels belong to <code>CrossEntropyLoss</code>. Mixing the two conventions is a common first-week bug.</p>
+<h3 id="multiclass-cross-entropy-and-the-nll-identity">Multiclass cross-entropy and the NLL identity</h3>
+<p>A multiclass model emits one logit per class. Softmax turns the logit vector into a probability vector that sums to 1. Cross-entropy is the negative log of the probability assigned to the true class:</p>
+<pre><code class="language-text">p = softmax(logits)
+CE = - log p[true_class]
+</code></pre>
+<p><code>nn.CrossEntropyLoss</code> expects logits of shape <code>(B, C)</code> and integer labels of shape <code>(B,)</code>. It applies log-softmax internally.</p>
+<p>The same number can be written in two steps:</p>
+<pre><code class="language-text">log_probs = log_softmax(logits, dim=1)
+loss = NLLLoss(log_probs, labels)
+</code></pre>
+<p>The lab trains with <code>CrossEntropyLoss</code>, then after training evaluates both <code>CE</code> and <code>NLLLoss(log_softmax(logits))</code>. A seeded run printed:</p>
+<pre><code class="language-text">after training: CE=0.275470  NLL(log_softmax)=0.275470
+multiclass accuracy=0.946  matching NLL=0.2755
+</code></pre>
+<p>The two values match to the printed digits. That identity is the check that you understand what <code>CrossEntropyLoss</code> computes.</p>
+<pre class="mermaid">flowchart TD
+  logits["logits (B, 3)"] --> ce[CrossEntropyLoss]
+  labels["labels (B,) int64"] --> ce
+  logits --> lsm[log_softmax dim=1]
+  lsm --> nll[NLLLoss]
+  labels --> nll
+  ce --> same[same scalar]
+  nll --> same
+</pre>
+<pre><code class="language-text">one example, three classes
+
+logits:     [ 2.0,  0.5, -1.0]
+softmax:    [ 0.79, 0.18, 0.04]     sketch
+true class: 0
+CE:         -log(0.79) ≈ 0.24
+</code></pre>
+<p>Do not put a softmax layer in front of <code>CrossEntropyLoss</code>. Do not pass one-hot float labels unless you deliberately use a different API. The lab’s <code>make_multiclass_blobs</code> returns integer labels in <code>{0, 1, 2}</code>.</p>
+<h3 id="sgd-step-against-the-gradient">SGD: step against the gradient</h3>
+<p>Stochastic gradient descent, in the form this book uses, updates each parameter by</p>
+<pre><code class="language-text">param &lt;- param - lr * param.grad
+</code></pre>
+<p>The lab’s <code>torch.optim.SGD(model.parameters(), lr=lr)</code> does exactly that, with no momentum. The learning rate <code>lr</code> is the step size. Too small, and the curve crawls. Too large, and the loss oscillates or climbs.</p>
+<pre><code class="language-text">loss
+  | *
+  |  *
+  |    *
+  |      **
+  |        ****
+  +---------------- step     healthy SGD
+
+loss
+  | *     *
+  |   * *   *
+  |  *   *    *              learning rate too large
+  +---------------- step
+</code></pre>
+<p>SGD is easy to reason about because the update is the gradient itself, scaled by <code>lr</code>. Feature scale, loss scale, and batch size all change the typical gradient magnitude, so the useful learning rate changes with those choices. Chapter 07 will show that dependence on a regression table with mixed units.</p>
+<h3 id="adam-adaptive-steps-per-parameter">Adam: adaptive steps per parameter</h3>
+<p>Adam keeps two running averages for each parameter: a mean of recent gradients, and a mean of recent squared gradients. The update divides by the square root of the second average, so parameters with historically large gradients take relatively smaller steps, and parameters with small gradients take relatively larger steps.</p>
+<pre><code class="language-text">SGD:   step = lr * grad
+Adam:  step ≈ lr * mean(grad) / (sqrt(mean(grad^2)) + eps)
+</code></pre>
+<pre class="mermaid">flowchart TD
+  g[gradient] --> m[running mean of g]
+  g --> v[running mean of g squared]
+  m --> upd[adaptive update]
+  v --> upd
+  lr[learning rate] --> upd
+  upd --> p[parameter]
+</pre>
+<p>The lab trains the same <code>TinyClassifier</code> twice on the same multiclass blobs: two inputs, a hidden width of 16, <code>Tanh</code>, three logits. SGD uses <code>lr=0.08</code>. Adam uses <code>lr=0.05</code>. A seeded run printed:</p>
+<pre><code class="language-text">SGD  start=1.1963  end=0.3619
+Adam start=1.0950  end=0.0739
+</code></pre>
+<p>After 40 full-batch epochs, Adam reached a lower training cross-entropy. That outcome is common on small MLPs and is not a law. Adam’s default learning rate is often near <code>1e-3</code> on larger networks; the lab uses larger rates because the toy problem is tiny and the epoch budget is short. Always treat the learning rate as part of the optimizer choice.</p>
+<p>Adam also stores optimizer state: the two running averages. Chapter 05 saved <code>optim_state</code> in the checkpoint for that reason. A resumed Adam run without those buffers is a different optimizer for the first few steps.</p>
+<h3 id="learning-rate-schedules">Learning-rate schedules</h3>
+<p>A schedule changes the learning rate during training. A common pattern starts with a larger rate so the model moves quickly, then reduces the rate so later steps can settle.</p>
+<p>The lab uses <code>StepLR</code>:</p>
+<pre><code class="language-python">scheduler = torch.optim.lr_scheduler.StepLR(opt, step_size=10, gamma=0.5)
+</code></pre>
+<p>Every 10 epochs, the learning rate is multiplied by <code>0.5</code>. The initial rate is <code>0.12</code>. The lab records the rate <strong>before</strong> <code>scheduler.step()</code>, so the printed values are the rates used on that epoch:</p>
+<pre><code class="language-text">epoch 01  lr=0.1200  loss=1.3136
+epoch 10  lr=0.1200  loss=0.5771
+epoch 11  lr=0.0600  loss=0.5428
+epoch 20  lr=0.0600  loss=0.4292
+epoch 21  lr=0.0300  loss=0.4195
+epoch 30  lr=0.0300  loss=0.3809
+epoch 31  lr=0.0150  loss=0.3771
+epoch 40  lr=0.0150  loss=0.3608
+</code></pre>
+<pre><code class="language-text">lr
+| ****
+|     ****
+|         ****
+|             ****
++---------------- epoch
+  1    11   21   31
+</code></pre>
+<pre class="mermaid">flowchart LR
+  ep[Epoch update] --> rec[Record current lr]
+  rec --> step[scheduler.step]
+  step --> next[Next epoch uses new lr]
+</pre>
+<p>Call <code>scheduler.step()</code> once per epoch in this lab, after the optimizer step. Calling it every batch would drop the rate far too quickly. Read the live rate from <code>opt.param_groups[0][&quot;lr&quot;]</code> when you log.</p>
+<p><code>schedule_loss.png</code> and <code>schedule_lr.png</code> are meant to be read together. A drop in learning rate often shows up as a quieter loss curve.</p>
+<h3 id="gradient-clipping">Gradient clipping</h3>
+<p>Sometimes a batch produces a huge gradient. The optimizer then takes a huge step, and the next loss explodes. Clipping rescales the gradient when its global norm exceeds a ceiling:</p>
+<pre><code class="language-text">if ||g|| &gt; max_norm:
+g &lt;- g * (max_norm / ||g||)
+</code></pre>
+<p>The direction stays the same. The length becomes <code>max_norm</code>.</p>
+<p>The lab’s <code>gradient_l2_norm</code> walks every parameter, sums the squares of its gradient entries, and takes a square root. <code>grad_clip_demo</code> builds a deliberately steep problem: inputs scaled by 8, MSE, SGD with <code>lr=0.35</code>. It records the raw norm, clips to <code>max_norm=1.0</code>, records the clipped norm, then steps.</p>
+<p>A seeded run printed:</p>
+<pre><code class="language-text">raw grad norms:     [54.431, 83.351, 54.465, 83.317, 54.497, 83.286, 54.529, 83.255, 54.558, 83.226, 54.587, 83.199]
+clipped grad norms: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+</code></pre>
+<p>Every raw norm sat far above 1, so every clipped norm landed on the ceiling.</p>
+<pre><code class="language-text">raw norm     clipped norm
+54.4    -&gt;    1.0
+83.4    -&gt;    1.0
+ 0.4    -&gt;    0.4     (clipping would leave a small gradient unchanged)
+</code></pre>
+<pre class="mermaid">flowchart TD
+  bwd[loss.backward] --> raw[measure raw L2 norm]
+  raw --> clip["clip_grad_norm_(params, 1.0)"]
+  clip --> after[measure clipped norm]
+  after --> step[optimizer.step]
+</pre>
+<p>Place clipping <strong>after</strong> <code>backward</code> and <strong>before</strong> <code>optimizer.step</code>. Clipping after the step is too late. The lab’s call is:</p>
+<pre><code class="language-python">nn.utils.clip_grad_norm_(model.parameters(), max_norm=max_norm)
+</code></pre>
+<p>Clipping is a safety rail. It does not replace a sane learning rate or scaled inputs. If every step hits the ceiling, first ask why the raw norms are huge.</p>
+<h2 id="worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</h2>
+<p>Open <code>code/ch06_loss_and_optimizers/main.py</code> beside this section.</p>
+<h3 id="step-1-seed-and-the-full-batch-note">Step 1 — seed and the full-batch note</h3>
+<p><code>main</code> calls <code>set_seed(42)</code> and prints <code>BATCH_NOTE</code>. Every comparison in this lab uses the whole toy set each step. That choice removes minibatch noise from the curves.</p>
+<h3 id="step-2-mse-versus-mae">Step 2 — MSE versus MAE</h3>
+<p><code>make_regression_with_outliers</code> returns <code>x</code> and <code>y</code> as <code>float32</code> vectors. Two calls to <code>fit_linear_torch</code> train separate <code>nn.Linear(1, 1)</code> models. The function returns the learned weight, bias, and loss history. The lab then draws a dense <code>x_line</code> and plots each fitted line over the scatter. Two more plots show the training curves. MSE and MAE curves use different vertical units; read each curve against itself.</p>
+<h3 id="step-3-binary-bce">Step 3 — binary BCE</h3>
+<p><code>train_binary_bce</code> constructs blobs, a linear model, <code>BCEWithLogitsLoss</code>, and SGD. After 80 steps it reports accuracy. <code>bce_curve.png</code> should fall toward a small loss as the two blobs separate.</p>
+<h3 id="step-4-cross-entropy-identity">Step 4 — cross-entropy identity</h3>
+<p><code>train_multiclass_ce</code> trains <code>nn.Linear(2, 3)</code> with <code>CrossEntropyLoss</code>. After training it prints CE and NLL side by side. If those two numbers ever disagree, the evaluation path applied softmax or log-softmax incorrectly.</p>
+<h3 id="step-5-sgd-versus-adam">Step 5 — SGD versus Adam</h3>
+<p><code>train_with_optimizer</code> rebuilds the blobs and a fresh <code>TinyClassifier</code> for each name. Rebuilding matters: the comparison is fair only if both runs start from a newly initialized model and the same seeded data. The printed start losses differ slightly because SGD and Adam runs each construct their own model after the global seed has already been consumed by earlier demos. Read the end losses and the two curve files.</p>
+<h3 id="step-6-steplr">Step 6 — StepLR</h3>
+<p><code>train_with_schedule</code> prints selected epochs so you can see the rate halve at epochs 11, 21, and 31. Confirm those prints against <code>schedule_lr.png</code>.</p>
+<h3 id="step-7-clipping">Step 7 — clipping</h3>
+<p><code>grad_clip_demo</code> returns two lists of length 12. The lab prints both lists and writes <code>grad_raw.png</code> and <code>grad_clipped.png</code>. The clipped curve should be a flat line at 1.0 on this steep toy.</p>
+<h3 id="figures-written-by-the-lab">Figures written by the lab</h3>
+<table class="table">
+<thead>
+<tr>
+<th>File</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mse_fit.png</code></td>
+<td>scatter plus the MSE line</td>
+</tr>
+<tr>
+<td><code>mae_fit.png</code></td>
+<td>scatter plus the MAE line</td>
+</tr>
+<tr>
+<td><code>mse_curve.png</code></td>
+<td>MSE versus step</td>
+</tr>
+<tr>
+<td><code>mae_curve.png</code></td>
+<td>MAE versus step</td>
+</tr>
+<tr>
+<td><code>bce_curve.png</code></td>
+<td>binary loss versus step</td>
+</tr>
+<tr>
+<td><code>ce_curve.png</code></td>
+<td>multiclass cross-entropy versus step</td>
+</tr>
+<tr>
+<td><code>sgd_curve.png</code></td>
+<td>TinyClassifier trained with SGD</td>
+</tr>
+<tr>
+<td><code>adam_curve.png</code></td>
+<td>TinyClassifier trained with Adam</td>
+</tr>
+<tr>
+<td><code>schedule_loss.png</code></td>
+<td>loss under StepLR</td>
+</tr>
+<tr>
+<td><code>schedule_lr.png</code></td>
+<td>learning rate under StepLR</td>
+</tr>
+<tr>
+<td><code>grad_raw.png</code></td>
+<td>raw gradient norms</td>
+</tr>
+<tr>
+<td><code>grad_clipped.png</code></td>
+<td>norms after clipping</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shape-journal">Shape journal</h3>
+<pre><code class="language-text">regression x, y          (120,) then unsqueeze to (120, 1)
+binary features          (200, 2)
+binary logits            (200,)
+binary targets           (200,) float 0/1
+multiclass features      (240, 2)
+multiclass logits        (240, 3)
+multiclass labels        (240,) int64
+TinyClassifier hidden    (240, 16)
+</code></pre>
+<h2 id="choosing-instruments-on-a-new-task">Choosing Instruments on a New Task</h2>
+<pre class="mermaid">flowchart TD
+  start[New supervised task] --> kind{Target type}
+  kind -->|real number| out{Outliers dominate?}
+  out -->|yes, try robust fit| mae[MAE]
+  out -->|no, or squared cost| mse[MSE]
+  kind -->|two classes, one logit| bce[BCEWithLogitsLoss]
+  kind -->|C classes, C logits| ce[CrossEntropyLoss]
+  mae --> opt[Start with Adam, modest lr]
+  mse --> opt
+  bce --> opt
+  ce --> opt
+  opt --> watch[Watch the curve]
+  watch --> sched[Add a schedule if late training jitters]
+  watch --> clip[Add clipping if norms explode]
+</pre>
+<p>A practical order:</p>
+<ol>
+<li>Match the loss to the target.</li>
+<li>Confirm shapes and dtypes on one batch.</li>
+<li>Train with a conservative learning rate and plot the loss.</li>
+<li>If the curve crawls, raise the rate or switch optimizer.</li>
+<li>If the curve explodes, lower the rate, scale inputs, or clip.</li>
+<li>If late training bounces around a good region, decay the rate.</li>
+</ol>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<p><strong>Comparing MSE and MAE final losses as if they shared units.</strong><br />
+<code>1.61</code> and <code>0.52</code> in the lab are different reductions. Compare fits, residuals, and plots.</p>
+<p><strong>Applying sigmoid before <code>BCEWithLogitsLoss</code>.</strong><br />
+The module already includes the stable sigmoid. Pass logits.</p>
+<p><strong>Applying softmax before <code>CrossEntropyLoss</code>.</strong><br />
+The module already includes log-softmax. Pass logits.</p>
+<p><strong>Integer targets for BCE, or float targets for cross-entropy.</strong><br />
+BCE wants float <code>0.0</code> / <code>1.0</code>. Cross-entropy wants <code>int64</code> class indices.</p>
+<p><strong>Shape <code>(B, 1)</code> versus <code>(B,)</code> mismatches.</strong><br />
+Squeeze or unsqueeze so prediction and target match. A silent broadcast can invent a meaningless loss.</p>
+<p><strong>Using one learning rate copied from a different optimizer.</strong><br />
+Adam at <code>0.05</code> and SGD at <code>0.05</code> are different step rules. Tune them separately.</p>
+<p><strong>Calling <code>scheduler.step()</code> every batch when the schedule was written per epoch.</strong><br />
+The rate then decays far faster than the plot title suggests.</p>
+<p><strong>Clipping after <code>optimizer.step()</code>.</strong><br />
+The huge update has already happened. Clip after backward, before the step.</p>
+<p><strong>Forgetting to rebuild the model between SGD and Adam.</strong><br />
+The second run would inherit the first run’s weights, and the comparison would be meaningless.</p>
+<p><strong>Reading a falling training loss as a finished model.</strong><br />
+This lab’s demos are full-batch training curves. Chapter 05’s validation protocol still decides whether the fit generalizes.</p>
+<p><strong>Leaving outliers in a metric and then blaming the optimizer.</strong><br />
+If ten points sit five units off the line, MSE will stay large even after a good fit to the majority. Inspect the scatter.</p>
+<p>A short instrument audit:</p>
+<pre><code class="language-text">1. loss matches the target type
+2. logits, never pre-softmaxed probabilities, enter CE or BCE-with-logits
+3. prediction and target shapes match
+4. optimizer.zero_grad before backward
+5. clip after backward, before step, if you clip at all
+6. scheduler.step at the intended frequency
+7. plot the curve; do not trust a single final number
+</code></pre>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Hand residuals.</strong> For residuals <code>[0.5, -1.5, 4.0]</code>, compute MAE and MSE by hand. Which reduction is larger, and why?</p>
+</li>
+<li><p><strong>Outlier count.</strong> Change <code>OUTLIER_COUNT</code> from 10 to 0 and re-run demo 1. Do the MSE and MAE slopes move closer together?</p>
+</li>
+<li><p><strong>MAE learning rate.</strong> Train the MAE fit with <code>lr=0.08</code> and with <code>lr=0.01</code>. Record the final slope and the last loss.</p>
+</li>
+<li><p><strong>Sigmoid twice.</strong> In <code>train_binary_bce</code>, pass <code>torch.sigmoid(logits)</code> into <code>BCEWithLogitsLoss</code>. Describe the curve and the accuracy.</p>
+</li>
+<li><p><strong>Softmax twice.</strong> In <code>train_multiclass_ce</code>, pass <code>softmax(logits)</code> into <code>CrossEntropyLoss</code>. Compare the printed CE with the original run.</p>
+</li>
+<li><p><strong>NLL without log.</strong> Evaluate <code>NLLLoss</code> on raw logits after training. Explain the mismatch with CE.</p>
+</li>
+<li><p><strong>Same learning rate.</strong> Train SGD and Adam both at <code>lr=0.05</code>. Record start and end losses. Did the ranking change?</p>
+</li>
+<li><p><strong>StepLR gamma.</strong> Set <code>gamma=0.2</code> and re-run demo 5. Write down the learning rate at epochs 1, 11, 21, and 31.</p>
+</li>
+<li><p><strong>Clip ceiling.</strong> Change <code>max_norm</code> from <code>1.0</code> to <code>10.0</code>. Which clipped norms stay below the ceiling, if any?</p>
+</li>
+<li><p><strong>Clip placement.</strong> Move <code>clip_grad_norm_</code> to after <code>opt.step()</code> and print the raw norms again. Why is that placement useless?</p>
+</li>
+<li><p><strong>Momentum.</strong> Repeat the SGD TinyClassifier run with <code>torch.optim.SGD(..., momentum=0.9)</code>. Compare the end loss with plain SGD.</p>
+</li>
+<li><p><strong>Instrument journal.</strong> For each of the six demos, write one line: task, loss, optimizer, learning rate, and the printed outcome.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>The loss defines the cost of a mistake. MSE squares residuals and listens closely to outliers. MAE uses absolute residuals and stays closer to the typical point. Binary classifiers train with <code>BCEWithLogitsLoss</code> on logits. Multiclass classifiers train with <code>CrossEntropyLoss</code> on logits, which matches <code>NLLLoss</code> after <code>log_softmax</code>.</p>
+<p>The optimizer turns the gradient into a step. SGD subtracts <code>lr * grad</code>. Adam rescales each parameter with running averages of gradient moments. A schedule such as <code>StepLR</code> lowers the rate on a timetable. Gradient clipping caps the global norm when a steep batch would otherwise jump.</p>
+<p>The lab made those choices visible on small full-batch problems: two regression lines, a binary accuracy of <code>0.985</code>, matching CE and NLL values, an Adam curve that finished below SGD on the tiny MLP, a learning rate that halved every ten epochs, and raw gradient norms near 50 to 80 that clipping pressed to <code>1.0</code>. Later chapters keep these instruments and change the model.</p>
+<h2 id="preview-of-chapter-07-regression-networks">Preview of Chapter 07: Regression Networks</h2>
+<p>Chapter 07 uses MSE and MAE on a real regression workflow. A greenhouse table maps three mixed-scale inputs to stem length. You will train a linear regressor and a shallow MLP, watch SGD struggle on raw features, and report MSE, MAE, and RMSE in centimeters after inverse-transforming predictions.</p>
+<pre class="mermaid">flowchart LR
+  loss[Chapter 06 losses] --> reg[Regression networks]
+  opt[Chapter 06 optimizers] --> reg
+  reg --> scale[Feature and target scaling]
+  scale --> metrics[Held-out MAE and RMSE]
+</pre>
+<p>Keep the MSE-versus-MAE scatter plots nearby. Chapter 07 will train one MLP with each loss and then score both models with several metrics. The instrument you train with and the metrics you report can differ, and the report should say so.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-06-loss-functions-and-optimizers">Chapter 06 — Loss Functions and Optimizers</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-to-run-the-lab">How to Run the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-the-update-rule-has-two-jobs">Motivation: The Update Rule Has Two Jobs</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#core-concepts">Core Concepts</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#residuals-mse-and-mae">Residuals, MSE, and MAE</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#binary-classification-and-bce-with-logits">Binary classification and BCE with logits</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#multiclass-cross-entropy-and-the-nll-identity">Multiclass cross-entropy and the NLL identity</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#sgd-step-against-the-gradient">SGD: step against the gradient</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#adam-adaptive-steps-per-parameter">Adam: adaptive steps per parameter</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#learning-rate-schedules">Learning-rate schedules</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#gradient-clipping">Gradient clipping</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-1-seed-and-the-full-batch-note">Step 1 — seed and the full-batch note</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-2-mse-versus-mae">Step 2 — MSE versus MAE</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-3-binary-bce">Step 3 — binary BCE</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-4-cross-entropy-identity">Step 4 — cross-entropy identity</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-5-sgd-versus-adam">Step 5 — SGD versus Adam</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-6-steplr">Step 6 — StepLR</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-7-clipping">Step 7 — clipping</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#figures-written-by-the-lab">Figures written by the lab</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#shape-journal">Shape journal</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#choosing-instruments-on-a-new-task">Choosing Instruments on a New Task</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes">Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-07-regression-networks">Preview of Chapter 07: Regression Networks</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

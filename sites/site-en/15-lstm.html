@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 15 — Long Short-Term Memory Networks · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 15 — Long Short-Term Memory Networks</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-15-long-short-term-memory-networks">Chapter 15 — Long Short-Term Memory Networks</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch15_lstm/main.py</code><br />
+Run from the repository root: <code>python -m code.ch15_lstm.main</code></p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After this chapter you should be able to:</p>
+<ul>
+<li>Explain why a plain RNN struggles when a needed fact sits far from the readout</li>
+<li>Name the LSTM cell state and the four gate pathways</li>
+<li>Compute one LSTM step from packed linear outputs</li>
+<li>Unroll a manual LSTM cell and classify from the last hidden state</li>
+<li>Train an RNN and an LSTM on the <strong>same</strong> first-token memory task</li>
+<li>Read gate values, cell traces, and the accuracy gap printed by the lab</li>
+<li>Decide when an LSTM is a reasonable next model after Chapter 14</li>
+</ul>
+<h2 id="how-to-study-this-chapter">How to Study This Chapter</h2>
+<pre class="mermaid">flowchart LR
+  recap[Recall RNN vanishing grads] --> gates[Study the four gates]
+  gates --> walk[Read the gate walkthrough]
+  walk --> run[Run the Chapter 15 lab]
+  run --> compare[Compare RNN vs LSTM accuracy]
+  compare --> exercises[Complete the exercises]
+</pre>
+<p>Keep Chapter 14 open beside this one. The toy rule is identical: the label is 1 if and only if the first pulse is +1. The sequence length grows from 12 to 24 so the comparison has room to show a gap.</p>
+<hr />
+<h2 id="motivation-memory-needs-a-protected-path">1. Motivation: Memory Needs a Protected Path</h2>
+<p>Chapter 14 showed two facts:</p>
+<ol>
+<li>A recurrent hidden state can carry a bit across a short distractor tail.</li>
+<li>The gradient that teaches that carry is a long product of Jacobians, and the product often shrinks.</li>
+</ol>
+<p>On length 12 the plain RNN in the Chapter 14 lab can still latch the first token. Lengthen the same task and the product grows longer. The teaching signal that should update “write the first bit” becomes tiny. Training then stalls near chance even though the rule is unchanged.</p>
+<p>An LSTM (Long Short-Term Memory) cell adds a second vector, the <strong>cell state</strong> <code>c_t</code>, and three sigmoid gates that decide what to keep, what to write, and what to expose. The cell state is an additive highway. When the forget gate stays near 1, information can ride forward with little decay.</p>
+<pre><code class="language-text">plain RNN path:
+  h_{t-1} --tanh mix--&gt; h_t --tanh mix--&gt; h_{t+1}
+
+LSTM path:
+  c_{t-1} --forget * c + write--&gt; c_t --forget * c + write--&gt; c_{t+1}
+                 |                              |
+                 +--&gt; gated expose --&gt; h_t      +--&gt; gated expose --&gt; h_{t+1}
+</code></pre>
+<p>The additive path is the design idea. Multiplication by a forget gate near 1 is milder than repeated multiplication by a tanh Jacobian.</p>
+<pre class="mermaid">flowchart TD
+  past[Fact at early step] --> rnnpath[Plain RNN: repeated tanh mix]
+  past --> lstmpath[LSTM: cell-state highway]
+  rnnpath --> fade[Fact and gradient fade]
+  lstmpath --> keep[Forget gate can hold the fact]
+  fade --> chance[Accuracy near chance]
+  keep --> hit[Accuracy near perfect]
+</pre>
+<p>This chapter is a controlled comparison. Same generator, same hidden size, same optimizer family, same epoch budget. Only the cell changes.</p>
+<hr />
+<h2 id="two-memories-instead-of-one">2. Two Memories Instead of One</h2>
+<p>At every time step an LSTM maintains:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Vector</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>h_t</code></td>
+<td>hidden state, exposed to the next step and to the readout</td>
+</tr>
+<tr>
+<td><code>c_t</code></td>
+<td>cell state, internal conveyor for longer storage</td>
+</tr>
+</tbody>
+</table>
+<p>Both start at zeros in the lab:</p>
+<pre><code class="language-text">h_0 = 0
+c_0 = 0
+</code></pre>
+<p>The hidden state is what the classifier sees. The cell state is the longer-lived store. The output gate decides how much of <code>tanh(c_t)</code> becomes <code>h_t</code>.</p>
+<pre><code class="language-text">                 +-----------------------------+
+                 |         cell state c        |
+                 +-----------------------------+
+                    ^ forget          ^ write
+                    |                 |
+x_t, h_{t-1} --&gt; gates i, f, g, o ----+
+                    |
+                    +--&gt; output gate --&gt; h_t
+</code></pre>
+<p>A useful mental model is a notebook:</p>
+<ul>
+<li>the forget gate erases selected lines</li>
+<li>the input gate chooses which new lines to write</li>
+<li>the candidate vector is the ink</li>
+<li>the output gate decides which lines are visible on the cover (<code>h_t</code>)</li>
+</ul>
+<p>The notebook (<code>c_t</code>) can hold a line even when the cover hides it for a few steps.</p>
+<hr />
+<h2 id="the-four-gate-equations">3. The Four Gate Equations</h2>
+<p>Pack the current input and previous hidden state:</p>
+<pre><code class="language-text">z_t = concat(x_t, h_{t-1})
+</code></pre>
+<p>A single linear map produces four raw chunks of width H:</p>
+<pre><code class="language-text">[i_raw, f_raw, g_raw, o_raw] = W z_t + b
+</code></pre>
+<p>Then:</p>
+<pre><code class="language-text">i_t = sigmoid(i_raw)     # input gate,  values in (0, 1)
+f_t = sigmoid(f_raw)     # forget gate, values in (0, 1)
+g_t = tanh(g_raw)        # candidate,   values in (-1, 1)
+o_t = sigmoid(o_raw)     # output gate, values in (0, 1)
+</code></pre>
+<p>Cell and hidden updates:</p>
+<pre><code class="language-text">c_t = f_t * c_{t-1} + i_t * g_t
+h_t = o_t * tanh(c_t)
+</code></pre>
+<p>All multiplications here are elementwise. Each coordinate of the cell has its own forget valve and its own write valve. One coordinate can store the first-token bit while another coordinate tracks a running statistic of the distractors.</p>
+<pre class="mermaid">flowchart TB
+  xt[x_t] --> cat[concat with h_prev]
+  hp[h_prev] --> cat
+  cat --> lin[Linear to 4H]
+  lin --> i[input gate sigmoid]
+  lin --> f[forget gate sigmoid]
+  lin --> g[candidate tanh]
+  lin --> o[output gate sigmoid]
+  cp[c_prev] --> mulF[f * c_prev]
+  f --> mulF
+  i --> mulI[i * g]
+  g --> mulI
+  mulF --> add[c_t = keep + write]
+  mulI --> add
+  add --> th[tanh c_t]
+  th --> mulO[h_t = o * tanh c_t]
+  o --> mulO
+</pre>
+<h3 id="why-sigmoids-for-gates">3.1 Why sigmoids for gates</h3>
+<p>A gate must act like a soft switch. Sigmoid maps a real number to <code>(0, 1)</code>:</p>
+<ul>
+<li>near 0: block</li>
+<li>near 1: pass</li>
+<li>near 0.5: partial mix</li>
+</ul>
+<p>Hard 0/1 switches would be easier to describe and harder to train, because their derivatives are zero almost everywhere. Soft gates keep a gradient.</p>
+<h3 id="why-tanh-for-the-candidate">3.2 Why tanh for the candidate</h3>
+<p>The candidate is new content, so it needs a signed range. <code>tanh</code> provides <code>(-1, 1)</code>. The input gate then scales that content before it enters the cell.</p>
+<h3 id="the-forget-gate-is-the-memory-dial">3.3 The forget gate is the memory dial</h3>
+<p>If <code>f_t</code> is near 1 and <code>i_t</code> is near 0, then <code>c_t ≈ c_{t-1}</code>. The cell copies itself forward. That copy is the LSTM’s answer to long distractor tails.</p>
+<p>If <code>f_t</code> is near 0, the cell drops the past and becomes ready to write a new fact. A well-trained first-token model often writes at t=1 and then holds.</p>
+<pre><code class="language-text">desired latch on first-token memory:
+
+t=1:  i high, f moderate, write sign of x_1 into c
+t&gt;1:  f high, i low, keep c stable while x_t flips
+t=T:  o high enough to expose the stored sign in h_T
+</code></pre>
+<hr />
+<h2 id="one-numeric-step">4. One Numeric Step</h2>
+<p>Suppose a one-dimensional toy (H=1) with:</p>
+<pre><code class="language-text">c_prev = 0.80
+h_prev = 0.20
+i = 0.10
+f = 0.90
+g = -0.50
+o = 0.70
+</code></pre>
+<p>Then:</p>
+<pre><code class="language-text">c_t = 0.90 * 0.80 + 0.10 * (-0.50) = 0.72 - 0.05 = 0.67
+h_t = 0.70 * tanh(0.67) ≈ 0.70 * 0.585 = 0.410
+</code></pre>
+<p>The forget gate preserved most of the old cell. The input gate admitted only a little new ink. The output gate exposed a damped view of the cell.</p>
+<p>ASCII timeline for that step:</p>
+<pre><code class="language-text">c_prev=0.80 ----*0.90----&gt; 0.72 --+
+                                  +--&gt; c_t=0.67 --&gt; tanh --&gt; *0.70 --&gt; h_t≈0.41
+g=-0.50 --------*0.10----&gt; -0.05 -+
+</code></pre>
+<p>The Chapter 15 lab prints a real walkthrough with hidden size 3 and a four-step pulse sequence <code>[+1, -1, +1, -1]</code>. The numbers come from a freshly initialized cell, so they will not look like a trained latch. Their job is to make every gate visible:</p>
+<pre><code class="language-text">t=1 x=+1.0  i=[...]  f=[...]  g=[...]  o=[...]
+c_t=[...]  h_t=[...]
+</code></pre>
+<p>Read one row slowly. Check that each printed <code>i</code>, <code>f</code>, and <code>o</code> entry lies between 0 and 1, and that each <code>g</code> entry lies between -1 and 1. Then check that <code>h_t</code> is smaller in magnitude than <code>c_t</code> whenever the output gate is below 1 and <code>tanh</code> shrinks the cell.</p>
+<hr />
+<h2 id="manual-lstm-cell-in-the-lab">5. Manual LSTM Cell in the Lab</h2>
+<p>The lab packs all gates into one linear layer, which matches common implementations and keeps the parameter count honest:</p>
+<pre><code class="language-python">class ManualLSTMCell(nn.Module):
+def __init__(self, input_size, hidden_size):
+    super().__init__()
+    packed = input_size + hidden_size
+    self.gates = nn.Linear(packed, 4 * hidden_size)
+
+def forward(self, x_t, h_prev, c_prev):
+    raw = self.gates(torch.cat([x_t, h_prev], dim=-1))
+    i_raw, f_raw, g_raw, o_raw = raw.chunk(4, dim=-1)
+    i = torch.sigmoid(i_raw)
+    f = torch.sigmoid(f_raw)
+    g = torch.tanh(g_raw)
+    o = torch.sigmoid(o_raw)
+    c_t = f * c_prev + i * g
+    h_t = o * torch.tanh(c_t)
+    return h_t, c_t, internals
+</code></pre>
+<p><code>chunk(4, dim=-1)</code> splits the last axis into four equal pieces. The order <code>i, f, g, o</code> is a lab convention. Library code may pack gates in a different order; the algebra is the same once you know the layout.</p>
+<p>The classifier unrolls the cell and reads the last hidden state:</p>
+<pre><code class="language-python">h = zeros(batch, hidden)
+c = zeros(batch, hidden)
+for t in range(seq_len):
+    h, c, _ = cell(x[:, t, :], h, c)
+logits = head(h)
+</code></pre>
+<pre class="mermaid">sequenceDiagram
+  participant X as Inputs
+  participant L as LSTM cell
+  participant C as Cell state
+  participant H as Hidden state
+  participant Y as Head
+  X->>C: c = 0
+  X->>H: h = 0
+  loop each time step
+    X->>L: x_t
+    H->>L: h_prev
+    C->>L: c_prev
+    L->>C: c_t
+    L->>H: h_t
+  end
+  H->>Y: h_T
+</pre>
+<p>The lab also keeps the Chapter 14 <code>ManualRNNCell</code> as a baseline. Both models end with <code>nn.Linear(hidden_size, 2)</code>.</p>
+<hr />
+<h2 id="same-toy-task-longer-sequence">6. Same Toy Task, Longer Sequence</h2>
+<p>The generator is the Chapter 14 rule:</p>
+<pre><code class="language-text">each step is +1 or -1
+label = 1 iff the first step is +1
+</code></pre>
+<p>Chapter 15 settings:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Setting</th>
+<th>RNN baseline</th>
+<th>LSTM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sequence length</td>
+<td>24</td>
+<td>24</td>
+</tr>
+<tr>
+<td>hidden size</td>
+<td>16</td>
+<td>16</td>
+</tr>
+<tr>
+<td>train / test</td>
+<td>768 / 192</td>
+<td>768 / 192</td>
+</tr>
+<tr>
+<td>epochs</td>
+<td>40</td>
+<td>40</td>
+</tr>
+<tr>
+<td>optimizer</td>
+<td>Adam 0.01</td>
+<td>Adam 0.01</td>
+</tr>
+<tr>
+<td>clip max norm</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">flowchart LR
+  data[Shared first-token tensors] --> rnn[Unrolled RNN]
+  data --> lstm[Unrolled LSTM]
+  rnn --> accR[RNN test accuracy]
+  lstm --> accL[LSTM test accuracy]
+  accR --> table[Side-by-side report]
+  accL --> table
+</pre>
+<p>A representative CPU run of the lab:</p>
+<pre><code class="language-text">RNN  epoch 40  test_acc ≈ 0.505
+LSTM epoch 20  test_acc ≈ 1.000
+LSTM epoch 40  test_acc ≈ 1.000
+</code></pre>
+<p>The RNN sits near chance. The LSTM leaves chance and reaches perfect test accuracy. That gap is the chapter’s empirical result. It does not prove that every LSTM beats every RNN on every dataset. It shows that on this memory rule, with this length and this budget, the gated cell finds the latch and the plain cell does not.</p>
+<pre><code class="language-text">accuracy
+1.0 |                 ________ LSTM
+    |                /
+0.5 | ______________/__________ RNN stays near chance
+    +--------------------------&gt; epoch
+</code></pre>
+<h3 id="why-length-24-matters">6.1 Why length 24 matters</h3>
+<p>At length 12 the Chapter 14 RNN already solved the task. Reusing length 12 here would hide the architectural difference. Length 24 doubles the distractor tail. The RNN’s Jacobian product grows; the LSTM’s forget gates can still hold a written bit.</p>
+<p>If you shorten Chapter 15 back to length 12, both models may succeed. That outcome is also informative: gating is most valuable when the delay is long relative to the plain cell’s memory.</p>
+<h3 id="fair-comparison-checklist">6.2 Fair comparison checklist</h3>
+<p>When you change a hyperparameter, change it for both models:</p>
+<ul>
+<li>same train and test tensors</li>
+<li>same hidden size</li>
+<li>same number of epochs</li>
+<li>same optimizer and learning rate</li>
+<li>same gradient clip</li>
+<li>same seed before each model is constructed</li>
+</ul>
+<p>The lab reseeds before building the RNN and again before building the LSTM so initialization noise does not silently favor one side.</p>
+<hr />
+<h2 id="gradient-flow-through-the-cell-state">7. Gradient Flow Through the Cell State</h2>
+<p>Differentiate the cell update with respect to the previous cell, treating gates as locally constant for a first sketch:</p>
+<pre><code class="language-text">c_t = f_t * c_{t-1} + i_t * g_t
+dc_t / dc_{t-1} ≈ f_t
+</code></pre>
+<p>If the forget gate stays near 1, the cell-state Jacobian stays near 1. The product of those factors can remain usable across many steps. Hidden-state paths still exist, and they still contain tanh slopes, but the additive cell path gives BPTT a second route.</p>
+<pre><code class="language-text">RNN reverse path:
+  dL/dh_t  --* Jacobian_tanh--&gt;  dL/dh_{t-1}
+
+LSTM reverse paths:
+  dL/dc_t  --* f_t--&gt;  dL/dc_{t-1}     (highway)
+  dL/dh_t  --through gates--&gt; earlier states
+</code></pre>
+<pre class="mermaid">flowchart LR
+  cT[c_T] -->|times f_T| cT1[c_T-1]
+  cT1 -->|times f_T-1| cT2[c_T-2]
+  cT2 --> dots[...]
+  dots -->|times f_2| c1[c_1]
+</pre>
+<p>This sketch is intuition. The true backward pass also differentiates through the gates, because <code>f_t</code> itself depends on <code>h_{t-1}</code> and <code>x_t</code>. The highway still matters: when <code>f_t</code> is near 1, a large share of <code>dL/dc_t</code> reaches <code>c_{t-1}</code>.</p>
+<p>Forget-gate initialization sometimes uses a positive bias so that early training starts with <code>f</code> closer to 1. The lab leaves default linear initialization in place. Even without that trick, the length-24 comparison is already clear.</p>
+<hr />
+<h2 id="parameter-count">8. Parameter Count</h2>
+<p>For input size F and hidden size H, the packed LSTM linear map has:</p>
+<pre><code class="language-text">weights: (F + H) * 4H
+bias:    4H
+</code></pre>
+<p>A plain RNN cell in the lab has:</p>
+<pre><code class="language-text">input_to_hidden:  F*H + H
+hidden_to_hidden: H*H
+</code></pre>
+<p>So an LSTM cell has roughly four times the recurrent parameters of a same-width Elman cell. The comparison in the lab keeps hidden size equal. That choice favors the LSTM on capacity. It is still the right first comparison for this book: practitioners usually pick a hidden width, then choose a cell type. If you want a stricter capacity match, shrink the LSTM hidden size until parameter counts meet, and re-run. The memory task often still favors the gated cell because the issue is gradient flow, and width alone does not create a cell-state highway.</p>
+<pre><code class="language-text">H=16, F=1
+
+RNN cell params  ≈ 1*16 + 16 + 16*16 = 288
+LSTM cell params ≈ (1+16)*64 + 64     = 1152
+head params      = 16*2 + 2           = 34
+</code></pre>
+<p>Report parameter counts when you publish a comparison. Accuracy without capacity context is incomplete; capacity without a task that needs memory is also incomplete.</p>
+<hr />
+<h2 id="reading-traces-after-training">9. Reading Traces After Training</h2>
+<p>The lab prints, for one test sequence:</p>
+<ul>
+<li>the raw pulses</li>
+<li>the true label and the LSTM prediction</li>
+<li>mean <code>|c_t|</code> at each step</li>
+<li>mean <code>|h_t|</code> at each step</li>
+</ul>
+<p>A healthy trained run often shows <code>|c_t|</code> rising over the first few steps and then staying in a stable band. The cell is holding content. <code>|h_t|</code> is typically smaller because of the output gate and the extra tanh.</p>
+<pre><code class="language-text">mean |c_t|:  low at t=1, then climbs, then plateaus or slowly drifts
+mean |h_t|:  same shape, smaller magnitude
+</code></pre>
+<p>The figure <code>outputs/cell_state_unit0.png</code> plots one cell coordinate across time. After training, look for a coordinate that jumps when the first token arrives and then resists the distractor flips.</p>
+<pre class="mermaid">flowchart TD
+  seq[Test sequence] --> unroll[LSTM unroll]
+  unroll --> ctrace[cell trace c_t]
+  unroll --> htrace[hidden trace h_t]
+  ctrace --> plot[Plot one cell unit]
+  htrace --> mag[Print mean magnitudes]
+  unroll --> pred[Class from h_T]
+</pre>
+<p>Probe ideas, same spirit as Chapter 14:</p>
+<ol>
+<li>Flip the first token; the LSTM prediction should flip.</li>
+<li>Flip a late distractor; the prediction should stay.</li>
+<li>Force the forget gate to zero during evaluation; memory should collapse.</li>
+</ol>
+<p>Probe 3 is a surgical check that the cell highway is doing real work.</p>
+<hr />
+<h2 id="worked-lab-walkthrough">10. Worked Lab Walkthrough</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python -m code.ch15_lstm.main
+</code></pre>
+<h3 id="stage-a-gate-walkthrough">Stage A — gate walkthrough</h3>
+<p>Confirm sigmoid ranges and tanh ranges on the printed gates. This stage uses seed 7 so the walkthrough stays stable even if you later change the training seed.</p>
+<h3 id="stage-b-shared-tensors">Stage B — shared tensors</h3>
+<p>Confirm <code>seq_len=24</code> and the printed rule. The train tensor shape is <code>(768, 24, 1)</code>.</p>
+<h3 id="stage-c-rnn-baseline">Stage C — RNN baseline</h3>
+<p>Watch test accuracy. On the default settings it remains near 0.5 through epoch 40. Train loss may drift down a little without producing a useful classifier.</p>
+<h3 id="stage-d-lstm-training">Stage D — LSTM training</h3>
+<p>Watch for the jump from chance to high accuracy. In a representative run the jump appears by epoch 20.</p>
+<h3 id="stage-e-traces-and-comparison">Stage E — traces and comparison</h3>
+<p>Read the final two accuracy lines. Then open <code>outputs/rnn_vs_lstm_loss.png</code>. The LSTM loss should fall toward zero. The RNN loss should remain near the chance cross-entropy of a balanced binary task, which is about <code>log(2) ≈ 0.693</code>.</p>
+<pre><code class="language-text">chance cross-entropy ≈ 0.693
+LSTM final train loss ≈ 0.0001
+RNN  final train loss ≈ 0.62   (still near chance)
+</code></pre>
+<p>Shared helpers match the rest of the repository: <code>set_seed</code>, <code>get_device</code>, and <code>plot_curve</code>, with the repository root inserted on <code>sys.path</code>.</p>
+<hr />
+<h2 id="nn.lstm-after-the-manual-cell">11. <code>nn.LSTM</code> After the Manual Cell</h2>
+<p>The library module is the production form of the same algebra:</p>
+<pre><code class="language-python">lstm = nn.LSTM(input_size=1, hidden_size=16, batch_first=True)
+out, (h_n, c_n) = lstm(x)
+</code></pre>
+<p>Shapes for a one-layer forward LSTM with <code>batch_first=True</code>:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Tensor</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x</code></td>
+<td><code>(B, T, F)</code></td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td><code>(B, T, H)</code></td>
+</tr>
+<tr>
+<td><code>h_n</code></td>
+<td><code>(1, B, H)</code></td>
+</tr>
+<tr>
+<td><code>c_n</code></td>
+<td><code>(1, B, H)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>out[:, -1, :]</code> matches <code>h_n[0]</code>. The cell state is returned separately because some streaming systems carry <code>(h, c)</code> to the next window.</p>
+<p>Use <code>nn.LSTM</code> when you want speed and stacking. Keep the manual cell when you want to print gates. The lab chooses the manual cell so the four pathways stay readable.</p>
+<p>Bidirectional and stacked LSTMs follow the same pattern as stacked RNNs. This chapter stays one-layer and forward-only.</p>
+<hr />
+<h2 id="gru-as-a-nearby-cousin">12. GRU as a Nearby Cousin</h2>
+<p>A Gated Recurrent Unit (GRU) merges some LSTM pathways. It keeps a hidden state and uses reset and update gates. It has no separate cell vector. GRUs often match LSTMs on medium-length tasks with fewer parameters.</p>
+<pre><code class="language-text">LSTM: h and c, three sigmoid gates + candidate
+GRU:  h only, update gate + reset gate
+RNN:  h only, no gates
+</code></pre>
+<pre class="mermaid">flowchart LR
+  rnn[Plain RNN] --> gru[GRU]
+  gru --> lstm[LSTM]
+  rnn -.->|fewest gates| rnn
+  lstm -.->|explicit cell state| lstm
+</pre>
+<p>This book teaches the LSTM in full because the cell state makes the memory highway easy to draw. After you can unroll an LSTM by hand, a GRU paper or docstring is readable.</p>
+<hr />
+<h2 id="practical-training-notes">13. Practical Training Notes</h2>
+<h3 id="saturating-gates">Saturating gates</h3>
+<p>If every forget gate sits near 0.5 and every input gate sits near 0.5, the cell behaves like a noisy mixer. Watch gate histograms on a validation batch. Trained memory models often push some gates toward the rails.</p>
+<h3 id="learning-rate">Learning rate</h3>
+<p>LSTMs tolerate the same Adam defaults used for the RNN in this lab. If the loss oscillates, lower the learning rate before you add more layers.</p>
+<h3 id="sequence-length">Sequence length</h3>
+<p>LSTMs extend usable memory. They do not create infinite memory. Extremely long streams still need truncation, attention, or a Transformer (Chapters 17 and 18).</p>
+<h3 id="dropout">Dropout</h3>
+<p>Dropout on recurrent connections is a specialized topic. For these tiny labs, skip dropout. On larger sequence models, apply dropout to inputs and outputs with care, and read the library notes for recurrent dropout variants.</p>
+<h3 id="stateful-streaming">Stateful streaming</h3>
+<p>If you process a long recording in windows, carry <code>(h, c)</code> from one window to the next and detach them from the previous graph. Detach stops BPTT from growing without bound. The Chapter 15 lab uses independent sequences, so each forward starts from zeros.</p>
+<hr />
+<h2 id="common-mistakes">14. Common Mistakes</h2>
+<ol>
+<li><p><strong>Comparing RNN and LSTM on different tasks.</strong> Chapter 15’s claim only holds because the generator, length, and budget match.</p>
+</li>
+<li><p><strong>Forgetting to reset <code>c_0</code>.</strong> A leftover cell state leaks labels across batches.</p>
+</li>
+<li><p><strong>Feeding <code>h</code> into the head and ignoring that <code>h</code> already depends on <code>c</code>.</strong> You do not concatenate <code>c</code> unless you intentionally design that readout. The lab uses <code>h_T</code> only.</p>
+</li>
+<li><p><strong>Misreading gate order after <code>chunk</code>.</strong> If you swap forget and input slices, the cell may still run and still fail to learn. Print gate ranges.</p>
+</li>
+<li><p><strong>Expecting untrained gates to look like a latch.</strong> The walkthrough uses random weights. Latch-like gates appear after training, and even then only on some coordinates.</p>
+</li>
+<li><p><strong>Declaring victory from train accuracy alone.</strong> Always read the held-out test accuracy printed by the lab.</p>
+</li>
+<li><p><strong>Using a hidden size so small that even the LSTM cannot store the bit.</strong> If both models fail, raise H before you abandon gating.</p>
+</li>
+<li><p><strong>Blaming the optimizer when T is the real issue.</strong> If the RNN fails at T=24 and succeeds at T=8, the cell and the delay are the story.</p>
+</li>
+<li><p><strong>Copying <code>nn.LSTM</code> outputs without unpacking <code>(h_n, c_n)</code>.</strong> The second return value is a pair.</p>
+</li>
+<li><p><strong>Assuming gates remove the need for gradient clipping.</strong> LSTMs can still explode. The lab keeps the same clip as Chapter 14.</p>
+</li>
+</ol>
+<hr />
+<h2 id="mini-reference-card">15. Mini Reference Card</h2>
+<pre><code class="language-text">pack:     z = concat(x_t, h_{t-1})
+gates:    i, f, o = sigmoid(...);  g = tanh(...)
+cell:     c_t = f * c_{t-1} + i * g
+hidden:   h_t = o * tanh(c_t)
+start:    h_0 = 0, c_0 = 0
+readout:  logits = Linear(h_T)
+lab T:    24
+lab H:    16
+compare:  same data for RNN and LSTM
+chance:   accuracy 0.5, cross-entropy ~ 0.693
+</code></pre>
+<p>ASCII of one LSTM step:</p>
+<pre><code class="language-text">x_t, h_prev --&gt; [linear 4H] --&gt; i f g o
+c_prev --*f--&gt; keep
+g ------*i--&gt; write
+keep + write --&gt; c_t --&gt; tanh --&gt; *o --&gt; h_t
+</code></pre>
+<hr />
+<h2 id="exercises">16. Exercises</h2>
+<ol>
+<li><p>Using the numeric values in Section 4, recompute <code>c_t</code> and <code>h_t</code>. Show every multiply.</p>
+</li>
+<li><p>Change <code>SEQ_LEN</code> in the lab from 24 to 12. Do both models succeed? Write two sentences that connect the result to Chapter 14.</p>
+</li>
+<li><p>Change <code>SEQ_LEN</code> to 36. Does the LSTM still reach high accuracy within 40 epochs? If not, raise epochs or hidden size and report what changed.</p>
+</li>
+<li><p>After training, print mean forget-gate values at t=1 and at t=12 for a batch of test sequences. Is the forget gate higher later in the sequence?</p>
+</li>
+<li><p>Replace <code>ManualLSTMCell</code> with <code>nn.LSTM</code> and match the comparison protocol.</p>
+</li>
+<li><p>Count parameters for hidden size 32. Re-run the comparison. Does the RNN recover?</p>
+</li>
+<li><p>Force <code>f_t = 1</code> and <code>i_t = 0</code> after t=1 during evaluation of a trained LSTM. Does accuracy survive? What does that say about the learned latch?</p>
+</li>
+<li><p>Initialize the forget-gate bias to +1.0. Does the LSTM leave chance earlier?</p>
+</li>
+<li><p>Build a GRU cell with update and reset gates and run it on the same length-24 task.</p>
+</li>
+<li><p>Plot RNN and LSTM test accuracy versus epoch on one figure. Mark the epoch where the LSTM first exceeds 0.9.</p>
+</li>
+<li><p>Explain why chance cross-entropy for balanced binary labels is near 0.693. Compute it from <code>-log(0.5)</code>.</p>
+</li>
+<li><p>The lab reseeds before constructing each model. What unfair advantage could appear if you skipped the second seed?</p>
+</li>
+</ol>
+<hr />
+<h2 id="summary">17. Summary</h2>
+<p>An LSTM keeps a cell state beside the hidden state. Forget, input, and output gates, plus a tanh candidate, decide what the cell stores and what the hidden state exposes. The cell update is additive, so a forget gate near 1 can carry a fact across a long distractor tail.</p>
+<p>The Chapter 15 lab prints a gate walkthrough, then trains a plain RNN and an LSTM on the same first-token memory task at length 24. The RNN remains near chance. The LSTM reaches perfect test accuracy. That controlled gap is the practical reason gated cells replaced plain RNNs for many medium-length sequence problems.</p>
+<p>Gating extends memory. It still compresses the past into a fixed-width state. Later chapters introduce embeddings for discrete tokens, attention for content-based lookup, and Transformers that mix every position with every other position.</p>
+<h2 id="bridge-to-chapter-16">Bridge to Chapter 16</h2>
+<pre class="mermaid">flowchart LR
+  lstm[Ch15 gated memory] --> tokens[Discrete tokens need vectors]
+  tokens --> emb[Ch16 embedding tables]
+  emb --> attn[Ch17 attention lookup]
+</pre>
+<p>Sequence models so far consumed numeric pulses. Language, catalogs, and event codes arrive as discrete ids. Chapter 16 turns those ids into trainable vectors.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-15-long-short-term-memory-networks">Chapter 15 — Long Short-Term Memory Networks</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-to-study-this-chapter">How to Study This Chapter</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1-motivation-memory-needs-a-protected-path">1. Motivation: Memory Needs a Protected Path</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2-two-memories-instead-of-one">2. Two Memories Instead of One</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3-the-four-gate-equations">3. The Four Gate Equations</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#31-why-sigmoids-for-gates">3.1 Why sigmoids for gates</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#32-why-tanh-for-the-candidate">3.2 Why tanh for the candidate</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#33-the-forget-gate-is-the-memory-dial">3.3 The forget gate is the memory dial</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4-one-numeric-step">4. One Numeric Step</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#5-manual-lstm-cell-in-the-lab">5. Manual LSTM Cell in the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#6-same-toy-task-longer-sequence">6. Same Toy Task, Longer Sequence</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#61-why-length-24-matters">6.1 Why length 24 matters</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#62-fair-comparison-checklist">6.2 Fair comparison checklist</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#7-gradient-flow-through-the-cell-state">7. Gradient Flow Through the Cell State</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#8-parameter-count">8. Parameter Count</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#9-reading-traces-after-training">9. Reading Traces After Training</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#10-worked-lab-walkthrough">10. Worked Lab Walkthrough</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-a-gate-walkthrough">Stage A — gate walkthrough</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-b-shared-tensors">Stage B — shared tensors</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-c-rnn-baseline">Stage C — RNN baseline</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-d-lstm-training">Stage D — LSTM training</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stage-e-traces-and-comparison">Stage E — traces and comparison</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#11-after-the-manual-cell">11.  After the Manual Cell</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#12-gru-as-a-nearby-cousin">12. GRU as a Nearby Cousin</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#13-practical-training-notes">13. Practical Training Notes</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#saturating-gates">Saturating gates</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#learning-rate">Learning rate</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#sequence-length">Sequence length</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#dropout">Dropout</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#stateful-streaming">Stateful streaming</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#14-common-mistakes">14. Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#15-mini-reference-card">15. Mini Reference Card</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#16-exercises">16. Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#17-summary">17. Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#bridge-to-chapter-16">Bridge to Chapter 16</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

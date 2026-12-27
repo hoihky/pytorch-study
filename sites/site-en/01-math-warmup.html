@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 01 — Math Warm-up for Machine Learning · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 01 — Math Warm-up for Machine Learning</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-01-math-warm-up-for-machine-learning">Chapter 01 — Math Warm-up for Machine Learning</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch01_math_warmup/main.py</code><br />
+Run from the repository root: <code>python -m code.ch01_math_warmup.main</code></p>
+</blockquote>
+<p>This chapter rebuilds the small set of mathematical ideas that every later training loop depends on. You already know Python: variables, lists, functions, and loops. That is enough. Vectors will be ordered lists of numbers, matrices will be tables, derivatives will be slopes, and gradient descent will be a loop that nudges parameters downhill. Probability appears as the story behind why a loss is a sensible number to minimize.</p>
+<p>The companion lab uses NumPy so the arithmetic stays visible, and it leaves PyTorch for later chapters. Chapter 02 makes NumPy itself the subject. Chapter 03 replaces those arrays with PyTorch tensors and lets automatic differentiation compute the same gradients you will derive by hand here.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter you should be able to:</p>
+<ul>
+<li>Represent a data example as a vector and a dataset as a matrix.</li>
+<li>Compute a dot product, a vector length, and a small matrix product by hand.</li>
+<li>Explain a derivative as a local slope and a partial derivative as a slope along one coordinate.</li>
+<li>Apply the chain rule to a two-step scalar computation and to a simple loss.</li>
+<li>Run one step of gradient descent on paper and predict how the learning rate changes the path.</li>
+<li>Interpret mean squared error as an average of squared residuals, and connect that average to a Gaussian noise story.</li>
+<li>Read <code>code/ch01_math_warmup/main.py</code> and match each function to the math it implements.</li>
+<li>Spot the common shape, sign, and learning-rate mistakes that later appear as NaNs or stalled training.</li>
+</ul>
+<pre class="mermaid">flowchart TD
+  python[Python lists and loops] --> vectors[Vectors and matrices]
+  vectors --> dots[Dot products and matmul]
+  dots --> models[Linear models]
+  models --> loss[Loss as a number]
+  loss --> deriv[Derivatives and partials]
+  deriv --> chain[Chain rule]
+  chain --> gd[Gradient descent]
+  gd --> lab[Chapter 01 lab]
+  lab --> numpy[Chapter 02 NumPy]
+</pre>
+<h2 id="motivation">Motivation</h2>
+<p>A neural network is a stack of arithmetic. Inputs arrive as numbers. Weights mix those numbers. A loss compares the mixed result with a target. Training asks: if I nudge this weight a little, does the loss go up or down, and by how much?</p>
+<p>That question is calculus. The objects being nudged are vectors and matrices. The comparison with the target is a loss, often justified with a probability story. The loop that applies the nudges is gradient descent.</p>
+<p>You can postpone some of this and still call a library. The cost shows up later. A shape error in a matrix product becomes a cryptic traceback. A learning rate that is too large looks like a mysterious explosion. A loss that refuses to fall looks like a broken model when the gradient simply has the wrong sign. This chapter is the translation layer between the Python you already write and the training loops you will write.</p>
+<p>Consider a tiny prediction problem. A shop records hours of advertising <code>x</code> and daily sales <code>y</code>. A linear model says <code>ŷ = w * x + b</code>. Here <code>w</code> is the slope and <code>b</code> is the intercept. If the true relationship is close to <code>y = 2.5 x - 1</code>, a good learner should recover numbers near those values. The lab does exactly that with synthetic points. Before any code runs, you need to know what <code>w</code> and <code>b</code> are, how a residual <code>ŷ - y</code> is formed, how the average of squared residuals becomes a loss, and how the slope of that loss tells you which way to move <code>w</code> and <code>b</code>.</p>
+<pre><code class="language-text">advertising x ----+
+                  |     linear mix      prediction ŷ
+weights w, b -----+----&gt;  w*x + b  ----&gt;     |
+                                             |  compare
+observed y  ---------------------------------+----&gt; loss L
+                                                     |
+                                                     v
+                                              gradient of L
+                                                     |
+                                                     v
+                                              update w and b
+</code></pre>
+<p>The rest of the chapter fills each box with a definition, a picture, and a numeric example you can check with a calculator.</p>
+<h2 id="vectors">Vectors</h2>
+<p>A <strong>vector</strong> is an ordered list of numbers. In Python you already write such a list: <code>house = [120.0, 3.0, 8.0]</code> for area, rooms, and age. In machine learning the same object is a feature vector. Order matters. The first slot is area, the second is rooms, the third is age. Swapping two slots changes the meaning of every later weight that multiplies them.</p>
+<p>We write a column vector as a vertical stack, and a row vector as a horizontal list. For hand work the distinction is mostly about which way a matrix multiplies. For now, treat a vector of length <code>n</code> as <code>n</code> aligned numbers.</p>
+<pre><code class="language-text">column vector x                 row vector x^T
+
+[ 120 ]                       [ 120  3  8 ]
+[   3 ]
+[   8 ]
+</code></pre>
+<h3 id="addition-and-scaling">Addition and scaling</h3>
+<p>Two vectors of the same length add slot by slot. A scalar multiplies every slot. Let <code>a = [1, 2, -1]</code> and <code>b = [3, 0, 4]</code>. Then</p>
+<pre><code class="language-text">a + b = [1+3, 2+0, -1+4] = [4, 2, 3]
+2 a   = [2, 4, -2]
+a - b = [1-3, 2-0, -1-4] = [-2, 2, -5]
+</code></pre>
+<p>Python loops make the same operations obvious:</p>
+<pre><code class="language-python">add = [ai + bi for ai, bi in zip(a, b)]
+scaled = [2 * ai for ai in a]
+</code></pre>
+<p>Later, NumPy and PyTorch perform these loops in compiled code. The meaning stays slot-wise.</p>
+<h3 id="dot-product">Dot product</h3>
+<p>The <strong>dot product</strong> of two vectors of equal length multiplies matching slots and sums the products: <code>a · b = a1*b1 + a2*b2 + ... + an*bn</code>. With the same <code>a</code> and <code>b</code>:</p>
+<pre><code class="language-text">a · b = (1)(3) + (2)(0) + (-1)(4) = 3 + 0 - 4 = -1
+</code></pre>
+<p>A linear model is a dot product plus a bias. If a house vector is <code>x = [area, rooms, age]</code> and the weight vector is <code>w = [w_area, w_rooms, w_age]</code>, the prediction is <code>ŷ = w · x + b</code>. The dot product is the mixing step. Each weight says how strongly one feature contributes.</p>
+<pre class="mermaid">flowchart LR
+  x1[x1 area] --> m1[times w1]
+  x2[x2 rooms] --> m2[times w2]
+  x3[x3 age] --> m3[times w3]
+  m1 --> s[sum]
+  m2 --> s
+  m3 --> s
+  s --> plus[plus bias b]
+  plus --> yhat[prediction]
+</pre>
+<h3 id="length-and-direction">Length and direction</h3>
+<p>The Euclidean length of a vector is <code>||a|| = sqrt(a · a)</code>. For <code>a = [1, 2, -1]</code>:</p>
+<pre><code class="language-text">a · a = 1 + 4 + 1 = 6
+||a|| = sqrt(6) ≈ 2.449
+</code></pre>
+<p>Length appears later when we talk about the size of a gradient. A long gradient means the loss is changing quickly at the current point. Gradient descent uses that size, scaled by a learning rate, as the step length. Two vectors point in similar directions when their dot product is large relative to their lengths. You do not need the full cosine formula yet. Remember the operational fact: the gradient of a loss is a vector that points toward the steepest increase. Descent walks the opposite way.</p>
+<h3 id="a-dataset-as-a-stack-of-vectors">A dataset as a stack of vectors</h3>
+<p>If you have 80 houses, you have 80 feature vectors. Stacking them produces a matrix. For the Chapter 01 lab, the linear-fit example is simpler: each example is a single number <code>x</code>, so the feature “vector” has length 1, and the dataset is a 1-D array of 80 values.</p>
+<pre><code class="language-text">one example:     x_i
+one prediction:  ŷ_i = w * x_i + b
+a batch:         x = [x_0, x_1, ..., x_79]
+predictions:     ŷ = w * x + b     (the same w, b applied to every x_i)
+</code></pre>
+<p>Broadcasting that scalar <code>w</code> across the array is a NumPy convenience. The math is still “multiply each <code>x_i</code> by <code>w</code> and add <code>b</code>.”</p>
+<h2 id="matrices-and-matrix-multiplication">Matrices and Matrix Multiplication</h2>
+<p>A <strong>matrix</strong> is a rectangular table of numbers. Rows often index examples. Columns often index features.</p>
+<pre><code class="language-text">X  (3 examples, 2 features)
+
+        area   rooms
+ex 0  [  50      1  ]
+ex 1  [  80      2  ]
+ex 2  [ 120      3  ]
+</code></pre>
+<p>The shape is written <code>(rows, columns)</code>, here <code>(3, 2)</code>. Shape is the first thing to print when a training script fails. Most beginner bugs are shape bugs.</p>
+<h3 id="matrix-times-vector">Matrix times vector</h3>
+<p>Multiplying a matrix by a vector is a stack of dot products. Each row of the matrix dots with the vector and produces one output number. Let</p>
+<pre><code class="language-text">A = [ 1  2 ]        v = [ 4 ]
+[ 0  3 ]            [ 5 ]
+[-1  1 ]
+</code></pre>
+<p>Then</p>
+<pre><code class="language-text">row0 · v = 1*4 + 2*5 = 14
+row1 · v = 0*4 + 3*5 = 15
+row2 · v = -1*4 + 1*5 = 1
+A v = [14, 15, 1]^T
+</code></pre>
+<p>If <code>A</code> holds three examples and <code>v</code> holds two weights, <code>A v</code> holds three predictions before bias. That is a batch linear layer with no bias term.</p>
+<pre class="mermaid">flowchart TD
+  A[matrix A: 3 by 2] --> r0[row 0 dot v]
+  A --> r1[row 1 dot v]
+  A --> r2[row 2 dot v]
+  v[vector v: length 2] --> r0
+  v --> r1
+  v --> r2
+  r0 --> o0[output 0]
+  r1 --> o1[output 1]
+  r2 --> o2[output 2]
+</pre>
+<h3 id="matrix-times-matrix">Matrix times matrix</h3>
+<p>Matrix multiplication <code>C = A B</code> requires the inner dimensions to match. If <code>A</code> is <code>(m, k)</code> and <code>B</code> is <code>(k, n)</code>, then <code>C</code> is <code>(m, n)</code>. Entry <code>C[i, j]</code> is the dot product of row <code>i</code> of <code>A</code> with column <code>j</code> of <code>B</code>.</p>
+<pre><code class="language-text">A = [ 1  2 ]        B = [ 0  1 ]
+    [ 3  4 ]            [ 2  3 ]
+
+C00 = 1*0 + 2*2 = 4     C01 = 1*1 + 2*3 = 7
+C10 = 3*0 + 4*2 = 8     C11 = 3*1 + 4*3 = 15
+C = [ 4   7 ]
+    [ 8  15 ]
+</code></pre>
+<p>ASCII layout of the same product, with the inner index running across a row of <code>A</code> and down a column of <code>B</code>:</p>
+<pre><code class="language-text">          B columns
+          [ 0 ] [ 1 ]
+          [ 2 ] [ 3 ]
+
+A row0 [1 2]  -&gt;  1*0+2*2=4    1*1+2*3=7
+A row1 [3 4]  -&gt;  3*0+4*2=8    3*1+4*3=15
+</code></pre>
+<p>Order matters. <code>B A</code> is a different matrix:</p>
+<pre><code class="language-text">B A = [ 0  1 ] [ 1  2 ] = [  3   4 ]
+[ 2  3 ] [ 3  4 ]   [ 11  16 ]
+</code></pre>
+<p>In code, <code>A @ B</code> and <code>B @ A</code> are both legal for square matrices and usually give different answers. A linear layer written as <code>X @ W</code> assumes <code>X</code> is <code>(batch, in_features)</code> and <code>W</code> is <code>(in_features, out_features)</code>. Swapping them fails the inner-dimension check, or silently computes the wrong mix if the numbers happen to be square.</p>
+<h3 id="why-matmul-is-the-workhorse">Why matmul is the workhorse</h3>
+<p>A dense neural-network layer is a matrix product plus a bias, then usually a nonlinearity: <code>H = X W + b</code>, then <code>Z = activation(H)</code>. Even the Chapter 01 line fit is a degenerate matmul: a column of <code>x</code> values times a 1-by-1 weight. Later chapters grow the width of <code>W</code>. The arithmetic stays the same: rows of examples, columns of weights, one output row per example.</p>
+<pre><code class="language-text">X (batch, in)     W (in, out)      b (out,)        H (batch, out)
+
+[ x00 x01 ]       [ w00 w01 ]      [ b0 b1 ]       [ h00 h01 ]
+[ x10 x11 ]   @   [ w10 w11 ]  +   broadcast  =    [ h10 h11 ]
+[ x20 x21 ]                                        [ h20 h21 ]
+</code></pre>
+<p>Keep this picture. Chapter 07 builds a regression network that is almost exactly this diagram.</p>
+<p>The identity matrix <code>I</code> leaves a vector unchanged: <code>I v = v</code>. The transpose <code>A^T</code> swaps rows and columns. If <code>A</code> is <code>(3, 2)</code>, then <code>A^T</code> is <code>(2, 3)</code>. Transposes appear in gradient formulas because the chain rule has to send error signals back through the same mixing, only reversed. You do not need a catalog of matrix identities for this book. You do need to check shapes before you multiply, and to know that a batch of predictions is a matrix-vector or matrix-matrix product.</p>
+<h2 id="derivatives-and-partial-derivatives">Derivatives and Partial Derivatives</h2>
+<p>A <strong>derivative</strong> measures how a function’s output changes when its input changes by a tiny amount. For a function of one variable, <code>f(x)</code>, the derivative <code>f'(x)</code> is the slope of the tangent line at <code>x</code>.</p>
+<pre><code class="language-text">          f(x)
+^
+|                 /
+|               /
+|             •  &lt;- point (x, f(x))
+|           /|
+|         /  |  rise
+|       /    |
+|     /______| run
++-------------------&gt; x
+     tangent slope = f'(x)
+</code></pre>
+<p>If <code>f'(x)</code> is positive, a small increase in <code>x</code> increases <code>f</code>. If it is negative, a small increase in <code>x</code> decreases <code>f</code>. If it is zero, the tangent is flat: a candidate minimum, maximum, or plateau.</p>
+<h3 id="a-numeric-slope-from-first-principles">A numeric slope from first principles</h3>
+<p>The definition used in calculus is a limit. For computation, a small finite difference is enough to build intuition: <code>f'(x) ≈ [f(x + h) - f(x)] / h</code> for a small <code>h</code>. Let <code>f(x) = x^2</code> and <code>x = 3</code>. Take <code>h = 0.001</code>:</p>
+<pre><code class="language-text">f(3)     = 9
+f(3.001) = 9.006001
+slope    ≈ (9.006001 - 9) / 0.001 = 6.001
+</code></pre>
+<p>The exact derivative of <code>x^2</code> is <code>2x</code>, so <code>f'(3) = 6</code>. The finite difference landed nearby. PyTorch autograd does not use this finite-difference trick for training; it uses the chain rule. Finite differences remain a useful check when you write a gradient by hand, which is exactly what the lab does.</p>
+<h3 id="rules-you-will-actually-use">Rules you will actually use</h3>
+<pre><code class="language-text">constant:          d/dx [c]     = 0
+power:             d/dx [x^n]   = n x^(n-1)
+sum:               d/dx [f+g]   = f' + g'
+product:           d/dx [f g]   = f' g + f g'
+scale:             d/dx [c f]   = c f'
+square:            d/dx [x^2]   = 2x
+</code></pre>
+<p>Let <code>f(x) = (x - 1)^2</code>. Expand: <code>f(x) = x^2 - 2x + 1</code>, so <code>f'(x) = 2x - 2 = 2(x - 1)</code>. At <code>x = -2</code>, <code>f'(-2) = 2(-2 - 1) = -6</code>. The lab’s bowl loss uses this same derivative on its first coordinate.</p>
+<h3 id="partial-derivatives">Partial derivatives</h3>
+<p>A loss in machine learning almost never depends on a single number. It depends on many parameters. A <strong>partial derivative</strong> asks for the slope along one parameter while the others stay fixed. Let</p>
+<pre><code class="language-text">f(w0, w1) = (w0 - 1)^2 + 2 (w1 + 0.5)^2
+</code></pre>
+<p>This is the bowl loss in the lab. Treat <code>w1</code> as a constant when you differentiate with respect to <code>w0</code>: <code>∂f/∂w0 = 2 (w0 - 1)</code>. Treat <code>w0</code> as a constant when you differentiate with respect to <code>w1</code>: <code>∂f/∂w1 = 4 (w1 + 0.5)</code>. The factor <code>4</code> appears because the second term has a coefficient <code>2</code> in front of a square, and the square contributes another factor <code>2</code>.</p>
+<p>At the lab’s starting point <code>w = [-2, 2]</code>:</p>
+<pre><code class="language-text">∂f/∂w0 = 2 (-2 - 1) = -6
+∂f/∂w1 = 4 (2 + 0.5) = 10
+∇f(w)  = [-6, 10]
+</code></pre>
+<p>The <strong>gradient</strong> is that vector of all partial derivatives.</p>
+<pre><code class="language-text">start w = (-2, 2)
+gradient = (-6, 10)
+
+meaning:
+  increasing w0 would decrease the loss  (partial is negative)
+  increasing w1 would increase the loss  (partial is positive)
+
+descent therefore:
+  increases w0
+  decreases w1
+</code></pre>
+<p>On a contour map of the loss, the gradient is perpendicular to the contour and points uphill. Contours are curves of equal loss. Walking along a contour keeps the loss unchanged. Walking along the gradient changes the loss as quickly as possible.</p>
+<pre><code class="language-text">loss contours of the bowl, minimum near (1, -0.5)
+
+    w1
+     ^
+ 2   |  .  .  .  .  .  .
+     | .              .
+ 0   | .      * min    .     * = (1, -0.5)
+     | .              .
+-1   |  .  .  .  .  .  .
+     +-------------------&gt; w0
+          -2    0    1    2
+</code></pre>
+<p>The lab starts at <code>(-2, 2)</code>, which sits on a high contour, and walks toward <code>(1, -0.5)</code>. If a model has a million weights, the gradient is a million-long vector. Each entry is still a partial derivative: how does the loss change if I nudge this one weight and freeze the rest? Training computes them with the chain rule, then subtracts a small multiple of the whole vector from the weights.</p>
+<h2 id="the-chain-rule">The Chain Rule</h2>
+<p>Models are compositions. A prediction depends on weights. A loss depends on the prediction. The <strong>chain rule</strong> says that the derivative of a composition is the product of the local derivatives. For scalars: if <code>y = f(u)</code> and <code>u = g(x)</code>, then <code>dy/dx = (dy/du) * (du/dx)</code>.</p>
+<pre class="mermaid">flowchart LR
+  x[x] --> g[u = g of x]
+  g --> f[y = f of u]
+  f --> y[y]
+  y -.->|dy/du| f
+  f -.->|du/dx| g
+  g -.->|product dy/dx| x
+</pre>
+<p>The solid arrows are the forward computation. The dashed arrows are the backward derivatives. Training always has this two-pass shape: compute the value, then send sensitivities backward.</p>
+<h3 id="lab-scalar-demo-worked-by-hand">Lab scalar demo, worked by hand</h3>
+<p>The function <code>chain_rule_demo</code> in <code>code/ch01_math_warmup/main.py</code> uses <code>u = 3x + 1</code> and <code>y = u^2</code>, evaluated at <code>x = 2</code>.</p>
+<pre><code class="language-text">forward:   x = 2,  u = 3*2 + 1 = 7,  y = 7^2 = 49
+locals:    dy/du = 2u = 14,  du/dx = 3
+chain:     dy/dx = 14 * 3 = 42
+expand:    y = (3x + 1)^2 = 9x^2 + 6x + 1
+           dy/dx = 18x + 6;  at x = 2:  36 + 6 = 42
+finite h:  y(2.001) = 7.003^2 = 49.042009
+           (49.042009 - 49) / 0.001 = 42.009
+</code></pre>
+<p>The three methods agree. That is the standard you should demand of any gradient you write: analytic formula, expanded formula, and a small finite difference should match within rounding.</p>
+<h3 id="chain-rule-through-a-squared-residual">Chain rule through a squared residual</h3>
+<p>A single-example squared error for the line model is <code>ŷ = w x + b</code>, <code>r = ŷ - y</code>, <code>L = r^2</code>. Take <code>x = 2</code>, <code>y = 4</code>, <code>w = 0.5</code>, <code>b = 0</code>:</p>
+<pre><code class="language-text">ŷ = 1,   r = -3,   L = 9
+dL/dr = 2r = -6,   dr/dŷ = 1,   dŷ/dw = 2,   dŷ/db = 1
+dL/dw = (-6) * 1 * 2 = -12
+dL/db = (-6) * 1 * 1 = -6
+</code></pre>
+<pre class="mermaid">flowchart TD
+  w[w] --> yhat[ŷ = w x + b]
+  b[b] --> yhat
+  x[x] --> yhat
+  yhat --> r[r = ŷ - y]
+  y[y] --> r
+  r --> L[L = r squared]
+  L -.->|dL/dr = 2r| r
+  r -.->|dr/dŷ = 1| yhat
+  yhat -.->|dŷ/dw = x| w
+  yhat -.->|dŷ/db = 1| b
+</pre>
+<p>The negative <code>dL/dw</code> says that increasing <code>w</code> would decrease the loss at this point. The prediction <code>1</code> is below the target <code>4</code>, and <code>x</code> is positive, so raising <code>w</code> lifts the prediction toward the target.</p>
+<h3 id="mean-squared-error-uses-the-same-chain-averaged">Mean squared error uses the same chain, averaged</h3>
+<p>The lab’s <code>linear_mse</code> averages squared residuals over <code>n</code> examples: <code>L = (1/n) * sum_i (w x_i + b - y_i)^2</code>. Differentiating through the average multiplies by <code>1/n</code>. Differentiating each square multiplies by <code>2</code> times the residual. Differentiating the residual with respect to <code>w</code> multiplies by <code>x_i</code>. Collecting terms:</p>
+<pre><code class="language-text">dL/dw = (2/n) * sum_i residual_i * x_i
+dL/db = (2/n) * sum_i residual_i
+</code></pre>
+<p>That is exactly <code>linear_grads</code> in the lab: <code>dw = (2/n) * np.dot(residual, x)</code> and <code>db = (2/n) * np.sum(residual)</code>. The <code>np.dot(residual, x)</code> is the sum of <code>residual_i * x_i</code>. The vectorized line is the chain rule written as a loop that NumPy unrolls.</p>
+<p>A deep network is a long chain: input, layer 1, layer 2, and so on, then the loss. Backpropagation is the chain rule applied from the loss back to the first layer, reusing intermediate values computed on the forward pass. You will meet that machinery in Chapter 03 as PyTorch autograd. The scalar demo in this chapter is the same idea with two links, while a deep net may have twenty.</p>
+<h2 id="gradient-descent">Gradient Descent</h2>
+<p><strong>Gradient descent</strong> updates parameters by stepping opposite the gradient: <code>w &lt;- w - learning_rate * ∇L(w)</code>. The learning rate is a positive scalar. It converts “how steep” into “how far to walk.”</p>
+<pre class="mermaid">flowchart TD
+  init[choose starting parameters] --> eval[compute loss and gradient]
+  eval --> step[subtract learning_rate times gradient]
+  step --> check{enough steps or loss small?}
+  check -->|no| eval
+  check -->|yes| done[report parameters]
+</pre>
+<p>This loop is the skeleton of every optimizer in later chapters. Adam and friends change how the step is scaled. They still walk against a gradient.</p>
+<h3 id="one-dimensional-picture">One-dimensional picture</h3>
+<p>Let <code>L(w) = (w - 1)^2</code>. Then <code>L'(w) = 2(w - 1)</code>. Start at <code>w = -2</code> with learning rate <code>0.1</code>:</p>
+<pre><code class="language-text">step 0:  w = -2,   L = 9,   L' = -6
+         w &lt;- -2 - 0.1*(-6) = -1.4
+step 1:  w = -1.4, L = 5.76, L' = -4.8
+         w &lt;- -1.4 - 0.1*(-4.8) = -0.92
+</code></pre>
+<p>Each step moves toward <code>w = 1</code>, where the slope is zero and the loss is zero. The steps shrink as the slope shrinks. Near the bottom the ground is flatter.</p>
+<pre><code class="language-text">L
+^
+| *
+|  *
+|    *
+|      *  *
+|          *   *
+|              *  *  *
+|                    * * *  min at w=1
++---------------------------------&gt; w
+  -2  -1.4 -0.92              1
+</code></pre>
+<h3 id="the-lab-bowl-first-two-steps-by-hand">The lab bowl, first two steps by hand</h3>
+<p>The lab minimizes <code>L(w0, w1) = (w0 - 1)^2 + 2 (w1 + 0.5)^2</code> with start <code>w = [-2, 2]</code> and learning rate <code>0.15</code>. Start loss and gradient:</p>
+<pre><code class="language-text">L = (-2-1)^2 + 2(2+0.5)^2 = 9 + 12.5 = 21.5
+∇L = [-6, 10]
+w  &lt;- [-2, 2] - 0.15 * [-6, 10] = [-1.1, 0.5]
+L  = (-1.1-1)^2 + 2(0.5+0.5)^2 = 4.41 + 2 = 6.41
+</code></pre>
+<p>Second gradient at <code>[-1.1, 0.5]</code> is <code>[-4.2, 4]</code>. Second update:</p>
+<pre><code class="language-text">w &lt;- [-1.1, 0.5] - 0.15 * [-4.2, 4] = [-0.47, -0.1]
+L = (-0.47-1)^2 + 2(-0.1+0.5)^2 = 2.1609 + 0.32 = 2.4809
+</code></pre>
+<p>These three losses — <code>21.5</code>, <code>6.41</code>, <code>2.4809</code> — are the first three values the lab records. After 35 steps the same loop reaches approximately <code>w = [0.99999, -0.5]</code> with a loss near <code>1.3e-10</code>. The minimum of this bowl is exactly <code>(1, -0.5)</code>, where both partials vanish.</p>
+<pre class="mermaid">flowchart LR
+  s0["start (-2, 2) L=21.5"] --> s1["(-1.1, 0.5) L=6.41"]
+  s1 --> s2["(-0.47, -0.1) L=2.48"]
+  s2 --> sN["... 35 steps ..."]
+  sN --> sE["near (1, -0.5) L≈0"]
+</pre>
+<h3 id="learning-rate">Learning rate</h3>
+<pre><code class="language-text">too small:   each step is timid; loss falls, but slowly
+workable:    loss falls smoothly toward a minimum
+too large:   steps overshoot; loss may oscillate or grow
+</code></pre>
+<pre><code class="language-text">loss
+^
+|  *                         too large: bounce
+|    *     *     *
+|      * *   * *
+|        min
+|
+|  *                         workable: settle
+|   **
+|     ***
+|        ****
+|            ***** min
+|
+|  *                         too small: crawl
+|  **
+|   **
+|    **
+|     **
+|      **  ... still far from min
++----------------------------&gt; step
+</code></pre>
+<p>On the bowl, the second coordinate has a steeper curvature because of the factor <code>2</code> in the loss. A learning rate that is safe for <code>w0</code> can still be aggressive for <code>w1</code>. The lab’s <code>0.15</code> is comfortable for this particular bowl. If you change the bowl’s coefficients, you may need a different rate. Chapter 06 returns to this theme with real optimizers.</p>
+<p>The lab’s linear fit uses <strong>batch</strong> gradient descent: every step looks at all 80 points, computes one average gradient, and updates once. <strong>Stochastic</strong> gradient descent would update after each single point. <strong>Mini-batch</strong> descent updates after a small group. All three use the same formula. They differ in how many residuals enter the average. For 80 synthetic points, batch descent is stable and easy to plot. For millions of images, mini-batches are the practical default.</p>
+<p>The lab stops after a fixed number of steps: 35 for the bowl, 120 for the line. Other stopping rules watch the loss change or the gradient length. For this chapter, a fixed step count keeps the plots comparable when you change the learning rate.</p>
+<h2 id="probability-intuition-for-losses">Probability Intuition for Losses</h2>
+<p>A loss is a number that is small when predictions match targets. Probability explains why certain formulas are reasonable choices, and why averaging is the right way to combine many examples.</p>
+<h3 id="residuals-as-noise">Residuals as noise</h3>
+<p>Suppose the true line is <code>y = 2.5 x - 1</code>, and each observation is that value plus a small unpredictable error: <code>y_i = 2.5 x_i - 1 + ε_i</code>. The lab draws each <code>ε_i</code> from a normal distribution with mean <code>0</code> and standard deviation <code>0.35</code>. Most errors are modest. Large errors are rare.</p>
+<pre><code class="language-text">typical residual histogram for Gaussian noise
+
+count
+  ^
+  |        ██
+  |      ██████
+  |    ██████████
+  |  ██████████████
+  |██████████████████
+  +-------------------&gt; residual
+       -1  0  +1
+</code></pre>
+<p>If the noise is Gaussian and independent across examples, the parameters that make the observed data most probable are the parameters that minimize the sum of squared residuals. That statement is the maximum-likelihood story behind mean squared error. You do not need the full derivation to use the result. You need the intuition: squared error treats large misses as especially costly, which matches a world where huge Gaussian noise is rare and therefore surprising.</p>
+<h3 id="mean-squared-error">Mean squared error</h3>
+<p><code>MSE = (1/n) * sum_i (ŷ_i - y_i)^2</code>. Worked example with three points. Let <code>ŷ = [2.0, 0.0, 3.0]</code> and <code>y = [2.5, -0.5, 2.0]</code>. Residuals are <code>[-0.5, 0.5, 1.0]</code>. Squared residuals are <code>[0.25, 0.25, 1.00]</code>. Then <code>MSE = (0.25 + 0.25 + 1.00) / 3 = 0.50</code>.</p>
+<p>The third point contributes four times as much as each of the first two, because its residual is twice as large and the square turns <code>2</code> into <code>4</code>. Squared loss is sensitive to outliers. That sensitivity is useful when large errors are truly bad, and awkward when a few labels are simply wrong. Later chapters on metrics and error analysis return to that trade-off.</p>
+<p>The sum of squared residuals grows if you collect more data, even when the model is equally good. Dividing by <code>n</code> reports an average miss. Average losses from datasets of different sizes become comparable. Gradients also stay on a similar scale, which makes a single learning rate more reusable. The lab’s factor <code>2/n</code> in the gradient comes from two places: the <code>2</code> from differentiating a square, and the <code>1/n</code> from the mean. Some textbooks drop the <code>2</code> and absorb it into the learning rate. The lab keeps the <code>2</code> so the printed gradient matches the calculus exactly.</p>
+<p>This chapter’s lab is regression, so MSE is the star. Classification uses a different probability story. A model emits scores that become probabilities, often through a softmax. The loss then asks how surprised the model was by the true class. That surprise is cross-entropy. Chapter 06 treats those losses in detail. The shared idea is already here: a loss is a scalar summary of mismatch, and training reduces that scalar.</p>
+<p>When people say “the expected loss,” they mean the average loss you would see if you could draw unlimited fresh examples from the same process. A finite dataset gives a sample average. Gradient descent on that sample average is an attempt to reduce the long-run average. More data usually makes the sample average a better stand-in. That is one reason Chapter 04 spends time on data preparation: a biased sample produces a biased average, and the optimizer will faithfully minimize the wrong number.</p>
+<pre class="mermaid">flowchart TD
+  process[data-generating process] --> sample[finite dataset]
+  sample --> mse[sample MSE]
+  mse --> gd[gradient descent]
+  gd --> params[fitted w and b]
+  process -.->|true average loss| hope[hope: sample fit generalizes]
+  params --> hope
+</pre>
+<h2 id="worked-walkthrough-of-the-lab-code">Worked Walkthrough of the Lab Code</h2>
+<p>Open <code>code/ch01_math_warmup/main.py</code>. The file is a single script with small functions. This section walks the file in execution order and ties each block to the math above.</p>
+<p>The script adds the repository root to <code>sys.path</code>, then imports <code>set_seed</code> and three plotting helpers. <code>main</code> calls <code>set_seed(42)</code> so the synthetic noise is identical on every run. Figures land in <code>code/ch01_math_warmup/outputs/</code>. From the repository root, run <code>python -m code.ch01_math_warmup.main</code>. CPU is enough. The lab writes four PNG files and prints numeric summaries.</p>
+<pre class="mermaid">flowchart TD
+  seed[set_seed 42] --> chain[chain_rule_demo]
+  chain --> bowl[run_bowl_descent]
+  bowl --> plots1[bowl loss curve and contour path]
+  plots1 --> data[make_synthetic_line]
+  data --> fit[fit_line_gd]
+  fit --> plots2[scatter fit and MSE curve]
+  plots2 --> done[print Done]
+</pre>
+<h3 id="chain-rule-demo">Chain-rule demo</h3>
+<p><code>chain_rule_demo</code> sets <code>x = 2.0</code>, computes <code>u = 3x + 1</code> and <code>y = u^2</code>, then multiplies <code>dy/du = 2u</code> by <code>du/dx = 3</code>. This is the hand calculation from the chain-rule section. Expected printout:</p>
+<pre><code class="language-text">--- Chain-rule scalar demo ---
+x=2.0, u=3x+1=7.0, y=u^2=49.0
+dy/du=14.0, du/dx=3.0, dy/dx=42.0
+</code></pre>
+<p>If your printout differs, you are not running this file, or a local edit changed the constants.</p>
+<h3 id="bowl-loss-gradient-and-descent">Bowl loss, gradient, and descent</h3>
+<p><code>bowl_loss</code> implements <code>L(w) = (w0 - 1)^2 + 2 (w1 + 0.5)^2</code>. <code>bowl_grad</code> returns <code>[2 (w0 - 1), 4 (w1 + 0.5)]</code>. Index <code>0</code> is <code>w0</code>. Index <code>1</code> is <code>w1</code>. There is no autograd here. If you change <code>bowl_loss</code> and forget to change <code>bowl_grad</code>, descent will walk in the wrong direction. That is a useful failure to try once, on purpose, after you have a correct baseline.</p>
+<p><code>run_bowl_descent</code> copies the start vector, records the path and losses, then repeats <code>w = w - learning_rate * bowl_grad(w)</code>. <code>main</code> overrides the defaults: start <code>[-2, 2]</code>, learning rate <code>0.15</code>, <code>35</code> steps. The <code>.copy()</code> calls matter. Without them, <code>path</code> would store aliases of the same array, and every recorded point would look like the final point.</p>
+<pre><code class="language-text">step  0:  w = [-2.0000,  2.0000]    loss = 21.5000
+step  1:  w = [-1.1000,  0.5000]    loss =  6.4100
+step  2:  w = [-0.4700, -0.1000]    loss =  2.4809
+step  5:  w ≈ [ 0.4958, -0.4744]    loss ≈  0.2555
+step 10:  w ≈ [ 0.9153, -0.4997]    loss ≈  0.0072
+step 35:  w ≈ [ 0.99999, -0.5000]   loss ≈  1.3e-10
+</code></pre>
+<p>The printed summary should look like:</p>
+<pre><code class="language-text">--- Quadratic bowl descent ---
+start w=[-2.  2.], loss=21.5000
+end   w=[ 0.99998864 -0.5       ], loss=0.0000
+</code></pre>
+<p>The loss prints with four decimals, so a near-zero final loss shows as <code>0.0000</code>. <code>plot_curve</code> draws loss versus step. You should see a steep drop in the first handful of steps, then a flattening tail. <code>plot_contour_path</code> draws the <code>(w0, w1)</code> trajectory from the green start to the red end. The path is not a straight line, because the two coordinates have different curvature and the gradient direction changes as the point moves.</p>
+<h3 id="synthetic-line-mse-and-fit">Synthetic line, MSE, and fit</h3>
+<p><code>make_synthetic_line</code> builds <code>x = np.linspace(-2.0, 2.0, 80)</code> and <code>y = 2.5 x - 1 + noise</code> with <code>noise_std = 0.35</code>. With seed 42, the first three targets are about <code>-5.826</code>, <code>-5.922</code>, and <code>-5.520</code>. The true noiseless values at those <code>x</code> would be <code>-6.0</code>, about <code>-5.873</code>, and about <code>-5.747</code>. Because <code>x</code> is symmetric around 0, the mean of <code>x</code> is essentially 0. On this draw, <code>mean(y) ≈ -1.043</code>. A well-fitted intercept should land near that value, and the lab’s final <code>b</code> does.</p>
+<p><code>linear_mse</code> returns the mean of squared residuals. <code>linear_grads</code> builds <code>residual = (w * x + b) - y</code> and applies the <code>(2/n)</code> formulas derived above. At <code>w = 0</code>, <code>b = 0</code>, every prediction is 0, so the MSE equals the mean of <code>y^2</code>, about <code>9.800</code>. The gradients are about <code>dw ≈ -6.858</code> and <code>db ≈ 2.087</code>. Negative <code>dw</code> means increasing <code>w</code> reduces the loss: the cloud of points slopes upward, and <code>w</code> is still 0.</p>
+<p><code>fit_line_gd</code> starts at <code>w = 0</code>, <code>b = 0</code>, records the current MSE, then updates with learning rate <code>0.08</code> for 120 steps. Record first, then update. The last history value is the loss after 119 updates, and the returned <code>w, b</code> are the parameters after 120 updates. For this run the two losses agree to many decimals because the fit has already settled.</p>
+<pre><code class="language-text">step 0:  w = 0.0000   b =  0.0000   MSE ≈ 9.800
+         dw ≈ -6.858  db ≈  2.087
+         w &lt;- 0 - 0.08*(-6.858) ≈ 0.549
+         b &lt;- 0 - 0.08*( 2.087) ≈ -0.167
+step 1:  w ≈ 0.549    b ≈ -0.167    MSE ≈ 6.129
+step 2:  w ≈ 0.977    b ≈ -0.307    MSE ≈ 3.857
+step 10: w ≈ 2.296    b ≈ -0.861    MSE ≈ 0.206
+step 20: w ≈ 2.490    b ≈ -1.011    MSE ≈ 0.112
+step 50: w ≈ 2.508    b ≈ -1.043    MSE ≈ 0.111
+</code></pre>
+<p>Final printed summary, with seed 42:</p>
+<pre><code class="language-text">--- Linear fit via gradient descent ---
+estimated w=2.5083, b=-1.0433 (true ~ 2.5, -1.0)
+final MSE=0.1108
+</code></pre>
+<p>The slope recovered <code>2.5</code> closely. The intercept sits near <code>-1.04</code>, a little away from <code>-1.0</code>, because the finite noise sample has a nonzero mean. The leftover MSE near <code>0.111</code> is mostly the variance of the noise. With <code>noise_std = 0.35</code>, a perfect recovery of the true line would still leave MSE near <code>0.35^2 = 0.1225</code> on a large sample. Landing near <code>0.11</code> means the optimizer did its job. Driving MSE to zero would mean fitting the noise, which a two-parameter line cannot and should not do on 80 points.</p>
+<pre><code class="language-text">y
+^
+|                 *  *
+|              *    *
+|           *  *  *
+|        *   *
+|     *  *
+|   * *
+| *
++-----------------------&gt; x
+ -2                    2
+
+fitted line:  ŷ ≈ 2.508 x - 1.043
+true line:    y  = 2.500 x - 1.000
+</code></pre>
+<p><code>plot_scatter_with_line</code> overlays the 80 noisy points with the fitted line. <code>plot_curve</code> draws MSE versus step. You should see a rapid early drop from about <code>9.8</code> to below <code>0.2</code>, then a long flat tail near <code>0.11</code>.</p>
+<h3 id="what-to-change-after-the-first-successful-run">What to change after the first successful run</h3>
+<p>Change one setting at a time, as the preface recommends.</p>
+<ol>
+<li>Set the bowl learning rate to <code>0.01</code>. The path still reaches the minimum, but more slowly. Loss after 35 steps will still be visibly above zero.</li>
+<li>Set the bowl learning rate to <code>0.6</code>. Watch the loss. If it grows or oscillates, you have overshot.</li>
+<li>Set <code>noise_std</code> to <code>0.0</code>. The line fit should recover <code>w</code> and <code>b</code> extremely close to <code>2.5</code> and <code>-1.0</code>, and the final MSE should be near zero.</li>
+<li>Set <code>noise_std</code> to <code>1.0</code>. The fitted slope and intercept wander farther from the true values, and the leftover MSE grows.</li>
+<li>Start the line fit at <code>w = 10</code>, <code>b = 10</code> by editing <code>fit_line_gd</code>. With this learning rate the run may still converge, but the early loss will be large. If you also raise the learning rate, the start can become unstable.</li>
+</ol>
+<p>Each experiment is a sentence in the language of this chapter: curvature, step size, noise, and initialization.</p>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<p><strong>Mismatched lengths in a dot product.</strong> A weight vector of length 3 cannot dot with a feature vector of length 2. Print shapes before you mix.</p>
+<p><strong>Swapped matmul order.</strong> <code>X @ W</code> and <code>W @ X</code> answer different questions. For a batch of rows, examples come first: <code>(batch, in) @ (in, out)</code>.</p>
+<p><strong>Forgetting the factor of 2, or the factor of 1/n.</strong> If a finite-difference check disagrees with your analytic gradient by a factor of 2 or by a factor of <code>n</code>, you almost certainly dropped one of those constants. The lab keeps both.</p>
+<p><strong>Wrong residual sign.</strong> The lab uses <code>residual = prediction - target</code>. If you write <code>target - prediction</code> and keep the same update formula, you ascend the loss.</p>
+<p><strong>Updating with the gradient instead of against it.</strong> Descent is <code>w - lr * grad</code>. The plus sign is ascent, which is the wrong sign for fitting this line.</p>
+<p><strong>Learning rate copied from a different problem.</strong> <code>0.15</code> works on the lab bowl. It is not a universal constant. When a new model explodes, try a smaller rate before you rewrite the architecture.</p>
+<p><strong>Aliasing recorded history.</strong> In the bowl loop, <code>path.append(w)</code> without <code>.copy()</code> stores a reference. After the loop, every entry shows the final <code>w</code>. Copy when you snapshot an array you will mutate later.</p>
+<p><strong>Expecting MSE to reach zero on noisy data.</strong> A leftover loss near the noise variance is success. Zero training loss on noisy labels is often a warning that the model is fitting the noise.</p>
+<p><strong>Treating the gradient as a probability.</strong> A gradient is a vector of slopes. Probability language belongs to the noise model and to classification scores.</p>
+<p><strong>Skipping the seed when you compare runs.</strong> Without <code>set_seed(42)</code>, the synthetic <code>y</code> values change, and your printed <code>w</code> and <code>b</code> will not match this chapter.</p>
+<pre class="mermaid">flowchart TD
+  bug[training looks wrong] --> lossQ{does loss fall?}
+  lossQ -->|rises| sign[check residual sign and update sign]
+  lossQ -->|NaN or explode| lr[reduce learning rate and check scales]
+  lossQ -->|falls then stalls high| noise[compare leftover loss to noise level]
+  lossQ -->|shape error| shapes[print every array shape]
+  sign --> recheck[recompute one gradient by hand]
+  lr --> recheck
+  noise --> recheck
+  shapes --> recheck
+</pre>
+<h2 id="exercises">Exercises</h2>
+<p>Work these on paper first, then use Python as a checker. Place solutions in <code>exercises/</code> if you want a personal record.</p>
+<ol>
+<li><p><strong>Vector arithmetic.</strong> Let <code>p = [2, -1, 4]</code> and <code>q = [0, 3, -2]</code>. Compute <code>p + q</code>, <code>p - q</code>, <code>3p</code>, <code>p · q</code>, and <code>||p||</code>. Then write a five-line Python snippet that prints the same five results.</p>
+</li>
+<li><p><strong>Matrix product.</strong> Let <code>A</code> be the <code>(2, 3)</code> matrix with rows <code>[2, 0, 1]</code> and <code>[1, -1, 3]</code>, and let <code>B</code> be the <code>(3, 2)</code> matrix with rows <code>[1, 2]</code>, <code>[0, 1]</code>, and <code>[4, 0]</code>. Compute <code>A B</code> by hand. State the shapes of <code>A</code>, <code>B</code>, and <code>A B</code>. Explain why <code>B A</code> is undefined.</p>
+</li>
+<li><p><strong>Partials on the bowl.</strong> For <code>L(w0, w1) = (w0 - 1)^2 + 2 (w1 + 0.5)^2</code>, compute the gradient at <code>(0, 0)</code> and at <code>(1, -0.5)</code>. Take one gradient-descent step from <code>(0, 0)</code> with learning rate <code>0.2</code>. Report the new point and the new loss.</p>
+</li>
+<li><p><strong>Chain rule, expanded and factored.</strong> Let <code>y = (2x - 5)^2</code>. Compute <code>dy/dx</code> at <code>x = 4</code> in three ways: expand the square, apply the chain rule with <code>u = 2x - 5</code>, and estimate a finite difference with <code>h = 0.001</code>. Confirm that the three answers agree.</p>
+</li>
+<li><p><strong>MSE by hand.</strong> Four residuals are <code>[0.2, -0.4, 0.0, 0.6]</code>. Compute the MSE. Then suppose a fifth residual <code>2.0</code> is added. Recompute the MSE and explain, in one or two sentences, why the average jumped.</p>
+</li>
+<li><p><strong>One linear-regression step.</strong> Use a toy dataset of three points: <code>(x, y) = (0, -1)</code>, <code>(1, 1)</code>, <code>(2, 4)</code>. Start at <code>w = 0</code>, <code>b = 0</code>. Compute the three residuals, the MSE, <code>dL/dw</code>, and <code>dL/db</code> using the lab formulas. Take one step with learning rate <code>0.1</code>.</p>
+</li>
+<li><p><strong>Lab experiment.</strong> Run <code>python -m code.ch01_math_warmup.main</code>. Then change only the line-fit learning rate from <code>0.08</code> to <code>0.01</code> and re-run. Record the final <code>w</code>, <code>b</code>, and MSE. Explain why 120 steps may no longer be enough.</p>
+</li>
+<li><p><strong>Gradient check.</strong> Write a short function that estimates <code>bowl_grad</code> with finite differences, using <code>h = 1e-5</code> on each coordinate. Compare it with the analytic <code>bowl_grad</code> at <code>[-2, 2]</code> and at <code>[0.3, -0.7]</code>. Report the largest absolute difference you observe.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Machine learning training is arithmetic plus bookkeeping. Vectors hold features and parameters. Matrices hold batches and weight tables. Matrix multiplication mixes features into predictions. A loss turns predictions and targets into one scalar. Partial derivatives collect into a gradient. The chain rule builds that gradient through composed operations. Gradient descent subtracts a learning-rate multiple of the gradient, step after step.</p>
+<p>The Chapter 01 lab made those sentences concrete. A scalar chain produced <code>dy/dx = 42</code>. A quadratic bowl fell from loss <code>21.5</code> to nearly zero. A noisy line with true slope <code>2.5</code> and intercept <code>-1</code> was recovered near <code>2.508</code> and <code>-1.043</code>, with leftover MSE near the noise floor. Every one of those numbers came from formulas you can now recompute by hand.</p>
+<p>Keep three habits from this chapter. Print shapes. Check one gradient with a finite difference when you write it yourself. Change one hyperparameter at a time and predict the plot before you look at it.</p>
+<h2 id="preview-of-chapter-02-numpy">Preview of Chapter 02: NumPy</h2>
+<p>Chapter 02 turns the lists and hand-written loops of this chapter into NumPy arrays. You will create arrays, read their shapes and dtypes, slice them, and use broadcasting so that <code>w * x + b</code> applies to a whole dataset in one expression. You will also rewrite linear regression in vectorized form, which is the same math as <code>linear_mse</code> and <code>linear_grads</code>, expressed with array operations.</p>
+<p>The mental model stays the same. A NumPy array of shape <code>(80,)</code> is still a vector of 80 numbers. A matrix product is still a table of dot products. Gradient descent is still a loop that subtracts <code>learning_rate * gradient</code>. NumPy makes the loop shorter and faster, and it prepares the ground for PyTorch tensors in Chapter 03, where the same arrays gain automatic gradients and optional GPU placement.</p>
+<p>When you open Chapter 02, keep <code>code/ch01_math_warmup/main.py</code> nearby. Almost every NumPy pattern in the next lab already appears here in miniature: <code>np.array</code>, <code>np.linspace</code>, <code>np.mean</code>, <code>np.dot</code>, <code>np.random.normal</code>, and elementwise arithmetic on whole arrays.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-01-math-warm-up-for-machine-learning">Chapter 01 — Math Warm-up for Machine Learning</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation">Motivation</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#vectors">Vectors</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#addition-and-scaling">Addition and scaling</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#dot-product">Dot product</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#length-and-direction">Length and direction</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#a-dataset-as-a-stack-of-vectors">A dataset as a stack of vectors</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#matrices-and-matrix-multiplication">Matrices and Matrix Multiplication</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#matrix-times-vector">Matrix times vector</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#matrix-times-matrix">Matrix times matrix</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#why-matmul-is-the-workhorse">Why matmul is the workhorse</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#derivatives-and-partial-derivatives">Derivatives and Partial Derivatives</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#a-numeric-slope-from-first-principles">A numeric slope from first principles</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#rules-you-will-actually-use">Rules you will actually use</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#partial-derivatives">Partial derivatives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#the-chain-rule">The Chain Rule</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#lab-scalar-demo-worked-by-hand">Lab scalar demo, worked by hand</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#chain-rule-through-a-squared-residual">Chain rule through a squared residual</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#mean-squared-error-uses-the-same-chain-averaged">Mean squared error uses the same chain, averaged</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#gradient-descent">Gradient Descent</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#one-dimensional-picture">One-dimensional picture</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#the-lab-bowl-first-two-steps-by-hand">The lab bowl, first two steps by hand</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#learning-rate">Learning rate</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#probability-intuition-for-losses">Probability Intuition for Losses</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#residuals-as-noise">Residuals as noise</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#mean-squared-error">Mean squared error</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-walkthrough-of-the-lab-code">Worked Walkthrough of the Lab Code</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#chain-rule-demo">Chain-rule demo</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#bowl-loss-gradient-and-descent">Bowl loss, gradient, and descent</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#synthetic-line-mse-and-fit">Synthetic line, MSE, and fit</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#what-to-change-after-the-first-successful-run">What to change after the first successful run</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes">Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-02-numpy">Preview of Chapter 02: NumPy</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

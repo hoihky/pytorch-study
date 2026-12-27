@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 22 章 — 伦理与局限 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>第 22 章 — 伦理与局限</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">第 22 章 — 伦理与局限</h1>
+<blockquote class="blockquote">
+<p>配套代码：<code>code/ch22_ethics_limitations/main.py</code><br />
+在仓库根目录运行：<code>python -m code.ch22_ethics_limitations.main</code></p>
+</blockquote>
+<p>模型可以给出很高的总体准确率，却仍然不适合用于一项决策。训练表可能低估某一组。报告的置信度可能远高于实际命中率。某个特征可能复制标签，并在部署时消失。宽网络可能记住一张微型表，而线性基线已经能解决它。这些是测量问题。本章把它们当作可运行的审计。</p>
+<p>实验打印四项审计和一张局限卡。审计 1 在带多数组和少数组的表上训练分类器，然后报告切片准确率，以及去掉虚假站点编码特征的效果。审计 2 比较平均预测置信度与测试准确率，并对可靠性分箱。审计 3 加入泄漏的标签列，什么也不庆祝，然后在推理时去掉泄漏。审计 4 在 28 行训练数据上拟合线性模型和宽 MLP，并比较留出准确率。数字才是课程。口号不能代替切片表。</p>
+<h2 id="section-1">学习目标</h2>
+<p>学完本章后，你应当能够：</p>
+<ul>
+<li>解释为什么总体准确率可以藏住更弱的切片</li>
+<li>构建一张两组表，其标签依赖传感器而不是组别身份</li>
+<li>训练分类器，并报告总体、多数组和少数组准确率</li>
+<li>测量去掉虚假站点编码特征的效果</li>
+<li>比较平均预测置信度与经验准确率</li>
+<li>阅读可靠性分箱中的平均置信度、经验准确率和计数</li>
+<li>把温度软化描述为改变报告置信度、却不改变 argmax 的操作</li>
+<li>构造泄漏标签特征，并展示该列缺失时的部署失败</li>
+<li>在微型、大体线性的任务上拟合线性基线和宽 MLP</li>
+<li>在把分数当作上线决策之前，应用五行局限卡</li>
+</ul>
+<h2 id="section-2">动机：分数不是全部决策</h2>
+<p>第 11 章引入了指标与误差分析。第 21 章报告了融合指标和湿度切片。那些习惯在这里继续，失败模式更尖锐。木箱检验器、风险分数或目录排序器可以影响人、库存或安全。模型的工作是支持一项决策。审计者的工作是询问支持在何处失败。</p>
+<pre class="mermaid">flowchart TD
+  score[总体准确率] --> slices[切片指标]
+  score --> calib[置信度对命中率]
+  score --> leak[缺失特征测试]
+  score --> base[经典基线]
+  slices --> card[局限卡]
+  calib --> card
+  leak --> card
+  base --> card
+</pre>
+<p>实验使用合成表，因此每一项审计都可复现。同样的测量适用于真实表。如果切片弱、置信度被抬高、某个特征在决策时不能存在，或线性基线获胜，总体分数就不够。</p>
+<h2 id="section-3">审计 1：数据集偏差与切片指标</h2>
+<p><code>make_biased_groups</code> 抽取两组：</p>
+<table class="table">
+<thead>
+<tr>
+<th>组别</th>
+<th>数量</th>
+<th>特征偏移</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>420</td>
+<td>0.00</td>
+<td>多数组</td>
+</tr>
+<tr>
+<td>B</td>
+<td>70</td>
+<td>1.15</td>
+<td>少数组，传感器被偏移</td>
+</tr>
+</tbody>
+</table>
+<p>每一行有四个特征：两个传感器、等于组别 id 的<strong>站点编码</strong>，以及一列噪声。标签依赖传感器：</p>
+<pre><code class="language-text">score = 0.9 * sensor_1 - 0.7 * sensor_2 + noise
+y = 1 if score &gt; 0.15 else 0
+</code></pre>
+<p>组别身份不进入真实标注规则。站点编码仍与组别成员相关，并且 B 组的传感器被偏移。模型可以把站点编码当作捷径，或者它只是看见更少的少数组样本，并更仔细地拟合多数组区域。</p>
+<pre><code class="language-text">features:  [sensor_1, sensor_2, site_code, noise]
+label:     from sensors, not from group id
+</code></pre>
+<pre class="mermaid">flowchart LR
+  sensors[两个传感器] --> y[真实标签]
+  group[组别 A 或 B] --> site[站点编码特征]
+  group --> shift[偏移后的传感器分布]
+  site --> model[分类器]
+  sensors --> model
+  noise[噪声列] --> model
+  model --> slices[按组别的准确率]
+</pre>
+<p>实验把 70% 划给训练、其余划给测试，训练宽 MLP，并报告：</p>
+<pre><code class="language-text">=== Audit 1: dataset bias and slice metrics ===
+train group counts: A=296  B=47
+test  group counts: A=124  B=23
+overall positive rate train=0.531
+overall test accuracy: 0.891
+slice accuracy group A (majority): 0.903
+slice accuracy group B (minority): 0.826
+slice gap (A - B): 0.077
+group B accuracy after dropping site code: 0.870
+Read the slice table before celebrating overall accuracy.
+</code></pre>
+<p>总体测试准确率是 0.891。这个数字看起来很强。A 组准确率是 0.903。B 组准确率是 0.826。差距是 0.077。少数组测试切片只有 23 行，因此差距是有噪声的估计，它仍然是总体准确率藏住的那个数字。</p>
+<pre><code class="language-text">accuracy
+0.90 | A *
+0.89 | overall *
+0.83 | B *
+     +----------
+</code></pre>
+<p>第二次训练去掉站点编码列，保留传感器加噪声。在这次抽样上，B 组准确率从 0.826 升到 0.870。去掉虚假的组别标记可以帮助少数组切片。审计并不声称去掉站点编码总会有帮助。它声称你应当在前后都测量切片。</p>
+<pre><code class="language-text">--- slice table ---
+group A n=124  acc=0.903
+group B n=23   acc=0.826
+group B without site code  acc=0.870
+</code></pre>
+<p><code>bias_loss.png</code> 存储第一个 MLP 的训练损失。损失下降可以与切片差距并存。训练成功和切片公平是不同的测量。</p>
+<h3 id="section-4">本实验中的“偏差”意味着什么</h3>
+<p>实验中的偏差是数据和评估问题：</p>
+<ol>
+<li>各组数量不相等</li>
+<li>特征分布因组别而不同</li>
+<li>站点编码特征标记组别</li>
+<li>总体准确率由多数组主导</li>
+</ol>
+<p>真实标签规则对两组相同。模型仍可能对一组服务得更差。只报告总体准确率会掩盖这一点。</p>
+<h3 id="section-5">切片设计</h3>
+<p>有用的切片在查看测试错误之前定义，使用决策时可用的字段，并报告 <code>n</code>。这里的切片键是组别成员。在第 21 章，切片键是湿度。测量模式相同。</p>
+<h2 id="section-6">审计 2：过度自信</h2>
+<p>分类器的 softmax 概率是报告的置信度。校准询问该置信度是否匹配现实。如果模型在许多行上说 0.90，那些行中大约 90% 应当正确。</p>
+<p><code>audit_overconfidence</code> 构建一个有噪声的二分类任务。教师 logit 依赖两个特征。然后 12% 的标签被翻转。翻转造成不可约噪声：即使好模型也不能每次都正确。</p>
+<p>宽 MLP 训练 40 轮。在测试切片上，实验打印：</p>
+<pre><code class="language-text">=== Audit 2: overconfidence ===
+test accuracy=0.733  mean predicted confidence=0.865
+If mean confidence sits well above accuracy, the model is overconfident.
+Reliability bins: mean_conf | empirical_acc | count
+  0.564 | 0.600 | 20
+  0.762 | 0.700 | 20
+  0.966 | 0.775 | 80
+mean confidence after a simple temperature soften (T=1.8): 0.803
+Softening does not change argmax accuracy; it only changes reported confidence.
+</code></pre>
+<p>平均置信度是 0.865。测试准确率是 0.733。差距是 0.132。在这次抽样上，模型过度自信。</p>
+<pre><code class="language-text">confidence vs accuracy
+0.87 | mean confidence *
+0.73 | test accuracy   *
+     +----------------
+</code></pre>
+<h3 id="section-7">可靠性分箱</h3>
+<p><code>expected_calibration_bins</code> 按预测置信度给测试行分组。对每个箱，它报告平均置信度、经验准确率和计数。</p>
+<pre><code class="language-text">bin mean_conf   empirical_acc   count
+low    0.564         0.600        20
+mid    0.762         0.700        20
+high   0.966         0.775        80
+</code></pre>
+<p>高置信度箱是警告。八十行测试数据收到平均置信度 0.966，其中只有 77.5% 正确。校准良好的箱，经验准确率应当接近其平均置信度。</p>
+<pre><code class="language-text">reliability sketch
+empirical
+1.00 |                 ideal diagonal
+0.78 |                    *
+0.70 |              *
+0.60 |         *
+     +---------------------- mean conf
+      0.56  0.76  0.97
+</code></pre>
+<p>空箱在打印中被跳过。始终阅读 <code>count</code>。三行的箱无法支撑校准结论。</p>
+<h3 id="section-8">温度软化</h3>
+<p>实验应用一次简单软化：</p>
+<pre><code class="language-python">tempered = torch.softmax(torch.log(probs.clamp_min(1e-8)) / 1.8, dim=1)
+</code></pre>
+<p>把对数概率除以 <code>T = 1.8</code>，会把概率拉向不那么极端的分布。平均置信度从 0.865 降到 0.803。Argmax 预测保持不变，因此准确率仍是 0.733。软化改变报告的置信度。它并不修复错误决策。</p>
+<p>生产校准常常在留出验证切片上拟合 <code>T</code>。实验使用固定的 <code>T</code> 作为草图。要记住的测量是置信度与准确率之间的差距，加上可靠性分箱。</p>
+<pre class="mermaid">flowchart TD
+  logits[模型 logits] --> sm[softmax]
+  sm --> conf[最大概率]
+  sm --> pred[取最大概率类别]
+  pred --> acc[经验准确率]
+  conf --> gap[与准确率比较]
+  conf --> bins[可靠性分箱]
+  sm --> temp[温度软化]
+  temp --> conf2[更低的平均置信度]
+</pre>
+<p><code>overconf_loss.png</code> 存储训练曲线。低训练损失可以与过度自信并存，尤其是在标签噪声和灵活 MLP 之后。</p>
+<h3 id="section-9">为什么过度自信重要</h3>
+<p>下游规则可能说“如果置信度 &gt; 0.95 就自动接受”。在这次抽样上，高箱的 0.966 平均置信度并没有交付 0.966 的准确率。建立在未校准分数上的自动接受规则，会过度信任模型。报告置信度却不做可靠性检查，是不完整的。</p>
+<h2 id="section-10">审计 3：泄漏</h2>
+<p>泄漏是决策时不会可用的特征，或复制答案的特征。第 04 章警告过缩放泄漏。本审计使用一种直白的泄漏：等于标签的一列。</p>
+<pre><code class="language-python">leak = y.float().unsqueeze(1)
+honest = x
+leaked = torch.cat([x, leak], dim=1)
+</code></pre>
+<p>两个线性模型训练 25 轮，一个在三个诚实特征上，一个在包含泄漏的四个特征上。</p>
+<pre><code class="language-text">=== Audit 3: leakage reminder ===
+honest features test accuracy: 0.917
+leaked-label feature test accuracy: 1.000
+leaked model when the leak column is missing at inference: 0.775
+A near-perfect leaked score is a warning, not a victory.
+</code></pre>
+<p>诚实模型达到 0.917。泄漏模型达到 1.000。完美分数就是泄漏：模型可以从额外列读出 <code>y</code>。</p>
+<p>部署随后去掉泄漏。实验用零填充缺失列，并再次给泄漏模型打分。准确率降到 0.775，<strong>低于</strong>诚实模型。泄漏模型把容量花在了消失的列上。诚实模型学会了传感器。</p>
+<pre><code class="language-text">honest test acc          0.917
+leaked test acc          1.000   &lt;- warning
+leaked, leak missing     0.775   &lt;- deployment reality
+</code></pre>
+<pre class="mermaid">flowchart TD
+  y[标签] --> leak[非法特征]
+  x[诚实传感器] --> honest[诚实模型]
+  x --> leaked[泄漏模型]
+  leak --> leaked
+  leaked --> perfect[测试准确率 1.000]
+  leaked --> missing[泄漏列被置零]
+  missing --> drop[准确率 0.775]
+</pre>
+<h3 id="section-11">泄漏如何出现在真实表中</h3>
+<p>常见泄漏包括：</p>
+<ul>
+<li>决策之后才写入的状态字段</li>
+<li>在完整数据集上计算的、由目标派生的聚合</li>
+<li>未来时间戳</li>
+<li>只对已标注行唯一的标识符</li>
+<li>在训练加测试上拟合的预处理统计量</li>
+</ul>
+<p>审计的缺失列测试是通用工具。如果某个特征在决策时不能存在，模拟它的缺失并重新打分。准确率崩塌就是诊断。</p>
+<p>在杂乱的真实问题上出现接近完美的分数，也是一次泄漏排查。在干净的玩具任务上，完美准确率是可能的。在有噪声的运营标签上，它很少见。问哪一列让完美变得容易。</p>
+<h2 id="section-12">审计 4：经典基线何时胜过深度网络</h2>
+<p>深度网络灵活。当数据充足、模式复杂时，灵活性有用。在微型、大体线性的表上，灵活性可能记住噪声。</p>
+<p><code>make_small_linear_task</code> 抽取 80 行、16 个特征。只有前三个特征有非零真实权重。其余是未使用的噪声特征。标签包含适度噪声。</p>
+<p>审计使用局部种子 19，因此它与更早的演示保持独立。只有 28 行用于训练。52 行留给测试。</p>
+<pre><code class="language-text">=== Audit 4: when a classical baseline beats a deep net ===
+tiny data: train=28 test=52 features=16
+linear train acc=1.000  test acc=0.769
+wide MLP train acc=1.000  test acc=0.615
+Result: the linear baseline wins on held-out accuracy.
+On tiny, mostly linear problems, extra capacity often memorizes noise.
+Always fit a simple baseline before declaring a neural net necessary.
+</code></pre>
+<p>两个模型都达到训练准确率 1.000。线性模型的测试准确率是 0.769。宽 MLP 的测试准确率是 0.615。MLP 记住了 28 行训练数据，泛化更差。</p>
+<pre><code class="language-text">                 train acc    test acc
+linear            1.000        0.769
+wide MLP          1.000        0.615
+</code></pre>
+<pre class="mermaid">flowchart LR
+  tiny[28 行训练数据] --> lin[线性基线]
+  tiny --> mlp[宽 MLP]
+  lin --> te[留出准确率]
+  mlp --> te
+  te --> pick[把基线保留为参照]
+</pre>
+<p><code>linear_small_n.png</code> 和 <code>mlp_small_n.png</code> 存储两条训练曲线。两者的训练损失都可以看起来很好。留出准确率才是要紧的比较。</p>
+<h3 id="section-13">容量、样本量与问题形状</h3>
+<table class="table">
+<thead>
+<tr>
+<th>情形</th>
+<th>可能有用的模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n 很小、大体线性</td>
+<td>线性或其他经典基线</td>
+</tr>
+<tr>
+<td>n 很大、图像</td>
+<td>CNN 或迁移</td>
+</tr>
+<tr>
+<td>带记忆的序列</td>
+<td>RNN、LSTM、GRU 或 Transformer</td>
+</tr>
+<tr>
+<td>混合模态</td>
+<td>在基线之后做融合</td>
+</tr>
+</tbody>
+</table>
+<p>审计并不说神经网络不必要。它说神经网络必须在同一划分上胜过简单基线。第 21 章已经用表格线性基线遵循了这条规则。</p>
+<p>如果 MLP 在另一个种子上获胜，实验仍会打印基线仍是参照。一次抽样不是下次跳过基线的许可证。</p>
+<h2 id="section-14">实验代码逐步走读</h2>
+<p>打开 <code>code/ch22_ethics_limitations/main.py</code>，对照本节。<code>main()</code> 用种子 21，停留在 CPU，并按顺序运行四项审计。每项审计打印数字。<code>print_audit_card</code> 结束这次运行。</p>
+<h3 id="section-15">共享辅助函数</h3>
+<p><code>train_classifier</code> 是带交叉熵的短 Adam 循环。<code>predict</code> 切换到评估模式，并返回 argmax 预测加上 softmax 概率。<code>LinearSoftmax</code> 和 <code>WideMLP</code> 是两个模型家族。审计复用它们，这样测量代码保持可见。</p>
+<h3 id="section-16">阶段顺序</h3>
+<ol>
+<li>偏差与切片指标</li>
+<li>过度自信与可靠性分箱</li>
+<li>泄漏与缺失列推理</li>
+<li>微型 n 上的线性对宽 MLP</li>
+<li>局限卡</li>
+</ol>
+<pre><code class="language-text">=== Limitation card ===
+1. Report slice metrics, not only overall accuracy.
+2. Compare predicted confidence with empirical hit rate.
+3. Hunt for features that cannot exist at decision time.
+4. Fit a linear or rule baseline on the same split.
+5. If the model fails a slice or a missing-feature test, do not ship the overall score.
+</code></pre>
+<pre class="mermaid">sequenceDiagram
+  participant Main
+  participant Bias
+  participant Conf
+  participant Leak
+  participant Base
+  Main->>Bias: 切片 A 对 B，去掉站点编码
+  Main->>Conf: 准确率、平均置信度、分箱
+  Main->>Leak: 诚实、泄漏、缺失泄漏
+  Main->>Base: 线性对宽 MLP
+  Main->>Main: 打印局限卡
+</pre>
+<h3 id="section-17">实验写出的图</h3>
+<ul>
+<li><code>bias_loss.png</code></li>
+<li><code>overconf_loss.png</code></li>
+<li><code>linear_small_n.png</code></li>
+<li><code>mlp_small_n.png</code></li>
+</ul>
+<p>泄漏审计打印数字，不写图。缺失列准确率就是评价数字。</p>
+<h2 id="section-18">重新计算切片平均</h2>
+<p>代表性偏差审计打印了：</p>
+<pre><code class="language-text">group A n=124  acc=0.903
+group B n=23   acc=0.826
+overall        acc=0.891
+</code></pre>
+<p>总体准确率是加权平均：</p>
+<pre><code class="language-text">(124 * 0.903 + 23 * 0.826) / 147
+= (111.972 + 18.998) / 147
+= 130.970 / 147
+≈ 0.891
+</code></pre>
+<p>这套算术就是总体准确率可以看起来健康、而某个切片落后的原因。A 组提供了 147 行测试数据中的 124 行。更弱的少数组切片只把总体数字挪动一点点。</p>
+<pre><code class="language-text">majority weight 124/147 ≈ 0.844
+minority weight  23/147 ≈ 0.156
+</code></pre>
+<p>始终把计数与切片准确率一起公布。没有 <code>n</code> 的差距无法解读。</p>
+<h2 id="section-19">一次微型校准计算</h2>
+<p>假设十行测试数据的预测置信度是 0.90，其中七行正确。该箱的经验准确率是 0.70。该箱过度自信 0.20。</p>
+<pre><code class="language-text">gap = mean_confidence - empirical_accuracy
+</code></pre>
+<p>实验的高箱平均置信度是 0.966，经验准确率是 0.775，差距约为 0.191。期望校准误差对这些差距按箱计数加权平均。实验不打印单个 ECE 数字；分箱本身才是教学对象。你可以从打印行计算 ECE：</p>
+<pre><code class="language-text">ECE ≈ (20/120)*|0.564-0.600| + (20/120)*|0.762-0.700| + (80/120)*|0.966-0.775|
+≈ (20/120)*0.036 + (20/120)*0.062 + (80/120)*0.191
+≈ 0.006 + 0.010 + 0.127
+≈ 0.143
+</code></pre>
+<p>高箱占主导，因为它持有 120 行测试数据中的 80 行。忽略重箱的校准工作，会错过运营风险。</p>
+<pre class="mermaid">flowchart LR
+  bins[可靠性分箱] --> gap[每箱置信度差距]
+  gap --> w[按计数加权]
+  w --> ece[加权平均差距]
+</pre>
+<h2 id="section-20">超出标签列的泄漏测试</h2>
+<p>实验的泄漏故意明显。真实泄漏排查对更微妙的列使用同一套缺失特征模式：</p>
+<ol>
+<li>带着可疑列训练</li>
+<li>不带它训练</li>
+<li>在将该列置零或去掉之后，给带列模型打分</li>
+<li>如果该列是时间戳，与尊重时间的划分比较</li>
+</ol>
+<pre><code class="language-text">if accuracy collapses when a column is removed at inference,
+the model depended on a feature that may not exist at decision time
+</code></pre>
+<p>在决策时可用、并且仍能提高诚实准确率的列，是真实特征。被改写的标签列是泄漏。缺失列测试并不代替领域知识；它使依赖变得可测量。</p>
+<h2 id="section-21">微型表上的基线纪律</h2>
+<p>审计 4 中两个模型的训练准确率都是 1.000，这就是陷阱。对带 16 个输入的宽 MLP 来说，记住 28 行很容易。留出准确率把模型分开：0.769 对 0.615。</p>
+<pre><code class="language-text">train acc answers: can the model fit these rows?
+test acc answers:  does the fit travel?
+</code></pre>
+<p>当 <code>n</code> 很小时，优先选择能走远的模型。额外隐藏单元并不免费。它们把自由度花在噪声特征上。实验中未使用的 13 列噪声，使这种诱惑变得具体。</p>
+<h2 id="section-22">从审计到上线决策</h2>
+<p>上线决策需要的不只是单个指标。一份实用的评审材料包括：</p>
+<pre><code class="language-text">1. overall test metrics on a locked split
+2. slice table with counts
+3. reliability bins or a confidence-accuracy gap
+4. a missing-feature or time-travel leak check
+5. a simple baseline on the same split
+6. a statement of who is affected by false positives and false negatives
+</code></pre>
+<p>实验用合成数字覆盖前五项。第六项是产品问题。在综合项目中，把坏木箱误判为保留，与把好木箱误判为返工，代价不同。混淆矩阵使这两种错误可计数。伦理从可计数的错误开始。</p>
+<h3 id="section-23">人工复核</h3>
+<p>当置信度低，或某个切片弱时，人工复核队列可以抓住错误。只有当置信度分数校准到足以给案例排序时，该队列才有用。审计 2 就是使复核阈值有意义的检查。</p>
+<h3 id="section-24">文档</h3>
+<p>记录训练数据窗口、切片键、基线分数，以及已知的缺失特征风险。第 20 章把验证准确率存在检查点里。局限说明应当放在那个数字旁边。</p>
+<h2 id="section-25">把深度学习的局限写成检查</h2>
+<p>深度学习是强大的函数逼近器。它并不保证：</p>
+<ul>
+<li>在采样不足的组别上表现良好</li>
+<li>校准过的概率</li>
+<li>对缺失或偏移特征的稳健性</li>
+<li>在每一张表上都优于线性模型</li>
+<li>对标签的因果理解</li>
+<li>在训练分布之外的安全行为</li>
+</ul>
+<p>那份清单上的每一项，在本实验或更早章节中都有对应检查。这些检查是有限的。通过它们并不能证明模型是明智的。失败它们，就足以停止上线决策。</p>
+<pre><code class="language-text">training distribution  --&gt;  model  --&gt;  scores
+      ^                               |
+      |                               v
+shift, slices, missing features, calibration
+</code></pre>
+<h2 id="section-26">值得改动的超参数与审计设置</h2>
+<table class="table">
+<thead>
+<tr>
+<th>设置</th>
+<th>实验取值</th>
+<th>你应当观察到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B 组数量</td>
+<td>70</td>
+<td>更少的少数组行使不确定性变宽</td>
+</tr>
+<tr>
+<td>去掉站点编码</td>
+<td>传感器 + 噪声</td>
+<td>少数组准确率可能改变</td>
+</tr>
+<tr>
+<td>标签翻转率</td>
+<td>0.12</td>
+<td>更多翻转降低准确率，并可能恶化校准</td>
+</tr>
+<tr>
+<td>温度</td>
+<td>1.8</td>
+<td>更大的 T 降低平均置信度</td>
+</tr>
+<tr>
+<td>泄漏填充值</td>
+<td>0.0</td>
+<td>缺失列分数</td>
+</tr>
+<tr>
+<td>微型训练规模</td>
+<td>28</td>
+<td>更小的 n 有利于线性基线</td>
+</tr>
+<tr>
+<td>种子</td>
+<td>21，审计 4 使用 19</td>
+<td>数字会动；审计问题保持不变</td>
+</tr>
+</tbody>
+</table>
+<p>改一个设置，预测打印出的比较，然后运行。</p>
+<h2 id="section-27">常见错误与调试提示</h2>
+<p><strong>在切片落后时庆祝总体准确率。</strong><br />
+先打印切片表。</p>
+<p><strong>忽略切片计数。</strong><br />
+少数组测试切片只有 23 行，很小。把这一点说出来。</p>
+<p><strong>把 softmax 输出当作校准过的概率。</strong><br />
+比较平均置信度与准确率，并阅读分箱。</p>
+<p><strong>假定温度缩放会提高准确率。</strong><br />
+它改变置信度。Argmax 保持不变。</p>
+<p><strong>因为测试准确率看起来完美，就保留复制标签的特征。</strong><br />
+运行缺失列测试。</p>
+<p><strong>用零填充缺失泄漏，并称模型稳健。</strong><br />
+实验从 1.000 降到 0.775 是失败，不是稳健徽章。</p>
+<p><strong>因为 MLP 训练到训练准确率 1.000 就跳过线性基线。</strong><br />
+留出准确率才是比较。MLP 的训练准确率 1.000 是记忆。</p>
+<p><strong>在不同划分上拟合基线。</strong><br />
+使用相同的行。</p>
+<p><strong>在一次编辑里同时改生成器和模型。</strong><br />
+保持审计可解读。</p>
+<p><strong>在看见错误之后用测试标签选择切片。</strong><br />
+事先定义切片键。</p>
+<p><strong>在训练集上报告校准。</strong><br />
+使用留出行。</p>
+<p><strong>因为四项审计“大体通过”就上线。</strong><br />
+局限卡的最后一行是停止规则：失败的切片或缺失特征测试，阻止总体分数。</p>
+<p>一份简短的调试清单：</p>
+<pre><code class="language-text">1. print group counts and the slice accuracy table
+2. print mean confidence, test accuracy, and reliability bins
+3. compare honest, leaked, and missing-leak accuracies
+4. compare linear and MLP test accuracy on the tiny table
+5. write the limitation card with the actual numbers beside each line
+6. if any stop condition fails, do not ship the overall score
+</code></pre>
+<h2 id="section-28">练习</h2>
+<ol>
+<li><p><strong>切片算术。</strong> 从打印出的 A 组和 B 组准确率与计数，把总体准确率重新计算为加权平均。在四舍五入范围内匹配 0.891。</p>
+</li>
+<li><p><strong>差距阈值。</strong> 假设评审规则说“如果切片差距超过 0.05 就不上线”。代表性审计是否通过？</p>
+</li>
+<li><p><strong>站点编码消融。</strong> 重新运行审计 1，记录带与不带站点编码时的 B 组准确率。在你的运行上，去掉站点编码是否有帮助？</p>
+</li>
+<li><p><strong>可靠性图。</strong> 画出三个打印分箱，横轴是平均置信度，纵轴是经验准确率。画出理想对角线。</p>
+</li>
+<li><p><strong>温度扫描。</strong> 对过度自信概率应用 <code>T = 1.0</code>、<code>1.8</code> 和 <code>3.0</code>。记录平均置信度。Argmax 准确率是否改变？</p>
+</li>
+<li><p><strong>翻转率。</strong> 把标签翻转率从 0.12 提高到 0.30。准确率和置信度差距发生什么？</p>
+</li>
+<li><p><strong>更软的泄漏。</strong> 把泄漏列换成 <code>y + 0.05 * noise</code>。测试准确率是否仍然看起来可疑地高？缺失列测试是否仍然下降？</p>
+</li>
+<li><p><strong>诚实的缺失特征。</strong> 在推理时把一个诚实传感器置零，并重新给诚实模型打分。把下降幅度与泄漏的缺失列下降比较。</p>
+</li>
+<li><p><strong>微型 n 扫描。</strong> 用 28、80 和 200 行训练数据重复审计 4，并保留留出集。在哪个规模上，MLP 追上线性基线？</p>
+</li>
+<li><p><strong>带数字的局限卡。</strong> 用代表性实验数字填五行卡。用你自己的上线阈值把每一行标为通过或失败，并陈述那些阈值。</p>
+</li>
+</ol>
+<h2 id="section-29">小结</h2>
+<p>在本实验中，伦理与局限是带打印数字的审计。总体准确率 0.891 藏住了少数组切片准确率 0.826。平均置信度 0.865 高于测试准确率 0.733，高置信度箱只有 77.5% 的时候正确。泄漏的标签列产生了测试准确率 1.000，然后在泄漏缺失时降到 0.775。在 28 行训练数据上，线性基线胜过宽 MLP，0.769 对 0.615，尽管两者都记住了训练集。</p>
+<p>局限卡把那些测量变成停止规则。报告切片。比较置信度与命中率。排查决策时不能存在的特征。拟合简单基线。如果切片或缺失特征测试失败，不要把总体分数上线。</p>
+<p>本章结束教学序列。更早章节的模型、指标和检查点仍然有用。只有当评估询问它们在何处失败时，它们才变得负责任。</p>
+<h2 id="section-30">预告：读完本书之后</h2>
+<p>这 22 章构建了一条从数学和数组到张量、流水线、卷积与循环模型、嵌入、注意力、Transformer、调试、部署、综合项目，以及这些审计的路径。下一步工作属于你：挑选一张小型真实表或你自己的合成任务，写一个基线，训练一个模型，保存检查点，并运行局限卡。</p>
+<p>保持前言中的学习方法。阅读概念，运行实验，改一个因素，预测打印结果，并验证。当某个数字看起来好得过分时，运行泄漏审计。当某个数字在平均上看起来不错时，打印切片。当网络看起来必要时，先拟合线性基线。</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#22">第 22 章 — 伦理与局限</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">学习目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">动机：分数不是全部决策</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1">审计 1：数据集偏差与切片指标</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">本实验中的“偏差”意味着什么</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">切片设计</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2">审计 2：过度自信</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">可靠性分箱</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">温度软化</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">为什么过度自信重要</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3">审计 3：泄漏</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">泄漏如何出现在真实表中</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4">审计 4：经典基线何时胜过深度网络</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">容量、样本量与问题形状</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">实验代码逐步走读</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">共享辅助函数</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">阶段顺序</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">实验写出的图</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">重新计算切片平均</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">一次微型校准计算</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">超出标签列的泄漏测试</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">微型表上的基线纪律</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">从审计到上线决策</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">人工复核</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">文档</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">把深度学习的局限写成检查</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">值得改动的超参数与审计设置</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">常见错误与调试提示</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">练习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">预告：读完本书之后</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

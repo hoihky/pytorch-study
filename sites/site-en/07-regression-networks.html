@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 07 — Regression Networks · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 07 — Regression Networks</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-07-regression-networks">Chapter 07 — Regression Networks</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch07_regression_networks/main.py</code><br />
+Run from the repository root: <code>python -m code.ch07_regression_networks.main</code></p>
+</blockquote>
+<p>Chapter 06 chose losses and optimizers on small full-batch toys. This chapter puts those instruments to work on <strong>single-output regression</strong>: several numeric inputs, one continuous target. The model is either a linear map or a shallow multilayer perceptron. The training loop is the Chapter 05 loop. The new questions are architectural and numeric. When is a line enough? What happens if the inputs keep their raw units? How do you report error in the original target units after the network trained on scaled values?</p>
+<p>The companion lab predicts greenhouse stem length from lamp hours, humidity, and fertilizer. The generator is original to this book. The workflow transfers to any table whose answer is a quantity.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter you should be able to:</p>
+<ul>
+<li>Frame a table as single-output regression with features <code>(N, F)</code> and targets <code>(N, 1)</code>.</li>
+<li>Build a linear regressor and a one-hidden-layer MLP with <code>nn.Module</code>.</li>
+<li>Count parameters for both models and match batch shapes through the forward pass.</li>
+<li>Explain why a ReLU hidden layer can fit curvature and interactions that a linear map misses.</li>
+<li>Standardize features and targets with statistics fit on the training split only.</li>
+<li>Train the linear model with SGD on raw data and on scaled data, and explain the learning-rate difference.</li>
+<li>Train the MLP with MSE or MAE, then report MSE, MAE, and RMSE in centimeters.</li>
+<li>Inverse-transform predictions before quoting human-readable errors.</li>
+<li>Read predicted-versus-true plots and leftover residual curvature.</li>
+</ul>
+<h2 id="how-to-run-the-lab">How to Run the Lab</h2>
+<p>From the repository root, after installing <code>requirements.txt</code>:</p>
+<pre><code class="language-bash">python -m code.ch07_regression_networks.main
+</code></pre>
+<p>The script seeds the run, trains four models, prints a validation summary, and writes figures under <code>code/ch07_regression_networks/outputs/</code>.</p>
+<pre class="mermaid">flowchart LR
+  table[Greenhouse table] --> split[Train / val split]
+  split --> scale[Train-only scalers]
+  scale --> raw[Linear SGD on raw data]
+  scale --> lin[Linear SGD on scaled data]
+  scale --> mse[MLP trained with MSE]
+  scale --> mae[MLP trained with MAE]
+  raw --> report[cm metrics and plots]
+  lin --> report
+  mse --> report
+  mae --> report
+</pre>
+<h2 id="motivation-the-answer-is-a-quantity">Motivation: The Answer Is a Quantity</h2>
+<p>Many useful questions ask for a number:</p>
+<ul>
+<li>How long will this stem be on Friday?</li>
+<li>How many minutes will a bake cycle take?</li>
+<li>How many liters will a tank hold after the fill?</li>
+</ul>
+<p>The inputs are measurements. The output is continuous. Classification would force those answers into bins. Regression keeps the magnitude.</p>
+<pre><code class="language-text">lamp_hours   humidity_pct   fertilizer_g   |   stem_cm
+11.2            64.0            1.8    |     22.4
+ 4.5            81.5            3.1    |     18.9
+14.0            42.0            0.7    |     16.1
+</code></pre>
+<pre class="mermaid">flowchart LR
+  x[Three measurements] --> f[Regression network]
+  f --> yhat[Predicted stem length]
+  yhat --> loss[Compare with measured length]
+  loss --> upd[Update weights]
+</pre>
+<p>A healthy first instinct is to fit a line. A linear model is the baseline. The rest of the chapter asks whether the greenhouse surface is curved, and whether raw units fight the optimizer before either model gets a fair chance.</p>
+<h2 id="core-concepts">Core Concepts</h2>
+<h3 id="single-output-regression-as-a-shape-contract">Single-output regression as a shape contract</h3>
+<p>The lab draws <code>N_SAMPLES = 360</code> plants. Features have shape <code>(360, 3)</code>. Targets have shape <code>(360, 1)</code>. The extra target axis is deliberate: <code>nn.Linear(..., 1)</code> returns <code>(B, 1)</code>, and matching shapes prevent a silent broadcast between <code>(B, 1)</code> and <code>(B,)</code>.</p>
+<pre><code class="language-text">train X=(270, 3) y=(270, 1)
+val   X=(90, 3) y=(90, 1)
+</code></pre>
+<p>The split keeps the first 75 percent of rows for training and the rest for validation. The generator already shuffled through the random draws. Later chapters keep a third test portion; this lab uses validation as the held-out report so the four-way comparison stays short.</p>
+<table class="table">
+<thead>
+<tr>
+<th>Task</th>
+<th>Last layer</th>
+<th>Train loss</th>
+<th>Report</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binary class</td>
+<td>1 or 2 logits</td>
+<td>BCE or CE</td>
+<td>accuracy, recall</td>
+</tr>
+<tr>
+<td>Single-output regression</td>
+<td>1 linear unit</td>
+<td>MSE or MAE</td>
+<td>MAE, RMSE</td>
+</tr>
+<tr>
+<td>Multi-output regression</td>
+<td>K linear units</td>
+<td>MSE over K</td>
+<td>per-target MAE</td>
+</tr>
+</tbody>
+</table>
+<p>Chapter 08 widens the last layer. This chapter keeps one output so the plots stay easy to read.</p>
+<h3 id="the-linear-regressor">The linear regressor</h3>
+<p>A linear model computes</p>
+<pre><code class="language-text">stem_hat = w1 * lamp + w2 * humidity + w3 * fertilizer + b
+</code></pre>
+<p>In matrix form, a batch <code>X</code> of shape <code>(B, 3)</code> becomes <code>X W + b</code> with <code>W</code> of shape <code>(3, 1)</code>. PyTorch stores that map in <code>nn.Linear(3, 1)</code>. The lab wraps it so every experiment can call the same training function:</p>
+<pre><code class="language-python">class LinearRegressor(nn.Module):
+def __init__(self, in_features: int) -&gt; None:
+    super().__init__()
+    self.linear = nn.Linear(in_features, 1)
+
+def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+    return self.linear(x)
+</code></pre>
+<pre class="mermaid">flowchart LR
+  lamp[lamp hours] --> sum[weighted sum + bias]
+  hum[humidity] --> sum
+  fert[fertilizer] --> sum
+  sum --> stem[stem length]
+</pre>
+<p>Parameter count: <code>3 * 1 + 1 = 4</code>. Four numbers can tilt a plane. They cannot bend it.</p>
+<p>The lab’s generator is deliberately a little curved. Stem length rises with lamp hours, then the gain eases and turns down when the lamps stay on too long. Fertilizer also interacts with lamp hours. A linear model can learn average slopes. The leftover error is systematic.</p>
+<pre><code class="language-text">stem versus lamp hours, other inputs near average
+
+stem
+  |              ****
+  |          ****
+  |       ***
+  |     **
+  |   **
+  | **
+  +------------------- lamp hours
+       a line keeps climbing
+       the true curve rises, then eases
+</code></pre>
+<p>Train the linear baseline anyway. If it already meets the error budget, extra capacity is optional. If the residual plot still bends, the MLP has a job.</p>
+<h3 id="the-shallow-mlp">The shallow MLP</h3>
+<p>A shallow MLP in this chapter means one hidden layer, one nonlinearity, one linear readout:</p>
+<pre><code class="language-text">h     = ReLU(X W1 + b1)     shape (B, 16)
+y_hat = h W2 + b2           shape (B, 1)
+</code></pre>
+<pre><code class="language-python">class ShallowMLP(nn.Module):
+def __init__(self, in_features: int, hidden_width: int) -&gt; None:
+    super().__init__()
+    self.net = nn.Sequential(
+        nn.Linear(in_features, hidden_width),
+        nn.ReLU(),
+        nn.Linear(hidden_width, 1),
+    )
+
+def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+    return self.net(x)
+</code></pre>
+<p>ReLU keeps the positive part of each hidden score and zeros the rest:</p>
+<pre><code class="language-text">ReLU(z) = max(z, 0)
+
+      |     /
+      |    /
+      |   /
+      |  /
+------+---------- z
+</code></pre>
+<p>Different hidden units activate on different regions. The readout mixes those pieces into a bent surface.</p>
+<pre class="mermaid">flowchart LR
+  x[3 inputs] --> fc1[Linear 3 to 16]
+  fc1 --> relu[ReLU]
+  relu --> fc2[Linear 16 to 1]
+  fc2 --> y[stem length]
+</pre>
+<p>Parameter count with width 16:</p>
+<pre><code class="language-text">first layer:  3*16 + 16 = 64
+readout:     16*1  +  1 = 17
+total:                    81
+</code></pre>
+<p>Shapes through one batch:</p>
+<pre><code class="language-text">X        (32, 3)
+hidden   (32, 16)
+ReLU     (32, 16)
+y_hat    (32, 1)
+y        (32, 1)
+</code></pre>
+<p>Eighty-one parameters is still a small model. A few hundred rows can train it on a laptop.</p>
+<h3 id="mse-mae-rmse-and-the-train-versus-report-split">MSE, MAE, RMSE, and the train-versus-report split</h3>
+<p>Chapter 06 defined the training losses. This lab uses them as regression objectives and then reports three metrics in original units:</p>
+<pre><code class="language-text">MSE  = mean( (y_hat - y)^2 )
+MAE  = mean( |y_hat - y| )
+RMSE = sqrt(MSE)
+</code></pre>
+<p>RMSE lives in centimeters. If RMSE is <code>0.53</code>, a typical squared-error summary is about half a centimeter.</p>
+<pre class="mermaid">flowchart TD
+  pred[y_hat] --> res[residual]
+  true[y] --> res
+  res --> mse[MSE]
+  res --> mae[MAE]
+  mse --> rmse[RMSE]
+</pre>
+<p>The lab trains one MLP with <code>nn.MSELoss()</code> and another with <code>nn.L1Loss()</code>. After training, both models are scored with MSE, MAE, and RMSE in centimeters. Train with the cost you mean. Report several metrics. Say which loss was used during training.</p>
+<pre><code class="language-text">true stem 20.0 cm
+model A   21.5 cm    abs 1.5    square 2.25
+model B   24.0 cm    abs 4.0    square 16.0
+
+MSE punishes model B much more than MAE does.
+</code></pre>
+<h3 id="feature-scaling-and-target-scaling">Feature scaling and target scaling</h3>
+<p>The lab prints raw training statistics:</p>
+<pre><code class="language-text">raw feature means: [ 8.918 62.989  2.265]
+raw feature stds:  [ 4.129 16.791  1.218]
+</code></pre>
+<p>Humidity lives near 63 with a spread of about 17. Fertilizer lives near 2.3 with a spread of about 1.2. Gradient descent updates a weight in proportion to the input that multiplies it. One learning rate then has to serve columns with very different numeric sizes.</p>
+<pre><code class="language-text">unscaled cartoon
+
+loss
+  | \                    /
+  |  \                  /
+  |   \______          /
+  |          \________/     long valley along the large-scale axis
+  +------------------------
+</code></pre>
+<p>Standardization uses training statistics only:</p>
+<pre><code class="language-text">x_scaled = (x - mean_train) / std_train
+</code></pre>
+<p>After the lab’s scaler:</p>
+<pre><code class="language-text">scaled feature means: [ 0.  0. -0.]
+scaled feature stds:  [1. 1. 1.]
+target mean=21.808  std=6.879
+</code></pre>
+<p>The target is standardized too. The network then predicts a z-score of stem length. Metrics convert back to centimeters before they are printed.</p>
+<pre class="mermaid">flowchart TD
+  split[Split train and val] --> fit[Fit scalers on train]
+  fit --> tx[Transform train X and y]
+  fit --> vx[Transform val X and y]
+  tx --> train[Train]
+  vx --> eval[Evaluate]
+  eval --> inv[Inverse-transform to cm]
+</pre>
+<p><code>FeatureScaler</code> stores <code>mean_</code> and <code>std_</code>, floors a near-zero std at <code>1.0</code>, and refuses to transform before <code>fit</code>. <code>inverse_transform</code> restores original units:</p>
+<pre><code class="language-text">x_raw = x_scaled * std + mean
+</code></pre>
+<p>Two rules keep scaling honest:</p>
+<ol>
+<li>Fit on training rows only.</li>
+<li>Apply those frozen statistics to validation and to any later inference row.</li>
+</ol>
+<h3 id="why-the-linear-comparison-uses-sgd">Why the linear comparison uses SGD</h3>
+<p>SGD feels feature scale directly. Adam rescales each parameter’s step and can hide the problem for a while. The lab therefore isolates scaling with plain SGD:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Run</th>
+<th>Data</th>
+<th>Optimizer</th>
+<th>Learning rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear raw</td>
+<td>raw X and raw y</td>
+<td>SGD</td>
+<td><code>0.00015</code></td>
+</tr>
+<tr>
+<td>Linear scaled</td>
+<td>scaled X and scaled y</td>
+<td>SGD</td>
+<td><code>0.08</code></td>
+</tr>
+</tbody>
+</table>
+<p>The raw run needs a tiny rate so the humidity column does not explode the updates. The scaled run can take a much larger step. Same architecture, same 80-epoch budget, different numeric clothing.</p>
+<p>A seeded run printed:</p>
+<pre><code class="language-text">linear SGD raw            MSE=9.8514  MAE=2.6373  RMSE=3.1387
+linear SGD scaled         MSE=1.7943  MAE=1.0242  RMSE=1.3395
+</code></pre>
+<p>Scaling rescued the linear SGD fit. Scaling did not invent curvature. The remaining gap after the scaled line is the MLP’s job.</p>
+<pre class="mermaid">flowchart LR
+  raw[Raw columns] --> tiny[Tiny SGD step]
+  tiny --> slow[Leftover error]
+  scaled[Standardized columns] --> brisk[Larger SGD step]
+  brisk --> floor[Linear model reaches its error floor]
+</pre>
+<h3 id="training-loop-and-centimeter-metrics">Training loop and centimeter metrics</h3>
+<p><code>train_regressor</code> is the Chapter 05 loop specialized to regression. Each epoch trains on shuffled minibatches of size 32, then records validation loss on the full validation tensors. Adam is the default for the MLP runs, with learning rate <code>0.02</code> and 80 epochs. The function logs epoch 1, every 20th epoch, and the last epoch.</p>
+<p><code>run_experiment</code> trains, predicts on validation features, optionally inverse-transforms predictions, and scores against raw validation targets. That last detail matters. A validation MSE of <code>0.005</code> on z-scored targets is not <code>0.005</code> cm.</p>
+<pre><code class="language-text">scaled val MSE     used for the training curve
+centimeter MAE     used for the human summary
+</code></pre>
+<pre class="mermaid">sequenceDiagram
+  participant S as Scaler
+  participant M as Model
+  participant R as Report
+  S->>M: scaled train batches
+  M->>M: backward and step
+  S->>M: scaled val X
+  M->>S: scaled predictions
+  S->>R: centimeter predictions
+  R->>R: MSE, MAE, RMSE vs raw y
+</pre>
+<h2 id="worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</h2>
+<p>Open <code>code/ch07_regression_networks/main.py</code> beside this section.</p>
+<h3 id="step-1-seed-device-figures">Step 1 — seed, device, figures</h3>
+<p><code>main</code> calls <code>set_seed(42)</code>, selects a device, and creates <code>outputs/</code>. The printed <code>device=cpu</code> on a laptop without CUDA is expected.</p>
+<h3 id="step-2-greenhouse-table-and-split">Step 2 — greenhouse table and split</h3>
+<p><code>make_greenhouse_batch</code> samples lamp hours in <code>[2, 16]</code>, humidity in <code>[35, 90]</code>, and fertilizer in <code>[0.2, 4.5]</code>. The hidden recipe mixes linear terms, an interaction <code>lamp * fertilizer</code>, and a quadratic lamp penalty, then adds noise with standard deviation <code>0.35</code>. You do not need the recipe to train. You do need to remember that the recipe is curved.</p>
+<p><code>plot_feature_scales</code> writes <code>raw_feature_scales.png</code>, a box plot of the three raw inputs. Read that figure before trusting any unscaled run. If one box is many times taller than another, scaling belongs in the pipeline.</p>
+<h3 id="step-3-fit-scalers-on-training-rows">Step 3 — fit scalers on training rows</h3>
+<p><code>x_scaler</code> and <code>y_scaler</code> see only <code>x_train</code> and <code>y_train</code>. Validation arrays are transformed with those frozen statistics. Targets keep shape <code>(N, 1)</code> through the scaler.</p>
+<h3 id="step-4-four-experiments">Step 4 — four experiments</h3>
+<table class="table">
+<thead>
+<tr>
+<th>Name</th>
+<th>Model</th>
+<th>Data</th>
+<th>Optimizer</th>
+<th>Train loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear + SGD on RAW features</td>
+<td>Linear</td>
+<td>raw</td>
+<td>SGD</td>
+<td>MSE</td>
+</tr>
+<tr>
+<td>Linear + SGD on SCALED features and target</td>
+<td>Linear</td>
+<td>scaled</td>
+<td>SGD</td>
+<td>MSE</td>
+</tr>
+<tr>
+<td>Shallow MLP on SCALED data + MSE</td>
+<td>MLP</td>
+<td>scaled</td>
+<td>Adam</td>
+<td>MSE</td>
+</tr>
+<tr>
+<td>Shallow MLP on SCALED data + MAE</td>
+<td>MLP</td>
+<td>scaled</td>
+<td>Adam</td>
+<td>MAE</td>
+</tr>
+</tbody>
+</table>
+<p>Runs 1 and 2 isolate scaling. Runs 3 and 4 isolate architecture and loss, with scaling held fixed.</p>
+<h3 id="step-5-read-one-mlp-log">Step 5 — read one MLP log</h3>
+<p>A seeded MSE-trained MLP printed:</p>
+<pre><code class="language-text">--- Shallow MLP on SCALED data + MSE ---
+epoch 001  train=0.7655  val=0.2182
+epoch 020  train=0.0040  val=0.0052
+epoch 040  train=0.0030  val=0.0049
+epoch 060  train=0.0037  val=0.0053
+epoch 080  train=0.0031  val=0.0059
+val MSE=0.2787  MAE=0.4250  RMSE=0.5279
+</code></pre>
+<p>The epoch losses are in scaled target units. The last line is in centimeters. Mixing those two scales is a common reading error.</p>
+<p>The raw linear run’s validation MSE started at <code>43.8185</code> and finished at <code>9.8514</code>. The scaled linear run’s scaled validation MSE started at <code>0.1654</code> and finished near <code>0.0379</code>, which became <code>1.7943</code> after inverse transform.</p>
+<h3 id="step-6-the-four-line-summary">Step 6 — the four-line summary</h3>
+<pre><code class="language-text">linear SGD raw            MSE=9.8514  MAE=2.6373  RMSE=3.1387
+linear SGD scaled         MSE=1.7943  MAE=1.0242  RMSE=1.3395
+shallow MLP MSE           MSE=0.2787  MAE=0.4250  RMSE=0.5279
+shallow MLP MAE-train     MSE=0.2248  MAE=0.3769  RMSE=0.4741
+</code></pre>
+<p>Read the table as a story:</p>
+<ol>
+<li>Scaling rescued the linear SGD run.</li>
+<li>The MLP cut the linear scaled error by a wide margin, which matches the curved generator.</li>
+<li>The MAE-trained MLP posted the lowest MAE, which is the metric that loss was asked to chase.</li>
+</ol>
+<p>Exact decimals can move with device and library versions. The ranking is the lesson.</p>
+<h3 id="step-7-figures">Step 7 — figures</h3>
+<table class="table">
+<thead>
+<tr>
+<th>File</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>raw_feature_scales.png</code></td>
+<td>box plots of raw inputs</td>
+</tr>
+<tr>
+<td><code>linear_raw_loss.png</code></td>
+<td>raw linear validation MSE</td>
+</tr>
+<tr>
+<td><code>linear_scaled_loss.png</code></td>
+<td>scaled linear validation MSE</td>
+</tr>
+<tr>
+<td><code>mlp_mse_loss.png</code></td>
+<td>MLP validation MSE in scaled units</td>
+</tr>
+<tr>
+<td><code>mlp_mae_loss.png</code></td>
+<td>MLP validation MAE in scaled units</td>
+</tr>
+<tr>
+<td><code>mlp_vs_lamp_hours.png</code></td>
+<td>validation stems versus lamp hours, MLP overlay</td>
+</tr>
+<tr>
+<td><code>linear_pred_vs_true.png</code></td>
+<td>linear scaled predicted versus true</td>
+</tr>
+<tr>
+<td><code>mlp_pred_vs_true.png</code></td>
+<td>MLP predicted versus true</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">predicted vs true, healthy fit
+
+pred
+  |           *
+  |        * *
+  |      **
+  |    **
+  |  **
+  +------------- true
+</code></pre>
+<pre><code class="language-text">predicted vs true, underfit or scale bug
+
+pred
+  |  ********     predictions stuck in a narrow band
+  |
+  +------------- true
+</code></pre>
+<p>On <code>mlp_vs_lamp_hours.png</code>, look for a curve that rises and then eases. A straight overlay would miss that bend.</p>
+<h2 id="inference-after-training">Inference After Training</h2>
+<p>Training is half of regression. Inference takes a new plant, applies the <strong>training</strong> scaler, runs <code>model.eval()</code>, and inverse-transforms the output.</p>
+<pre><code class="language-text">new raw row
+-&gt; x_scaler.transform
+-&gt; model forward
+-&gt; y_scaler.inverse_transform
+-&gt; stem length in cm
+</code></pre>
+<pre class="mermaid">flowchart LR
+  raw[New raw row] --> xs[Train feature scaler]
+  xs --> net[Model in eval mode]
+  net --> z[Scaled prediction]
+  z --> cm[Inverse target scaler]
+</pre>
+<p>If you forget the inverse transform, a printed <code>0.4</code> is a z-score. The centimeter value is <code>0.4 * 6.879 + 21.808</code>. Keep the scaler objects with the weights. A checkpoint that stores only <code>state_dict</code> is incomplete for this pipeline.</p>
+<h2 id="choosing-linear-versus-shallow-mlp">Choosing Linear Versus Shallow MLP</h2>
+<pre class="mermaid">flowchart TD
+  start[New regression table] --> scale[Scale with train statistics]
+  scale --> lin[Train linear baseline]
+  lin --> check{Val error acceptable?}
+  check -->|yes| keep[Keep the linear model]
+  check -->|no| mlp[Train a shallow MLP]
+  mlp --> cmp[Compare val MAE and RMSE]
+  cmp --> pick[Keep the simpler model that meets the need]
+</pre>
+<p>A linear model is easier to explain: each weight is a slope in scaled units. An MLP can fit bends, and its hidden units are harder to narrate. Prefer the linear model when the validation gap is tiny. Prefer the MLP when the residual plot still shows a curve.</p>
+<p>Width 16 is a starting point. If the MLP underfits, try 32. If it overfits, Chapter 10 adds regularization. This chapter’s job is to make both baselines run and to read their errors in centimeters.</p>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<p><strong>Leaving features on raw scales with plain SGD.</strong><br />
+Humidity can dominate the update. Scale the columns. The lab’s raw learning rate of <code>0.00015</code> is a symptom of that mismatch.</p>
+<p><strong>Fitting the scaler on all rows.</strong><br />
+Validation statistics leak into training. Fit on train only.</p>
+<p><strong>Quoting scaled losses as centimeters.</strong><br />
+Epoch logs in this lab are scaled. The summary lines after inverse transform are centimeters.</p>
+<p><strong>Forgetting to inverse-transform predictions.</strong><br />
+A z-score of stem length is not a stem length.</p>
+<p><strong>Using cross-entropy for a continuous target.</strong><br />
+Stem length needs MSE or MAE.</p>
+<p><strong>Letting <code>y</code> and <code>y_hat</code> shapes drift.</strong><br />
+Keep both as <code>(B, 1)</code>.</p>
+<p><strong>Declaring the MLP better from training loss only.</strong><br />
+Compare validation MAE and RMSE in centimeters.</p>
+<p><strong>Skipping the linear baseline.</strong><br />
+If the line already solves the task, the MLP adds complexity without a reason.</p>
+<p><strong>Changing batch size, learning rate, and architecture in one edit.</strong><br />
+Change one knob, re-run, write down what moved.</p>
+<p><strong>Evaluating with <code>model.train()</code> still active.</strong><br />
+Dropout is off in this MLP, and <code>eval()</code> remains the correct inference mode. Chapter 09 will make the distinction mandatory.</p>
+<p><strong>Comparing the raw linear MSE with the scaled epoch MSE.</strong><br />
+<code>9.8514</code> is centimeters. <code>0.0379</code> is scaled units. Convert before you compare.</p>
+<p>A debugging checklist:</p>
+<pre><code class="language-text">1. print X and y shapes and a few raw rows
+2. confirm scaler means come from train
+3. check prediction and target shapes
+4. plot predicted versus true
+5. plot residuals against lamp hours
+6. compare linear and MLP on the same split
+7. re-run with the seed fixed after each change
+</code></pre>
+<pre><code class="language-text">residual versus lamp hours
+
+residual
+  |  *           *
+  |    *       *
+  |      *   *
+  |        *
+  +---------------- lamp hours
+       U shape: leftover bend
+</code></pre>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Copy the summary.</strong> Run the lab and copy the four-line validation summary. Mark which run used raw features.</p>
+</li>
+<li><p><strong>Width sweep.</strong> Set <code>HIDDEN_WIDTH</code> to 4, then 32. Record MLP RMSE. Which width is enough on this table?</p>
+</li>
+<li><p><strong>Adam on the scaled line.</strong> Train the linear scaled model with Adam, keeping scaled data. Does Adam close the gap to the SGD scaled run?</p>
+</li>
+<li><p><strong>No target scaling.</strong> Keep feature scaling, leave <code>y</code> in centimeters, and train the MLP with MSE. What happens to the first-epoch loss?</p>
+</li>
+<li><p><strong>Fourth input.</strong> Add <code>soil_ph</code> drawn from 5.5 to 7.5 and a small linear term in the generator. Does the linear scaled model improve?</p>
+</li>
+<li><p><strong>Residual plot.</strong> Plot validation residuals of the linear scaled model against lamp hours. Describe the shape.</p>
+</li>
+<li><p><strong>Tanh instead of ReLU.</strong> Swap the MLP activation. Does validation RMSE move?</p>
+</li>
+<li><p><strong>Inference function.</strong> Write a short function that takes one raw plant row and returns centimeters, using the trained MLP and both scalers.</p>
+</li>
+<li><p><strong>RMSE by hand.</strong> Compute RMSE from the printed MSE of the linear scaled run and confirm it matches <code>1.3395</code>.</p>
+</li>
+<li><p><strong>Learning-rate story.</strong> Explain why the raw SGD rate is <code>0.00015</code> while the scaled SGD rate is <code>0.08</code>.</p>
+</li>
+<li><p><strong>MAE-trained MSE.</strong> The MAE-trained MLP posted MSE <code>0.2248</code>, lower than the MSE-trained MLP’s <code>0.2787</code>. Does that mean MAE is always the better training loss? What would you check next?</p>
+</li>
+<li><p><strong>Shape journal.</strong> For one training batch of the MLP, write the shape after each layer.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Single-output regression maps a feature row to one continuous number. A linear network is the right first model. A shallow MLP adds a hidden layer and a nonlinearity so the map can bend. MSE and MAE measure different costs of being wrong. Train with the cost you mean, and report several metrics on held-out data in the original units.</p>
+<p>Feature scaling is part of the pipeline. The greenhouse lab showed humidity, lamp hours, and fertilizer on different ranges, and it showed SGD learning faster after standardization. Fit scalers on training rows only, inverse-transform before quoting centimeters, and keep a linear baseline beside every MLP.</p>
+<p>The seeded summary told that story in four lines: raw linear RMSE <code>3.14</code> cm, scaled linear RMSE <code>1.34</code> cm, MSE-trained MLP RMSE <code>0.53</code> cm, MAE-trained MLP MAE <code>0.38</code> cm. Chapter 08 keeps the regression setting and widens the output.</p>
+<h2 id="preview-of-chapter-08-multiple-regression">Preview of Chapter 08: Multiple Regression</h2>
+<p>Chapter 08 keeps tabular inputs and asks for several related numbers at once. A harbor ferry produces crossing time, fuel use, and deck temperature from four inputs. You will compare three independent linear models, one shared trunk with a multi-output head, and a shared trunk with separate heads. Per-target MAE in original units will decide which architecture earned its parameters.</p>
+<pre class="mermaid">flowchart LR
+  one[Chapter 07 one output] --> many[Chapter 08 three outputs]
+  many --> ind[Independent linear bank]
+  many --> shared[Shared trunk]
+  shared --> heads[One head or several]
+</pre>
+<p>Keep the centimeter habit. Chapter 08 standardizes each target column, trains with MSE on the scaled targets, and inverse-transforms before reporting MAE and RMSE per output.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-07-regression-networks">Chapter 07 — Regression Networks</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-to-run-the-lab">How to Run the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-the-answer-is-a-quantity">Motivation: The Answer Is a Quantity</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#core-concepts">Core Concepts</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#single-output-regression-as-a-shape-contract">Single-output regression as a shape contract</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#the-linear-regressor">The linear regressor</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#the-shallow-mlp">The shallow MLP</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#mse-mae-rmse-and-the-train-versus-report-split">MSE, MAE, RMSE, and the train-versus-report split</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#feature-scaling-and-target-scaling">Feature scaling and target scaling</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#why-the-linear-comparison-uses-sgd">Why the linear comparison uses SGD</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#training-loop-and-centimeter-metrics">Training loop and centimeter metrics</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-1-seed-device-figures">Step 1 — seed, device, figures</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-2-greenhouse-table-and-split">Step 2 — greenhouse table and split</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-3-fit-scalers-on-training-rows">Step 3 — fit scalers on training rows</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-4-four-experiments">Step 4 — four experiments</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-5-read-one-mlp-log">Step 5 — read one MLP log</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-6-the-four-line-summary">Step 6 — the four-line summary</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-7-figures">Step 7 — figures</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#inference-after-training">Inference After Training</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#choosing-linear-versus-shallow-mlp">Choosing Linear Versus Shallow MLP</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes">Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-08-multiple-regression">Preview of Chapter 08: Multiple Regression</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

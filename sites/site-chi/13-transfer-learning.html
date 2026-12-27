@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 13 章 — 迁移学习 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>第 13 章 — 迁移学习</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">第 13 章 — 迁移学习</h1>
+<blockquote class="blockquote">
+<p>配套代码：<code>code/ch13_transfer_learning/main.py</code><br>
+从仓库根目录运行：<code>python -m code.ch13_transfer_learning.main</code></p>
+</blockquote>
+<p>当你有许多带标签图像时，从零训练卷积网络是正确动作。许多真实项目的预算正好相反：一个有用任务、一个小型带标签集合，以及需要从比随机滤波器更好的东西起步。迁移学习复用在源任务上训练过的主干，然后把头部、有时还有主干，适配到目标任务。</p>
+<p>本章把这个故事完全保持在本地。实验在合成源形状上训练微型 CNN，把主干权重保存到磁盘，并把这些权重当作“预训练”。不需要互联网下载。然后你比较三种目标任务配方：从头训练、冻结主干并训练新头部，以及解冻做微调。</p>
+<h2 id="section-1">学习目标</h2>
+<p>学完本章后，你应当能够：</p>
+<ul>
+<li>把主干（特征主干）与头部（任务专用分类器）分开</li>
+<li>解释源特征为何能帮助标签很少的相关目标任务</li>
+<li>用 <code>requires_grad = False</code> 冻结参数，并只训练头部</li>
+<li>用主干上更小的学习率微调已解冻的主干</li>
+<li>保存并加载本地 <code>state_dict</code>，作为公开预训练检查点的替身</li>
+<li>阅读第 13 章对从头、冻结与微调运行的比较</li>
+</ul>
+<h2 id="section-2">源任务、目标任务、主干、头部</h2>
+<p>迁移学习需要两个任务。</p>
+<ul>
+<li><strong>源任务。</strong> 有足够标签、能训练出有用主干的任务。在实验中：分类水平条、竖直条、交叉与团块。</li>
+<li><strong>目标任务。</strong> 你真正关心的任务，常常标签更少。在实验中：分类对角线、圆环与棋盘，每类 12 张训练图像。</li>
+</ul>
+<p>网络被拆成两段：</p>
+<pre><code class="language-text">图像 -&gt; [ 主干 / trunk ] -&gt; 特征向量 -&gt; [ 头部 ] -&gt; 类别 logits
+</code></pre>
+<p>主干是卷积部分。头部是坐落在特征上的小型分类器。迁移学习通常保留主干、替换头部，并决定主干是否保持冻结。</p>
+<pre class="mermaid">flowchart LR
+  srcData[标签很多的源形状] --&gt; srcTrain[训练主干加源头]
+  srcTrain --&gt; save[保存主干权重]
+  save --&gt; load[把主干加载进新网络]
+  tgtData[标签很少的目标形状] --&gt; recipes[从头 / 冻结 / 微调]
+  load --&gt; recipes
+  recipes --&gt; scores[比较早期与最终目标分数]
+</pre>
+<p>公开视觉模型在大型照片集合上训练。本实验在课堂尺度上模拟那种情形：源运行是“预训练作业”，<code>outputs/pretrained_backbone.pt</code> 是检查点。</p>
+<h2 id="section-3">为什么特征可以迁移</h2>
+<p>早期卷积滤波器常常响应边缘、条带与简单对比。这些模式出现在许多视觉任务中。已经能分开水平与竖直笔画的主干，在对角线与圆环上有先发优势，因为那些新形状仍然由局部笔画构成。</p>
+<pre><code class="language-text">源滤波器                       目标形状
+--------------                 -------------
+水平边缘                       对角线使用斜向边缘
+竖直边缘                       圆环使用弯曲边缘片段
+角 / 团块                      棋盘使用重复边缘
+</code></pre>
+<p>迁移是一次打赌：源与目标共享有用的中间特征。当以下条件成立时，这次打赌更强：</p>
+<ul>
+<li>两个任务都是尺度与对比相近的图像</li>
+<li>源主干确实学会了，而不是停在随机猜测附近</li>
+<li>目标集太小，无法可靠地从头发现那些滤波器</li>
+</ul>
+<p>当目标无关时，打赌更弱：频谱图对笔迹，或强度约定完全不同的医学扫描。那种情况下，冻结的照片主干可能帮助很少，微调或从头模型可能更好。</p>
+<pre class="mermaid">flowchart TD
+  pair[源任务与目标任务] --&gt; similar{它们是否共享局部模式?}
+  similar --&gt;|是，目标标签很少| freezeFirst[先试冻结主干加新头部]
+  similar --&gt;|是，目标标签更多| finetune[用小的主干学习率微调]
+  similar --&gt;|否| scratch[从头训练，或选择更近的源]
+  freezeFirst --&gt; measure[测量验证准确率]
+  finetune --&gt; measure
+  scratch --&gt; measure
+</pre>
+<h2 id="section-4">三种配方</h2>
+<h3 id="section-5">1. 从头训练</h3>
+<p>随机初始化新主干与新头部。在目标标签上训练一切。</p>
+<pre><code class="language-text">随机主干 + 随机头部 -&gt; 在目标数据上训练全部权重
+</code></pre>
+<p>这是基线。只有 36 张目标训练图像时，从头模型必须从微小样本中发现边缘与类别边界。若你给它足够轮次，它仍可能在容易的合成集上成功。有趣的比较是它多快到达那里。</p>
+<h3 id="section-6">2. 冻结主干，训练头部</h3>
+<p>加载源主干。把每个主干参数设为 <code>requires_grad = False</code>。把头换成面向目标类别的新分类器。只训练头部。</p>
+<pre><code class="language-text">预训练主干 [冻结] + 新头部 [可训练]
+</code></pre>
+<p>主干变成固定特征提取器。每张目标图像被映射到 256 维向量，头部在这些向量上学习线性加 ReLU 分类器。这是最便宜的迁移配方。当源特征已经能分开目标类别时，它表现出色。</p>
+<pre><code class="language-text">epoch 1, frozen head: 验证准确率可以跳到远高于随机猜测
+因为特征已经有用
+</code></pre>
+<h3 id="section-7">3. 解冻并微调</h3>
+<p>加载同一主干，让它保持可训练，并在目标集上训练主干加头部。对主干使用比对头部更小的学习率。</p>
+<pre><code class="language-text">预训练主干 [可训练，小学习率] + 新头部 [可训练，更大学习率]
+</code></pre>
+<p>微调让主干适配目标统计：不同形状、更重噪声、新的类别几何。更小的主干学习率保护源特征，避免它们在最初嘈杂步骤中被覆盖。</p>
+<pre class="mermaid">flowchart TB
+  ckpt[本地预训练主干] --&gt; freeze[冻结配方]
+  ckpt --&gt; ft[微调配方]
+  rand[随机权重] --&gt; scratch[从头配方]
+  freeze --&gt; headOnly[只更新头部]
+  ft --&gt; both[更新头部与主干]
+  scratch --&gt; allRandom[更新全部随机权重]
+</pre>
+<table class="table">
+<thead>
+<tr>
+<th>配方</th>
+<th>主干起点</th>
+<th>主干更新</th>
+<th>头部起点</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从头</td>
+<td>随机</td>
+<td>是</td>
+<td>随机</td>
+<td>目标标签足够，或任务较远</td>
+</tr>
+<tr>
+<td>冻结头部</td>
+<td>源</td>
+<td>否</td>
+<td>随机</td>
+<td>目标标签极少，任务相关</td>
+</tr>
+<tr>
+<td>微调</td>
+<td>源</td>
+<td>是，小学习率</td>
+<td>随机</td>
+<td>任务相关，标签足够安全适配</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pytorch">在 PyTorch 中冻结</h2>
+<p><code>requires_grad = False</code> 的参数仍参与前向传播。自动求导只是不为它累加梯度，优化器也不应当步进它。</p>
+<pre><code class="language-python">for param in model.backbone.parameters():
+    param.requires_grad = False
+
+optimizer = torch.optim.Adam(
+    [p for p in model.parameters() if p.requires_grad],
+    lr=1e-2,
+)
+</code></pre>
+<p>实验统计可训练参数并打印它们。一次代表性冻结运行报告的可训练参数少于从头或微调运行，因为卷积主干被锁住。</p>
+<p>两个细节要紧：</p>
+<ul>
+<li>照常把模型置于 <code>train()</code> 或 <code>eval()</code>。冻结关乎梯度，而不是 train/eval 标志。</li>
+<li>若主干包含 batch-norm，冻结迁移有时也冻结 batch-norm 滑动统计量。本实验的微型主干只使用卷积、ReLU 与池化，因此那条额外规则尚未出现。</li>
+</ul>
+<pre><code class="language-text">前向：   图像 -&gt; 冻结卷积 -&gt; 特征 -&gt; 头部 -&gt; logits
+反向：   损失 -&gt; 仅头部梯度
+步进：   头部权重改变；主干权重保持不动
+</code></pre>
+<h2 id="section-8">保存本地预训练主干</h2>
+<p>实验训练源模型，然后只保存主干：</p>
+<pre><code class="language-python">torch.save(source_model.backbone.state_dict(), "pretrained_backbone.pt")
+</code></pre>
+<p>稍后：</p>
+<pre><code class="language-python">backbone = TinyBackbone()
+backbone.load_state_dict(torch.load(path, map_location=device, weights_only=True))
+</code></pre>
+<p><code>state_dict</code> 是命名张量的字典。只保存主干让迁移步骤变得明显：源头被丢弃，因为目标任务有不同的类别数。</p>
+<pre><code class="language-text">source net
+  backbone  ---- saved ----&gt; pretrained_backbone.pt
+  source head (4 classes)    discarded
+
+target net
+  backbone  &lt;--- loaded ---- pretrained_backbone.pt
+  target head (3 classes)    newly initialized
+</code></pre>
+<p>这与公开检查点使用的机械模式相同。差别在来源：这里你看着源训练发生，因此“预训练”不是魔法词。它的意思是“已经在本实验的相关任务上训练过”。</p>
+<h2 id="section-9">微调的学习率</h2>
+<p>若头部是随机的、主干是预训练的，它们起步条件不同。主干上的大学习率，可能在头部学会阅读有用滤波器之前就把它们毁掉。</p>
+<p>常见模式：</p>
+<pre><code class="language-text">head lr      = 1e-3
+backbone lr  = 2e-4     # 更小，因为主干已经有用
+</code></pre>
+<p>PyTorch 参数组表达这种拆分：</p>
+<pre><code class="language-python">optimizer = torch.optim.Adam(
+    [
+        {"params": model.backbone.parameters(), "lr": 2e-4},
+        {"params": model.head.parameters(), "lr": 1e-3},
+    ]
+)
+</code></pre>
+<p>冻结配方可以使用更大的头部学习率，例如 <code>1e-2</code>，因为只有新头部在移动。</p>
+<pre class="mermaid">sequenceDiagram
+  participant Head as 新头部
+  participant Trunk as 预训练主干
+  Head-&gt;&gt;Head: 随机，需要更大步进
+  Trunk-&gt;&gt;Trunk: 已经有结构，需要更小步进
+  Head-&gt;&gt;Trunk: 头部胜任之后，主干可以缓慢适配
+</pre>
+<p>有些项目先单独训练头部几轮，再解冻。这种分阶段日程是实验两种迁移配方的近亲：先冻结，再微调。</p>
+<h2 id="section-10">实验的源图与目标图</h2>
+<p>源类别，标签很多：</p>
+<pre><code class="language-text">hbar     vbar     cross     blob
+----      |        -+-      ****
+----      |         |      ******
+----      |        -+-      ****
+</code></pre>
+<p>目标类别，标签很少：</p>
+<pre><code class="language-text">diag        ring       checker
+  /      ****        # # # #
+ /      **  **       # # # #
+/        ****        # # # #
+</code></pre>
+<p>目标生成器使用更重的噪声（<code>0.16</code>，源上是 <code>0.10</code>）。训练集每类 12 张图像，合计 36。验证有 60 张图像。测试有 90 张。</p>
+<pre><code class="language-text">源训练：每类 90 张，4 类
+目标训练：每类 12 张，3 类
+</code></pre>
+<p>这种不平衡就是要点。预训练把标签花在它们充足的地方。迁移把稀缺的目标标签花在新头部上，并可选地花在温和的主干更新上。</p>
+<pre class="mermaid">flowchart LR
+  src[源：360 张带标签形状] --&gt; trunk[训练 TinyBackbone]
+  trunk --&gt; feat[类似边缘的特征]
+  feat --&gt; tgt[目标：36 张带标签形状]
+  tgt --&gt; head[学习 3 类头部]
+</pre>
+<h2 id="section-11">比较应当显示什么</h2>
+<p>在这个玩具问题上，若你训练足够久，最终测试准确率可能饱和。因此实验把目标配方训练 12 轮，并报告：</p>
+<ul>
+<li>留出测试准确率</li>
+<li>第 1 轮之后的验证准确率</li>
+<li>第 5 轮之后的验证准确率</li>
+<li>首次达到验证准确率 0.90 的轮次</li>
+</ul>
+<p>一次代表性运行：</p>
+<pre><code class="language-text">mode          test   val@1   val@5  epoch&gt;=0.90
+scratch      0.922   0.333   0.767  8
+frozen       1.000   1.000   1.000  1
+finetune     1.000   0.900   1.000  1
+</code></pre>
+<p>把这张表读作样本效率结果：</p>
+<ul>
+<li>从头训练从随机猜测起步（三类上 <code>0.333</code>），并需要若干轮才能攀升。</li>
+<li>冻结头部在第一轮之后验证已经完美。源特征让新类别容易分开。</li>
+<li>微调起步就高（第 1 轮 <code>0.900</code>），并立刻达到 0.90 门槛，同时仍允许主干移动。</li>
+</ul>
+<pre><code class="language-text">val accuracy
+1.0 |  frozen ************************
+    |  fine-tune   *******************
+    |  scratch           *************
+0.5 |  scratch      ****
+    |  scratch  ****
+0.3 |  scratch *
+    +-------------------------------- epoch
+      1    3    5    8    12
+</code></pre>
+<p>若你的运行在最后几位小数上不同，保持同样的阅读顺序：先看早期验证准确率，再看最终测试准确率。迁移学习常常是关于用更少标签与更少更新到达有用模型的故事。</p>
+<h2 id="section-12">第 13 章实验，逐步走读</h2>
+<p>脚本是 <code>code/ch13_transfer_learning/main.py</code>。它使用第 01 章的路径模式、<code>set_seed</code>、<code>get_device</code> 与 <code>plot_curve</code>。</p>
+<h3 id="section-13">步骤 1：源训练</h3>
+<p><code>TinyBackbone</code> 是两个卷积-池化块，以展平到 256 个特征结束。<code>TransferNet</code> 接上小型 MLP 头部。源头有四个输出。12 轮之后，实验打印源验证准确率，保存 <code>source_val_acc.png</code>，并写出 <code>pretrained_backbone.pt</code>。</p>
+<p>一条代表性源输出：</p>
+<pre><code class="language-text">source val acc=0.948
+saved in-lab pretrained backbone to .../pretrained_backbone.pt
+</code></pre>
+<p>若源准确率接近随机猜测，迁移就没有有用的东西可复用。在解读目标比较之前，始终检查源运行。</p>
+<h3 id="section-14">步骤 2：目标数据</h3>
+<p>实验画出对角线、圆环与棋盘，保存网格，并构建 loader。它打印微小训练规模，使少标签设定保持可见。</p>
+<h3 id="a">步骤 3a：从头</h3>
+<p><code>set_seed(7)</code> 启动新的随机主干与 3 类头部。全部 9571 个参数可训练。这次运行是基线。</p>
+<h3 id="b">步骤 3b：冻结头部</h3>
+<p>一个新的 <code>TinyBackbone</code> 加载本地检查点。<code>set_backbone_trainable(..., False)</code> 锁住主干。新头部以 <code>lr=1e-2</code> 训练。可训练参数量下降，因为卷积被冻结。</p>
+<h3 id="c">步骤 3c：微调</h3>
+<p>再次加载检查点。主干可训练。Adam 接收两个参数组：主干 <code>2e-4</code>，头部 <code>1e-3</code>。</p>
+<h3 id="section-15">步骤 4：比较图</h3>
+<p><code>transfer_compare.png</code> 叠上三条验证准确率曲线。冻结与微调曲线应当比起从头更早上升。</p>
+<pre><code class="language-text">outputs/
+source_shapes.png
+source_val_acc.png
+pretrained_backbone.pt
+target_shapes.png
+transfer_compare.png
+</code></pre>
+<h2 id="section-16">主干实际交给头部的是什么</h2>
+<p>源运行之后，主干把 16 x 16 图像映射到 256 个数。这些数不是类别标签。它们是特征空间中的坐标。源头学会了该空间的 4 类划分。目标头学会同一空间、或它的温和适配版本的 3 类划分。</p>
+<pre><code class="language-text">源特征空间                           目标特征空间
+      blob                                 ring
+     ****                                 ****
+hbar ----     cross                      checker
+     vbar                                  diag
+</code></pre>
+<p>若源训练成功，笔画相似的图像会落在相关区域。对角线不是水平条，但两者都是暗场上的细亮笔画。冻结的线性加 ReLU 头部常常能分开新类别，因为笔画检测的难工作已经做完。</p>
+<p>随机主干也产生 256 个数。这些数没有组织。从头配方必须组织它们，并同时学习头部，只用 36 张带标签目标图像。</p>
+<pre class="mermaid">flowchart TD
+  img[目标图像] --&gt; frozen[冻结的预训练主干]
+  img --&gt; random[随机主干]
+  frozen --&gt; good[有结构的 256 维向量]
+  random --&gt; weak[无结构的 256 维向量]
+  good --&gt; head1[头部学得很快]
+  weak --&gt; head2[头部与主干必须一起学]
+</pre>
+<p>这也是失败的源运行会毒害迁移的原因。若保存的主干从未离开随机猜测，“预训练”特征只是另一种随机投影。在庆祝冻结头部结果之前，始终打印源验证准确率。</p>
+<h2 id="section-17">一套可以复用的协议</h2>
+<p>把这份协议写进实验笔记，并在比较迁移配方时复用。</p>
+<pre><code class="language-text">1. 定义源任务与目标任务，包括类别名。
+2. 训练源模型并记录源验证准确率。
+3. 只保存主干 state_dict。
+4. 构建目标划分并冻结它们。
+5. 用相同目标预算训练从头、冻结与微调。
+6. 每个目标配方之前重置种子。
+7. 记录 val@1、val@5、到达 0.90 的轮次，以及测试准确率。
+8. 用验证曲线做选择，然后只报告一次测试。
+9. 若某个配方落后，检查若干目标错误。
+</code></pre>
+<pre><code class="language-text">比较表
+----------------
+源验证准确率：     ______
+从头  val@1 / 测试： ______ / ______
+冻结   val@1 / 测试： ______ / ______
+微调 val@1 / 测试： ______ / ______
+验证集上的胜者： ______
+</code></pre>
+<p>这张表让实验保持诚实。它也阻止一种常见滑坡：每次改配方之后都看测试准确率，直到数字看起来好看。</p>
+<h2 id="section-18">标签预算直觉</h2>
+<p>当目标标签昂贵时，迁移学习最有价值。</p>
+<pre><code class="language-text">每类目标标签               可能有用的配方
+-----------------------     --------------------
+一小撮                     冻结头部
+几十                       冻结头部或轻度微调
+数百到数千                 微调，有时从头
+非常大                     从头可以匹配迁移
+</code></pre>
+<p>实验坐落在“几十”这一行，实际上更接近一小撮：每类 12 张训练图像。这就是第 1 轮准确率如此有信息的原因。冻结头部在对 36 张图像走一遍之后已经能工作，就证明了复用。从头模型需要八轮才达到 0.90，就证明了从随机滤波器起步的代价。</p>
+<p>若你稍后有数千张目标图像，重新运行比较。迁移仍可能在速度上获胜，而最终准确率差距缩小。</p>
+<h2 id="section-19">何时选择哪种配方</h2>
+<pre><code class="language-text">目标标签少，图像相关       -&gt; 先试冻结头部
+目标标签更多，图像相关     -&gt; 用小的主干学习率微调
+目标标签很多，或任务较远   -&gt; 从头是公平的竞争者
+源模型从未学会             -&gt; 迁移之前先修好预训练
+</code></pre>
+<pre class="mermaid">flowchart TD
+  start[新的目标任务] --&gt; labels{有多少目标标签?}
+  labels --&gt;|极少| frozen[冻结主干加新头部]
+  labels --&gt;|中等| ft[微调]
+  labels --&gt;|很多| either[微调或从头]
+  frozen --&gt; val[在验证集上比较]
+  ft --&gt; val
+  either --&gt; val
+  val --&gt; pick[保留在验证集上胜出的配方]
+</pre>
+<p>实验并不自动搜索这些选择。它展示三条曲线，好让你练习比较。在真实项目中，选择仍属于验证划分，如第 10 章。</p>
+<h2 id="section-20">与公开预训练模型的关系</h2>
+<p>稍后，你可能加载在大型照片集合上训练的主干。步骤保持不变：</p>
+<ol>
+<li>创建检查点所期望的同一结构</li>
+<li>加载权重</li>
+<li>替换头部以匹配你的类别数</li>
+<li>冻结或微调</li>
+<li>按源模型期望的方式归一化输入</li>
+</ol>
+<p>本实验跳过下载与大型结构，使机制保持可见。合成源任务很小，但工程模式是真实的：检查点进来，新头部上去，比较冻结对微调。</p>
+<p>输入归一化是公开模型最常被漏掉的细节。在标准化 RGB 照片上训练的主干，期望同样的缩放。实验的源图像与目标图像都在 <code>[0, 1]</code> 灰度中生成，因此本地检查点与目标 loader 已经一致。</p>
+<h2 id="section-21">加载之后检查一个目标批次</h2>
+<p><code>load_state_dict</code> 之后的有用冒烟测试，是让一个目标批次穿过冻结主干，并确认三件事：</p>
+<pre><code class="language-text">1. 检查点加载时没有缺失键错误。
+2. 特征向量是有限的：没有 NaN，没有 Inf。
+3. 两个不同目标类别不会产生相同特征。
+</code></pre>
+<pre><code class="language-python">model.eval()
+with torch.no_grad():
+    feats = model.backbone(xb.to(device))
+print(feats.shape)          # expect N x 256
+print(torch.isfinite(feats).all())
+print(feats.std(dim=0).mean())
+</code></pre>
+<p>若批次上的标准差接近零，主干正在把每张图像塌缩成同一编码。这可能发生在损坏的加载或未训练的主干上。若加载抛出键错误，结构与检查点不匹配。</p>
+<pre><code class="language-text">健康加载                     损坏加载
+------------                 -----------
+feats shape N x 256          缺失键 / 大小不匹配
+有限值                       糟糕保存之后的 NaN
+类别均值不同                 每张图像映射到一个向量
+</code></pre>
+<p>这次检查只需几秒，并节省一次又长又令人困惑的目标运行。</p>
+<h2 id="section-22">常见错误</h2>
+<p><strong>调用随机的 ImageNet 形状代码却不加载权重。</strong> 结构名不是预训练模型。权重才是迁移。</p>
+<p><strong>忘记替换头部。</strong> 4 类源头无法在没有形状错误的情况下发出 3 个目标 logits，即使类别数匹配，也仍是错误的标签集。</p>
+<p><strong>意外把冻结参数留在优化器里。</strong> 更安全的做法是只传入 <code>requires_grad=True</code> 的参数，如实验所做。</p>
+<p><strong>在预训练主干上使用同样的大学习率。</strong> 微调可能塌缩成比冻结头部更差的模型。</p>
+<p><strong>在源任务上评估迁移。</strong> 问题是目标性能。</p>
+<p><strong>跳过从头基线。</strong> 没有从头，你无法判断迁移是否帮了忙。</p>
+<p><strong>在目标标签上训练源模型。</strong> 那会把目标任务泄漏进“预训练”。</p>
+<p><strong>当作业是本地模拟时却下载检查点。</strong> 本实验的约定是实验内主干。</p>
+<p><strong>意外用不同 epoch 预算或种子比较配方。</strong> 实验在每个目标配方之前重置 <code>set_seed(7)</code>。</p>
+<p><strong>在容易的玩具集上只评判最终准确率。</strong> 也要读第 1 轮验证准确率，以及首次达到 0.90 的轮次。</p>
+<p><strong>预处理不匹配。</strong> 源与目标流水线必须在大小、通道与缩放上一致。</p>
+<h2 id="section-23">练习</h2>
+<ol>
+<li><p><strong>参数量。</strong> 从结构手算三种配方的可训练参数。匹配实验打印的计数。</p>
+</li>
+<li><p><strong>仅头部学习率。</strong> 用头部 <code>lr=1e-3</code> 而不是 <code>1e-2</code> 训练冻结配方。第 1 轮验证准确率是否改变？</p>
+</li>
+<li><p><strong>主干学习率。</strong> 用主干 <code>lr=1e-3</code> 微调，与头部匹配。早期曲线是否变差？</p>
+</li>
+<li><p><strong>更少标签。</strong> 把目标训练集削减到每类 4 张图像。哪种配方退化最多？</p>
+</li>
+<li><p><strong>更重噪声。</strong> 把目标 <code>noise_std</code> 提高到 0.28。冻结头部在第 5 轮是否仍胜过从头？</p>
+</li>
+<li><p><strong>从头训练更久。</strong> 把从头模型训练 25 轮。它能否在最终测试准确率上追上迁移配方？这对样本效率对最终拟合说明了什么？</p>
+</li>
+<li><p><strong>源失败。</strong> 只把源模型训练 1 轮，保存那个弱主干，并重复迁移。冻结头部发生了什么？</p>
+</li>
+<li><p><strong>特征可视化。</strong> 把一张目标图像穿过冻结主干，并打印 256 维向量的均值与最大值。与随机主干比较。</p>
+</li>
+<li><p><strong>分阶段微调。</strong> 冻结 4 轮，然后用小的主干学习率解冻。绘制验证准确率，并与三种实验配方比较。</p>
+</li>
+<li><p><strong>新目标类别。</strong> 增加第四个目标类别，一个实心正方形。替换头部并再次报告比较表。</p>
+</li>
+</ol>
+<h2 id="section-24">迷你参考：冻结、加载、微调</h2>
+<pre><code class="language-python"># freeze
+for p in model.backbone.parameters():
+    p.requires_grad = False
+
+# load local pretrained trunk
+model.backbone.load_state_dict(
+    torch.load("pretrained_backbone.pt", map_location=device, weights_only=True)
+)
+
+# fine-tune with two learning rates
+opt = torch.optim.Adam(
+    [
+        {"params": model.backbone.parameters(), "lr": 2e-4},
+        {"params": model.head.parameters(), "lr": 1e-3},
+    ]
+)
+</code></pre>
+<pre><code class="language-text">源：训练主干 + 4 类头部
+保存：仅主干
+目标：加载主干 + 新的 3 类头部
+比较：从头 vs 冻结 vs 微调
+</code></pre>
+<h2 id="section-25">小结</h2>
+<ul>
+<li>迁移学习复用在源任务上训练的主干，并把头部适配到目标任务。</li>
+<li>本实验在合成形状上本地预训练，并保存 <code>pretrained_backbone.pt</code>。不需要互联网下载。</li>
+<li>冻结主干是固定特征提取器。当这些特征已经能分开目标类别时，新头部可以很快学会。</li>
+<li>微调会解冻主干，并且通常需要更小的主干学习率。</li>
+<li>始终保留从头基线，检查源模型确实学会了，并在最终准确率饱和时比较早期目标准确率。</li>
+<li>第 13 章实验打印测试准确率、第 1 轮与第 5 轮的验证准确率，以及首次达到 0.90 的轮次，使冻结/解冻比较保持可见。</li>
+</ul>
+<h2 id="section-26">下一章</h2>
+<p>图像是一种结构化输入。序列是另一种：文本、传感器轨迹与时间序列。第 14 章引入把隐藏状态从一步带到下一步的循环网络。</p>
+<p>继续阅读 <a href="14-rnn.html">第 14 章 — 循环神经网络</a>。</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#13">第 13 章 — 迁移学习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">学习目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">源任务、目标任务、主干、头部</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">为什么特征可以迁移</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">三种配方</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#1">1. 从头训练</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#2">2. 冻结主干，训练头部</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#3">3. 解冻并微调</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#pytorch">在 PyTorch 中冻结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">保存本地预训练主干</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">微调的学习率</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">实验的源图与目标图</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">比较应当显示什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#13">第 13 章实验，逐步走读</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#1">步骤 1：源训练</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#2">步骤 2：目标数据</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#3a">步骤 3a：从头</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#3b">步骤 3b：冻结头部</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#3c">步骤 3c：微调</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#4">步骤 4：比较图</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">主干实际交给头部的是什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">一套可以复用的协议</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">标签预算直觉</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">何时选择哪种配方</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">与公开预训练模型的关系</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">加载之后检查一个目标批次</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">练习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">迷你参考：冻结、加载、微调</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">下一章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

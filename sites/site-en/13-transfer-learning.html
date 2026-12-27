@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 13 — Transfer Learning · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 13 — Transfer Learning</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-13-transfer-learning">Chapter 13 — Transfer Learning</h1>
+<blockquote class="blockquote">
+<p>Companion lab: <code>code/ch13_transfer_learning/main.py</code><br>
+Run from the repository root: <code>python -m code.ch13_transfer_learning.main</code></p>
+</blockquote>
+<p>Training a convolutional network from scratch is the right move when you have many labeled images. Many real projects have the opposite budget: a useful task, a small labeled set, and a need to start from something better than random filters. Transfer learning reuses a backbone trained on a source task, then adapts a head, and sometimes the backbone, to a target task.</p>
+<p>This chapter keeps that story fully local. The lab trains a tiny CNN on synthetic source shapes, saves the backbone weights to disk, and treats those weights as "pretrained." No internet download is required. You then compare three target-task recipes: train from scratch, freeze the backbone and train a new head, and unfreeze for fine-tuning.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After this chapter you should be able to:</p>
+<ul>
+<li>Separate a backbone (feature trunk) from a head (task-specific classifier)</li>
+<li>Explain why source features can help a related target task with few labels</li>
+<li>Freeze parameters with <code>requires_grad = False</code> and train only the head</li>
+<li>Fine-tune an unfrozen backbone with a smaller learning rate on the trunk</li>
+<li>Save and load a local <code>state_dict</code> as a stand-in for a public pretrained checkpoint</li>
+<li>Read the Chapter 13 comparison of scratch, frozen, and fine-tune runs</li>
+</ul>
+<h2 id="source-task-target-task-backbone-head">Source Task, Target Task, Backbone, Head</h2>
+<p>Transfer learning needs two tasks.</p>
+<ul>
+<li><strong>Source task.</strong> A task with enough labels to train a useful trunk. In the lab: classify horizontal bars, vertical bars, crosses, and blobs.</li>
+<li><strong>Target task.</strong> The task you actually care about, often with fewer labels. In the lab: classify diagonals, rings, and checkerboards, with 12 training images per class.</li>
+</ul>
+<p>The network is split in two:</p>
+<pre><code class="language-text">image -&gt; [ backbone / trunk ] -&gt; feature vector -&gt; [ head ] -&gt; class logits
+</code></pre>
+<p>The backbone is the convolutional part. The head is the small classifier that sits on the features. Transfer learning usually keeps the backbone, replaces the head, and decides whether the backbone stays frozen.</p>
+<pre class="mermaid">flowchart LR
+  srcData[Source shapes with many labels] --&gt; srcTrain[Train backbone plus source head]
+  srcTrain --&gt; save[Save backbone weights]
+  save --&gt; load[Load backbone into a new net]
+  tgtData[Target shapes with few labels] --&gt; recipes[Scratch / freeze / fine-tune]
+  load --&gt; recipes
+  recipes --&gt; scores[Compare early and final target scores]
+</pre>
+<p>Public vision models are trained on large photo collections. This lab simulates that situation at classroom scale: the source run is the "pretraining job," and <code>outputs/pretrained_backbone.pt</code> is the checkpoint.</p>
+<h2 id="why-features-transfer">Why Features Transfer</h2>
+<p>Early convolutional filters often respond to edges, bars, and simple contrasts. Those patterns appear in many visual tasks. A backbone that already separates horizontal and vertical strokes has a head start on diagonals and rings, because those new shapes are still made of local strokes.</p>
+<pre><code class="language-text">source filters                 target shapes
+--------------                 -------------
+horizontal edge                diagonal uses angled edges
+vertical edge                  ring uses curved edge pieces
+corner / blob                  checker uses repeated edges
+</code></pre>
+<p>Transfer is a bet that the source and target share useful intermediate features. The bet is stronger when:</p>
+<ul>
+<li>Both tasks are images of similar scale and contrast</li>
+<li>The source backbone actually learned, rather than staying near chance</li>
+<li>The target set is too small to discover those filters reliably from scratch</li>
+</ul>
+<p>The bet is weaker when the target is unrelated: spectrograms versus handwriting, or medical scans with a completely different intensity convention. In that case a frozen photo backbone may help little, and fine-tuning or a from-scratch model may be better.</p>
+<pre class="mermaid">flowchart TD
+  pair[Source and target tasks] --&gt; similar{Do they share local patterns?}
+  similar --&gt;|yes, few target labels| freezeFirst[Try a frozen backbone plus new head]
+  similar --&gt;|yes, more target labels| finetune[Fine-tune with a small backbone lr]
+  similar --&gt;|no| scratch[Train from scratch or choose a closer source]
+  freezeFirst --&gt; measure[Measure validation accuracy]
+  finetune --&gt; measure
+  scratch --&gt; measure
+</pre>
+<h2 id="three-recipes">Three Recipes</h2>
+<h3 id="train-from-scratch">1. Train from scratch</h3>
+<p>Initialize a new backbone and a new head at random. Train everything on the target labels.</p>
+<pre><code class="language-text">random backbone + random head -&gt; train all weights on target data
+</code></pre>
+<p>This is the baseline. With 36 target training images, the scratch model must discover edges and class boundaries from a tiny sample. It can still succeed on an easy synthetic set if you give it enough epochs. The interesting comparison is how quickly it gets there.</p>
+<h3 id="freeze-the-backbone-train-the-head">2. Freeze the backbone, train the head</h3>
+<p>Load the source backbone. Set <code>requires_grad = False</code> on every backbone parameter. Replace the head with a new classifier for the target classes. Train only the head.</p>
+<pre><code class="language-text">pretrained backbone [frozen] + new head [trainable]
+</code></pre>
+<p>The backbone becomes a fixed feature extractor. Each target image is mapped to a 256-dimensional vector, and the head learns a linear-plus-ReLU classifier on those vectors. This is the cheapest transfer recipe. It shines when the source features already separate the target classes.</p>
+<pre><code class="language-text">epoch 1, frozen head: validation accuracy can jump well above chance
+because the features are already useful
+</code></pre>
+<h3 id="unfreeze-and-fine-tune">3. Unfreeze and fine-tune</h3>
+<p>Load the same backbone, leave it trainable, and train backbone plus head on the target set. Use a smaller learning rate on the backbone than on the head.</p>
+<pre><code class="language-text">pretrained backbone [trainable, small lr] + new head [trainable, larger lr]
+</code></pre>
+<p>Fine-tuning lets the trunk adapt to target statistics: different shapes, heavier noise, new class geometry. The smaller backbone learning rate protects the source features from being overwritten in the first noisy steps.</p>
+<pre class="mermaid">flowchart TB
+  ckpt[Local pretrained backbone] --&gt; freeze[Freeze recipe]
+  ckpt --&gt; ft[Fine-tune recipe]
+  rand[Random weights] --&gt; scratch[Scratch recipe]
+  freeze --&gt; headOnly[Update head only]
+  ft --&gt; both[Update head and backbone]
+  scratch --&gt; allRandom[Update all random weights]
+</pre>
+<table class="table">
+<thead>
+<tr>
+<th>Recipe</th>
+<th>Backbone start</th>
+<th>Backbone updates</th>
+<th>Head start</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scratch</td>
+<td>random</td>
+<td>yes</td>
+<td>random</td>
+<td>enough target labels, or a distant task</td>
+</tr>
+<tr>
+<td>Frozen head</td>
+<td>source</td>
+<td>no</td>
+<td>random</td>
+<td>very few target labels, related task</td>
+</tr>
+<tr>
+<td>Fine-tune</td>
+<td>source</td>
+<td>yes, small lr</td>
+<td>random</td>
+<td>related task, enough labels to adapt safely</td>
+</tr>
+</tbody>
+</table>
+<h2 id="freezing-in-pytorch">Freezing in PyTorch</h2>
+<p>A parameter with <code>requires_grad = False</code> still participates in the forward pass. Autograd simply does not accumulate a gradient for it, and the optimizer should not step it.</p>
+<pre><code class="language-python">for param in model.backbone.parameters():
+    param.requires_grad = False
+
+optimizer = torch.optim.Adam(
+    [p for p in model.parameters() if p.requires_grad],
+    lr=1e-2,
+)
+</code></pre>
+<p>The lab counts trainable parameters and prints them. A representative frozen run reports fewer trainable parameters than the scratch or fine-tune runs, because the convolutional trunk is locked.</p>
+<p>Two details matter:</p>
+<ul>
+<li>Put the model in <code>train()</code> or <code>eval()</code> as usual. Freezing is about gradients, not about the train/eval flag.</li>
+<li>If the backbone contains batch-norm, frozen transfer sometimes also freezes batch-norm running statistics. This lab's tiny backbone uses convolution, ReLU, and pooling only, so that extra rule does not appear yet.</li>
+</ul>
+<pre><code class="language-text">forward:   image -&gt; frozen convs -&gt; features -&gt; head -&gt; logits
+backward:  loss -&gt; head gradients only
+step:      head weights change; backbone weights stay put
+</code></pre>
+<h2 id="saving-a-local-pretrained-backbone">Saving a Local Pretrained Backbone</h2>
+<p>The lab trains the source model, then saves only the backbone:</p>
+<pre><code class="language-python">torch.save(source_model.backbone.state_dict(), "pretrained_backbone.pt")
+</code></pre>
+<p>Later:</p>
+<pre><code class="language-python">backbone = TinyBackbone()
+backbone.load_state_dict(torch.load(path, map_location=device, weights_only=True))
+</code></pre>
+<p><code>state_dict</code> is a dictionary of named tensors. Saving the backbone alone makes the transfer step obvious: the source head is discarded, because the target task has a different class count.</p>
+<pre><code class="language-text">source net
+  backbone  ---- saved ----&gt; pretrained_backbone.pt
+  source head (4 classes)    discarded
+
+target net
+  backbone  &lt;--- loaded ---- pretrained_backbone.pt
+  target head (3 classes)    newly initialized
+</code></pre>
+<p>This is the same mechanical pattern used with public checkpoints. The difference is provenance: here you watched the source training happen, so "pretrained" is not a magic word. It means "already trained on a related task in this lab."</p>
+<h2 id="learning-rates-for-fine-tuning">Learning Rates for Fine-Tuning</h2>
+<p>If the head is random and the backbone is pretrained, they start in different conditions. A large learning rate on the backbone can destroy useful filters before the head has learned to read them.</p>
+<p>A common pattern:</p>
+<pre><code class="language-text">head lr      = 1e-3
+backbone lr  = 2e-4     # smaller, because the trunk is already useful
+</code></pre>
+<p>PyTorch parameter groups express that split:</p>
+<pre><code class="language-python">optimizer = torch.optim.Adam(
+    [
+        {"params": model.backbone.parameters(), "lr": 2e-4},
+        {"params": model.head.parameters(), "lr": 1e-3},
+    ]
+)
+</code></pre>
+<p>The frozen recipe can use a larger head learning rate, such as <code>1e-2</code>, because only the new head is moving.</p>
+<pre class="mermaid">sequenceDiagram
+  participant Head as New head
+  participant Trunk as Pretrained trunk
+  Head-&gt;&gt;Head: random, needs larger steps
+  Trunk-&gt;&gt;Trunk: already structured, needs smaller steps
+  Head-&gt;&gt;Trunk: after the head is competent, trunk can adapt slowly
+</pre>
+<p>Some projects train the head alone for a few epochs, then unfreeze. That staged schedule is a cousin of the lab's two transfer recipes: frozen first, fine-tune second.</p>
+<h2 id="the-labs-source-and-target-pictures">The Lab's Source and Target Pictures</h2>
+<p>Source classes, many labels:</p>
+<pre><code class="language-text">hbar     vbar     cross     blob
+----      |        -+-      ****
+----      |         |      ******
+----      |        -+-      ****
+</code></pre>
+<p>Target classes, few labels:</p>
+<pre><code class="language-text">diag        ring       checker
+  /      ****        # # # #
+ /      **  **       # # # #
+/        ****        # # # #
+</code></pre>
+<p>The target generator uses heavier noise (<code>0.16</code> versus <code>0.10</code> on the source). The training set has 12 images per class, 36 in total. Validation has 60 images. Test has 90.</p>
+<pre><code class="language-text">source train: 90 per class, 4 classes
+target train: 12 per class, 3 classes
+</code></pre>
+<p>That imbalance is the point. Pretraining spends labels where they are plentiful. Transfer spends the scarce target labels on the new head, and optionally on gentle trunk updates.</p>
+<pre class="mermaid">flowchart LR
+  src[Source: 360 labeled shapes] --&gt; trunk[Train TinyBackbone]
+  trunk --&gt; feat[Edge-like features]
+  feat --&gt; tgt[Target: 36 labeled shapes]
+  tgt --&gt; head[Learn a 3-class head]
+</pre>
+<h2 id="what-the-comparison-should-show">What the Comparison Should Show</h2>
+<p>On this toy problem, final test accuracy can saturate if you train long enough. The lab therefore trains the target recipes for 12 epochs and reports:</p>
+<ul>
+<li>held-out test accuracy</li>
+<li>validation accuracy after epoch 1</li>
+<li>validation accuracy after epoch 5</li>
+<li>the first epoch that reached validation accuracy 0.90</li>
+</ul>
+<p>A representative run:</p>
+<pre><code class="language-text">mode          test   val@1   val@5  epoch&gt;=0.90
+scratch      0.922   0.333   0.767  8
+frozen       1.000   1.000   1.000  1
+finetune     1.000   0.900   1.000  1
+</code></pre>
+<p>Read the table as a sample-efficiency result:</p>
+<ul>
+<li>Scratch starts at chance (<code>0.333</code> on three classes) and needs several epochs to climb.</li>
+<li>The frozen head is already perfect on validation after the first epoch. The source features made the new classes easy to separate.</li>
+<li>Fine-tuning starts high (<code>0.900</code> at epoch 1) and reaches the 0.90 bar immediately, while still allowing the trunk to move.</li>
+</ul>
+<pre><code class="language-text">val accuracy
+1.0 |  frozen ************************
+    |  fine-tune   *******************
+    |  scratch           *************
+0.5 |  scratch      ****
+    |  scratch  ****
+0.3 |  scratch *
+    +-------------------------------- epoch
+      1    3    5    8    12
+</code></pre>
+<p>If your run differs in the last decimals, keep the same reading order: early validation accuracy first, final test accuracy second. Transfer learning is often a story about reaching a useful model with fewer labels and fewer updates.</p>
+<h2 id="the-chapter-13-lab-step-by-step">The Chapter 13 Lab, Step by Step</h2>
+<p>The script is <code>code/ch13_transfer_learning/main.py</code>. It uses the Chapter 01 path pattern, <code>set_seed</code>, <code>get_device</code>, and <code>plot_curve</code>.</p>
+<h3 id="step-1-source-training">Step 1: source training</h3>
+<p><code>TinyBackbone</code> is two conv-pool blocks ending in a flatten to 256 features. <code>TransferNet</code> attaches a small MLP head. The source head has four outputs. After 12 epochs the lab prints source validation accuracy, saves <code>source_val_acc.png</code>, and writes <code>pretrained_backbone.pt</code>.</p>
+<p>A representative source line:</p>
+<pre><code class="language-text">source val acc=0.948
+saved in-lab pretrained backbone to .../pretrained_backbone.pt
+</code></pre>
+<p>If source accuracy were near chance, transfer would have nothing useful to reuse. Always check the source run before interpreting the target comparison.</p>
+<h3 id="step-2-target-data">Step 2: target data</h3>
+<p>The lab draws diagonals, rings, and checkers, saves a grid, and builds loaders. It prints the tiny training size so the few-label setting stays visible.</p>
+<h3 id="step-3a-scratch">Step 3a: scratch</h3>
+<p><code>set_seed(7)</code> starts a new random backbone and a 3-class head. All 9571 parameters are trainable. The run is the baseline.</p>
+<h3 id="step-3b-frozen-head">Step 3b: frozen head</h3>
+<p>A fresh <code>TinyBackbone</code> loads the local checkpoint. <code>set_backbone_trainable(..., False)</code> locks the trunk. The new head trains with <code>lr=1e-2</code>. Trainable parameter count drops because the convolutions are frozen.</p>
+<h3 id="step-3c-fine-tune">Step 3c: fine-tune</h3>
+<p>The checkpoint is loaded again. The trunk is trainable. Adam receives two parameter groups: backbone <code>2e-4</code>, head <code>1e-3</code>.</p>
+<h3 id="step-4-comparison-plot">Step 4: comparison plot</h3>
+<p><code>transfer_compare.png</code> overlays the three validation-accuracy curves. The frozen and fine-tune curves should rise earlier than scratch.</p>
+<pre><code class="language-text">outputs/
+source_shapes.png
+source_val_acc.png
+pretrained_backbone.pt
+target_shapes.png
+transfer_compare.png
+</code></pre>
+<h2 id="what-the-backbone-actually-hands-to-the-head">What the Backbone Actually Hands to the Head</h2>
+<p>After the source run, the backbone maps a 16 x 16 image to 256 numbers. Those numbers are not class labels. They are coordinates in a feature space. The source head learned a 4-class split of that space. The target head learns a 3-class split of the same space, or of a gently adapted version of it.</p>
+<pre><code class="language-text">source feature space                 target feature space
+      blob                                 ring
+     ****                                 ****
+hbar ----     cross                      checker
+     vbar                                  diag
+</code></pre>
+<p>If the source training worked, images with similar strokes land in related regions. A diagonal is not a horizontal bar, but both are thin bright strokes on a dark field. A frozen linear-plus-ReLU head can often separate the new classes because the hard work of stroke detection is already done.</p>
+<p>A random backbone also produces 256 numbers. Those numbers are not organized. The scratch recipe must organize them and learn the head at the same time, using only 36 labeled target images.</p>
+<pre class="mermaid">flowchart TD
+  img[Target image] --&gt; frozen[Frozen pretrained backbone]
+  img --&gt; random[Random backbone]
+  frozen --&gt; good[Structured 256-vector]
+  random --&gt; weak[Unstructured 256-vector]
+  good --&gt; head1[Head learns quickly]
+  weak --&gt; head2[Head and trunk must learn together]
+</pre>
+<p>This is also why a failed source run poisons transfer. If the saved backbone never left chance, "pretrained" features are just a different random projection. Always print source validation accuracy before you celebrate a frozen-head result.</p>
+<h2 id="a-protocol-you-can-reuse">A Protocol You Can Reuse</h2>
+<p>Write this protocol in your lab notes and reuse it whenever you compare transfer recipes.</p>
+<pre><code class="language-text">1. Define source and target tasks, including class names.
+2. Train the source model and record source validation accuracy.
+3. Save the backbone state_dict only.
+4. Build the target splits and freeze them.
+5. Train scratch, frozen, and fine-tune with the same target budget.
+6. Reset the seed before each target recipe.
+7. Record val@1, val@5, epoch-to-0.90, and test accuracy.
+8. Choose with validation curves, then report test once.
+9. Inspect a few target mistakes if one recipe lags.
+</code></pre>
+<pre><code class="language-text">comparison sheet
+----------------
+source val acc:     ______
+scratch  val@1 / test: ______ / ______
+frozen   val@1 / test: ______ / ______
+finetune val@1 / test: ______ / ______
+winner on validation: ______
+</code></pre>
+<p>The sheet keeps the experiment honest. It also stops a common slide: looking at test accuracy after every recipe tweak until the number looks good.</p>
+<h2 id="label-budget-intuition">Label Budget Intuition</h2>
+<p>Transfer learning is most valuable when target labels are expensive.</p>
+<pre><code class="language-text">target labels per class     likely useful recipe
+-----------------------     --------------------
+a handful                   frozen head
+dozens                      frozen head or light fine-tune
+hundreds to thousands       fine-tune, sometimes scratch
+very large                  scratch can match transfer
+</code></pre>
+<p>The lab sits in the "dozens" row, actually closer to a handful: 12 training images per class. That is why epoch-1 accuracy is so informative. A frozen head that already works after one pass over 36 images has demonstrated reuse. A scratch model that needs eight epochs to reach 0.90 has demonstrated the cost of starting from random filters.</p>
+<p>If you later have thousands of target images, rerun the comparison. Transfer may still win on speed, while final accuracy gaps shrink.</p>
+<h2 id="when-to-choose-which-recipe">When to Choose Which Recipe</h2>
+<pre><code class="language-text">few target labels, related images     -&gt; frozen head first
+more target labels, related images    -&gt; fine-tune with small backbone lr
+many target labels, or distant task   -&gt; scratch is a fair competitor
+source model never learned            -&gt; fix pretraining before transferring
+</code></pre>
+<pre class="mermaid">flowchart TD
+  start[New target task] --&gt; labels{How many target labels?}
+  labels --&gt;|very few| frozen[Frozen backbone plus new head]
+  labels --&gt;|moderate| ft[Fine-tune]
+  labels --&gt;|many| either[Fine-tune or scratch]
+  frozen --&gt; val[Compare on validation]
+  ft --&gt; val
+  either --&gt; val
+  val --&gt; pick[Keep the recipe that wins on validation]
+</pre>
+<p>The lab does not search those choices automatically. It shows the three curves so you can practice the comparison. In a real project, the choice still belongs on a validation split, as in Chapter 10.</p>
+<h2 id="relationship-to-public-pretrained-models">Relationship to Public Pretrained Models</h2>
+<p>Later, you may load a backbone trained on a large photo collection. The steps stay the same:</p>
+<ol>
+<li>Create the same architecture that the checkpoint expects</li>
+<li>Load the weights</li>
+<li>Replace the head to match your class count</li>
+<li>Freeze or fine-tune</li>
+<li>Normalize inputs the way the source model expects</li>
+</ol>
+<p>This lab skips the download and the large architecture so the mechanism stays visible. The synthetic source task is small, but the engineering pattern is the real one: checkpoint in, new head on, compare freeze versus fine-tune.</p>
+<p>Input normalization is the detail most often missed with public models. A backbone trained on standardized RGB photos expects that same scaling. The lab's source and target images are both generated in <code>[0, 1]</code> grayscale, so the local checkpoint and the target loader already agree.</p>
+<h2 id="inspecting-one-target-batch-after-loading">Inspecting One Target Batch After Loading</h2>
+<p>A useful smoke test after <code>load_state_dict</code> is to run one target batch through the frozen backbone and confirm three facts:</p>
+<pre><code class="language-text">1. The checkpoint loaded without missing-key errors.
+2. Feature vectors are finite: no NaN, no Inf.
+3. Two different target classes do not produce identical features.
+</code></pre>
+<pre><code class="language-python">model.eval()
+with torch.no_grad():
+    feats = model.backbone(xb.to(device))
+print(feats.shape)          # expect N x 256
+print(torch.isfinite(feats).all())
+print(feats.std(dim=0).mean())
+</code></pre>
+<p>If the standard deviation across the batch is near zero, the backbone is collapsing every image to the same code. That can happen with a broken load or an untrained trunk. If the load raised a key error, the architecture and the checkpoint do not match.</p>
+<pre><code class="language-text">healthy load                 broken load
+------------                 -----------
+feats shape N x 256          missing keys / size mismatch
+finite values                NaNs after a bad save
+class means differ           every image maps to one vector
+</code></pre>
+<p>This check takes seconds and saves a long, confusing target run.</p>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<p><strong>Calling random ImageNet-shaped code without loading weights.</strong> An architecture name is not a pretrained model. The weights are the transfer.</p>
+<p><strong>Forgetting to replace the head.</strong> A 4-class source head cannot emit 3 target logits without a shape error, and even a matching class count would still be the wrong label set.</p>
+<p><strong>Leaving frozen parameters in the optimizer by accident.</strong> It is safer to pass only <code>requires_grad=True</code> parameters, as the lab does.</p>
+<p><strong>Using the same large learning rate on a pretrained trunk.</strong> Fine-tuning can collapse into a worse model than the frozen head.</p>
+<p><strong>Evaluating transfer on the source task.</strong> The question is target performance.</p>
+<p><strong>Skipping the scratch baseline.</strong> Without scratch, you cannot tell whether transfer helped.</p>
+<p><strong>Training the source model on target labels.</strong> That leaks the target task into "pretraining."</p>
+<p><strong>Downloading a checkpoint when the assignment is to simulate locally.</strong> This lab's contract is an in-lab backbone.</p>
+<p><strong>Comparing recipes with different epoch budgets or seeds by accident.</strong> The lab resets <code>set_seed(7)</code> before each target recipe.</p>
+<p><strong>Judging only final accuracy on an easy toy set.</strong> Also read epoch-1 validation accuracy and the epoch that first reached 0.90.</p>
+<p><strong>Mismatched preprocessing.</strong> Source and target pipelines must agree on size, channels, and scaling.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Parameter count.</strong> Print trainable parameters for all three recipes by hand from the architecture. Match the lab's printed counts.</p>
+</li>
+<li><p><strong>Head-only learning rate.</strong> Train the frozen recipe with head <code>lr=1e-3</code> instead of <code>1e-2</code>. Does epoch-1 validation accuracy change?</p>
+</li>
+<li><p><strong>Backbone learning rate.</strong> Fine-tune with backbone <code>lr=1e-3</code>, matching the head. Does the early curve get worse?</p>
+</li>
+<li><p><strong>Fewer labels.</strong> Cut the target training set to 4 images per class. Which recipe degrades most?</p>
+</li>
+<li><p><strong>Heavier noise.</strong> Raise target <code>noise_std</code> to 0.28. Does the frozen head still beat scratch at epoch 5?</p>
+</li>
+<li><p><strong>Scratch longer.</strong> Train the scratch model for 25 epochs. Can it catch the transfer recipes on final test accuracy? What does that say about sample efficiency versus eventual fit?</p>
+</li>
+<li><p><strong>Source failure.</strong> Train the source model for only 1 epoch, save that weak backbone, and repeat transfer. What happens to the frozen head?</p>
+</li>
+<li><p><strong>Feature visualization.</strong> Pass one target image through the frozen backbone and print the 256-vector's mean and max. Compare with a random backbone.</p>
+</li>
+<li><p><strong>Staged fine-tune.</strong> Freeze for 4 epochs, then unfreeze with a small backbone lr. Plot validation accuracy and compare with the three lab recipes.</p>
+</li>
+<li><p><strong>New target class.</strong> Add a fourth target class, a filled square. Replace the head and report the comparison table again.</p>
+</li>
+</ol>
+<h2 id="mini-reference-freeze-load-fine-tune">Mini Reference: Freeze, Load, Fine-Tune</h2>
+<pre><code class="language-python"># freeze
+for p in model.backbone.parameters():
+    p.requires_grad = False
+
+# load local pretrained trunk
+model.backbone.load_state_dict(
+    torch.load("pretrained_backbone.pt", map_location=device, weights_only=True)
+)
+
+# fine-tune with two learning rates
+opt = torch.optim.Adam(
+    [
+        {"params": model.backbone.parameters(), "lr": 2e-4},
+        {"params": model.head.parameters(), "lr": 1e-3},
+    ]
+)
+</code></pre>
+<pre><code class="language-text">source: train trunk + 4-class head
+save:   trunk only
+target: load trunk + new 3-class head
+compare: scratch vs frozen vs fine-tune
+</code></pre>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Transfer learning reuses a backbone trained on a source task and adapts a head to a target task.</li>
+<li>This lab pretrains locally on synthetic shapes and saves <code>pretrained_backbone.pt</code>. No internet download is required.</li>
+<li>A frozen backbone is a fixed feature extractor. A new head can learn quickly when those features already separate the target classes.</li>
+<li>Fine-tuning unfreezes the trunk and usually needs a smaller backbone learning rate.</li>
+<li>Always keep a scratch baseline, check that the source model actually learned, and compare early target accuracy when final accuracy saturates.</li>
+<li>The Chapter 13 lab prints test accuracy, validation accuracy at epochs 1 and 5, and the first epoch that reached 0.90, so the freeze/unfreeze comparison stays visible.</li>
+</ul>
+<h2 id="next-chapter">Next Chapter</h2>
+<p>Images are one structured input. Sequences are another: text, sensor traces, and time series. Chapter 14 introduces recurrent networks that carry a hidden state from step to step.</p>
+<p>Continue with <a href="14-rnn.html">Chapter 14 — Recurrent Neural Networks</a>.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-13-transfer-learning">Chapter 13 — Transfer Learning</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#source-task-target-task-backbone-head">Source Task, Target Task, Backbone, Head</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#why-features-transfer">Why Features Transfer</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#three-recipes">Three Recipes</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#1-train-from-scratch">1. Train from scratch</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#2-freeze-the-backbone-train-the-head">2. Freeze the backbone, train the head</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#3-unfreeze-and-fine-tune">3. Unfreeze and fine-tune</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#freezing-in-pytorch">Freezing in PyTorch</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#saving-a-local-pretrained-backbone">Saving a Local Pretrained Backbone</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-rates-for-fine-tuning">Learning Rates for Fine-Tuning</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#the-labs-source-and-target-pictures">The Lab's Source and Target Pictures</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#what-the-comparison-should-show">What the Comparison Should Show</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#the-chapter-13-lab-step-by-step">The Chapter 13 Lab, Step by Step</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-1-source-training">Step 1: source training</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-2-target-data">Step 2: target data</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-3a-scratch">Step 3a: scratch</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-3b-frozen-head">Step 3b: frozen head</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-3c-fine-tune">Step 3c: fine-tune</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-4-comparison-plot">Step 4: comparison plot</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#what-the-backbone-actually-hands-to-the-head">What the Backbone Actually Hands to the Head</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#a-protocol-you-can-reuse">A Protocol You Can Reuse</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#label-budget-intuition">Label Budget Intuition</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#when-to-choose-which-recipe">When to Choose Which Recipe</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#relationship-to-public-pretrained-models">Relationship to Public Pretrained Models</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#inspecting-one-target-batch-after-loading">Inspecting One Target Batch After Loading</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes">Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#mini-reference-freeze-load-fine-tune">Mini Reference: Freeze, Load, Fine-Tune</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#next-chapter">Next Chapter</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

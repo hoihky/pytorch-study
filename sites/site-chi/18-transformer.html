@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 18 章 — Transformer 网络 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>第 18 章 — Transformer 网络</h1>
+          </header>
+          <div class="doc-body"><h1 id="transformer">第 18 章 — Transformer 网络</h1>
+<blockquote class="blockquote">
+<p>配套代码：<code>code/ch18_transformer/main.py</code><br />
+在仓库根目录运行：<code>python -m code.ch18_transformer.main</code></p>
+</blockquote>
+<h2 id="section">学习目标</h2>
+<p>学完本章后，你应当能够：</p>
+<ul>
+<li>把 Transformer 编码器描述为注意力、前馈映射、残差与 LayerNorm 的堆叠块</li>
+<li>解释正弦位置编码，以及为什么无序注意力需要它们</li>
+<li>用线性映射和缩放点积实现多头自注意力</li>
+<li>把该实现与 <code>nn.MultiheadAttention</code> 联系起来，而不把 <code>nn.Transformer</code> 当成黑盒</li>
+<li>在 A-在-B-之前的顺序任务上训练小型编码器</li>
+<li>比较带位置编码与不带位置编码的运行</li>
+<li>从实验中阅读注意力权重形状与测试准确率</li>
+</ul>
+<h2 id="section-1">如何学习本章</h2>
+<pre class="mermaid">flowchart LR
+  attn[第 17 章 QKV 查找] --> mha[多头自注意力]
+  mha --> block[编码器块]
+  block --> pe[位置编码]
+  pe --> run[运行第 18 章实验]
+  run --> compare[有 PE 与无 PE 的准确率]
+  compare --> exercises[完成练习]
+</pre>
+<p>第 17 章用一个查询从记忆库检索一个值。本章让序列中的每个位置查询每一个其他位置，然后要求编码器判断词元 A 是否出现在词元 B 之前。</p>
+<hr />
+<h2 id="section-2">1. 动机：一跳混合每一个位置</h2>
+<p>循环编码器沿一条链传递信息。位置 1 要经过七次单元更新才能到达位置 8。注意力让位置 8 直接读取位置 1。</p>
+<pre><code class="language-text">RNN mixing:
+  t1 -&gt; t2 -&gt; t3 -&gt; t4 -&gt; t5 -&gt; t6 -&gt; t7 -&gt; t8
+
+Self-attention mixing:
+  t8 can read t1, t2, t3, t4, t5, t6, t7, t8 in one layer
+</code></pre>
+<pre class="mermaid">flowchart LR
+  t1((t1)) --- t8((t8))
+  t2((t2)) --- t8
+  t3((t3)) --- t8
+  t4((t4)) --- t8
+  t5((t5)) --- t8
+  t6((t6)) --- t8
+  t7((t7)) --- t8
+  t8 --- t8
+</pre>
+<p>这种一跳混合很强，也不完整。注意力权重依赖内容。如果两个序列包含相同词元但顺序不同，除非位置被标记，否则一袋内容向量看起来完全一样。实验的玩具任务就建立在这个事实上：</p>
+<pre><code class="language-text">sequence:  X Y Y A Y B Y Y     A before B  -&gt; label 1
+sequence:  X Y Y B Y A Y Y     B before A  -&gt; label 0
+</code></pre>
+<p>两个序列都包含一个 A、一个 B，以及同类填充。忽略顺序的模型看到的是同一个多重集。位置编码打破这种平局。</p>
+<p>因此第 18 章实验训练两个小型编码器：</p>
+<ul>
+<li>带正弦位置编码</li>
+<li>不带位置编码</li>
+</ul>
+<p>一次有代表性的 CPU 运行：</p>
+<pre><code class="language-text">WITH PE     test_acc ≈ 1.000
+WITHOUT PE  test_acc ≈ 0.484
+</code></pre>
+<p>这个差距就是本章的经验结果。</p>
+<hr />
+<h2 id="section-3">2. 编码器概览</h2>
+<p>一个最小的编码器分类器有五个阶段：</p>
+<ol>
+<li>词元嵌入</li>
+<li>加上位置编码</li>
+<li>编码器层堆叠</li>
+<li>沿时间池化</li>
+<li>线性类别头</li>
+</ol>
+<pre><code class="language-text">token ids (B, T)
+-&gt; Embedding (B, T, D)
+-&gt; + positional code
+-&gt; EncoderLayer x N
+-&gt; LayerNorm
+-&gt; mean pool over T
+-&gt; Linear -&gt; class logits
+</code></pre>
+<pre class="mermaid">flowchart TD
+  ids[词元 id] --> emb[嵌入表]
+  emb --> add[加上位置编码]
+  add --> L1[编码器层 1]
+  L1 --> L2[编码器层 2]
+  L2 --> norm[最终 LayerNorm]
+  norm --> pool[均值池化]
+  pool --> head[分类头]
+</pre>
+<p>实验使用：</p>
+<table class="table">
+<thead>
+<tr>
+<th>设置</th>
+<th>取值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>词表</td>
+<td>PAD, A, B, X, Y</td>
+</tr>
+<tr>
+<td>序列长度</td>
+<td>8</td>
+</tr>
+<tr>
+<td>d_model</td>
+<td>32</td>
+</tr>
+<tr>
+<td>头数</td>
+<td>4</td>
+</tr>
+<tr>
+<td>前馈宽度</td>
+<td>64</td>
+</tr>
+<tr>
+<td>层数</td>
+<td>2</td>
+</tr>
+<tr>
+<td>训练 / 测试</td>
+<td>1024 / 256</td>
+</tr>
+<tr>
+<td>轮次</td>
+<td>25</td>
+</tr>
+<tr>
+<td>优化器</td>
+<td>Adam，lr = 0.003</td>
+</tr>
+</tbody>
+</table>
+<p>这是一个教学编码器。生产模型使用更大的宽度、更多的层，以及仔细调过的日程。代数是一样的。</p>
+<p>实验用模块搭建每一块。它<strong>不会</strong>把 <code>nn.Transformer</code> 或 <code>nn.TransformerEncoder</code> 当作密封盒子来调用。你可以在 <code>code/ch18_transformer/main.py</code> 里读到残差相加、LayerNorm 和注意力矩阵乘法。</p>
+<hr />
+<h2 id="section-4">3. 位置编码</h2>
+<p>自注意力只通过内容对置换敏感。如果你置换词元，并以同样方式置换输出，这一层会跟随该置换。位置必须被注入。</p>
+<h3 id="section-5">3.1 正弦编码</h3>
+<p>位置 <code>pos</code> 与维度索引 <code>i</code> 的经典编码是：</p>
+<pre><code class="language-text">PE(pos, 2i)   = sin(pos / 10000^(2i / D))
+PE(pos, 2i+1) = cos(pos / 10000^(2i / D))
+</code></pre>
+<p>偶数通道用正弦。奇数通道用余弦。低维振荡得快。高维振荡得慢。得到的向量是一只多尺度时钟。</p>
+<pre><code class="language-text">pos 0:  +0.000, +1.000, +0.000, +1.000, ...
+pos 1:  +0.841, +0.540, +0.100, +0.995, ...
+pos 2:  +0.909, -0.416, +0.199, +0.980, ...
+</code></pre>
+<p>实验打印 <code>d_model=8</code> 的前六个位置，并报告：</p>
+<pre><code class="language-text">cosine(pos0, pos1) ≈ 0.884
+cosine(pos0, pos5) ≈ 0.790
+</code></pre>
+<p>邻近位置比远处位置更相似，这给编码器一种平滑的局部性观念，同时仍让每个索引保持唯一。</p>
+<pre class="mermaid">flowchart LR
+  pos[位置索引] --> angles[各通道上的频率]
+  angles --> sincos[偶数用正弦，奇数用余弦]
+  sincos --> pe[PE 向量]
+  tok[词元嵌入] --> sum[词元 + PE]
+  pe --> sum
+</pre>
+<p>编码是相加，而不是拼接：</p>
+<pre><code class="language-text">x = embedding(token_ids) + PE[:T]
+</code></pre>
+<p>相加保持宽度 D。拼接会加宽张量，并迫使后面每一层都改变。</p>
+<h3 id="section-6">3.2 学到的位置嵌入</h3>
+<p>另一种常见选择是对位置 <code>0..T-1</code> 使用 <code>nn.Embedding(max_len, d_model)</code>。当训练序列始终落在 <code>max_len</code> 之内时，学到的位置工作得很好。正弦可以在未见过的位置上求值，这就是原始 Transformer 论文使用它们的原因。实验使用正弦，好让时钟公式保持可见。</p>
+<h3 id="section-7">3.3 没有位置时会发生什么</h3>
+<p>没有 PE 时，对一个置换等变的编码器再加上均值池化，A-在-B-之前的任务几乎不可解。均值池化丢掉顺序。没有位置的注意力仍可能利用初始化中的偶然不对称，但实验的无 PE 运行停在接近随机猜测。这是预期的教学结果。</p>
+<pre><code class="language-text">same tokens, two orders:
+
+  A ... B     label 1
+  B ... A     label 0
+
+content multiset: identical
+position pattern: different
+</code></pre>
+<hr />
+<h2 id="section-8">4. 多头自注意力</h2>
+<p>第 17 章为一个查询计算一个头。编码器自注意力对每个位置做如下事情：</p>
+<ol>
+<li>把序列投影到 Q、K 和 V</li>
+<li>把每一个拆成 <code>n_heads</code> 块</li>
+<li>在每个头内部运行缩放点积注意力</li>
+<li>拼接各个头</li>
+<li>应用输出投影</li>
+</ol>
+<pre><code class="language-text">x: (B, T, D)
+qkv = Linear(x) -&gt; (B, T, 3D)
+split into Q, K, V each (B, T, D)
+reshape to (B, n_heads, T, d_head) with d_head = D / n_heads
+scores = Q K^T / sqrt(d_head)          # (B, n_heads, T, T)
+weights = softmax(scores over keys)
+mixed = weights V
+merge heads -&gt; (B, T, D)
+output = Linear(mixed)
+</code></pre>
+<pre class="mermaid">flowchart TD
+  x[序列 x] --> qkv[线性映射到 Q K V]
+  qkv --> split[拆分各个头]
+  split --> scores[缩放点积]
+  scores --> sm[Softmax 归一化]
+  sm --> mix[混合 V]
+  mix --> merge[合并各个头]
+  merge --> out[输出投影]
+</pre>
+<p>实验的 <code>MultiHeadSelfAttention</code> 模块严格遵循这份清单。头宽度必须整除 <code>d_model</code>。D=32、4 个头时，每个头宽度为 8，缩放是 <code>sqrt(8)</code>。</p>
+<h3 id="section-9">4.1 为什么要多个头</h3>
+<p>一个头产生一个 T 乘 T 的权重矩阵。多个头产生多个矩阵。一个头可以聚焦 A 词元，另一个头聚焦附近的填充。拼接之后，输出投影混合这些视角。</p>
+<pre><code class="language-text">head 0 weights:  T x T
+head 1 weights:  T x T
+head 2 weights:  T x T
+head 3 weights:  T x T
+</code></pre>
+<p>实验对一条测试序列打印 <code>last-layer attention weights shape=(1, 4, 8, 8)</code>：批次 1、四个头、八个查询、八个键。</p>
+<h3 id="nn.multiheadattention">4.2 <code>nn.MultiheadAttention</code> 属于同一运算家族</h3>
+<p>PyTorch 提供：</p>
+<pre><code class="language-python">mha = nn.MultiheadAttention(embed_dim=32, num_heads=4, batch_first=True)
+out, weights = mha(x, x, x, need_weights=True, average_attn_weights=True)
+</code></pre>
+<p>把 <code>x</code> 传入三次意味着自注意力：查询、键和值都来自 <code>x</code>。库模块把投影、拆头、softmax 和输出映射打包成融合实现。实验仍写出显式模块，好让你看见这些步骤。它还对 <code>nn.MultiheadAttention</code> 做一次形状检查：</p>
+<pre><code class="language-text">input (2, 5, 16) -&gt; output (2, 5, 16) weights (2, 5, 5)
+</code></pre>
+<p>当你想要速度和经过测试的边界情况时，在生产代码里使用库模块。学习期间使用显式模块。两者都实现多头注意力。两者本身都不是完整的 Transformer：你仍然需要残差、LayerNorm、前馈块和位置。</p>
+<h3 id="section-10">4.3 掩码</h3>
+<p>实验任务上的编码器自注意力不使用掩码。每个位置都可以读取每一个位置，包括自己。解码器自注意力会加上因果掩码，使一个位置不能读取未来。填充掩码隐藏 PAD 键。掩码以 softmax 之前对分数加上很大的负数进入，这与第 17 章提到的技巧相同。</p>
+<pre><code class="language-text">scores[forbidden] = -1e9
+softmax -&gt; weight near 0
+</code></pre>
+<hr />
+<h2 id="section-11">5. 逐位置前馈网络</h2>
+<p>注意力在时间上混合信息之后，每个位置仍需要一次局部非线性变换。前馈网络（FFN）是在每个 t 上独立应用的 MLP：</p>
+<pre><code class="language-text">FFN(x_t) = Linear_2( GELU( Linear_1(x_t) ) )
+</code></pre>
+<p><code>Linear_1</code> 把 D 加宽到 <code>d_ff</code>（实验中从 32 到 64）。<code>Linear_2</code> 投影回 D。权重在位置之间共享，这是 1 乘 1 卷积在序列上的对应物。</p>
+<pre><code class="language-text">position t:  D -&gt; d_ff -&gt; D
+position t+1 uses the same two matrices
+</code></pre>
+<pre class="mermaid">flowchart LR
+  xt[词元向量] --> up[线性层：D 到 d_ff]
+  up --> act[GELU]
+  act --> down[线性层：d_ff 到 D]
+</pre>
+<p>注意力回答“我应当读谁？”FFN 回答“读完之后，我应当怎样改写自己的向量？”两者都需要。只由注意力构成的编码器，更接近输入的线性混合。FFN 提供通道混合与非线性。</p>
+<p>原始 Transformer 使用 ReLU。实验使用 GELU，这是后来编码器堆叠中常见的平滑替代。对这个玩具任务，两种激活都可以接受。</p>
+<hr />
+<h2 id="layernorm">6. 残差与 LayerNorm</h2>
+<p>当每个子层学习一次残差修正时，深层堆叠训练得更可靠：</p>
+<pre><code class="language-text">x = x + Sublayer(Norm(x))     # pre-norm, used by the lab
+</code></pre>
+<p>原始论文使用 post-norm：</p>
+<pre><code class="language-text">x = Norm(x + Sublayer(x))
+</code></pre>
+<p>Pre-norm 从输入到输出保留一条干净的恒等路径，这有助于更深堆叠中的梯度。实验使用 pre-norm，并在最后一层之后加一次最终 LayerNorm。</p>
+<pre class="mermaid">flowchart TD
+  x[输入 x] --> n1[层归一化]
+  n1 --> attn[多头自注意力]
+  attn --> add1[加上残差]
+  x --> add1
+  add1 --> n2[层归一化]
+  n2 --> ffn[前馈]
+  ffn --> add2[加上残差]
+  add1 --> add2
+  add2 --> y[层输出]
+</pre>
+<p>一层编码器的 ASCII：</p>
+<pre><code class="language-text">x ----------------------+
+|                      |
+LayerNorm              |
+|                      |
+Multi-head attention   |
+|                      |
++ &lt;--------------------+
+|
++----------------------+
+|                      |
+LayerNorm              |
+|                      |
+FFN                    |
+|                      |
++ &lt;--------------------+
+y
+</code></pre>
+<h3 id="layernorm-batchnorm">6.1 为什么用 LayerNorm 而不是 BatchNorm</h3>
+<p>LayerNorm 沿每个词元向量的特征轴做归一化。它不依赖批次中的其他样本。序列模型会看到可变填充和小批次，因此逐词元归一化器是自然的选择。BatchNorm 在 CNN 中仍然常见（第 12 章）。</p>
+<p>对宽度为 D 的向量 u：</p>
+<pre><code class="language-text">mean = average(u)
+var  = average((u - mean)^2)
+u_hat = (u - mean) / sqrt(var + eps)
+out = gamma * u_hat + beta
+</code></pre>
+<p><code>gamma</code> 和 <code>beta</code> 是学到的长度为 D 的参数。<code>nn.LayerNorm(d_model)</code> 实现这一点。</p>
+<h3 id="section-12">6.2 残差保留一条梯度高速公路</h3>
+<p>相加 <code>x + Sublayer(...)</code> 给反向传播一条跳过子层的路径。这条路径是 Transformer 对第 15 章 LSTM 细胞高速公路的对应物。注意力仍可混合内容；如果子层几乎没有可加的东西，残差让原来的词元向量存活下来。</p>
+<hr />
+<h2 id="a-b">7. A-在-B-之前任务</h2>
+<p>词表 id：</p>
+<pre><code class="language-text">0 PAD   (reserved, unused in the generated sequences)
+1 A
+2 B
+3 X
+4 Y
+</code></pre>
+<p>生成规则：</p>
+<ul>
+<li>长度 T=8</li>
+<li>填充是 X 或 Y</li>
+<li>恰好一个 A 和一个 B 占据两个不同位置</li>
+<li>若 A 的索引小于 B 的索引，标签为 1</li>
+<li>否则标签为 0</li>
+</ul>
+<pre><code class="language-text">example tokens: [3, 4, 4, 4, 3, 1, 2, 4]
+                 X  Y  Y  Y  X  A  B  Y
+label 1 because A sits before B
+</code></pre>
+<pre class="mermaid">flowchart TD
+  fill[用 X/Y 噪声填满序列] --> place[把 A 和 B 放到两个位置]
+  place --> lab["若 pos(A) &lt; pos(B)，标签为 1"]
+  lab --> enc[小型编码器]
+  enc --> acc[测试准确率]
+</pre>
+<p>正类比例停在 0.5 附近，因此随机猜测准确率大约是 0.5，随机猜测交叉熵大约是 0.693。</p>
+<p>编码器之后的均值池化是允许的，因为位置编码已经把顺序写进词元向量。池化随后汇总一个向量已经知道自己坐在哪里的序列。</p>
+<hr />
+<h2 id="section-13">8. 小型编码器实现地图</h2>
+<p>按这个顺序阅读 <code>main.py</code>：</p>
+<ol>
+<li><code>SinusoidalPositionalEncoding</code> — 构造 <code>(1, max_len, D)</code> 缓冲区，并加上它的一段前缀</li>
+<li><code>MultiHeadSelfAttention</code> — QKV 线性、头 reshape、缩放点积、合并、输出投影</li>
+<li><code>FeedForward</code> — 两个带 GELU 的线性层</li>
+<li><code>EncoderLayer</code> — pre-norm 残差注意力，然后 pre-norm 残差 FFN</li>
+<li><code>TinyTransformerEncoder</code> — 嵌入、可选 PE、堆叠层、最终归一化、均值池化、分类头</li>
+</ol>
+<pre><code class="language-text">TinyTransformerEncoder
+embed
+pos
+layers[0]: EncoderLayer
+layers[1]: EncoderLayer
+final_norm
+mean over time
+head
+</code></pre>
+<p>标志 <code>use_positional_encoding</code> 让同一个类训练两个对照模型。当标志为假时，编码器看到的是没有时钟的内容。</p>
+<p>实验宽度下的参数直觉：</p>
+<pre><code class="language-text">embedding:     5 * 32
+one attn QKV:  32 * 96 + biases
+one attn out:  32 * 32
+one FFN:       32*64 + 64*32
+LayerNorms:    small
+head:          32*2
+</code></pre>
+<p>这个模型小到能在 CPU 上几秒训完，又大到在位置存在时能解决顺序任务。</p>
+<hr />
+<h2 id="section-14">9. 实验逐步导读</h2>
+<p>运行：</p>
+<pre><code class="language-bash">python -m code.ch18_transformer.main
+</code></pre>
+<h3 id="a">阶段 A — 位置编码打印</h3>
+<p>检查位置 0 的偶数通道从 0 开始、奇数通道从 1 开始，与 <code>sin(0)=0</code> 和 <code>cos(0)=1</code> 一致。确认邻近位置余弦大于远处位置余弦。</p>
+<h3 id="b-mha">阶段 B — 库 MHA 形状检查</h3>
+<p>阅读打印出的形状。这个阶段存在，是为了把显式实验模块与 <code>nn.MultiheadAttention</code> 连接起来。训练中的编码器并不调用库模块。</p>
+<h3 id="c">阶段 C — 任务张量</h3>
+<p>确认示例中有一个 A 和一个 B，并确认标签与它们的顺序匹配。检查训练正类比例接近 0.5。</p>
+<h3 id="d-pe">阶段 D — 带 PE 训练</h3>
+<p>准确率应当迅速上升。一次有代表性的运行在第 5 轮达到 1.000。</p>
+<h3 id="e-pe">阶段 E — 不带 PE 训练</h3>
+<p>准确率应当在第 25 轮之前一直停在接近随机猜测。损失停在 0.693 附近。</p>
+<h3 id="f">阶段 F — 检查</h3>
+<p>实验打印一条测试序列、真实标签、PE 模型的预测，以及最后一层注意力形状 <code>(B, heads, T, T)</code>。然后打印两个最终准确率。</p>
+<p>图像：</p>
+<ul>
+<li><code>outputs/encoder_pe_loss.png</code></li>
+<li><code>outputs/pe_vs_no_pe_loss.png</code></li>
+</ul>
+<pre class="mermaid">flowchart TB
+  A[PE 数值演示] --> B[MHA 形状检查]
+  B --> C[构造顺序任务]
+  C --> D[带 PE 训练]
+  D --> E[不带 PE 训练]
+  E --> F[比较准确率]
+</pre>
+<p>共享辅助函数与更早的实验一致：<code>set_seed</code>、<code>get_device</code>、<code>plot_curve</code>，以及第 01 章的 <code>sys.path</code> 模式。</p>
+<hr />
+<h2 id="section-15">10. 阅读注意力图</h2>
+<p>权重张量 <code>(heads, T, T)</code> 可以画成热力图。第 i 行是查询位置。第 j 列是键位置。亮格意味着查询 i 强烈混合了键 j。</p>
+<pre><code class="language-text">query \ key  0  1  2  3  4  5  6  7
+0            .  .  .  .  .  #  .  .
+1            .  .  .  .  .  .  #  .
+...
+</code></pre>
+<p>在 A-在-B-之前任务上，一个有用的头常常把质量放在 A 和 B 的位置上。不要期望每个头都看起来可解释。有些头跟踪填充。有些头保持弥散。把图当作诊断，然后用留出准确率支持科学主张。</p>
+<p>你可以在评估时把某个头的切片清零，并测量准确率下降，从而对该头做消融。大幅下降意味着分类器在这个玩具任务上依赖那个头。</p>
+<hr />
+<h2 id="transformer-1">11. 编码器、解码器与完整 Transformer</h2>
+<p>本章实现一个<strong>编码器</strong>：每个位置可以读取每一个位置，输出是池化后的类别分数。</p>
+<p><strong>解码器</strong>加上：</p>
+<ul>
+<li>因果自注意力</li>
+<li>对编码器输出的交叉注意力</li>
+<li>通常还有一个下一词元头</li>
+</ul>
+<pre><code class="language-text">encoder:  bidirectional self-attention + FFN
+decoder:  causal self-attention + cross-attention + FFN
+</code></pre>
+<pre class="mermaid">flowchart LR
+  src[源词元] --> enc[编码器堆叠]
+  enc --> mem[记忆键与值]
+  tgt[目标词元] --> dec[解码器堆叠]
+  mem --> dec
+  dec --> next[下一词元 logits]
+</pre>
+<p>机器翻译使用完整的编码器—解码器。分类和嵌入模型常常使用仅编码器堆叠。自回归语言模型常常使用带因果掩码的仅解码器堆叠。实验的编码器是正确的第一座建筑，因为顺序任务需要双向读取和一个单一标签。</p>
+<p><code>nn.Transformer</code> 打包编码器和解码器堆叠。在不理解这些块的情况下调用它，会把残差、归一化和掩码藏起来。当你能画出一个 <code>EncoderLayer</code> 之后，库类就变成便利，而不再是谜。</p>
+<hr />
+<h2 id="transformer-2">12. 小型 Transformer 的训练说明</h2>
+<h3 id="section-16">学习率</h3>
+<p>注意力堆叠对大学习率敏感。实验使用 0.003 的 Adam，并把梯度裁剪到最大范数 1.0。如果损失变成 NaN，先降低学习率，再改架构。</p>
+<h3 id="section-17">深度</h3>
+<p>对 T=8，两层就够。额外的层帮助更难的任务，并需要更仔细的归一化。如果你在练习里加层，pre-norm 已经就位。</p>
+<h3 id="section-18">宽度与头数</h3>
+<p>保持 <code>d_model % n_heads == 0</code>。如果你在 <code>d_model=32</code> 时设置 <code>n_heads=3</code>，实验会故意报错。</p>
+<h3 id="section-19">池化选择</h3>
+<p>均值池化很简单。另一种常见选择是在序列前加上专用的 CLS 词元，分类器只读取那个位置。CLS 池化需要额外的嵌入和位置。这里均值池化就够了。</p>
+<h3 id="section-20">数据规模</h3>
+<p>一旦位置存在，顺序任务就很容易。1024 条训练序列绰绰有余。如果你把训练集缩到 64，观察过拟合，并报告测试准确率。</p>
+<hr />
+<h2 id="rnn-transformer">13. 从 RNN 记忆到 Transformer 混合</h2>
+<table class="table">
+<thead>
+<tr>
+<th>主题</th>
+<th>RNN / LSTM</th>
+<th>Transformer 编码器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>混合过去</td>
+<td>循环传递</td>
+<td>自注意力</td>
+</tr>
+<tr>
+<td>顺序</td>
+<td>内建于时间循环</td>
+<td>由位置编码注入</td>
+</tr>
+<tr>
+<td>路径长度</td>
+<td>随 T 增长</td>
+<td>每层一跳</td>
+</tr>
+<tr>
+<td>沿 T 的并行</td>
+<td>受循环限制</td>
+<td>高，所有位置同时</td>
+</tr>
+<tr>
+<td>长 T 的记忆</td>
+<td>门控状态，仍然被压缩</td>
+<td>每个位置仍可寻址</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">flowchart LR
+  rnn[第 14 章 RNN] --> lstm[第 15 章 LSTM]
+  lstm --> emb[第 16 章嵌入]
+  emb --> attn[第 17 章注意力]
+  attn --> xf[第 18 章 Transformer 编码器]
+</pre>
+<p>Transformer 并没有让循环变得无用。流式传感器、微型设备和某些在线滤波器仍然偏好循环单元。Transformer 主导许多文本和视觉场景，因为并行混合和直接的长程读取能在现代加速器上很好地扩展。</p>
+<p>本书的教学路径是累积的：你需要隐藏状态来理解记忆，需要嵌入来喂入离散词元，需要 QKV 注意力来理解每个编码器层所做的混合。</p>
+<hr />
+<h2 id="section-21">14. 常见错误</h2>
+<ol>
+<li><p><strong>调用 <code>nn.Transformer</code> 并跳过块图。</strong> 先学会残差注意力—FFN 模式。</p>
+</li>
+<li><p><strong>在依赖顺序的任务上忘记位置编码。</strong> 实验的无 PE 运行是警示基线。</p>
+</li>
+<li><p><strong>设置不能被 <code>n_heads</code> 整除的 <code>d_model</code>。</strong> 头 reshape 会失败。</p>
+</li>
+<li><p><strong>在特征轴上做 Softmax。</strong> Softmax 属于 T 乘 T 分数的键轴。</p>
+</li>
+<li><p><strong>用 <code>sqrt(d_model)</code> 而不是 <code>sqrt(d_head)</code> 缩放。</strong> 每个头的点积使用头宽度。</p>
+</li>
+<li><p><strong>丢掉残差。</strong> 深层堆叠变得难以训练，恒等路径消失。</p>
+</li>
+<li><p><strong>不加小心地在序列批次上使用 BatchNorm。</strong> 这里 LayerNorm 是默认的词元归一化器。</p>
+</li>
+<li><p><strong>对无 PE 编码器做均值池化，却期望顺序准确率。</strong> 池化无法发明位置。</p>
+</li>
+<li><p><strong>阅读 <code>nn.MultiheadAttention</code> 权重时不检查 <code>average_attn_weights</code>。</strong> 对各头取平均会改变返回形状。</p>
+</li>
+<li><p><strong>通过词元身份泄漏标签。</strong> 任务在每个序列里同时使用 A 和 B，因此分类器不能仅靠检测存在性成功。</p>
+</li>
+<li><p><strong>只训练 PE 模型并跳过消融。</strong> 对照才是位置重要的证据。</p>
+</li>
+<li><p><strong>假定注意力图是对决策的完整解释。</strong> 后续 FFN 层和池化也会塑造 logits。</p>
+</li>
+</ol>
+<hr />
+<h2 id="section-22">15. 迷你参考卡</h2>
+<pre><code class="language-text">input:        token ids (B, T)
+embed + PE:   (B, T, D)
+MHA:          Q,K,V split into heads; softmax(QK^T / sqrt(d_head)) V
+FFN:          D -&gt; d_ff -&gt; D at each position
+block:        residual + LayerNorm around MHA and FFN
+pool:         mean over T
+lab task:     label 1 iff A appears before B
+lab result:   PE succeeds; no PE stays near chance
+library note: nn.MultiheadAttention matches the MHA family
+</code></pre>
+<p>实验编码器的 ASCII：</p>
+<pre><code class="language-text">ids -&gt; Embed -&gt; +PE -&gt; [MHA + FFN] -&gt; [MHA + FFN] -&gt; Norm -&gt; mean -&gt; logits
+^ residual      ^ residual
+^ LayerNorm     ^ LayerNorm
+</code></pre>
+<hr />
+<h2 id="section-23">16. 练习</h2>
+<ol>
+<li><p>对 <code>d_model=4</code>，用手算 <code>PE(0)</code> 和 <code>PE(1)</code>。使用第 3 节的公式。</p>
+</li>
+<li><p>把 <code>N_LAYERS</code> 从 2 改成 1。PE 模型还能解决任务吗？</p>
+</li>
+<li><p>用学到的 <code>nn.Embedding(SEQ_LEN, D_MODEL)</code> 替换正弦 PE。比较测试准确率。</p>
+</li>
+<li><p>插入 CLS 词元之后，把均值池化换成“只读位置 0”。报告准确率。</p>
+</li>
+<li><p>设置 <code>use_positional_encoding=False</code>，并把独热位置 id 拼到每个嵌入上。消融能恢复吗？</p>
+</li>
+<li><p>在 <code>EncoderLayer</code> 内部用 <code>nn.MultiheadAttention</code> 替换显式的 <code>MultiHeadSelfAttention</code>。匹配 PE 准确率。</p>
+</li>
+<li><p>给每个序列追加两个 PAD 词元之后加上填充掩码。确认形状仍然对齐。</p>
+</li>
+<li><p>对 A 在索引 1、B 在索引 6 的测试序列，可视化某一个头的 8 乘 8 注意力矩阵。</p>
+</li>
+<li><p>用实验宽度统计 <code>TinyTransformerEncoder</code> 的参数。写出嵌入、注意力、FFN 和分类头的贡献。</p>
+</li>
+<li><p>分别用 <code>N_HEADS=1</code> 和 <code>N_HEADS=8</code> 训练。保持 <code>d_model=32</code>。比较速度和准确率。</p>
+</li>
+<li><p>解释为什么无 PE 模型不能把“A 存在”当作特征来解决任务。</p>
+</li>
+<li><p>画出 post-norm 和 pre-norm 残差图。标出每种图里 LayerNorm 坐在哪里。</p>
+</li>
+</ol>
+<hr />
+<h2 id="section-24">17. 小结</h2>
+<p>Transformer 编码器嵌入词元，加上位置编码，并堆叠结合多头自注意力、逐位置前馈网络、残差连接和 LayerNorm 的层。自注意力让每个位置一跳就能读取每一个其他位置。位置编码提供仅靠内容的注意力所缺少的顺序。</p>
+<p>第 18 章实验用模块搭建该编码器，对照 <code>nn.MultiheadAttention</code> 检查形状，并在 A-在-B-之前任务上训练。带位置编码时，测试准确率达到 1.000。没有它们时，准确率停在接近随机猜测。这次消融表明，Transformer 不只是一次注意力调用：周围的时钟、残差、归一化和前馈映射都是架构的一部分。</p>
+<p>你现在拥有本书序列模型的脊梁：RNN 记忆、LSTM 门、嵌入、注意力，以及一个小型 Transformer 编码器。后面各章转向调试、保存，以及这些系统的局限。</p>
+<h2 id="section-25">通向第 19 章</h2>
+<pre class="mermaid">flowchart LR
+  xf[第 18 章小型编码器] --> dbg[第 19 章调试训练]
+  dbg --> shapes[形状、NaN、死单元]
+  shapes --> triage[学习率分诊]
+</pre>
+<p>当一次 Transformer 运行失败时，第一批嫌疑与更早各章相同：张量形状、不稳定的 logits，以及过大的学习率。第 19 章组织那次分诊。</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#18-transformer">第 18 章 — Transformer 网络</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">学习目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">如何学习本章</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1">1. 动机：一跳混合每一个位置</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2">2. 编码器概览</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3">3. 位置编码</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#31">3.1 正弦编码</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#32">3.2 学到的位置嵌入</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#33">3.3 没有位置时会发生什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4">4. 多头自注意力</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#41">4.1 为什么要多个头</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#42">4.2  属于同一运算家族</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#43">4.3 掩码</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#5">5. 逐位置前馈网络</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#6-layernorm">6. 残差与 LayerNorm</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#61-layernorm-batchnorm">6.1 为什么用 LayerNorm 而不是 BatchNorm</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#62">6.2 残差保留一条梯度高速公路</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#7-a--b">7. A-在-B-之前任务</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#8">8. 小型编码器实现地图</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#9">9. 实验逐步导读</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#a">阶段 A — 位置编码打印</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#b-mha">阶段 B — 库 MHA 形状检查</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#c">阶段 C — 任务张量</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#d-pe">阶段 D — 带 PE 训练</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#e-pe">阶段 E — 不带 PE 训练</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#f">阶段 F — 检查</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#10">10. 阅读注意力图</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#11-transformer">11. 编码器、解码器与完整 Transformer</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#12-transformer">12. 小型 Transformer 的训练说明</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">学习率</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">深度</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">宽度与头数</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">池化选择</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">数据规模</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#13-rnn-transformer">13. 从 RNN 记忆到 Transformer 混合</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#14">14. 常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#15">15. 迷你参考卡</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#16">16. 练习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#17">17. 小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#19">通向第 19 章</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

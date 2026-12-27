@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 19 — Debugging Training · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 19 — Debugging Training</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-19-debugging-training">Chapter 19 — Debugging Training</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch19_debugging_training/main.py</code><br />
+Run from the repository root: <code>python -m code.ch19_debugging_training.main</code></p>
+</blockquote>
+<p>Earlier chapters treated a falling loss as the usual outcome of a correctly written loop. Real training runs fail in ordinary ways. A label tensor keeps an extra axis. A learning rate is two orders of magnitude too large. A ReLU layer starts with biases so negative that every hidden unit outputs zero. The model code can look tidy while the numbers go bad.</p>
+<p>This chapter treats debugging as a measurement habit. The lab first trains a healthy baseline on overlapping Gaussian blobs and records loss, validation accuracy, gradient norm, and dead-ReLU fraction. It then injects three recoverable bugs: a shape mismatch, NaNs from <code>BAD_LR = 8.0</code>, and a sabotaged first layer. Each failure is caught with a checklist, repaired, and compared with the healthy run. The goal is a triage card you can reuse on later models, including the Transformer from Chapter 18 and the deployment path in Chapter 20.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After this chapter you should be able to:</p>
+<ul>
+<li>Train a tiny MLP baseline and record the healthy ranges of loss, accuracy, gradient norm, and dead-ReLU fraction</li>
+<li>State a batch contract for features, labels, dtypes, and class ranges</li>
+<li>Detect rank-2 labels and short feature rows before the loss becomes a mystery</li>
+<li>Recognize an exploding or non-finite loss caused by an oversized learning rate</li>
+<li>Stop a run when loss or gradient norm becomes non-finite</li>
+<li>Measure the fraction of ReLU hidden units that are exactly zero</li>
+<li>Explain why dead ReLUs shrink first-layer gradients</li>
+<li>Repair each injected bug and confirm recovery on the same validation split</li>
+<li>Follow a six-step triage card that changes one factor at a time</li>
+<li>Separate data-contract bugs, optimization bugs, and initialization bugs</li>
+</ul>
+<h2 id="motivation-a-quiet-bug-wastes-more-time-than-a-crash">Motivation: A Quiet Bug Wastes More Time Than a Crash</h2>
+<p>A crash is loud. A shape error that broadcasts, a loss that slowly becomes <code>nan</code>, or a hidden layer that never activates can look like “the model is weak.” Students then widen the network, add epochs, or rewrite the architecture. The cheaper move is to print a few health numbers and compare them with a tiny baseline that is known to learn.</p>
+<pre class="mermaid">flowchart TD
+  run[training run looks wrong] --> base[compare with healthy baseline]
+  base --> shapes[check batch contract]
+  shapes --> finite[check finite loss and grads]
+  finite --> dead[check dead ReLU fraction]
+  dead --> one[change one factor]
+  one --> rerun[retrain from a fresh init]
+</pre>
+<p>The lab’s sandbox model is deliberately small:</p>
+<pre><code class="language-text">Linear 6 -&gt; 24, ReLU, Linear 24 -&gt; 3
+</code></pre>
+<p>Three classes, six features, 384 training rows, 96 validation rows. A healthy run reaches perfect validation accuracy. That success is the reference. Every later demo is judged against it.</p>
+<h2 id="the-healthy-training-loop-as-a-measuring-instrument">The Healthy Training Loop as a Measuring Instrument</h2>
+<p><code>TinyClassifier</code> exposes both logits and hidden activations:</p>
+<pre><code class="language-python">def forward(self, x):
+    hidden = self.act(self.fc1(x))
+    return self.fc2(hidden)
+
+def hidden_activations(self, x):
+    return self.act(self.fc1(x))
+</code></pre>
+<p>The extra method exists so the lab can measure dead units without rewriting the forward pass.</p>
+<p><code>make_synthetic_classification</code> draws three Gaussian blobs. Class centers sit on a line, and the first two features receive a small class-dependent shift. The blobs overlap enough that a linear model would struggle, and a 24-unit ReLU MLP can separate them.</p>
+<pre><code class="language-text">class 0 blob     class 1 blob     class 2 blob
+ ***              ***              ***
+*****            *****            *****
+ ***              ***              ***
+</code></pre>
+<p><code>tensor_health</code> reports shape, finiteness, min, max, and mean. The healthy baseline prints:</p>
+<pre><code class="language-text">x_train: shape=(384, 6) finite=True min=-3.3827 max=3.7414 mean=0.0439
+y_train: shape=(384,) finite=True min=0.0000 max=2.0000 mean=0.9948
+</code></pre>
+<p>Those two lines already check a large part of the contract. Features are rank-2 with 6 columns. Labels are rank-1. Label values lie in <code>{0, 1, 2}</code>. Features are finite and live on a modest numeric scale.</p>
+<h3 id="gradient-global-norm">Gradient global norm</h3>
+<pre><code class="language-python">def grad_global_norm(model):
+total = 0.0
+for param in model.parameters():
+    if param.grad is None:
+        continue
+    total += float(param.grad.detach().pow(2).sum().item())
+return total ** 0.5
+</code></pre>
+<p>The global norm is the square root of the sum of squared gradient entries across all parameters. A healthy run keeps this number on the order of 1 or smaller. A sudden jump to hundreds or billions is a warning that the step size or the numeric scale is wrong.</p>
+<h3 id="dead-relu-fraction">Dead-ReLU fraction</h3>
+<pre><code class="language-python">hidden = model.hidden_activations(x)
+dead = (hidden == 0).float().mean()
+</code></pre>
+<p>ReLU outputs exact zeros for non-positive pre-activations. A moderate zero fraction is normal: ReLU is supposed to turn some units off. A fraction near 1.0 means the hidden layer has gone silent.</p>
+<pre class="mermaid">flowchart LR
+  x[features] --> fc1[Linear]
+  fc1 --> z[pre-activations]
+  z --> relu[ReLU]
+  relu --> h[hidden]
+  h --> fc2[Linear]
+  fc2 --> logits[3 logits]
+  h --> dead["fraction of zeros"]
+</pre>
+<h2 id="the-batch-contract">The Batch Contract</h2>
+<p><code>assert_batch_contract</code> turns silent mistakes into readable errors:</p>
+<pre><code class="language-python">if xb.ndim != 2:
+    raise ValueError(...)
+if xb.shape[1] != n_features:
+    raise ValueError(...)
+if yb.ndim != 1:
+    raise ValueError(...)
+if yb.dtype not in (torch.int64, torch.long):
+    raise ValueError(...)
+if int(yb.min()) &lt; 0 or int(yb.max()) &gt;= n_classes:
+    raise ValueError(...)
+</code></pre>
+<table class="table">
+<thead>
+<tr>
+<th>Check</th>
+<th>Healthy value</th>
+<th>Common bug</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>feature rank</td>
+<td>2</td>
+<td>a missing batch axis, or an image left unflattened</td>
+</tr>
+<tr>
+<td>feature width</td>
+<td>6</td>
+<td>dropped columns, or a scaler that changed width</td>
+</tr>
+<tr>
+<td>label rank</td>
+<td>1</td>
+<td>labels kept as <code>(batch, 1)</code></td>
+</tr>
+<tr>
+<td>label dtype</td>
+<td>int64</td>
+<td>labels stored as floats</td>
+</tr>
+<tr>
+<td>label range</td>
+<td>0 .. 2</td>
+<td>1-based class ids, or a stray <code>-1</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>CrossEntropyLoss</code> expects logits <code>(batch, classes)</code> and labels <code>(batch,)</code>. Rank-2 labels are a frequent leftover from code that unsqueezed targets for a regression loss.</p>
+<p>The training loop calls the contract check on every batch when <code>check_contract=True</code>. The healthy path keeps that flag on. A production loop can keep a cheaper version of the same asserts during development and remove them only after the data pipeline is stable.</p>
+<h2 id="demo-0-healthy-baseline">Demo 0: Healthy Baseline</h2>
+<p>The baseline uses SGD at <code>HEALTHY_LR = 0.05</code> for 18 epochs. A representative CPU run reports:</p>
+<pre><code class="language-text">=== Demo 0: healthy baseline ===
+epoch 01  train_loss=0.8356  val_acc=0.677  grad_norm=0.7368  dead_relu=0.571  nan=False
+epoch 02  train_loss=0.5173  val_acc=0.865  grad_norm=0.4760  dead_relu=0.572  nan=False
+epoch 03  train_loss=0.4081  val_acc=0.948  grad_norm=0.3253  dead_relu=0.569  nan=False
+epoch 05  train_loss=0.2918  val_acc=0.990  grad_norm=0.2427  dead_relu=0.565  nan=False
+epoch 07  train_loss=0.2182  val_acc=1.000  grad_norm=0.3293  dead_relu=0.562  nan=False
+epoch 18  train_loss=0.0697  val_acc=1.000  grad_norm=0.1237  dead_relu=0.543  nan=False
+</code></pre>
+<p>Read the healthy ranges:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Healthy observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>train loss</td>
+<td>falls from 0.84 to 0.07</td>
+</tr>
+<tr>
+<td>val accuracy</td>
+<td>rises from 0.677 to 1.000</td>
+</tr>
+<tr>
+<td>grad norm</td>
+<td>stays below 1, often near 0.1 to 0.7</td>
+</tr>
+<tr>
+<td>dead ReLU</td>
+<td>about 0.54 to 0.57</td>
+</tr>
+<tr>
+<td>nan flag</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<p>A dead-ReLU fraction near 0.55 is <strong>not</strong> a failure on this run. About half the hidden outputs are zero on the probe batch, and the model still learns. The later sabotage demo drives the fraction to 1.000. The checklist therefore uses a loose threshold, <code>dead_frac &lt; 0.85</code>, rather than demanding that every unit stay active.</p>
+<pre><code class="language-text">healthy val acc
+1.00 |        ***********
+0.68 | *
+     +------------------ epoch
+      1  3  5         18
+</code></pre>
+<p>The checklist prints:</p>
+<pre><code class="language-text">--- Checklist: healthy baseline ---
+[PASS] loss finite: last=0.0697
+[PASS] val accuracy rising: 0.677 -&gt; 1.000
+[PASS] dead ReLU modest: dead_frac=0.543
+[PASS] eval finite: val_loss=0.0635
+</code></pre>
+<p><code>healthy_loss.png</code> and <code>healthy_acc.png</code> store the curves. Keep those figures beside any later failed run.</p>
+<pre class="mermaid">sequenceDiagram
+  participant Loop
+  participant Contract
+  participant Model
+  participant Health
+  Loop->>Contract: assert batch shapes and dtypes
+  Loop->>Model: forward, loss, backward
+  Loop->>Health: grad norm and finite checks
+  Loop->>Model: SGD step
+  Loop->>Health: val acc and dead ReLU fraction
+</pre>
+<h2 id="demo-1-shape-mismatch">Demo 1: Shape Mismatch</h2>
+<p>The shape demo builds one healthy batch and two broken variants:</p>
+<pre><code class="language-python">yb_bad = yb_ok.unsqueeze(1)       # [batch, 1] instead of [batch]
+xb_bad = xb[:, : N_FEATURES - 2]  # drop two columns
+</code></pre>
+<p>Healthy contract printout:</p>
+<pre><code class="language-text">Healthy contract:
+xb=(32, 6) yb=(32,) logits will be [batch, 3]
+</code></pre>
+<p>Bug A keeps labels as a column vector:</p>
+<pre><code class="language-text">Bug A — labels kept as a column vector:
+yb_bad=(32, 1) dtype=torch.int64
+detected: ValueError: class labels must be rank-1 [batch], got shape (32, 1)
+</code></pre>
+<p>Bug B drops two feature columns:</p>
+<pre><code class="language-text">Bug B — feature width does not match Linear.in_features:
+xb_bad=(32, 4)
+detected: ValueError: expected 6 features, got 4
+</code></pre>
+<p>The contract check catches both bugs before a confusing loss error. The repair squeezes the labels and restores the original feature width:</p>
+<pre><code class="language-text">Fix: squeeze labels to rank-1 and keep the original feature width.
+repaired logits=(32, 3) y=(32,) loss=1.1782
+</code></pre>
+<pre><code class="language-text">--- Checklist: shape mismatch ---
+[PASS] column labels rejected: rank-2 targets are illegal for CrossEntropyLoss
+[PASS] short feature rows rejected: Linear expects in_features columns
+[PASS] repair restores contract: loss after fix=1.1782
+</code></pre>
+<pre class="mermaid">flowchart TD
+  batch[incoming batch] --> rank{y rank 1?}
+  rank -->|no| errA[reject column labels]
+  rank -->|yes| width{x width 6?}
+  width -->|no| errB[reject short rows]
+  width -->|yes| fwd[forward and loss]
+</pre>
+<p>If the contract check were turned off, <code>Linear</code> would raise on the short rows, and <code>CrossEntropyLoss</code> would raise or mis-handle the column labels depending on version and shapes. The lab’s asserts give the same diagnosis in one vocabulary.</p>
+<h3 id="broadcasting-traps-that-do-not-always-crash">Broadcasting traps that do not always crash</h3>
+<p>Some shape bugs never raise. A prediction of shape <code>(batch, 1)</code> minus a target of shape <code>(batch,)</code> can broadcast to <code>(batch, batch)</code>. The loss becomes a number, and the number describes the wrong residual. Classification is safer when labels stay rank-1 and logits stay rank-2. Print all four shapes before the first backward:</p>
+<pre><code class="language-text">xb, yb, logits, loss inputs
+</code></pre>
+<h2 id="demo-2-nans-from-an-oversized-learning-rate">Demo 2: NaNs from an Oversized Learning Rate</h2>
+<p>The healthy SGD rate is <code>0.05</code>. The bug demo uses <code>BAD_LR = 8.0</code>, which is 160 times larger. A representative run reports:</p>
+<pre><code class="language-text">=== Demo 2: NaN / explosion from oversized learning rate ===
+Using BAD_LR=8.0 (healthy reference is 0.05)
+  epoch 01  train_loss=4914969684003667312640.0000  val_acc=0.333  grad_norm=577201098006.1683  dead_relu=0.689  nan=False
+  epoch 02  train_loss=nan  val_acc=0.510  grad_norm=5971439388985439232.0000  dead_relu=0.782  nan=True
+  stopping early: non-finite loss or gradient
+</code></pre>
+<p>Epoch 1 already shows the explosion. The loss is about <code>4.9e21</code>. The gradient norm is about <code>5.8e11</code>. Validation accuracy is 0.333, which is chance for three classes. Epoch 2 produces a non-finite loss, and the loop stops.</p>
+<pre><code class="language-text">healthy grad norm   ~ 0.1 to 0.7
+bad-LR grad norm    ~ 1e11 and then worse
+healthy loss        &lt; 1 after epoch 1
+bad-LR loss         astronomical, then nan
+</code></pre>
+<p><code>train_one_epoch</code> treats a non-finite loss or gradient as a stop condition:</p>
+<pre><code class="language-python">if not torch.isfinite(loss):
+    nan_seen = True
+    losses.append(float(&quot;nan&quot;))
+    break
+...
+if not np.isfinite(last_grad):
+    nan_seen = True
+    losses.append(float(&quot;nan&quot;))
+    break
+</code></pre>
+<p>Stopping early keeps the log readable. Continuing after NaNs usually fills the parameters with NaNs and makes every later print useless.</p>
+<p>The repair starts from a <strong>fresh</strong> <code>TinyClassifier</code> and retrains at the healthy learning rate:</p>
+<pre><code class="language-text">Fix: restore a sane learning rate and retrain from a fresh init.
+epoch 01  train_loss=0.8790  val_acc=0.656  grad_norm=0.8546  dead_relu=0.525  nan=False
+epoch 08  train_loss=0.2227  val_acc=1.000  grad_norm=0.2210  dead_relu=0.500  nan=False
+</code></pre>
+<pre><code class="language-text">--- Checklist: NaN / bad learning rate ---
+[PASS] bad LR destabilized training: last_loss=nan
+[PASS] repaired loss finite: last=0.2227
+[PASS] repaired accuracy usable: val_acc=1.000
+</code></pre>
+<p>Fresh initialization matters. After an explosion, the old parameters may already be non-finite. Lowering the learning rate on a ruined model does not restore a healthy start.</p>
+<p><code>bad_lr_loss.png</code> plots non-finite losses as 0 so Matplotlib can still draw a curve. Read the printed <code>nan=True</code> flag together with that figure. A plotted zero is a stand-in, not a real loss of zero.</p>
+<pre class="mermaid">flowchart TD
+  lr[learning rate] --> step[SGD step]
+  step --> mag{loss and grads finite?}
+  mag -->|yes| next[continue]
+  mag -->|no| stop[stop early]
+  stop --> fresh[new model]
+  fresh --> sane[healthy learning rate]
+</pre>
+<h3 id="other-sources-of-nans">Other sources of NaNs</h3>
+<p>An oversized learning rate is the lab’s chosen cause. Other common causes include:</p>
+<ul>
+<li>non-finite inputs</li>
+<li>division by a zero standard deviation during scaling</li>
+<li><code>log</code> of a non-positive value</li>
+<li>exploding recurrent states</li>
+<li>mixed precision overflow</li>
+</ul>
+<p>The detection habit stays the same: assert finiteness, log the gradient norm, and compare with a healthy baseline.</p>
+<h2 id="demo-3-dead-relu-units">Demo 3: Dead ReLU Units</h2>
+<p><code>force_dead_relu</code> sabotages the first layer:</p>
+<pre><code class="language-python">model.fc1.bias.fill_(-12.0)
+model.fc1.weight.mul_(0.05)
+</code></pre>
+<p>The biases sit far below zero. The weights are shrunk. For inputs on the lab’s scale, almost every pre-activation is negative, so ReLU outputs zeros.</p>
+<pre><code class="language-text">Dead ReLU fraction immediately after sabotage: 1.000
+</code></pre>
+<p>A representative sabotaged run:</p>
+<pre><code class="language-text">  epoch 01  train_loss=1.0993  val_acc=0.354  grad_norm=0.2433  dead_relu=1.000  nan=False
+epoch 02  train_loss=1.0990  val_acc=0.312  grad_norm=0.1529  dead_relu=1.000  nan=False
+epoch 08  train_loss=1.0991  val_acc=0.312  grad_norm=0.1832  dead_relu=1.000  nan=False
+</code></pre>
+<p>The loss sits near <code>log(3) ≈ 1.099</code>, the chance cross-entropy for three classes. Validation accuracy falls to 0.312. The dead fraction stays 1.000. The learning rate is healthy, and the loss is finite. The run is stalled for a different reason.</p>
+<pre><code class="language-text">ReLU'(z) = 0  when z &lt;= 0
+</code></pre>
+<p>If every hidden unit is off, the first-layer weights receive little or no useful gradient through those units. The second layer sees a zero hidden vector and can only adjust its bias toward the class prior. Training cannot revive units that never leave the zero region.</p>
+<pre><code class="language-text">dead ReLU fraction
+1.00 | sabotaged ********
+0.55 | healthy   ********
+0.00 |
+     +------------------ epoch
+</code></pre>
+<p>The repair constructs a fresh classifier with default <code>Linear</code> initialization:</p>
+<pre><code class="language-text">Fix: re-initialize with default Linear init and a modest bias.
+Dead ReLU fraction after fresh init: 0.517
+  epoch 01  train_loss=0.8350  val_acc=0.906  grad_norm=0.7943  dead_relu=0.530  nan=False
+  epoch 08  train_loss=0.1898  val_acc=1.000  grad_norm=0.1600  dead_relu=0.515  nan=False
+</code></pre>
+<pre><code class="language-text">--- Checklist: dead ReLU ---
+[PASS] sabotage created dead units: dead_frac=1.000
+[PASS] stalled or weak accuracy: val_acc=0.312
+[PASS] fresh init revived units: dead_frac=0.517
+[PASS] repaired accuracy recovered: 0.312 -&gt; 1.000
+</code></pre>
+<p><code>dead_relu_frac.png</code>, <code>dead_relu_loss.png</code>, and <code>repaired_relu_acc.png</code> store the sabotage and repair curves.</p>
+<pre class="mermaid">flowchart TD
+  init[initialization] --> pre[pre-activations]
+  pre --> relu{many z &lt;= 0?}
+  relu -->|moderate| ok[healthy sparse ReLU]
+  relu -->|almost all| dead[dead hidden layer]
+  dead --> stall[loss near chance]
+  stall --> fresh[fresh default init]
+</pre>
+<h3 id="dead-units-versus-healthy-sparsity">Dead units versus healthy sparsity</h3>
+<p>ReLU networks often have many zeros. The healthy baseline lived near 0.55. The diagnostic question is whether the fraction is extreme <strong>and</strong> whether accuracy is stuck. A high zero fraction with rising accuracy can be ordinary sparsity. A fraction of 1.000 with chance accuracy is a dead layer.</p>
+<p>Leaky ReLU and GELU reduce the dead-unit failure mode because they keep a nonzero slope on the negative side. The lab stays with ReLU so the failure is easy to measure.</p>
+<h2 id="worked-walkthrough-of-the-lab-code">Worked Walkthrough of the Lab Code</h2>
+<p>Open <code>code/ch19_debugging_training/main.py</code> beside this section. <code>main()</code> builds the blob dataset, splits validation from training, and runs the four demos in order. The device helper is called with <code>prefer_cuda=False</code>, so the debugging lab stays on CPU.</p>
+<h3 id="data-split">Data split</h3>
+<pre><code class="language-text">train=(384, 6) val=(96, 6) classes=3
+</code></pre>
+<p>The first 96 shuffled rows become validation. The remaining 384 become training. Every demo that retrains uses this same split.</p>
+<h3 id="order-of-demos">Order of demos</h3>
+<ol>
+<li>Healthy baseline, 18 epochs</li>
+<li>Shape mismatch, no full retrain required</li>
+<li>Bad learning rate, then repair for 8 epochs</li>
+<li>Dead ReLU, then repair for 8 epochs</li>
+<li>Triage card</li>
+</ol>
+<p>The healthy baseline is first on purpose. Without it, a dead-ReLU fraction of 0.54 would look alarming, and a gradient norm of 0.7 would have no reference.</p>
+<h3 id="figures-written-by-the-lab">Figures written by the lab</h3>
+<ul>
+<li><code>healthy_loss.png</code>, <code>healthy_acc.png</code></li>
+<li><code>bad_lr_loss.png</code>, <code>repaired_lr_loss.png</code></li>
+<li><code>dead_relu_frac.png</code>, <code>dead_relu_loss.png</code>, <code>repaired_relu_acc.png</code></li>
+</ul>
+<h2 id="the-triage-card">The Triage Card</h2>
+<p>The lab ends by printing the card:</p>
+<pre><code class="language-text">=== Training triage card ===
+1. Print shapes of x, y, logits, and loss inputs before the first backward.
+2. Assert finite loss, logits, and parameters after every epoch.
+3. Log gradient global norm; sudden 10x jumps usually mean LR or scale trouble.
+4. Measure dead ReLU fraction on a fixed probe batch.
+5. Compare against a tiny healthy baseline before changing architecture.
+6. Change one factor at a time: data contract, LR, init, then capacity.
+</code></pre>
+<pre class="mermaid">flowchart LR
+  s[shapes] --> f[finite checks]
+  f --> g[grad norm]
+  g --> d[dead ReLU]
+  d --> b[baseline compare]
+  b --> c[one change]
+</pre>
+<p>Use the card in that order. Shape bugs are cheaper to catch than architecture searches. Finite checks prevent NaN logs from wasting an afternoon. Gradient norms catch explosions before accuracy plots become meaningless. Dead-unit fractions catch silent hidden layers. The baseline tells you what healthy looks like on this dataset. Changing one factor keeps the next run interpretable.</p>
+<h3 id="a-practical-first-hour-on-a-broken-run">A practical first hour on a broken run</h3>
+<pre><code class="language-text">minute 0-10   print shapes, dtypes, min/max, class counts
+minute 10-20  run one batch, print loss, logits, grad norm
+minute 20-30  train two epochs of a tiny baseline
+minute 30-40  compare the broken run with that baseline
+minute 40-60  repair one suspected cause and re-run
+</code></pre>
+<p>If the tiny baseline cannot learn, the dataset or the loss contract is the first suspect. If the baseline learns and the large model does not, look at learning rate, initialization, and capacity.</p>
+<h2 id="optimizer-and-mode-notes">Optimizer and Mode Notes</h2>
+<p>The debugging lab uses SGD so the learning-rate explosion is easy to provoke. Adam can also diverge if the rate is huge. The detection numbers change; the triage card does not.</p>
+<p><code>evaluate</code> calls <code>model.eval()</code>. The sandbox MLP has no dropout, so train and eval currently match. Chapter 20 adds dropout and shows why eval mode matters at inference.</p>
+<p><code>optimizer.zero_grad()</code> without <code>set_to_none=True</code> is used here. Either form is acceptable if it happens before backward. Mixing leftover gradients from a previous batch is a separate bug: loss becomes noisy and norms inflate. If a run looks strangely unstable, print whether <code>zero_grad</code> ran.</p>
+<h2 id="hyperparameters-worth-changing">Hyperparameters Worth Changing</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Name</th>
+<th>Lab value</th>
+<th>What you should observe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HEALTHY_LR</code></td>
+<td>0.05</td>
+<td>the reference rate</td>
+</tr>
+<tr>
+<td><code>BAD_LR</code></td>
+<td>8.0</td>
+<td>explosion and NaNs</td>
+</tr>
+<tr>
+<td><code>DEAD_BIAS</code></td>
+<td>-12.0</td>
+<td>fully dead ReLU layer</td>
+</tr>
+<tr>
+<td><code>HIDDEN</code></td>
+<td>24</td>
+<td>the sandbox width</td>
+</tr>
+<tr>
+<td><code>HEALTHY_EPOCHS</code></td>
+<td>18</td>
+<td>enough for the baseline to reach 1.0 val acc</td>
+</tr>
+<tr>
+<td><code>BUG_EPOCHS</code></td>
+<td>8</td>
+<td>enough to see stall or repair</td>
+</tr>
+<tr>
+<td>seed</td>
+<td>42</td>
+<td>blob draw and initialization</td>
+</tr>
+</tbody>
+</table>
+<p>Try <code>BAD_LR = 0.5</code> as a milder explosion. Try <code>DEAD_BIAS = -2.0</code> as a partial dead-unit case. Predict the checklist marks before you run.</p>
+<h2 id="common-mistakes-and-debugging-tips">Common Mistakes and Debugging Tips</h2>
+<p><strong>Changing architecture before printing shapes.</strong><br />
+Most first failures are contract failures. Print <code>x</code>, <code>y</code>, and logits.</p>
+<p><strong>Treating any dead-ReLU fraction above 0.5 as fatal.</strong><br />
+The healthy baseline lived near 0.55. Look for extremes plus stalled accuracy.</p>
+<p><strong>Lowering the learning rate on a model that already contains NaNs.</strong><br />
+Start from a fresh initialization after an explosion.</p>
+<p><strong>Plotting NaN losses as zeros and reading the plot as a successful drop.</strong><br />
+The lab’s bad-LR figure uses that stand-in. Trust the printed <code>nan</code> flag.</p>
+<p><strong>Keeping column labels because a previous chapter used MSE.</strong><br />
+<code>CrossEntropyLoss</code> wants rank-1 class indices.</p>
+<p><strong>Using float labels for class ids.</strong><br />
+Cast to <code>int64</code>.</p>
+<p><strong>Ignoring a 10x jump in gradient norm because accuracy has not collapsed yet.</strong><br />
+The bad-LR run showed a huge norm on epoch 1, before the NaN on epoch 2.</p>
+<p><strong>Measuring dead ReLU on a different batch every time.</strong><br />
+Use a fixed probe batch so fractions are comparable across epochs.</p>
+<p><strong>Repairing two bugs at once.</strong><br />
+If you change learning rate and initialization together, you will not know which repair mattered.</p>
+<p><strong>Skipping the healthy baseline because the dataset looks easy.</strong><br />
+The baseline is the measuring instrument.</p>
+<p><strong>Forgetting <code>model.eval()</code> during the dead-ReLU probe.</strong><br />
+The helper switches to eval, measures, and restores train mode.</p>
+<p><strong>Assuming a finite loss means the run is healthy.</strong><br />
+The dead-ReLU demo kept a finite loss near 1.099 while accuracy sat at chance.</p>
+<p>A short debugging checklist:</p>
+<pre><code class="language-text">1. print x and y health reports
+2. assert the batch contract on the first batch
+3. train the healthy baseline and save its ranges
+4. if a run fails, match the symptom to shape, NaN, or dead ReLU
+5. repair one cause from a fresh init
+6. re-run the same checklist and require PASS marks
+</code></pre>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Contract drill.</strong> Write the expected shapes and dtypes of <code>xb</code>, <code>yb</code>, and <code>logits</code> for this lab. Then create one illegal tensor for each contract rule and confirm the assert message.</p>
+</li>
+<li><p><strong>Squeeze repair.</strong> Start from <code>yb_bad</code> and produce a legal label tensor with <code>squeeze</code>. Confirm the repaired loss is finite.</p>
+</li>
+<li><p><strong>Learning-rate ladder.</strong> Train with rates <code>0.05</code>, <code>0.5</code>, and <code>8.0</code>. Record the first epoch whose loss is non-finite, or write “none.”</p>
+</li>
+<li><p><strong>Gradient-norm alarm.</strong> Add a print when <code>grad_norm</code> exceeds 10 times the epoch-1 healthy norm. Does the alarm fire on the bad-LR run?</p>
+</li>
+<li><p><strong>Partial death.</strong> Set <code>DEAD_BIAS = -2.0</code> and measure the dead fraction before training. Does accuracy still recover within 8 epochs?</p>
+</li>
+<li><p><strong>Leaky repair.</strong> Replace ReLU with LeakyReLU and repeat the sabotage. Does the dead-or-inactive fraction stay at 1.000?</p>
+</li>
+<li><p><strong>Probe batch.</strong> Measure dead-ReLU fraction on the first training batch and on the validation set. How different are the two numbers on the healthy model?</p>
+</li>
+<li><p><strong>Baseline first.</strong> Skip Demo 0 and interpret a dead fraction of 0.54 from the healthy run as a bug. Write the mistaken conclusion, then restore the baseline comparison.</p>
+</li>
+<li><p><strong>One-factor log.</strong> Keep a three-line log for one repair: symptom, single change, result. Use the bad-LR demo as the example.</p>
+</li>
+<li><p><strong>Checklist marks.</strong> Re-run the lab and copy every PASS/FAIL line. If any FAIL appears on your machine, identify which measurement moved.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Debugging training is a comparison against a healthy baseline, using a small set of measurements. The lab’s healthy MLP drove validation accuracy from 0.677 to 1.000, kept gradient norms below 1, and lived with a dead-ReLU fraction near 0.55. Those ranges made the later failures obvious.</p>
+<p>A batch contract caught column labels and short feature rows with readable errors. An oversized learning rate produced an astronomical loss, a huge gradient norm, and then NaNs; the repair was a fresh model and the healthy rate. A sabotaged ReLU layer produced a dead fraction of 1.000 and chance-level accuracy; the repair was a fresh default initialization.</p>
+<p>The triage card orders the work: shapes, finiteness, gradient norms, dead units, baseline comparison, and one change at a time. Later chapters reuse the same card when models are saved, deployed, or asked to make decisions.</p>
+<h2 id="preview-of-chapter-20-save-infer-deploy">Preview of Chapter 20: Save, Infer, Deploy</h2>
+<p>A healthy trained model is useful only if it can be saved, reloaded, and run on new inputs with the same preprocessing. Chapter 20 trains a tiny score network with dropout, writes a checkpoint that includes <code>state_dict</code> plus the training-set mean and standard deviation, reloads that checkpoint in eval mode, and compares batch inference with single-sample inference.</p>
+<p>Keep the debugging habit in mind. A deployment bug is often a contract bug: forgotten standardization, a missing batch axis, or dropout left on because <code>eval()</code> was never called. Chapter 20 makes those inference contracts explicit.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-19-debugging-training">Chapter 19 — Debugging Training</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-a-quiet-bug-wastes-more-time-than-a-crash">Motivation: A Quiet Bug Wastes More Time Than a Crash</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#the-healthy-training-loop-as-a-measuring-instrument">The Healthy Training Loop as a Measuring Instrument</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#gradient-global-norm">Gradient global norm</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#dead-relu-fraction">Dead-ReLU fraction</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#the-batch-contract">The Batch Contract</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#demo-0-healthy-baseline">Demo 0: Healthy Baseline</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#demo-1-shape-mismatch">Demo 1: Shape Mismatch</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#broadcasting-traps-that-do-not-always-crash">Broadcasting traps that do not always crash</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#demo-2-nans-from-an-oversized-learning-rate">Demo 2: NaNs from an Oversized Learning Rate</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#other-sources-of-nans">Other sources of NaNs</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#demo-3-dead-relu-units">Demo 3: Dead ReLU Units</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#dead-units-versus-healthy-sparsity">Dead units versus healthy sparsity</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-walkthrough-of-the-lab-code">Worked Walkthrough of the Lab Code</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#data-split">Data split</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#order-of-demos">Order of demos</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#figures-written-by-the-lab">Figures written by the lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#the-triage-card">The Triage Card</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#a-practical-first-hour-on-a-broken-run">A practical first hour on a broken run</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#optimizer-and-mode-notes">Optimizer and Mode Notes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#hyperparameters-worth-changing">Hyperparameters Worth Changing</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes-and-debugging-tips">Common Mistakes and Debugging Tips</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-20-save-infer-deploy">Preview of Chapter 20: Save, Infer, Deploy</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

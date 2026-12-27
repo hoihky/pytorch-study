@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 10 章 — 正则化与模型选择 · PyTorch Study 学习笔记</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程电子书">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study 学习笔记</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">前言与学习指南</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">第 01 章 — 机器学习数学热身</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">第 02 章 — 面向机器学习的 NumPy 基础</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">第 03 章 — PyTorch 张量</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">第 04 章 — 数据准备与特征工程</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">第 05 章 — 机器学习训练与测试流水线</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">第 06 章 — 损失函数与优化器</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">第 07 章 — 回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">第 08 章 — 多输出回归网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">第 09 章 — 用 MLP 做基础深度学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">第 10 章 — 正则化与模型选择</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">第 11 章 — 评估指标与误差分析</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">第 12 章 — 卷积神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">第 13 章 — 迁移学习</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">第 14 章 — 循环神经网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">第 15 章 — 长短期记忆网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">第 16 章 — 向量嵌入</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">第 17 章 — 注意力入门</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">第 18 章 — Transformer 网络</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">第 19 章 — 调试训练</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">第 20 章 — 保存、推理与部署</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">第 21 章 — 综合小项目</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">第 22 章 — 伦理与局限</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>第 10 章 — 正则化与模型选择</h1>
+          </header>
+          <div class="doc-body"><h1 id="section">第 10 章 — 正则化与模型选择</h1>
+<blockquote class="blockquote">
+<p>配套代码：<code>code/ch10_regularization_selection/main.py</code><br />
+从仓库根目录运行：<code>python -m code.ch10_regularization_selection.main</code></p>
+</blockquote>
+<p>第 09 章表明，深层 MLP 可以画出弯曲边界。当模式是真实的，容量是有用的。当训练集又小又嘈杂时，容量是危险的：同一模型可以记住样本中的偶然。本章先研究这种失败，再研究修补。早停恢复验证损失最好的那一轮。权重衰减惩罚大权重。更小的结构降低容量。一次微型超参数搜索用验证分数在这些旋钮之间做选择。测试集只报告一次被冻结的选择。</p>
+<p>配套实验在一张微小的双月表上训练。两条交错的半圆、80 个训练点、加性噪声。宽 MLP 可以把训练准确率推到 1.0。验证损失告诉你，那种记忆何时走得太远。</p>
+<h2 id="section-1">学习目标</h2>
+<p>学完本章后，你应当能够：</p>
+<ul>
+<li>从训练曲线与验证曲线之间不断扩大的差距识别过拟合。</li>
+<li>把泛化差距解释为训练准确率减去验证准确率。</li>
+<li>用耐心与 <code>min_delta</code> 实现早停，并恢复最佳验证检查点。</li>
+<li>通过优化器加入权重衰减，并描述它对训练—验证差距的影响。</li>
+<li>在同一嘈杂划分上比较高容量 MLP 与微型 MLP。</li>
+<li>对学习率与权重衰减做网格搜索，并按验证损失选择。</li>
+<li>在搜索胜者被冻结之前，保持测试集关闭。</li>
+<li>阅读成对的训练/验证图与搜索热图。</li>
+</ul>
+<h2 id="section-2">如何运行实验</h2>
+<p>从仓库根目录，在安装 <code>requirements.txt</code> 之后：</p>
+<pre><code class="language-bash">python -m code.ch10_regularization_selection.main
+</code></pre>
+<p>脚本为运行设种子，训练若干宽模型与微型模型，搜索 3×3 网格，并把图写到 <code>code/ch10_regularization_selection/outputs/</code> 下。</p>
+<pre class="mermaid">flowchart LR
+  moons[微小双月训练集] --> over[宽 MLP，无正则化]
+  over --> stop[早停]
+  over --> decay[权重衰减]
+  moons --> tiny[微型 MLP 基线]
+  stop --> search[学习率对衰减网格]
+  decay --> search
+  tiny --> search
+  search --> test[留出测试一次]
+</pre>
+<h2 id="section-3">动机：完美的训练分数可能是警告</h2>
+<p>在又大又干净的表上，高训练准确率常常是好消息。在 80 个嘈杂点上，宽网络可以把训练标签存进权重。训练损失朝零下降。训练准确率达到 1.0。来自同一双月过程的新点，仍带着模型从未需要忽略的噪声。验证损失上升。</p>
+<pre><code class="language-text">健康拟合                         过拟合
+
+训练损失下降                     训练损失 -&gt; 0
+验证损失下降                     验证损失先降后升
+训练准确率接近验证准确率         训练准确率 1.0，验证准确率更低
+</code></pre>
+<pre class="mermaid">flowchart TD
+  cap[高容量] --> mem[记忆训练噪声]
+  small[小而嘈杂的训练集] --> mem
+  mem --> gap[训练—验证差距打开]
+  gap --> repair{修补}
+  repair --> es[早停]
+  repair --> wd[权重衰减]
+  repair --> tiny[更小的模型]
+</pre>
+<p>正则化是任何有意施加、偏好更简单拟合的压力。模型选择是用验证数据在这些压力之间做选择的协议。本章把这两个想法分开。你可以尝试若干正则化器。你不可以在测试集上尝试它们。</p>
+<h2 id="section-4">核心概念</h2>
+<h3 id="section-5">双月、三个划分、仅用训练缩放</h3>
+<p><code>make_two_moons</code> 画出两条带噪声的半圆。类别 0 跟随 <code>(cos theta, sin theta)</code>。类别 1 跟随 <code>(1 - cos theta, 0.45 - sin theta)</code>。标准差为 <code>0.22</code> 的高斯噪声抖动每一个点。实验从同一生成器抽取<strong>独立</strong>的训练、验证与测试集：</p>
+<pre><code class="language-text">n_train = 80
+n_val   = 120
+n_test  = 200
+</code></pre>
+<p>训练集故意很小。验证集更大，使选择信号不那么跳动。测试集更大，使最终报告稳定。</p>
+<p><code>standardize_fit</code> 只使用训练行。验证与测试接收相同的均值与标准差。<code>train_moons.png</code> 显示 80 个原始训练点。训练前先看那张散点。双月可见，噪声也可见。追逐每一次抖动的模型就是在过拟合。</p>
+<pre><code class="language-text">class 0: 上月牙
+class 1: 下月牙，平移
+noise:   每个点被推离理想曲线
+</code></pre>
+<pre class="mermaid">flowchart LR
+  gen[双月生成器] --> tr[80 训练]
+  gen --> va[120 验证]
+  gen --> te[200 测试]
+  tr --> stats[训练均值与标准差]
+  stats --> scale[缩放全部三套数据]
+</pre>
+<h3 id="section-6">两种结构</h3>
+<p><code>TinyMLP</code> 是一层宽度 8 的隐藏层：</p>
+<pre><code class="language-text">2 -&gt; 8 -&gt; ReLU -&gt; 2 logits
+</code></pre>
+<p><code>WideMLP</code> 是三层宽度 128 的隐藏层：</p>
+<pre><code class="language-text">2 -&gt; 128 -&gt; ReLU -&gt; 128 -&gt; ReLU -&gt; 128 -&gt; ReLU -&gt; 2 logits
+</code></pre>
+<p>宽模型的参数远多于训练点。那就是过拟合仪器。微型模型是容量基线：足以跟随双月，较难追逐每一个嘈杂点。</p>
+<pre class="mermaid">flowchart TD
+  x[2 个特征] --> tiny[TinyMLP 宽度 8]
+  x --> wide[WideMLP 宽度 128 x 3]
+  tiny --> logits[2 个 logits]
+  wide --> logits
+</pre>
+<p>两个模型都用 Adam 训练，学习率 <code>1e-2</code>（除非搜索单元格另有说明），批次大小 16，以及 <code>CrossEntropyLoss</code>。<code>fit_model</code> 每个 epoch 记录训练与验证的损失和准确率。可选早停监视验证损失。</p>
+<h3 id="section-7">从曲线阅读过拟合</h3>
+<p>一次设种子的未正则化宽运行打印：</p>
+<pre><code class="language-text">final train acc=1.000  val acc=0.942  test acc=0.960
+train loss 0.442 -&gt; 0.0000  val loss min=0.116 at epoch 13, final val loss=0.519
+generalization gap (train-val acc)=0.058
+</code></pre>
+<p>训练准确率达到 1.0。训练损失达到 <code>0.0000</code>。验证损失在第 13 轮见底，值为 <code>0.116</code>，结束时为 <code>0.519</code>。模型在验证最小值之后又训练了 220 轮。那些额外轮次改善了训练拟合，并伤害了验证损失。</p>
+<pre><code class="language-text">val loss
+| *
+|  *
+|    *                 *
+|      *             *
+|        **       **
+|          *******
++---------------------- epoch
+         epoch 13
+</code></pre>
+<pre class="mermaid">flowchart LR
+  e1[早期轮次] --> fit[学习双月]
+  fit --> best[验证损失最小值]
+  best --> mem[记忆噪声]
+  mem --> rise[验证损失上升]
+</pre>
+<p><code>overfit_loss.png</code> 与 <code>overfit_acc.png</code> 把训练曲线与验证曲线画在一起。把它们当作一对来读。准确率可以保持相当高，而损失揭示对错误的过度自信。实验的泛化差距使用准确率。检查点规则使用损失。两者都属于笔记本。</p>
+<p>未正则化测试准确率是 <code>0.960</code>。单看测试准确率可能藏住验证损失的故事。模型在变得过度自信之后，仍可能正确分类许多测试点。损失与校准先受损。第 11 章会加入更多指标。本章已经拒绝信任训练准确率。</p>
+<h3 id="section-8">早停</h3>
+<p>早停监视验证损失。若损失连续 <code>patience</code> 轮未能至少改进 <code>min_delta</code>，训练停止。实验使用 <code>patience=18</code> 与 <code>min_delta=1e-4</code>。循环之后，<code>fit_model</code> 重新加载最佳 state dict，因此返回的模型就是该检查点。</p>
+<pre><code class="language-text">improved = val_loss &lt; best_val - min_delta
+if improved: save state, stale = 0
+else:        stale += 1
+if stale &gt;= patience: stop
+reload best state
+</code></pre>
+<pre class="mermaid">flowchart TD
+  ep[一轮] --> va[验证损失]
+  va --> better{改进超过 min_delta?}
+  better -->|是| save[保存最佳状态，stale=0]
+  better -->|否| stale[stale += 1]
+  stale --> wait{stale >= patience?}
+  wait -->|否| ep
+  wait -->|是| restore[重新加载最佳状态]
+  save --> ep
+</pre>
+<p>一次设种子的早停运行打印：</p>
+<pre><code class="language-text">stopped at epoch 31  best epoch 13
+restored val loss=0.116  val acc=0.958  test acc=0.960
+unregularized final val loss was 0.519; early stopping keeps the epoch-13 checkpoint
+</code></pre>
+<p>最佳轮次与未正则化运行的验证最小值匹配，当两次运行共享种子与相同的前 13 轮时，这是预期结果。早停随后等待 18 个停滞轮次，并在第 31 轮停止。恢复后的验证损失回到 <code>0.116</code>。未正则化的最终验证损失停在 <code>0.519</code>。</p>
+<p>耐心是一段等待时间。太小，你会在暂时平台期停下。太大，你会在有用最小值之后浪费轮次。<code>min_delta</code> 忽略小于验证估计噪声的微小闪烁。</p>
+<p><code>copy.deepcopy(model.state_dict())</code> 存储不会随后续轮次更新活权重而改变的张量。浅拷贝会别名存储，并悄悄跟随活模型。</p>
+<h3 id="section-9">权重衰减</h3>
+<p>权重衰减加入把权重拉向零的惩罚。在 Adam 中，实验传入 <code>weight_decay=1e-2</code>。更小的权重通常意味着更光滑的函数。训练拟合变得稍差。验证拟合常常变得更稳定。</p>
+<p>一次设种子的衰减运行打印：</p>
+<pre><code class="language-text">weight_decay=1e-2  train acc=0.975  val acc=0.950  test acc=0.955
+generalization gap=0.025
+</code></pre>
+<p>训练准确率不再停在 1.0。泛化差距从 <code>0.058</code> 缩小到 <code>0.025</code>。测试准确率是 <code>0.955</code>，接近其他运行。即使最终测试准确率几乎没动，衰减也改变了拟合。读差距与损失曲线。</p>
+<pre><code class="language-text">no decay:   train acc 1.000, gap 0.058
+decay 1e-2: train acc 0.975, gap 0.025
+</code></pre>
+<pre class="mermaid">flowchart LR
+  loss[交叉熵] --> total[训练目标]
+  decay[权重衰减惩罚] --> total
+  total --> step[Adam 步进]
+</pre>
+<p>衰减是超参数。太少，宽模型仍会记忆。太多，模型会欠拟合双月。搜索网格为此包含 <code>0</code>、<code>1e-3</code> 与 <code>1e-2</code>。</p>
+<h3 id="section-10">容量作为正则化</h3>
+<p>一次设种子的微型 MLP 运行打印：</p>
+<pre><code class="language-text">tiny MLP  train acc=0.975  val acc=0.958  test acc=0.960
+</code></pre>
+<p>微型模型从未达到完美训练准确率。验证与测试准确率匹配更好的宽模型协议。在这张表上，降低容量已经足够。这不会永远成立。有些模式需要宽度。习惯是先训练小模型，并把额外容量当作必须在验证数据上证明自己价值的选择。</p>
+<pre class="mermaid">flowchart TD
+  tiny[微型 MLP] --> v1[验证分数]
+  wide[宽 MLP] --> v2[验证分数]
+  v1 --> pick{哪个验证分数胜出?}
+  v2 --> pick
+  pick --> test[在测试集上给该选择打分]
+</pre>
+<h3 id="section-11">超参数搜索</h3>
+<p>实验搜索学习率 <code>{3e-3, 1e-2, 3e-2}</code> 与权重衰减 <code>{0, 1e-3, 1e-2}</code>。九个单元格各自重新设种子，构建全新 <code>WideMLP</code>，最多训练 120 轮、耐心 16，然后记录验证准确率、验证损失与测试准确率。选择使用<strong>验证损失</strong>。测试准确率为教学而打印，胜者是验证损失最低的单元格。</p>
+<p>一次设种子的搜索打印：</p>
+<pre><code class="language-text">lr=0.003  wd=0      val_loss=0.097  val_acc=0.958  test_acc=0.965  stopped=37
+lr=0.003  wd=0.001  val_loss=0.102  val_acc=0.950  test_acc=0.960  stopped=37
+lr=0.003  wd=0.01   val_loss=0.109  val_acc=0.950  test_acc=0.950  stopped=110
+lr=0.01   wd=0      val_loss=0.116  val_acc=0.958  test_acc=0.960  stopped=29
+lr=0.01   wd=0.001  val_loss=0.101  val_acc=0.958  test_acc=0.960  stopped=30
+lr=0.01   wd=0.01   val_loss=0.107  val_acc=0.958  test_acc=0.960  stopped=120
+lr=0.03   wd=0      val_loss=0.120  val_acc=0.958  test_acc=0.950  stopped=33
+lr=0.03   wd=0.001  val_loss=0.086  val_acc=0.958  test_acc=0.955  stopped=25
+lr=0.03   wd=0.01   val_loss=0.106  val_acc=0.958  test_acc=0.965  stopped=112
+
+Selected by validation loss: lr=0.03  weight_decay=0.001  val_loss=0.086  val_acc=0.958  held-out test_acc=0.955
+</code></pre>
+<pre><code class="language-text">验证准确率热图，示意
+
+wd:     0      1e-3    1e-2
+3e-3   0.96    0.95    0.95
+1e-2   0.96    0.96    0.96
+3e-2   0.96    0.96    0.96
+</code></pre>
+<p>验证准确率在网格上几乎平坦。验证损失仍能区分单元格。胜者的测试准确率 <code>0.955</code>，并不是打印结果中最高的测试数字。这就是协议的要点。你用验证做选择。你报告测试。你不会回头去挑测试准确率最好的单元格。</p>
+<pre class="mermaid">flowchart TD
+  grid[九个候选] --> val[在验证集上给每个打分]
+  val --> win[保留最低验证损失]
+  win --> once[在测试集上评估那一个模型]
+</pre>
+<p><code>search_heatmap.png</code> 写出验证准确率。在笔记中叠上打印出的验证损失，因为实验按损失选择。</p>
+<p>每个单元格重新设种子很重要。若循环内没有 <code>set_seed(42)</code>，后面的单元格会继承不同的随机流，比较就会把结构运气与超参数效应混在一起。</p>
+<h3 id="section-12">实验汇总</h3>
+<pre><code class="language-text">overfit wide MLP test acc     : 0.960
+early-stopped wide MLP test   : 0.960
+weight-decay wide MLP test    : 0.955
+tiny MLP test                 : 0.960
+search winner test            : 0.955
+</code></pre>
+<p>在这次设种子的抽取上，测试准确率聚集在一起。训练曲线没有。即使测试准确率停在 0.96 附近，过拟合在验证损失中仍然可见。稍后更嘈杂的表也可能移动测试准确率。协议保持不变。</p>
+<h2 id="section-13">完整示例：走读实验</h2>
+<p>把 <code>code/ch10_regularization_selection/main.py</code> 打开在本节旁边。</p>
+<h3 id="section-14">步骤 1 — 三次独立抽取</h3>
+<p><code>main</code> 用一个 <code>Generator</code> 构建训练、验证与测试。缩放使用训练统计量。随后是三个 loader：训练打乱，验证与测试不打乱。</p>
+<h3 id="section-15">步骤 2 — 过拟合演示</h3>
+<p>一个全新宽模型训练 220 轮，没有衰减，也没有耐心。实验打印最终准确率、验证损失最小值、最终验证损失，以及泛化差距。写出两张成对图。</p>
+<h3 id="section-16">步骤 3 — 早停</h3>
+<p>同一宽结构重新设种子，并以耐心 18 训练。恢复之后，实验给验证与测试打分。把恢复后的验证损失与未正则化的最终验证损失比较。</p>
+<h3 id="section-17">步骤 4 — 权重衰减</h3>
+<p>一个全新宽模型以 <code>weight_decay=1e-2</code> 训练 220 轮。把训练准确率与差距同过拟合演示比较。</p>
+<h3 id="section-18">步骤 5 — 微型基线</h3>
+<p><code>TinyMLP</code> 训练 220 轮，没有衰减。这是容量对照。</p>
+<h3 id="section-19">步骤 6 — 网格搜索</h3>
+<p>九个单元格运行。热图使用验证准确率。打印出的胜者使用验证损失。胜者的测试准确率是留出报告。</p>
+<h3 id="section-20">步骤 7 — 图</h3>
+<table class="table">
+<thead>
+<tr>
+<th>文件</th>
+<th>它显示什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>train_moons.png</code></td>
+<td>80 个嘈杂训练点</td>
+</tr>
+<tr>
+<td><code>overfit_loss.png</code></td>
+<td>宽模型训练对验证损失</td>
+</tr>
+<tr>
+<td><code>overfit_acc.png</code></td>
+<td>宽模型训练对验证准确率</td>
+</tr>
+<tr>
+<td><code>early_stop_loss.png</code></td>
+<td>早停后的训练对验证损失</td>
+</tr>
+<tr>
+<td><code>early_stop_val_loss.png</code></td>
+<td>单独的早停验证损失</td>
+</tr>
+<tr>
+<td><code>weight_decay_loss.png</code></td>
+<td>衰减运行的训练对验证损失</td>
+</tr>
+<tr>
+<td><code>tiny_mlp_loss.png</code></td>
+<td>微型模型训练对验证损失</td>
+</tr>
+<tr>
+<td><code>search_heatmap.png</code></td>
+<td>网格上的验证准确率</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-21">形状日志</h3>
+<pre><code class="language-text">x_train_s     (80, 2)
+batch xb      (16, 2)
+logits        (16, 2)
+labels        (16,) int64
+</code></pre>
+<p><code>fit_model</code> 返回历史，外加 <code>best_epoch</code> 与 <code>stopped_epoch</code>。恢复之后，评估使用最佳权重。</p>
+<h2 id="section-22">一套可以复用的选择协议</h2>
+<pre><code class="language-text">1. 划分 train / val / test。在 train 上拟合缩放器。
+2. 训练一个小基线。
+3. 带着验证曲线训练候选模型。
+4. 若验证损失上升，加入早停、衰减，或更少容量。
+5. 只用验证分数搜索一个小网格。
+6. 冻结胜者。
+7. 测试只评估一次。
+8. 把验证规则与测试分数一起报告。
+</code></pre>
+<pre class="mermaid">flowchart TD
+  split[诚实划分] --> base[小基线]
+  base --> cand[候选模型]
+  cand --> curve[观察验证曲线]
+  curve --> grid[小型搜索]
+  grid --> freeze[冻结胜者]
+  freeze --> test[测试一次]
+</pre>
+<p>尝试二十个想法并引用最佳测试分数，是另一套协议。那套协议把测试集泄漏进模型选择。本实验为每个搜索单元格打印测试分数，好让你看见诱惑。被选中的那一行仍然遵循验证损失。</p>
+<h2 id="section-23">为什么验证损失先于测试准确率移动</h2>
+<p>过拟合运行以测试准确率 <code>0.960</code> 结束，尽管验证损失已经从 <code>0.116</code> 攀升到 <code>0.519</code>。这种配对很常见。准确率只关心 argmax。损失关心分配给真实类别的概率。在验证最小值之后，宽模型可以在许多点上保持相同标签，却仍然变得过度自信。稍后一次略有不同的测试抽取，或使用概率的部署阈值，会感受到这次变化，即使这次特定的测试准确率保持很高。</p>
+<pre><code class="language-text">epoch 13:   val loss 0.116, 标签大多正确，置信度适中
+epoch 220:  val loss 0.519, 标签仍然常常正确，置信度脆弱
+</code></pre>
+<pre class="mermaid">flowchart LR
+  mem[记忆训练噪声] --> conf[更尖锐的训练概率]
+  conf --> loss[验证损失上升]
+  loss --> acc[验证准确率可能滞后]
+</pre>
+<p>两条曲线都要引用。本实验的早停监视损失，因为损失是更敏感的仪器。</p>
+<h2 id="section-24">耐心在等待什么</h2>
+<p>120 个双月点上的验证损失是嘈杂的。即使模型仍在改进，单独一轮也可能上跳。耐心统计连续未能以 <code>min_delta</code> 击败最佳损失的次数。实验的耐心 18 意味着运行必须看见 18 个停滞轮次才会停止。在设种子的早停运行中，最佳轮次是 13，停止轮次是 31。那道差距是最后一次改进之后的 <code>18</code> 个停滞轮次，与耐心设置匹配。</p>
+<pre><code class="language-text">epoch 13: 改进，stale=0
+epoch 14..31: 无改进，stale 增长到 18
+停止，恢复 epoch 13
+</code></pre>
+<p>若你把耐心设为 2，一次短暂平台可能停下仍有用的运行。若你把耐心设为 80，你会在最小值之后花费许多轮次。先画一次验证曲线，再根据典型平台的长度选择耐心。</p>
+<h2 id="section-25">容量、衰减与停止作为三种压力</h2>
+<p>本实验中的三种修补，以不同方式推向更简单的拟合：</p>
+<table class="table">
+<thead>
+<tr>
+<th>压力</th>
+<th>它限制什么</th>
+<th>实验仪器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早停</td>
+<td>宽模型训练多久</td>
+<td>耐心 18，恢复最佳</td>
+</tr>
+<tr>
+<td>权重衰减</td>
+<td>权重能长多大</td>
+<td><code>weight_decay=1e-2</code></td>
+</tr>
+<tr>
+<td>微型结构</td>
+<td>模型能表示多少函数</td>
+<td>宽度 8，一层隐藏层</td>
+</tr>
+</tbody>
+</table>
+<p>它们可以组合。搜索网格已经组合了学习率、衰减与早停。生产协议常常保持早停开启，然后搜索衰减与学习率。本实验先把这些压力分开，使每条曲线可读，再在网格中把它们组合起来。</p>
+<pre class="mermaid">flowchart TD
+  wide[宽 MLP] --> stop[在验证最小值处停止]
+  wide --> decay[惩罚大权重]
+  tiny[微型 MLP] --> simple[更少参数]
+  stop --> val[验证比较]
+  decay --> val
+  simple --> val
+</pre>
+<h2 id="section-26">常见错误</h2>
+<p><strong>按训练准确率选择。</strong><br />
+过拟合的宽模型达到 1.0，并且是实验中最差的验证损失故事。</p>
+<p><strong>按测试准确率选择。</strong><br />
+搜索打印结果包含测试分数。用它们挑选胜者会泄漏测试集。</p>
+<p><strong>早停却不恢复最佳状态。</strong><br />
+耐心之后的最后一轮晚于最佳一轮。重新加载检查点。</p>
+<p><strong>在嘈杂验证曲线上使用耐心 1。</strong><br />
+一次不走运的轮次就会停下仍在改进的运行。实验等待 18 轮。</p>
+<p><strong>权重衰减大到双月消失。</strong><br />
+欠拟合表现为训练与验证准确率一起变差。</p>
+<p><strong>“只是看看”地在测试集上搜索。</strong><br />
+看了之后再改网格，仍然是选择。</p>
+<p><strong>忘记给每个搜索单元格重新设种子。</strong><br />
+初始化运气于是伪装成超参数效应。</p>
+<p><strong>把验证行也纳入标准化。</strong><br />
+第 04 章的泄漏规则仍然适用。</p>
+<p><strong>把 220 轮未正则化运行与 120 轮搜索单元格当作预算匹配来比较。</strong><br />
+对照各自的预算阅读每一块。搜索使用早停与 120 轮。</p>
+<p><strong>信任平坦的准确率热图并跳过损失。</strong><br />
+实验的验证准确率聚集在一起。验证损失仍选出了胜者。</p>
+<p><strong>在 train 模式下评估 Dropout 或 BatchNorm。</strong><br />
+本实验的 MLP 两者都没有。第 09 章的习惯仍属于 <code>evaluate</code>。</p>
+<p>一份简短审计：</p>
+<pre><code class="language-text">1. 训练集小到足以出现过拟合
+2. 验证曲线与训练曲线一起绘制
+3. 早停恢复最佳状态
+4. 搜索在验证集上选择
+5. 冻结之后给测试打分
+6. 每个候选重置种子
+7. 缩放器在 train 上拟合
+</code></pre>
+<h2 id="section-27">练习</h2>
+<ol>
+<li><p><strong>差距算术。</strong> 从过拟合打印结果确认 <code>1.000 - 0.942 = 0.058</code>。从衰减运行打印的准确率计算其差距。</p>
+</li>
+<li><p><strong>耐心扫描。</strong> 分别用耐心 4 与耐心 40 运行早停。记录 <code>stopped_epoch</code>、<code>best_epoch</code> 与恢复后的验证损失。</p>
+</li>
+<li><p><strong>min_delta。</strong> 设置 <code>min_delta=0.01</code>，并描述最佳轮次如何变化。</p>
+</li>
+<li><p><strong>衰减扫描。</strong> 分别用衰减 <code>0</code>、<code>1e-4</code>、<code>1e-2</code> 与 <code>1e-1</code> 训练宽模型。记录训练准确率、验证准确率与差距。</p>
+</li>
+<li><p><strong>更多训练噪声。</strong> 把 <code>noise_std</code> 提高到 <code>0.35</code>。微型 MLP 是否仍匹配宽模型早停后的测试准确率？</p>
+</li>
+<li><p><strong>更大的训练集。</strong> 设置 <code>n_train=400</code>。未正则化宽模型是否仍把训练损失推到 <code>0.0000</code>？</p>
+</li>
+<li><p><strong>按验证准确率选择。</strong> 使用打印出的网格，若你按验证准确率选择、并列时按验证损失打破，哪个单元格会胜出？它是否匹配实验的胜者？</p>
+</li>
+<li><p><strong>测试集诱惑。</strong> 哪个搜索单元格的打印测试准确率最高？为什么那个单元格是错误的自动选择？</p>
+</li>
+<li><p><strong>微型对宽型图。</strong> 在笔记中叠上 <code>tiny_mlp_loss.png</code> 与 <code>overfit_loss.png</code>。验证曲线在哪里分开？</p>
+</li>
+<li><p><strong>不恢复的错误。</strong> 注释掉 <code>model.load_state_dict(best_state)</code> 并重新运行早停。恢复后的验证损失发生了什么？</p>
+</li>
+<li><p><strong>只搜学习率。</strong> 在衰减固定为 <code>0</code> 时搜索三个学习率。记录验证损失胜者。</p>
+</li>
+<li><p><strong>协议备忘。</strong> 把八行选择协议写进笔记，并对照 <code>main.py</code> 勾选每一行。</p>
+</li>
+</ol>
+<h2 id="section-28">小结</h2>
+<p>当高容量模型记住又小又嘈杂的训练集时，过拟合出现。训练损失朝零下降。验证损失到达最小值，然后上升。实验的未正则化宽 MLP 达到训练准确率 <code>1.000</code>，并在第 13 轮最小值 <code>0.116</code> 之后，以验证损失 <code>0.519</code> 结束。</p>
+<p>早停恢复了第 13 轮检查点，并找回验证损失 <code>0.116</code>。权重衰减把训练准确率保持在 <code>0.975</code>，并缩小了泛化差距。微型 MLP 以更少容量匹配了很强的测试准确率。3×3 搜索按验证损失选出 <code>lr=0.03</code> 与 <code>weight_decay=0.001</code>，然后报告测试准确率 <code>0.955</code>。印在网格旁边的测试分数是教学输出。它们不是选择规则。</p>
+<p>第 11 章保留已训练的分类器与回归器，并询问如何测量它们：混淆矩阵、精确率、召回率、F1、学习曲线与切片误差。</p>
+<h2 id="section-29">第 11 章预告：指标与误差分析</h2>
+<p>第 11 章训练一个三类 MLP 与一个回归器，然后拒绝停在一个准确率或一个 MSE 上。你将构建混淆矩阵，计算各类别精确率、召回率与 F1，在训练集增长时绘制学习曲线，并按半径或 <code>|x0|</code> 切分误差。单个标题数字可以藏住一个弱类别或一个嘈杂区域。</p>
+<pre class="mermaid">flowchart LR
+  model[已训练模型] --> cm[混淆矩阵]
+  model --> curve[学习曲线]
+  model --> slice[切片误差]
+  cm --> report[各类别报告]
+  curve --> report
+  slice --> report
+</pre>
+<p>保持本章的验证协议。第 11 章的指标，是选择完成之后你用来检查被冻结模型的方式。</p>
+<h2 id="section-30">附录 — 正则化操练</h2>
+<p>在只改一个旋钮之后，用同一种子把第 10 章实验再跑两次：</p>
+<ol>
+<li>关闭早停，训练到最大 epoch 数。</li>
+<li>用实验默认耐心开启早停。</li>
+</ol>
+<p>写下两次运行在所选检查点上的验证损失。要点不是追逐排行榜数字；而是感受“更多训练”如何悄悄毁掉一个好的验证最小值。</p>
+<pre><code class="language-text">run | early_stopping | best_val_epoch | best_val_loss | final_train_loss
+----|----------------|----------------|---------------|-----------------
+A   | off            |                |               |
+B   | on             |                |               |
+</code></pre>
+<h3 id="section-31">权重衰减直觉草图</h3>
+<pre><code class="language-text">loss_total = loss_data + lambda * ||w||^2
+</code></pre>
+<p>更大的 <code>lambda</code> 把参数拉向零。太小，网络记住噪声。太大，模型连简单结构也会欠拟合。当你不确定时，在对数网格上扫描 <code>lambda</code>。</p>
+<h3 id="section-32">模型选择卫生</h3>
+<ul>
+<li>只在验证集上选择超参数。</li>
+<li>最后只触碰测试集一次。</li>
+<li>优先选择在小幅度内匹配验证质量的最简单模型。</li>
+</ul>
+<h3 id="section-33">收束清单</h3>
+<ol>
+<li>我能勾画一对过拟合学习曲线。</li>
+<li>我能解释为什么早停需要验证划分。</li>
+<li>我运行了 <code>python -m code.ch10_regularization_selection.main</code>。</li>
+<li>我能说出在测试集上调参的一项风险。</li>
+</ol>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#10">第 10 章 — 正则化与模型选择</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">学习目标</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">如何运行实验</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">动机：完美的训练分数可能是警告</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">核心概念</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">双月、三个划分、仅用训练缩放</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">两种结构</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">从曲线阅读过拟合</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">早停</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">权重衰减</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">容量作为正则化</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">超参数搜索</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">实验汇总</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">完整示例：走读实验</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#1">步骤 1 — 三次独立抽取</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#2">步骤 2 — 过拟合演示</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#3">步骤 3 — 早停</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#4">步骤 4 — 权重衰减</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#5">步骤 5 — 微型基线</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#6">步骤 6 — 网格搜索</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#7">步骤 7 — 图</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">形状日志</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">一套可以复用的选择协议</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">为什么验证损失先于测试准确率移动</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">耐心在等待什么</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">容量、衰减与停止作为三种压力</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">常见错误</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">练习</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">小结</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#11">第 11 章预告：指标与误差分析</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#">附录 — 正则化操练</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">权重衰减直觉草图</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">模型选择卫生</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#">收束清单</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

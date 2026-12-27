@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyTorch Study — 双语教程电子书介绍</title>
+  <meta name="description" content="面向机器学习与深度学习初学者的双语 PyTorch 教程仓库与配套电子书介绍页。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #6366f1;
+      --accent-soft: #eef2ff;
+      --accent-hover: #4f46e5;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.04);
+      --font-sans: "Inter", system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 56px;
+      padding: 0 1.25rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; color: var(--text); }
+    .brand:hover { color: var(--accent); text-decoration: none; }
+    .lang-switch { display: flex; gap: 0.75rem; font-size: 0.95rem; }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      line-height: 1.25;
+      margin: 0 0 0.75rem;
+    }
+    .lede {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin: 0 0 2rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.35rem;
+    }
+    .card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+    .card p {
+      margin: 0 0 1rem;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn:hover {
+      background: var(--accent-hover);
+      color: #fff;
+      text-decoration: none;
+    }
+    .btn.secondary {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+    .btn.secondary:hover {
+      background: #e0e7ff;
+      color: var(--accent-hover);
+    }
+    h2 { margin-top: 2rem; font-size: 1.35rem; }
+    ul, ol { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: #eef2ff;
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index-chi.html">PyTorch Study</a>
+    <nav class="lang-switch" aria-label="语言">
+      <a href="index.html">English</a>
+      <a href="index-chi.html" aria-current="page">简体中文</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1>PyTorch Study 介绍</h1>
+    <p class="lede">
+      这是一套面向机器学习与深度学习初学者的<strong>双语</strong>（英文 + 简体中文）PyTorch 教程仓库与配套电子书。
+      内容从数学直觉与 NumPy 出发，经张量、训练流水线，一路讲到 CNN、RNN、LSTM、向量嵌入、注意力机制与 Transformer；
+      每一章都配有可运行的 Python 实验代码。
+    </p>
+
+    <div class="cards">
+      <section class="card">
+        <h2>简体中文电子书</h2>
+        <p>含侧边栏、搜索、目录与图示的完整 HTML 站点，共 22 个教学章节。</p>
+        <a class="btn" href="sites/site-chi/index.html">打开中文站点</a>
+      </section>
+      <section class="card">
+        <h2>English ebook</h2>
+        <p>Full HTML site with sidebar, search, diagrams, and 22 teaching chapters.</p>
+        <a class="btn secondary" href="sites/site-en/index.html">Open English site</a>
+      </section>
+    </div>
+
+    <h2>项目简介</h2>
+    <ul>
+      <li><strong>读者对象：</strong>具备基础 Python 能力、希望系统学习 PyTorch 与深度学习网络构建的开发者。</li>
+      <li><strong>内容形式：</strong>长文 Markdown 章节（中英双语）+ <code>code/</code> 目录下一一对应的实验脚本。</li>
+      <li><strong>站点形式：</strong>使用 <strong>MDWeb</strong> 生成静态 HTML（与其他学习笔记电子书同一套默认主题：侧边栏、搜索、目录、Mermaid）。</li>
+      <li><strong>原创说明：</strong>教学文稿与实验源代码均为本仓库原创撰写。</li>
+    </ul>
+
+    <h2>电子书内容概览</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>章节</th>
+          <th>主题</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01–03</td>
+          <td>数学热身、NumPy、PyTorch 张量与自动求导</td>
+        </tr>
+        <tr>
+          <td>04–06</td>
+          <td>数据准备、训练/验证/测试流水线、损失与优化器</td>
+        </tr>
+        <tr>
+          <td>07–11</td>
+          <td>回归网络、深度 MLP、正则化、指标与误差分析</td>
+        </tr>
+        <tr>
+          <td>12–18</td>
+          <td>CNN、迁移学习、RNN、LSTM、嵌入、注意力、Transformer</td>
+        </tr>
+        <tr>
+          <td>19–22</td>
+          <td>训练调试、保存与推理、综合项目、伦理与局限</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>建议学习方式</h2>
+    <ol>
+      <li>打开中文或英文 HTML 站点，阅读一章概念讲解。</li>
+      <li>在仓库根目录运行对应实验，例如 <code>python -m code.ch01_math_warmup.main</code>。</li>
+      <li>每次只改一个超参数并重新运行，再完成章末练习。</li>
+    </ol>
+
+    <h2>仓库结构</h2>
+    <ul>
+      <li><code>book/en/</code>、<code>book/zh/</code> — 电子书 Markdown 源文</li>
+      <li><code>code/chXX_*/</code> — 各章可运行实验</li>
+      <li><code>sites/site-en/</code>、<code>sites/site-chi/</code> — 生成的 HTML 电子书</li>
+      <li><code>build-sites.sh</code> — 使用 MDWeb 重新构建两个站点</li>
+    </ul>
+
+    <p class="footer">
+      Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong>
+      · <a href="index.html">English introduction</a>
+    </p>
+  </main>
+</body>
+</html>

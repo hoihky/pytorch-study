@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 08 — Multiple Regression Networks · PyTorch Study</title>
+  <meta name="description" content="Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">PyTorch Study</a>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Preface and Study Guide</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="01-math-warmup.html" class="nav-link">Chapter 01 — Math Warm-up for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="02-numpy-basics.html" class="nav-link">Chapter 02 — NumPy Basics for Machine Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="03-pytorch-tensors.html" class="nav-link">Chapter 03 — PyTorch Tensors</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="04-data-preparation.html" class="nav-link">Chapter 04 — Data Preparation and Feature Engineering</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="05-ml-pipeline.html" class="nav-link">Chapter 05 — Machine Learning Training and Test Pipeline</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="06-loss-and-optimizers.html" class="nav-link">Chapter 06 — Loss Functions and Optimizers</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="07-regression-networks.html" class="nav-link">Chapter 07 — Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="08-multiple-regression.html" class="nav-link">Chapter 08 — Multiple Regression Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="09-deep-mlp.html" class="nav-link">Chapter 09 — Basic Deep Learning with MLPs</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="10-regularization-selection.html" class="nav-link">Chapter 10 — Regularization and Model Selection</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="11-metrics-error-analysis.html" class="nav-link">Chapter 11 — Evaluation Metrics and Error Analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="12-cnn.html" class="nav-link">Chapter 12 — Convolutional Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="13-transfer-learning.html" class="nav-link">Chapter 13 — Transfer Learning</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="14-rnn.html" class="nav-link">Chapter 14 — Recurrent Neural Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="15-lstm.html" class="nav-link">Chapter 15 — Long Short-Term Memory Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="16-embeddings.html" class="nav-link">Chapter 16 — Vector Embeddings</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="17-attention-primer.html" class="nav-link">Chapter 17 — Attention Primer</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="18-transformer.html" class="nav-link">Chapter 18 — Transformer Networks</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="19-debugging-training.html" class="nav-link">Chapter 19 — Debugging Training</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="20-save-infer-deploy.html" class="nav-link">Chapter 20 — Save, Infer, Deploy</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="21-capstone.html" class="nav-link">Chapter 21 — Capstone Mini Project</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="22-ethics-limitations.html" class="nav-link">Chapter 22 — Ethics and Limitations</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>Chapter 08 — Multiple Regression Networks</h1>
+          </header>
+          <div class="doc-body"><h1 id="chapter-08-multiple-regression-networks">Chapter 08 — Multiple Regression Networks</h1>
+<blockquote class="blockquote">
+<p>Companion code: <code>code/ch08_multiple_regression/main.py</code><br />
+Run from the repository root: <code>python -m code.ch08_multiple_regression.main</code></p>
+</blockquote>
+<p>Chapter 07 mapped a feature row to one continuous number. Many tables ask for several numbers at once. A ferry crossing has a duration, a fuel bill, and a deck temperature. Those targets share causes: passenger load, wind, tide, and hour of day. This chapter keeps tabular regression and widens the output. The architecture question becomes whether the targets should share a hidden trunk or grow from separate models.</p>
+<p>The companion lab builds a synthetic harbor-ferry log. Four inputs produce three continuous outputs. Three small networks compete. Per-target MAE in original units decides which design earned its parameters.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter you should be able to:</p>
+<ul>
+<li>Represent a multi-output table as features <code>(N, F)</code> and targets <code>(N, K)</code>.</li>
+<li>Explain why related targets may share a representation, and when they should not.</li>
+<li>Build an independent linear bank, a shared trunk with one multi-output head, and a shared trunk with separate heads.</li>
+<li>Count parameters for each design and match batch shapes through the forward pass.</li>
+<li>Standardize every input column and every target column with training statistics.</li>
+<li>Train with MSE on the scaled target matrix and report per-target MAE and RMSE after inverse transform.</li>
+<li>Read a grouped bar chart of per-target errors and a three-panel predicted-versus-true figure.</li>
+<li>Choose a multi-output design from validation error.</li>
+</ul>
+<h2 id="how-to-run-the-lab">How to Run the Lab</h2>
+<p>From the repository root, after installing <code>requirements.txt</code>:</p>
+<pre><code class="language-bash">python -m code.ch08_multiple_regression.main
+</code></pre>
+<p>The script seeds with <code>7</code>, trains three architectures, prints per-target metrics, and writes figures under <code>code/ch08_multiple_regression/outputs/</code>.</p>
+<pre class="mermaid">flowchart LR
+  ferry[Ferry logs] --> split[Train / val split]
+  split --> scale[Scale X and Y on train]
+  scale --> ind[Independent linear bank]
+  scale --> shared[Shared multi-output head]
+  scale --> heads[Shared trunk, separate heads]
+  ind --> mae[Per-target MAE in original units]
+  shared --> mae
+  heads --> mae
+</pre>
+<h2 id="motivation-one-row-several-answers">Motivation: One Row, Several Answers</h2>
+<p>A single-output model answers one question. Operations often need a bundle:</p>
+<ul>
+<li>How many minutes will this crossing take?</li>
+<li>How many liters of fuel will it burn?</li>
+<li>How many degrees will the deck warm?</li>
+</ul>
+<p>Training three unrelated notebooks can work. It also triples the data plumbing and throws away the fact that wind and congestion push duration and fuel in related directions. A multi-output network sees one input row and emits a vector.</p>
+<pre><code class="language-text">passengers  wind_knots  tide_m  hour  |  crossing_min  fuel_liters  deck_rise_c
+120         14.0     0.4  8.5   |         27.1         19.4          1.2
+ 45          3.0    -0.6 13.0   |         20.4         12.1          1.5
+160         22.0     1.1 17.5   |         31.8         24.6          1.8
+</code></pre>
+<pre class="mermaid">flowchart TD
+  x[Four ferry inputs] --> model[Multi-output network]
+  model --> t1[crossing minutes]
+  model --> t2[fuel liters]
+  model --> t3[deck rise C]
+</pre>
+<p>The teaching point is the design choice. Independent models cannot share. A shared trunk can reuse hidden features. Separate heads after that trunk can still specialize. The lab trains all three and lets validation MAE speak.</p>
+<h2 id="core-concepts">Core Concepts</h2>
+<h3 id="multi-input-multi-output-shapes">Multi-input, multi-output shapes</h3>
+<p>The lab draws 420 ferry rows. After a 75 / 25 split:</p>
+<pre><code class="language-text">train X=(315, 4) Y=(315, 3)
+val   X=(105, 4) Y=(105, 3)
+</code></pre>
+<p><code>F = 4</code> inputs: passengers, wind in knots, tide in meters, hour of day.<br />
+<code>K = 3</code> targets: crossing minutes, fuel liters, deck temperature rise.</p>
+<p>A batch of size 32 therefore carries:</p>
+<pre><code class="language-text">xb  (32, 4)
+yb  (32, 3)
+pred (32, 3)
+</code></pre>
+<p><code>nn.MSELoss()</code> averages squared error over every entry of the <code>(32, 3)</code> residual. Each target column contributes to the same scalar. That is convenient and slightly dangerous: a target with a huge raw scale would dominate the mean. The lab standardizes each target column so the three outputs enter the loss on comparable footing.</p>
+<pre class="mermaid">flowchart LR
+  X["X (N, 4)"] --> net[Network]
+  net --> Yhat["Y_hat (N, 3)"]
+  Y["Y (N, 3)"] --> loss[MSE over all entries]
+  Yhat --> loss
+</pre>
+<p>Printed training means on a seeded run:</p>
+<pre><code class="language-text">input means:  passengers 99.621, wind_knots 13.505, tide_m 0.14, hour 13.319
+target means: crossing_min 28.916, fuel_liters 20.126, deck_rise_c 1.318
+</code></pre>
+<p>Deck rise lives near 1.3. Crossing time lives near 29. Without target scaling, MSE would listen mostly to minutes and liters.</p>
+<h3 id="why-targets-can-share-a-trunk">Why targets can share a trunk</h3>
+<p>Look at the generator, which you may read after training. Crossing time grows with passengers, wind, absolute tide, and a congestion bump around morning and evening rush. Fuel grows with passengers, wind, positive tide, congestion, and a wind-passenger interaction. Deck rise grows with passengers and afternoon hour, and falls with wind.</p>
+<pre><code class="language-text">shared causes
+passengers --&gt; duration, fuel, deck
+wind       --&gt; duration, fuel, deck (deck cools)
+congestion --&gt; duration, fuel
+tide       --&gt; duration, fuel, deck
+</code></pre>
+<p>A hidden unit that learns “this is a windy rush-hour crossing” is useful to more than one output. Sharing that unit is the argument for a trunk. The argument against sharing is interference: a representation that helps fuel might hurt deck temperature if the trunk is too narrow or the targets conflict. Separate heads after a shared trunk are a compromise. Fully independent models are the other extreme.</p>
+<pre class="mermaid">flowchart TD
+  q{Do targets share causes?}
+  q -->|yes| share[Try a shared trunk]
+  q -->|no, or they conflict| sep[Keep separate models]
+  share --> heads{Need target-specific readout?}
+  heads -->|mild| one[One multi-output linear head]
+  heads -->|yes| many[One small head per target]
+</pre>
+<h3 id="design-1-independent-linear-bank">Design 1: independent linear bank</h3>
+<p><code>IndependentLinearBank</code> builds one <code>nn.Linear(4, 1)</code> per target and concatenates the three columns:</p>
+<pre><code class="language-python">pieces = [head(x) for head in self.heads]
+return torch.cat(pieces, dim=1)
+</code></pre>
+<pre><code class="language-text">x (B, 4)
+-&gt; head_0 -&gt; (B, 1)
+-&gt; head_1 -&gt; (B, 1)
+-&gt; head_2 -&gt; (B, 1)
+-&gt; concat -&gt; (B, 3)
+</code></pre>
+<pre class="mermaid">flowchart LR
+  x[4 inputs] --> h0[Linear head 0]
+  x --> h1[Linear head 1]
+  x --> h2[Linear head 2]
+  h0 --> cat[Concatenate]
+  h1 --> cat
+  h2 --> cat
+  cat --> y[3 outputs]
+</pre>
+<p>No parameter is shared. Each target gets its own slopes and bias. Parameter count:</p>
+<pre><code class="language-text">3 * (4*1 + 1) = 15
+</code></pre>
+<p>The lab prints <code>params=15</code>. This bank is three copies of the Chapter 07 linear regressor, trained together because the loader yields all three targets at once. Because each head is linear, the bank still cannot represent the congestion bumps or the wind-passenger interaction except as average slopes.</p>
+<h3 id="design-2-shared-trunk-and-one-multi-output-head">Design 2: shared trunk and one multi-output head</h3>
+<p><code>SharedMultiOutput</code> builds a two-layer ReLU trunk of width 24, then one <code>nn.Linear(24, 3)</code>:</p>
+<pre><code class="language-text">x (B, 4)
+-&gt; Linear 4 -&gt; 24, ReLU
+-&gt; Linear 24 -&gt; 24, ReLU
+-&gt; Linear 24 -&gt; 3
+-&gt; (B, 3)
+</code></pre>
+<pre class="mermaid">flowchart LR
+  x[4 inputs] --> t1[Linear 24 + ReLU]
+  t1 --> t2[Linear 24 + ReLU]
+  t2 --> head[Linear 3]
+  head --> y[3 outputs]
+</pre>
+<p>The last layer’s weight matrix has shape <code>(3, 24)</code> in mathematical layout, stored by PyTorch as <code>(3, 24)</code> for <code>nn.Linear(24, 3)</code>. Each output is a different linear readout of the <strong>same</strong> 24 hidden features.</p>
+<p>Parameter count, width 24:</p>
+<pre><code class="language-text">Linear 4 -&gt; 24:   4*24 + 24 = 120
+Linear 24 -&gt; 24: 24*24 + 24 = 600
+Linear 24 -&gt; 3:  24*3  +  3 =  75
+total                         795
+</code></pre>
+<p>The lab prints <code>params=795</code>. Most of those parameters live in the trunk. The three outputs share that investment.</p>
+<h3 id="design-3-shared-trunk-and-separate-heads">Design 3: shared trunk and separate heads</h3>
+<p><code>SharedTrunkSeparateHeads</code> keeps the same trunk and replaces the single 3-wide head with three <code>nn.Linear(24, 1)</code> heads:</p>
+<pre><code class="language-python">hidden = self.trunk(x)
+pieces = [head(hidden) for head in self.heads]
+return torch.cat(pieces, dim=1)
+</code></pre>
+<pre class="mermaid">flowchart LR
+  x[4 inputs] --> trunk[Shared ReLU trunk]
+  trunk --> h0[Head crossing]
+  trunk --> h1[Head fuel]
+  trunk --> h2[Head deck]
+  h0 --> cat[Concatenate]
+  h1 --> cat
+  h2 --> cat
+</pre>
+<p>Parameter count:</p>
+<pre><code class="language-text">trunk: 120 + 600 = 720
+three heads: 3 * (24*1 + 1) = 75
+total: 795
+</code></pre>
+<p>The lab prints <code>params=795</code> again. Designs 2 and 3 have the <strong>same</strong> parameter count. Design 2 packs the readout into one matrix multiply. Design 3 uses three smaller modules. With a linear readout and no extra hidden layer in the heads, the two designs span the same family of functions: each output is still a linear map of the shared hidden vector. Training dynamics can still differ, because initialization and gradient paths through <code>ModuleList</code> are not identical to one fused layer. The lab’s job is to measure that difference on this table.</p>
+<p>If the heads themselves contained nonlinear layers, the families would diverge. This chapter keeps the heads linear so the comparison stays clean.</p>
+<h3 id="scaling-inputs-and-targets">Scaling inputs and targets</h3>
+<p><code>FeatureScaler</code> is the Chapter 07 scaler, reused for both <code>X</code> and <code>Y</code>. Fit on training rows. Transform train and validation. After prediction, <code>y_scaler.inverse_transform</code> restores minutes, liters, and degrees.</p>
+<pre><code class="language-text">Y_scaled = (Y - mean_train) / std_train     per column
+Y_raw    = Y_scaled * std_train + mean_train
+</code></pre>
+<pre class="mermaid">flowchart TD
+  tr[Train rows] --> xs[Fit X scaler]
+  tr --> ys[Fit Y scaler]
+  xs --> xtr[Scale train and val X]
+  ys --> ytr[Scale train and val Y]
+  ytr --> train[Train on scaled Y]
+  train --> pred[Predict scaled Y]
+  pred --> inv[Inverse Y scaler]
+  inv --> report[MAE and RMSE per target]
+</pre>
+<p><code>nn.MSELoss</code> on scaled targets treats a one-standard-deviation miss on deck rise as comparable to a one-standard-deviation miss on crossing time. After inverse transform, MAE returns to original units, so a 0.14 liter error and a 0.83 minute error can be read as physical quantities. Do not average those original-unit MAEs without noticing that the units differ. The lab still prints <code>mean MAE</code> as a rough summary, and the per-target lines are the honest report.</p>
+<h3 id="training-and-per-target-metrics">Training and per-target metrics</h3>
+<p><code>train_multioutput</code> uses Adam at learning rate <code>0.015</code> for 90 epochs, batch size 32, MSE on scaled targets. It logs epoch 1, every 30th epoch, and the last epoch. Validation loss is computed on scaled targets. Human metrics are computed after inverse transform:</p>
+<pre><code class="language-python">mae  = mean(|pred_raw - y_raw|, axis=0)     # shape (3,)
+rmse = sqrt(mean((pred_raw - y_raw)^2, axis=0))
+</code></pre>
+<p>Reducing along axis 0 keeps one number per target. Reducing along axis 1 would mix minutes with liters.</p>
+<pre><code class="language-text">axis=0: one MAE per target     correct
+axis=1: one MAE per ferry row  different question
+</code></pre>
+<h3 id="reading-the-labs-seeded-comparison">Reading the lab’s seeded comparison</h3>
+<p>A seeded CPU run printed:</p>
+<pre><code class="language-text">Independent linear bank  params=15
+  crossing_min    MAE=0.9468  RMSE=1.1894
+  fuel_liters     MAE=0.4468  RMSE=0.5607
+  deck_rise_c     MAE=0.1402  RMSE=0.1786
+  mean MAE=0.5113
+
+Shared trunk + one multi-output head  params=795
+  crossing_min    MAE=0.8319  RMSE=1.0292
+  fuel_liters     MAE=0.4724  RMSE=0.6311
+  deck_rise_c     MAE=0.1339  RMSE=0.1703
+  mean MAE=0.4794
+
+Shared trunk + separate heads  params=795
+  crossing_min    MAE=0.7307  RMSE=0.9574
+  fuel_liters     MAE=0.5138  RMSE=0.6441
+  deck_rise_c     MAE=0.1285  RMSE=0.1604
+  mean MAE=0.4577
+</code></pre>
+<pre><code class="language-text">mean validation MAE
+independent linear : 0.5113
+shared multi-output: 0.4794
+shared + heads     : 0.4577
+</code></pre>
+<p>Read the table target by target.</p>
+<ul>
+<li>Crossing time improved as the model gained a nonlinear trunk: <code>0.95</code> to <code>0.83</code> to <code>0.73</code> minutes MAE.</li>
+<li>Deck rise also improved slightly with the shared models.</li>
+<li>Fuel liters were already fit well by the linear bank (<code>0.45</code>). The shared models did not win that column on this run.</li>
+</ul>
+<p>The mean MAE favored the shared designs because crossing time, the hardest linear target, improved enough to outweigh a small fuel regression. A deployment that cared only about fuel might still keep the linear bank. Multi-output evaluation is a vector, and the report should stay a vector.</p>
+<pre><code class="language-text">per-target MAE, cartoon bars
+
+crossing  | ████████ independent
+          | ███████  shared head
+          | ██████   separate heads
+
+fuel      | ████     independent   (best on this run)
+          | █████    shared
+          | █████    heads
+
+deck      | ██       all three close
+</code></pre>
+<h2 id="worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</h2>
+<p>Open <code>code/ch08_multiple_regression/main.py</code> beside this section.</p>
+<h3 id="step-1-seed-device-outputs">Step 1 — seed, device, outputs</h3>
+<p><code>main</code> calls <code>set_seed(7)</code>, selects a device, and creates <code>outputs/</code>. The seed differs from Chapter 07 on purpose: each lab is independently reproducible.</p>
+<h3 id="step-2-ferry-table">Step 2 — ferry table</h3>
+<p><code>make_ferry_batch</code> samples passengers in <code>[20, 180]</code>, wind in <code>[0, 28]</code>, tide in <code>[-1.2, 1.6]</code>, and hour in <code>[6, 21]</code>. Rush and evening congestion are clipped ramps. Crossing, fuel, and deck rise each mix those drivers with Gaussian noise. After you have trained, read the generator and mark which targets share congestion and which target cools with wind.</p>
+<h3 id="step-3-split-scale-one-shared-loader">Step 3 — split, scale, one shared loader</h3>
+<p>The three models reuse the <strong>same</strong> training loader of scaled <code>(X, Y)</code> pairs. That keeps the data order and batching identical. Each <code>run_model</code> call constructs a fresh architecture and a fresh Adam optimizer.</p>
+<h3 id="step-4-count-train-inverse-score">Step 4 — count, train, inverse, score</h3>
+<p><code>run_model</code> prints the parameter count, trains, predicts on scaled validation inputs, inverse-transforms, and prints per-target MAE and RMSE. It returns the scaled validation-loss history, the raw predictions, and the MAE vector for later plots.</p>
+<h3 id="step-5-one-training-log">Step 5 — one training log</h3>
+<p>A seeded shared-head run printed:</p>
+<pre><code class="language-text">--- Shared trunk + one multi-output head  params=795 ---
+epoch 001  train=0.6638  val=0.1988
+epoch 030  train=0.0370  val=0.0444
+epoch 060  train=0.0361  val=0.0520
+epoch 090  train=0.0284  val=0.0437
+</code></pre>
+<p>Those losses are scaled MSE values. The later MAE lines are original units. The independent bank’s scaled validation MSE settled near <code>0.052</code>. The shared models reached the mid-<code>0.04</code> range. Scaled loss and original-unit MAE usually move together; they answer slightly different questions because MAE is per target and in physical units.</p>
+<h3 id="step-6-figures">Step 6 — figures</h3>
+<table class="table">
+<thead>
+<tr>
+<th>File</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>independent_loss.png</code></td>
+<td>independent bank scaled val MSE</td>
+</tr>
+<tr>
+<td><code>shared_head_loss.png</code></td>
+<td>shared multi-output scaled val MSE</td>
+</tr>
+<tr>
+<td><code>separate_heads_loss.png</code></td>
+<td>separate-heads scaled val MSE</td>
+</tr>
+<tr>
+<td><code>per_target_mae.png</code></td>
+<td>grouped bars of original-unit MAE</td>
+</tr>
+<tr>
+<td><code>shared_pred_vs_true.png</code></td>
+<td>three scatter panels for the shared head</td>
+</tr>
+<tr>
+<td><code>heads_pred_vs_true.png</code></td>
+<td>three scatter panels for separate heads</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">predicted vs true panel
+
+pred
+  |        *
+  |     * *
+  |   **
+  | **
+  +---------- true
+</code></pre>
+<p>On <code>per_target_mae.png</code>, compare bars within one target. Crossing-time bars are taller than deck-rise bars because the units and the noise differ. A shorter bar on the same target is the improvement that matters.</p>
+<h3 id="shape-journal">Shape journal</h3>
+<pre><code class="language-text">raw X                 (315, 4)
+scaled X              (315, 4)
+raw Y                 (315, 3)
+scaled Y              (315, 3)
+batch xb              (32, 4)
+trunk hidden          (32, 24)
+prediction            (32, 3)
+per-target MAE        (3,)
+</code></pre>
+<p>If a head returns <code>(32,)</code> and concatenation uses <code>dim=1</code>, the cat fails or invents a wrong layout. The lab keeps every head output as <code>(B, 1)</code>.</p>
+<h2 id="independent-models-versus-shared-trunks">Independent Models Versus Shared Trunks</h2>
+<pre class="mermaid">flowchart TD
+  start[Multi-output table] --> scale[Scale X and Y on train]
+  scale --> base[Train independent linear bank]
+  base --> need{Val MAE acceptable on every target?}
+  need -->|yes| keep[Keep the bank]
+  need -->|no| trunk[Train a shared trunk]
+  trunk --> cmp[Compare per-target MAE]
+  cmp --> pick[Keep the design that meets each target's budget]
+</pre>
+<p>Use this order on a new table:</p>
+<ol>
+<li>Scale inputs and targets with training statistics.</li>
+<li>Train the independent linear bank as the baseline.</li>
+<li>If any target still shows leftover curvature or interaction error, train a shared trunk.</li>
+<li>Compare per-target MAE. A win on the mean can hide a loss on the target you care about.</li>
+<li>Keep the simpler design when the gaps are tiny.</li>
+</ol>
+<p>Shared trunks save duplicated feature learning. They also couple the targets: a bad batch for fuel still updates the trunk that deck rise uses. Watch every target’s curve when you change width or learning rate.</p>
+<h2 id="why-crossing-time-was-the-hard-target">Why Crossing Time Was the Hard Target</h2>
+<p>The generator makes crossing time depend on <code>abs(tide)</code> and on a congestion bump that rises in the morning and again in the evening. A linear bank can learn an average tide slope and an average hour slope. It cannot fold the tide axis at zero, and it cannot raise the prediction in two separate rush windows. Those leftovers land in crossing-time MAE.</p>
+<p>Fuel shares some of those drivers and also includes a wind-passenger interaction. On the seeded run the linear bank still posted the best fuel MAE. That can happen when the interaction is mild relative to the linear wind and passenger terms, and when the shared models spend capacity on the harder crossing surface. Deck rise is smoother: passengers, afternoon hour, wind cooling, and positive tide. All three models landed near <code>0.13</code> to <code>0.14</code> degrees MAE.</p>
+<pre><code class="language-text">target difficulty, seeded lab
+
+crossing_min   linear leftover curvature and rush bumps
+fuel_liters    mostly linear, mild interaction
+deck_rise_c    mostly linear, small noise
+</code></pre>
+<pre class="mermaid">flowchart TD
+  hour[Hour of day] --> rush[Morning and evening congestion]
+  tide[Tide] --> fold[Absolute or positive-part tide]
+  rush --> cross[Crossing time]
+  fold --> cross
+  rush --> fuel[Fuel]
+  wind[Wind] --> fuel
+  wind --> deck[Deck rise]
+</pre>
+<p>When you read a multi-output report, ask which target still has structured leftover error. A mean improvement that comes only from the easy targets is a weak reason to ship a larger trunk.</p>
+<h2 id="one-loss-three-gradients">One Loss, Three Gradients</h2>
+<p><code>nn.MSELoss()</code> on a <code>(B, 3)</code> prediction returns one scalar. Backward then sends gradient into every head and, for the shared models, into the trunk. The trunk therefore receives a sum of target-specific signals.</p>
+<pre><code class="language-text">loss = mean over batch and over 3 targets of squared residual
+
+d(loss)/d(trunk) = contribution from crossing
+                 + contribution from fuel
+                 + contribution from deck
+</code></pre>
+<p>If one target’s scaled residuals are systematically larger, that target shouts louder at the trunk. Standardization is what keeps the three shouts in the same range. After standardization, a stubborn target can still dominate if the model fits the other two quickly and leaves large residuals on the third. Watch per-target validation MAE during training if you extend the lab. The current script prints those numbers only at the end; adding a per-target log every 30 epochs is a useful exercise.</p>
+<pre class="mermaid">flowchart BT
+  cross[crossing residual] --> loss[shared MSE]
+  fuel[fuel residual] --> loss
+  deck[deck residual] --> loss
+  loss --> trunk[trunk gradients]
+  loss --> heads[head gradients]
+</pre>
+<p>Independent heads avoid that coupling. Each linear head hears only its own residual. The price is duplicated reading of the four inputs and no shared nonlinear features.</p>
+<h2 id="validation-loss-versus-original-unit-mae">Validation Loss Versus Original-Unit MAE</h2>
+<p>The training curves plot scaled validation MSE. The summary prints original-unit MAE. Both are useful. Scaled MSE is the quantity the optimizer actually reduced. Original-unit MAE is the quantity a ferry operator can interpret.</p>
+<p>A model can improve scaled MSE and still lose on one original-unit target if the inverse transform stretches that column. Always inverse-transform before the report you show to a human. Keep the scaled curve for debugging the optimizer.</p>
+<pre><code class="language-text">during training:   watch scaled val MSE for optimization health
+after training:    invert, then quote minutes, liters, degrees
+</code></pre>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<p><strong>Leaving targets on raw scales.</strong><br />
+Crossing minutes then dominate MSE. Standardize each target column, or weight the loss on purpose.</p>
+<p><strong>Inverse-transforming with validation statistics.</strong><br />
+Fit the target scaler on train. Reuse it at evaluation.</p>
+<p><strong>Reporting only mean MAE.</strong><br />
+Fuel can worsen while the mean improves. Print the vector.</p>
+<p><strong>Reducing MAE along the wrong axis.</strong><br />
+<code>axis=0</code> gives one score per target.</p>
+<p><strong>Concatenating head outputs on <code>dim=0</code>.</strong><br />
+That stacks rows. Multi-output columns need <code>dim=1</code>.</p>
+<p><strong>Assuming equal parameter counts mean identical training.</strong><br />
+Designs 2 and 3 both have 795 parameters and can still land on different validation MAE.</p>
+<p><strong>Skipping the linear bank.</strong><br />
+If three lines already meet the budget, a 795-parameter trunk is optional.</p>
+<p><strong>Comparing scaled val MSE of one model with original-unit MAE of another.</strong><br />
+Keep the comparison inside one metric family.</p>
+<p><strong>Forgetting that deck rise, fuel, and minutes have different units.</strong><br />
+A mean of those MAEs is a rough index. The per-target lines carry the physical meaning.</p>
+<p><strong>Training three models on three different splits.</strong><br />
+The lab reuses one split and one loader so architecture is the changing variable.</p>
+<p>A short audit:</p>
+<pre><code class="language-text">1. X is (N, 4), Y is (N, 3)
+2. scalers fit on train only
+3. predictions have shape (N, 3)
+4. inverse transform before MAE
+5. MAE reduced over rows, one value per target
+6. linear bank trained as baseline
+7. every target reported
+</code></pre>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li><p><strong>Parameter counts.</strong> Change <code>TRUNK_WIDTH</code> from 24 to 12. Compute the new shared-model parameter count by hand and confirm against the printout.</p>
+</li>
+<li><p><strong>Fuel column.</strong> From the seeded summary, which architecture won fuel MAE? Which won crossing MAE? Write two sentences a ferry operator could use.</p>
+</li>
+<li><p><strong>No target scaling.</strong> Train with scaled X and raw Y. Record scaled-or-raw validation MSE and the per-target MAE after any needed inverse. Which target dominates the unscaled loss?</p>
+</li>
+<li><p><strong>Linear shared head.</strong> Replace the trunk in <code>SharedMultiOutput</code> with a single <code>nn.Linear(4, 3)</code>. How does that differ from <code>IndependentLinearBank</code>?</p>
+</li>
+<li><p><strong>Nonlinear heads.</strong> Add a ReLU hidden layer of width 8 inside each separate head. Do parameter counts still match the fused head? Does fuel MAE move?</p>
+</li>
+<li><p><strong>Congestion residual.</strong> Plot crossing-time residuals of the linear bank against hour. Do you see bumps near morning and evening?</p>
+</li>
+<li><p><strong>Width and interference.</strong> Train the shared head with width 4 and with width 48. Does a narrow trunk hurt one target more than the others?</p>
+</li>
+<li><p><strong>Mean versus vector.</strong> Invent a case where mean MAE improves while fuel MAE worsens. Use the lab’s three MAE vectors as a starting point.</p>
+</li>
+<li><p><strong>Batch shapes.</strong> Print <code>pred.shape</code> inside <code>train_multioutput</code> for the first batch of each architecture.</p>
+</li>
+<li><p><strong>Hour feature.</strong> Remove the <code>hour</code> column, retrain the three models, and record crossing MAE. Which design loses more?</p>
+</li>
+<li><p><strong>RMSE check.</strong> Confirm that <code>RMSE &gt;= MAE</code> on each printed target line. Explain why that inequality holds.</p>
+</li>
+<li><p><strong>Design memo.</strong> Write a half-page recommendation for this ferry table: which model you would ship, which metric you would monitor, and which target still has the largest leftover error.</p>
+</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Multiple regression maps one feature row to several continuous targets. The table becomes <code>X</code> of shape <code>(N, F)</code> and <code>Y</code> of shape <code>(N, K)</code>. Independent linear heads are the baseline: few parameters, no sharing, no curvature. A shared trunk learns hidden features once and reads out every target from that representation. Separate linear heads after the same trunk keep the same parameter count as one fused multi-output layer, and training can still land on a different validation score.</p>
+<p>Scale each input and each target with training statistics. Train with MSE on the scaled targets. Inverse-transform. Report MAE and RMSE per target in original units. The ferry lab’s seeded means were <code>0.5113</code>, <code>0.4794</code>, and <code>0.4577</code> for the independent bank, the fused head, and the separate heads. Crossing time drove most of that ranking. Fuel stayed competitive on the linear bank. The honest report kept all three targets visible.</p>
+<p>Chapter 09 leaves multi-output regression and studies deeper classifiers: depth, activations, initialization, BatchNorm, and Dropout.</p>
+<h2 id="preview-of-chapter-09-deep-mlps">Preview of Chapter 09: Deep MLPs</h2>
+<p>Chapter 09 builds a three-hidden-layer classifier on a lantern-and-halo dataset that no straight line can separate. You will compare activations, probe initialization by measuring hidden standard deviation, and watch BatchNorm and Dropout change training. The decision-surface plots will show a curved boundary that the linear baseline cannot draw.</p>
+<pre class="mermaid">flowchart LR
+  mlp[Chapter 07 and 08 MLPs] --> deep[Deeper hidden stacks]
+  deep --> act[Activation and init choices]
+  act --> bn[BatchNorm and Dropout]
+  bn --> surf[Decision surfaces]
+</pre>
+<p>Keep the habit of a linear baseline. Chapter 09’s linear classifier sits near chance on the halo task, which is the evidence that depth is doing real work.</p>
+</div>
+          <footer class="doc-footer">
+            <p>Generated by <strong>hoihky</strong> with <strong>MDWeb</strong> and with assistance from <strong>AI</strong></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#chapter-08-multiple-regression-networks">Chapter 08 — Multiple Regression Networks</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#learning-objectives">Learning Objectives</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#how-to-run-the-lab">How to Run the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#motivation-one-row-several-answers">Motivation: One Row, Several Answers</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#core-concepts">Core Concepts</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#multi-input-multi-output-shapes">Multi-input, multi-output shapes</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#why-targets-can-share-a-trunk">Why targets can share a trunk</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#design-1-independent-linear-bank">Design 1: independent linear bank</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#design-2-shared-trunk-and-one-multi-output-head">Design 2: shared trunk and one multi-output head</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#design-3-shared-trunk-and-separate-heads">Design 3: shared trunk and separate heads</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#scaling-inputs-and-targets">Scaling inputs and targets</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#training-and-per-target-metrics">Training and per-target metrics</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#reading-the-labs-seeded-comparison">Reading the lab’s seeded comparison</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#worked-example-walking-through-the-lab">Worked Example: Walking Through the Lab</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-1-seed-device-outputs">Step 1 — seed, device, outputs</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-2-ferry-table">Step 2 — ferry table</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-3-split-scale-one-shared-loader">Step 3 — split, scale, one shared loader</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-4-count-train-inverse-score">Step 4 — count, train, inverse, score</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-5-one-training-log">Step 5 — one training log</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#step-6-figures">Step 6 — figures</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#shape-journal">Shape journal</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#independent-models-versus-shared-trunks">Independent Models Versus Shared Trunks</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#why-crossing-time-was-the-hard-target">Why Crossing Time Was the Hard Target</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#one-loss-three-gradients">One Loss, Three Gradients</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#validation-loss-versus-original-unit-mae">Validation Loss Versus Original-Unit MAE</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#common-mistakes">Common Mistakes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#exercises">Exercises</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#summary">Summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#preview-of-chapter-09-deep-mlps">Preview of Chapter 09: Deep MLPs</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
