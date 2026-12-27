@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build two sites under sites/: site-en (English) and site-chi (Simplified Chinese).
+# Build two sites under docs/: site-en (English) and site-chi (Simplified Chinese).
 # MDWeb is expected as a sibling directory, ../MDWeb.
 # Override with MDWEB and THEME if needed.
 set -euo pipefail
@@ -207,17 +207,17 @@ run_mdweb() {
   "$MDWEB" "$@" 2>&1 | redact
 }
 
-mkdir -p sites
+mkdir -p docs
 
-run_mdweb --source .site-src/en --output sites/site-en --theme "$THEME" \
+run_mdweb --source .site-src/en --output docs/site-en --theme "$THEME" \
   --title "PyTorch Study" \
   --description "Bilingual PyTorch tutorial ebook for beginners to machine learning and deep learning" \
   --footer "$FOOTER" --no-fix-markdown-links
 
-run_mdweb --source .site-src/zh --output sites/site-chi --theme "$THEME" \
+run_mdweb --source .site-src/zh --output docs/site-chi --theme "$THEME" \
   --title "PyTorch Study 学习笔记" \
   --description "面向机器学习与深度学习初学者的双语 PyTorch 教程电子书" \
   --footer "$FOOTER" --no-fix-markdown-links
 
-echo "English: sites/site-en/index.html"
-echo "Chinese: sites/site-chi/index.html"
+echo "English: docs/site-en/index.html"
+echo "Chinese: docs/site-chi/index.html"

@@ -70,8 +70,8 @@ Then open:
 
 - Project intro (English): [`index.html`](index.html)
 - Project intro (简体中文): [`index-chi.html`](index-chi.html)
-- English ebook: `sites/site-en/index.html`
-- Simplified Chinese ebook: `sites/site-chi/index.html`
+- English ebook: `docs/site-en/index.html`
+- Simplified Chinese ebook: `docs/site-chi/index.html`
 
 `build-sites.sh` stages `book/en` and `book/zh` into `.site-src/`, then runs MDWeb with the default theme.
 

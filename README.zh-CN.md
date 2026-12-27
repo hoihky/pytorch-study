@@ -70,8 +70,8 @@ chmod +x ./build-sites.sh
 
 - 项目介绍（英文）：[`index.html`](index.html)
 - 项目介绍（简体中文）：[`index-chi.html`](index-chi.html)
-- 英文电子书：`sites/site-en/index.html`
-- 简体中文电子书：`sites/site-chi/index.html`
+- 英文电子书：`docs/site-en/index.html`
+- 简体中文电子书：`docs/site-chi/index.html`
 
 `build-sites.sh` 会把 `book/en` 与 `book/zh` 暂存到 `.site-src/`，再用 MDWeb 默认主题生成站点。
 
