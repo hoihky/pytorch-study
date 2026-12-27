@@ -68,8 +68,8 @@ chmod +x ./build-sites.sh
 
 Then open:
 
-- Project intro (English): [`index.html`](index.html)
-- Project intro (简体中文): [`index-chi.html`](index-chi.html)
+- Project intro (English): [`docs/index.html`](docs/index.html)
+- Project intro (简体中文): [`docs/index-chi.html`](docs/index-chi.html)
 - English ebook: `docs/site-en/index.html`
 - Simplified Chinese ebook: `docs/site-chi/index.html`
 

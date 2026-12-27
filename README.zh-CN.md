@@ -68,8 +68,8 @@ chmod +x ./build-sites.sh
 
 然后打开：
 
-- 项目介绍（英文）：[`index.html`](index.html)
-- 项目介绍（简体中文）：[`index-chi.html`](index-chi.html)
+- 项目介绍（英文）：[`docs/index.html`](docs/index.html)
+- 项目介绍（简体中文）：[`docs/index-chi.html`](docs/index-chi.html)
 - 英文电子书：`docs/site-en/index.html`
 - 简体中文电子书：`docs/site-chi/index.html`
 
